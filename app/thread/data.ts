@@ -12,7 +12,7 @@ import { familyRowIds, modelFamily, rowOfFamily } from "../../lib/compare-pairs"
 import { topPicks, PICK_CATS, type PickList, type PickRacket } from "../../lib/thread/top-picks";
 import { traitSeed } from "../../lib/thread/trait-seed";
 import { tallyWith } from "../../lib/thread/trait-view";
-import { traitVotes, traitOverrides, comments, productVotes } from "../../db/schema";
+import { traitVotes, traitOverrides, comments, productVotes, reviews as siteReviews } from "../../db/schema";
 import { and, count, desc, eq, gte, like } from "drizzle-orm";
 import { sideItems, addCounts, BUSY_DAYS, SIDE_SIZE, type SideItem } from "../../lib/thread/home-side";
 import { shopPhoto, photoHidden } from "../../lib/shop-photos";
@@ -213,6 +213,18 @@ export const traitCounts = cache(async () => {
       if (o.counts) overrides.set(`${o.racketId}|${o.trait}`, o.counts);
   } catch (error) { console.error("[thread] top picks votes failed", error); }
   return { votes, groupVotes, overrides, voteTotal };
+});
+/** A product's real site opinions only (AudioRecs, owner 2026-11-29): one-tap votes (product_votes) and approved site
+ *  reviews, by rating (4-5 loved, 3 mixed, 1-2 not for me). Never web or Reddit sentiment. Zeros on any error. */
+export const realVotes = cache(async (id: string) => {
+  const out = { pos: 0, mix: 0, neg: 0 };
+  const add = (rating: number, n: number) => { if (rating >= 4) out.pos += n; else if (rating === 3) out.mix += n; else out.neg += n; };
+  try {
+    const db = await database();
+    for (const v of await db.select({ rating: productVotes.rating, n: count() }).from(productVotes).where(eq(productVotes.racketId, id)).groupBy(productVotes.rating)) add(Number(v.rating), Number(v.n));
+    for (const v of await db.select({ rating: siteReviews.rating, n: count() }).from(siteReviews).where(and(eq(siteReviews.racketId, id), eq(siteReviews.status, "approved"))).groupBy(siteReviews.rating)) add(Number(v.rating), Number(v.n));
+  } catch (error) { console.error("[thread] real votes failed", error); }
+  return out;
 });
 /** One racket's group as the racket page shows it: the owner's override or the review prefill, plus votes per option. */
 export function traitGroup(t: Awaited<ReturnType<typeof traitCounts>>, id: string, trait: string): Record<string, number> {
