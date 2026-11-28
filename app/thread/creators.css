@@ -1130,3 +1130,56 @@ body:has(.thc-v13top), body:has(.thc-v13top) .th { background: #FBF8F2; }
 /* PadelRecs v13 (2026-11-28): the padel shops' box sits in the hero's white box, without its own border. */
 .v13-shopbox { padding: 0; overflow: hidden; }
 .v13-shopbox > .thc-pbox { border: 0; background: transparent; box-shadow: none; }
+/* What they agree on, honest version (owner 2026-11-28): reviewers' bar = only the reviews that cover the point (green good,
+   yellow mixed, red poor) with a caption; players' bar = the vote box's three options; a disagreement said in words. */
+.v13-pt .bars { grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; }
+.v13-pt .bars .cap { grid-column: 2; font-size: 13px; line-height: 1.35; color: var(--muted); margin-bottom: 6px; }
+.v13-pt .bars .cap:last-child { margin-bottom: 0; }
+.v13-pt .seg3 { display: flex; gap: 2px; height: 14px; }
+.v13-pt .seg3 i { flex: 1; border-radius: 2px; max-width: 26px; }
+.v13-pt .bar3 { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #ECE6DA; }
+.v13-pt .bar3 i { display: block; height: 100%; }
+.v13-pt .seg3 i.pos, .v13-pt .bar3 i.pos { background: #62C878; }
+.v13-pt .seg3 i.mix, .v13-pt .bar3 i.mix { background: #EBC85A; }
+.v13-pt .seg3 i.neg, .v13-pt .bar3 i.neg { background: #E07A5F; }
+.v13-pt .l .apart { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 600; color: #8A5A00; }
+.v13-pt .gr.g2 { color: #2F6E22; }
+/* The short version 2b (owner mock, handoff 9, 2026-11-28): the headline box, then one closed row per point, "Also worth
+   knowing", and the Reddit paragraph, in one box. Values copied from the mock. */
+.v13-t2 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.v13-t2 > span { font-size: 12.5px; color: #625F58; }
+.v13-rows { display: flex; flex-direction: column; }
+.v13-row2 { border-top: 1px solid #EFE8DD; margin: 0; }
+.v13-row2 > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 150px minmax(0, 1fr) 22px; gap: 18px; align-items: center; padding: 12px 2px; }
+.v13-row2 > summary::-webkit-details-marker { display: none; }
+.v13-row2 .k { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.v13-row2 .k strong { font-size: 15px; line-height: 1.25; overflow-wrap: break-word; }
+.v13-row2 .gr { font-size: 12.5px; font-weight: 600; }
+.v13-row2 .gr.g1, .v13-row2 .gr.g2 { color: #2F6E22; } .v13-row2 .gr.g3 { color: #9A6A00; } .v13-row2 .gr.g4 { color: #A3401C; }
+.v13-row2 .sv-split { display: flex; flex: none; width: 64px; padding: 0; background: none; border: 0; height: 4px; border-radius: 999px; overflow: hidden; gap: 1px; margin-top: 2px; }
+.v13-row2 .l { font-size: 15.5px; line-height: 1.5; }
+.v13-row2 .pm { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #17171A; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; box-sizing: content-box; }
+.v13-row2 .pm::before { content: "+"; } .v13-row2[open] .pm::before { content: "−"; }
+.v13-row2 i.pos { background: #62C878; } .v13-row2 i.mix { background: #F0D16B; } .v13-row2 i.neg { background: #F0796A; }
+.v13-row2 .pan { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; align-items: start; margin: 0 40px 14px 168px; padding: 12px 14px; border: 1.5px solid #E7DFD5; border-radius: 12px; max-width: 420px; }
+.v13-row2 .pan .who { font-size: 12px; color: #625F58; }
+.v13-row2 .pan .b { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.v13-row2 .blocks { display: flex; gap: 2px; flex-wrap: wrap; }
+.v13-row2 .blocks i { flex: none; width: 14px; height: 8px; border-radius: 2px; }
+.v13-row2 .bar3 { display: flex; height: 8px; border-radius: 999px; overflow: hidden; gap: 1.5px; }
+.v13-row2 .cap { font-size: 11.5px; line-height: 1.35; color: #4A463F; }
+.v13-row2 .apart { grid-column: 1 / -1; font-size: 12.5px; font-weight: 600; color: #9A6A00; }
+.thc .v13-row2 a.go { grid-column: 1 / -1; font-size: 13px; font-weight: 600; color: #17171A; text-underline-offset: 3px; }
+.v13-row2.x { display: grid; grid-template-columns: 150px minmax(0, 1fr) 22px; gap: 18px; align-items: center; padding: 12px 2px; }
+.v13-rd2 { margin: 0; padding: 14px 2px 0; border-top: 1px solid #EFE8DD; font-size: 15.5px; line-height: 1.65; }
+.v13-rd2 mark { background: linear-gradient(transparent 55%, #F4EC6E 55%, #F4EC6E 92%, transparent 92%); color: inherit; padding: 0; }
+.v13-rd2 mark.on { font-weight: 700; }
+@media (max-width: 640px) {
+  .v13-row2 > summary, .v13-row2.x { grid-template-columns: minmax(0, 1fr) 22px; gap: 6px 12px; }
+  .v13-row2 .k { grid-column: 1; } .v13-row2 .l { grid-column: 1; grid-row: 2; } .v13-row2 .pm { grid-column: 2; grid-row: 1; }
+  .v13-row2 .pan { margin: 0 0 14px; max-width: none; }
+}
+/* PadelRecs v13 price box (owner 2026-11-28, as on PickleballRecs): the site's own accent on the one button. */
+body:has(.thc) .thc a.v13-cta.shop { background: var(--acc, #F4EC6E); }
+.v13-buy .p .out { color: var(--muted); font-size: 14px; }
+.v13-row2 .l mark { background: linear-gradient(transparent 55%, #F4EC6E 55%, #F4EC6E 92%, transparent 92%); color: inherit; padding: 0; border-radius: 0; font-weight: 600; }
