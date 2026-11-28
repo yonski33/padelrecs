@@ -40,8 +40,7 @@ import bestFor from "../../db/creators/best-for.json";
 import { expertPicks, outletKey, placeText, badgeOf, picksSummary, type ShownPick } from "../../lib/thread/expert-lists";
 import { creatorPageFor, CREATOR_VIEW, CREATOR_MIN_REVIEWS, creatorPageOn, creatorPlainSite, thinCreatorPageOn } from "../../lib/thread/sites";
 import { Avatar, CreatorReviews } from "./live/creator-reviews";
-import { chapterTitle } from "../../lib/thread/chapter-title";
-import { reviewerGrade, splitText, playersLean, disagreement, PLAYERS_MIN } from "../../lib/thread/agree-grade";
+import { reviewerGrade, splitText, playersLean, disagreement, pickLine, alsoWorthKnowing, PLAYERS_MIN } from "../../lib/thread/agree-grade";
 import { MentionsProvider, MentionText, type MentionTarget } from "./live/mention-links";
 import padelMentions from "../../db/creators/padel-mentions.json";
 import { selfFamily, yearContext, type MentionYears } from "../../lib/thread/mention-years";
@@ -55,7 +54,6 @@ import { playersWord } from "../../lib/thread/web-sources";
 import { StickyPrice } from "./live/sticky-price";
 import { GlanceTable } from "./live/glance-table";
 import { TraitVotes } from "./live/trait-votes";
-import { PointVote } from "./live/point-vote";
 import { traitGroupsFor } from "../../lib/thread/traits";
 import { traitSeed } from "../../lib/thread/trait-seed";
 import { creatorVoteGroups } from "../../lib/thread/creator-votes";
@@ -475,25 +473,25 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
               icon). Right, behind a rule: Often compared to. */}
           <div className="v13-short2 one">
             <div className="v13-main">
-              <strong className="v13-t">The short version</strong>
+              <span className="v13-t2"><strong className="v13-t">The short version</strong>{points.length > 0 && <span>Tap + to see how reviewers and players rate it</span>}</span>
               <div className="v13-hbox">{wrap?.headline && <strong className="v13-head">{wrap.headline}</strong>}
                 <span className="v13-based">{`Based on ${plural(rs.length, "review")}: `}
                 {KEYS.filter(k => n[k] > 0).map((k, i, a) => <Fragment key={k}><i className={k} aria-hidden="true"/><strong>{`${n[k]} ${k === "pos" ? "loved it" : k === "mix" ? "mixed" : "not for me"}`}</strong>{i < a.length - 1 ? ", " : "."}</Fragment>)}
                 {rdTone && <>{" Reddit and forums: "}<i className={rdTone.k} aria-hidden="true"/><strong>{rdTone.word.toLowerCase()}</strong>{"."}</>}</span></div>
               {/* Short version prose (owner mock 2026-11-28): what reviewers like, the catch, then Reddit in its own words,
                   never the long Reddit card's opening (reddit-roundups.json `short`). One yellow marker throughout. */}
-              <div className="v13-prose3">
+              {points.length > 0 ? <ShortRows points={points} total={rs.length} votes={pointVotes} voteGroups={traitGroupsFor(niche.id)}
+                texts={rs.map(x => [x.summary, (x as { more?: string | null }).more, (x as { stood?: string | null }).stood, (x as { trade?: string | null }).trade].filter(Boolean).join(" "))}
+                reddit={rdLine && <><mark className="on">On Reddit and forums</mark>{", "}{rd?.short ? markAll(rd.short.text, [rd.short.mark]) : rdLine[0]!.toLowerCase() + rdLine.slice(1)}</>}/>
+              : <div className="v13-prose3">
                 {wrap?.blocks?.length ? <>
                   <p>{markAll([wrap.blocks[0]!.text, ...wrap.blocks.slice(2).map(x => x.text)].join(" "), wrap.highlights.map(h => h.text))}</p>
                   {wrap.blocks[1] && <p>{markAll(wrap.blocks[1].text, wrap.highlights.map(h => h.text))}</p>}</>
                   : KEYS.filter(k => n[k] > 0).map(k => <p key={k}>{page.groups[k] || stanceLine(rs, k)}</p>)}
                 {rdLine && <p><mark className="on">On Reddit and forums</mark>{", "}{rd?.short ? markAll(rd.short.text, [rd.short.mark]) : rdLine[0]!.toLowerCase() + rdLine.slice(1)}</p>}
-              </div>
+              </div>}
             </div>
           </div>
-          {points.length > 0 && <AgreePoints points={points} total={rs.length} id={r.id} votes={pointVotes} voteGroups={traitGroupsFor(niche.id)}
-            reddit={(rd?.highlights ?? []).map(h => ({ text: h.text, url: h.url, side: h.side === "neg" ? "neg" : "pos", sub: /reddit\.com\/r\/([^/]+)/i.exec(h.url)?.[1] ? `r/${/reddit\.com\/r\/([^/]+)/i.exec(h.url)![1]}` : "Reddit" }))}
-            rs={rs.map(x => ({ id: x.id, creator: x.creator, kind: x.kind, avatar: profiles.get(x.creator)?.avatar ?? null, url: x.url, quote: x.quote, quoteAt: x.quoteAt, chapters: x.chapters }))}/>}
           {/* Often compared to (owner mock 2026-11-28): a row of cards under What they agree on, each linking to that
               paddle's page here (no shop links). Photo, name, "In N reviews", the +/- lines. */}
           {compared.length > 0 && <div className="v13-part">
@@ -634,13 +632,9 @@ type AgreePoint = { key: string; label: string; line: string; reviews: { review_
   players?: { pct: number; n: number } };
 /** A point shows once this many of the paddle's reviews cover it. */
 const POINT_MIN = 3;
-type PtReview = { id: string; creator: string; kind: string; avatar?: string | null; url: string; quote: string | null; quoteAt: number | null; chapters: [number, string][] };
 /** Words that tie a quote, chapter or Reddit phrase to a point. The cards' links stay on the page (owner 2026-11-28). */
 const PB_POINT_WORDS: Record<string, RegExp> = { resets: /reset|dink|drop|touch|soft game|block|kitchen/i, spin: /spin|grit|rpm|texture/i,
   sweet: /sweet ?spot|forgiv|dead ?spot|off.?cent|mishit/i, power: /power|pop|drive|put.?away|pace|speed/i, comfort: /\barm\b|elbow|wrist|shoulder|vibrat|comfort/i };
-/** Which side a Reddit phrase is on (owner 2026-11-28: "Lack of grit" sat under "Lots of spin"): reddit-roundups.json marks
- *  the complaints, hand-checked against each phrase's sentence; everything else counts as positive. */
-type RdPhrase = { text: string; url: string; sub: string; side: "pos" | "neg" };
 /** The vote box behind each point (pickleball's stored groups) and its "rates it well" option; Resets and dinks has none. */
 const PB_POINT_VOTES: Record<string, { key: string; good: string }> = { spin: { key: "spin", good: "lots" }, sweet: { key: "sweet_spot", good: "big" },
   comfort: { key: "arm", good: "very" }, power: { key: "pop", good: "high" } };
@@ -651,6 +645,45 @@ const PADEL_POINT_WORDS: Record<string, RegExp> = { power: /power|smash|pop|exit
   sweet: /sweet ?spot|forgiv|off.?cent|mishit|tolerant/i, comfort: /\barm\b|elbow|wrist|shoulder|vibrat|comfort/i, maneuver: /maneuv|manoeuv|handl|light|quick|nimble|wield/i };
 const PADEL_POINT_VOTES: Record<string, { key: string; good: string }> = { sweet: { key: "sweet_spot", good: "big" },
   comfort: { key: "arm", good: "very" }, maneuver: { key: "maneuver", good: "very" } };
+/** The short version's rows (owner mock handoff 9 "Short Version 2b", 2026-11-28): one closed row per point (name, grade
+ *  word, a thin good/mixed/poor strip, one sentence, +). Open: one block per covering review with its caption, the players'
+ *  split when the point has a vote box, and a link to the reviews. Then "Also worth knowing" (themes 3+ reviews raise outside
+ *  the rows) and the Reddit paragraph. Word, strip, blocks and caption all come from the same counts (agree-grade.ts). */
+function ShortRows({ points, total, votes, voteGroups, texts, reddit }: { points: AgreePoint[]; total: number; texts: string[];
+  votes: Record<string, Record<string, number>>; voteGroups: import("../../lib/thread/traits").TraitGroup[]; reddit: ReactNode }) {
+  const rows = points.map(p => {
+    const split = { pos: p.reviews.filter(x => x.stance === "pos").length, mix: p.reviews.filter(x => x.stance === "mix").length,
+      neg: p.reviews.filter(x => x.stance === "neg").length }, g = reviewerGrade(split);
+    return g ? { p, split, g } : null; }).filter((x): x is NonNullable<typeof x> => !!x);
+  const keys = rows.map(x => x.p.key);
+  const extra = alsoWorthKnowing(texts, keys);
+  return <div className="v13-rows">
+    {rows.map(({ p, split, g }) => {
+      const others = keys.filter(k => k !== p.key).map(k => POINT_WORDS[k]).filter((x): x is RegExp => !!x);
+      const line = pickLine(p.line, p.reviews.filter(x => g.side === "mix" || x.stance === g.side).map(x => x.evidence), others);
+      const pv = POINT_VOTES[p.key], vg = pv ? voteGroups.find(v => v.key === pv.key) : undefined;
+      const lean = pv && vg && votes[p.key] ? playersLean(votes[p.key]!, vg.options, pv.good) : null;
+      const apart = lean ? disagreement(g.side, lean.side) : null;
+      const first = p.reviews.find(x => x.stance === g.side) ?? p.reviews[0];
+      return <details key={p.key} className="v13-row2">
+        <summary><span className="k"><strong>{p.label}</strong><span className={`gr ${g.k}`}>{g.word}</span>
+          <span className="sv-split" aria-hidden="true">{(["pos", "mix", "neg"] as const).map(k => split[k] > 0 && <i key={k} className={k} style={{ flex: split[k] }}/>)}</span></span>
+          <span className="l">{line}</span><span className="pm" aria-hidden="true"/></summary>
+        <div className="pan">
+          <span className="who">Reviewers</span>
+          <span className="b"><span className="blocks" aria-hidden="true">{(["pos", "mix", "neg"] as const).flatMap(k => Array.from({ length: split[k] }, (_, i) => <i key={`${k}${i}`} className={k}/>))}</span>
+            <span className="cap">{splitText(split, total)}</span></span>
+          {lean && <><span className="who">{W.People}</span>
+            <span className="b"><span className="bar3" aria-hidden="true">{lean.parts.map(x => x.count > 0 && <i key={x.key} className={x.tone} style={{ flex: x.count }}/>)}</span>
+              <span className="cap">{`${lean.text} · ${lean.parts.map(x => `${x.count} ${x.label.toLowerCase()}`).join(", ")}`}</span></span></>}
+          {apart && <span className="apart">{apart}</span>}
+          {first && <a className="go" href={`#cr-${first.review_id}`}>See the reviews ↓</a>}
+        </div>
+      </details>; })}
+    {extra.length > 0 && <div className="v13-row2 x"><span className="k"><strong>Also worth knowing</strong></span><span className="l">{extra.map(x => x.text).join(" ")}</span></div>}
+    {reddit && <p className="v13-rd2">{reddit}</p>}
+  </div>;
+}
 /** SkinRecs' points (PM 2026-11-28, v13 on skin): five per product type, from twelve (db/creators/review-points.json carries
  *  each point's label). Only the two with a matching vote box (lib/thread/traits.ts SKIN_TRAIT_GROUPS) get a players' share. */
 const SKIN_POINT_WORDS: Record<string, RegExp> = { hydration: /hydrat|moistur|dry|tight|flak|plump/i, texture: /textur|feel|light|heavy|greasy|sticky|absorb|sink|spread/i,
@@ -662,59 +695,6 @@ const SKIN_POINT_VOTES: Record<string, { key: string; good: string }> = { gentle
 const POINT_WORDS_BY: Record<string, Record<string, RegExp>> = { pickleball: PB_POINT_WORDS, padel: PADEL_POINT_WORDS, skin: SKIN_POINT_WORDS };
 const POINT_VOTES_BY: Record<string, Record<string, { key: string; good: string }>> = { pickleball: PB_POINT_VOTES, padel: PADEL_POINT_VOTES, skin: SKIN_POINT_VOTES };
 const POINT_WORDS = POINT_WORDS_BY[niche.id] ?? PB_POINT_WORDS, POINT_VOTES = POINT_VOTES_BY[niche.id] ?? PB_POINT_VOTES;
-function AgreePoints({ points, total, rs, id, voteGroups, votes, reddit }: { points: AgreePoint[]; total: number; rs: PtReview[]; id: string;
-  /** The Reddit summary's real phrases (each with its thread), for a Reddit card on the point it speaks to. */ reddit: RdPhrase[];
-  /** Each point's vote group counts as the vote boxes show them. */ votes: Record<string, Record<string, number>>;
-  voteGroups: import("../../lib/thread/traits").TraitGroup[] }) {
-  return <div className="v13-part">
-    <div className="v13-ph"><strong>What they agree on</strong><span>Bars count only the reviews that cover each point. Tap for the reviews behind it.</span></div>
-    {points.map((p, pi) => {
-      // Owner 2026-11-28: only the reviews that cover the point count; the word comes from their split (agree-grade.ts).
-      const split = { pos: p.reviews.filter(x => x.stance === "pos").length, mix: p.reviews.filter(x => x.stance === "mix").length,
-        neg: p.reviews.filter(x => x.stance === "neg").length }, g = reviewerGrade(split);
-      if (!g) return null;
-      const pv = POINT_VOTES[p.key], vg = pv ? voteGroups.find(v => v.key === pv.key) : undefined;
-      const lean = pv && vg && votes[p.key] ? playersLean(votes[p.key]!, vg.options, pv.good) : null;
-      const apart = lean ? disagreement(g.side, lean.side) : null;
-      // The receipts: up to two reviews on the majority side, from different platforms where there are.
-      const side = g.side;
-      // Never the phrase the row's line already shows.
-      const same = (e: string) => e.replace(/[.!?]$/, "").toLowerCase() === p.line.replace(/[.!?]$/, "").toLowerCase();
-      const pool = [...p.reviews.filter(x => x.stance === side), ...p.reviews.filter(x => x.stance !== side)].filter(x => !same(x.evidence));
-      const kindOf = (rid?: string) => rs.find(r => r.id === rid)?.kind;
-      const first = pool[0], second = pool.slice(1).find(x => kindOf(x.review_id) !== kindOf(first?.review_id)) ?? pool[1];
-      const receipts = [first, second].filter((x): x is NonNullable<typeof x> => !!x);
-      // The Reddit phrase must be on the row's side (a "mix" row takes either): never "lack of grit" under good spin.
-      const words = POINT_WORDS[p.key] ?? /$^/, rdp = reddit.find(h => words.test(h.text) && (side === "mix" || h.side === side)) ?? null;
-      return <details key={p.key} className="v13-pt">
-        <summary><span className="k"><strong>{p.label}</strong><span className={`gr ${g.k}`}>{g.word}</span></span>
-          <span className="l">{p.line}{apart && <span className="apart">{apart}</span>}</span>
-          <span className="bars">
-            <span className="who">Reviewers</span>
-            <span className="seg3" aria-hidden="true">{(["pos", "mix", "neg"] as const).flatMap(k => Array.from({ length: split[k] }, (_, i) => <i key={`${k}${i}`} className={k}/>))}</span>
-            <span className="cap">{splitText(split, total)}</span>
-            {lean && <><span className="who">{W.People}</span>
-              <span className="bar3" aria-hidden="true">{lean.parts.map(x => x.count > 0 && <i key={x.key} className={x.tone} style={{ width: `${100 * x.count / lean.n}%` }}/>)}</span>
-              <span className="cap">{`${lean.text} · ${lean.parts.map(x => `${x.count} ${x.label.toLowerCase()}`).join(", ")}`}</span></>}
-          </span>
-          <span className="pl" aria-hidden="true"/></summary>
-        <div className="v13-pt-b" style={{ gridTemplateColumns: `repeat(${receipts.length + (rdp ? 1 : 0) + (vg ? 1 : 0)}, minmax(0, 1fr))` }}>{receipts.map(x => { const v = rs.find(y => y.id === x.review_id)!;
-          // The reviewer's own words when their stored quote speaks to this point; else our summary phrase, no quote marks.
-          const own = v.quote && words.test(v.quote) ? v.quote : null;
-          const ch = v.kind === "youtube" ? v.chapters.find(([, t]) => words.test(t)) : undefined;
-          return <div key={x.review_id} className={`v13-rc ${x.stance}`}>
-            <span className="who"><strong>{v.creator}</strong><span>{` · ${v.kind === "youtube" ? "YouTube" : v.kind === "tiktok" ? "TikTok" : "Blog"}`}</span></span>
-            <span className="q">{own ? `“${own}”` : `${x.evidence[0]!.toUpperCase()}${x.evidence.slice(1)}${/[.!?]$/.test(x.evidence) ? "" : "."}`}</span>
-            {/* Owner 2026-11-28: keep people on the site; the link jumps to this review's card on the page. */}
-            <a className="go" href={`#cr-${x.review_id}`}>{v.kind === "youtube" && <i className="yt-ic" aria-hidden="true"/>}{v.kind === "blog" ? "Read the summary ↓" : ch ? `${chapterTitle(ch[1])}: see the review ↓` : "See the review ↓"}</a>
-          </div>; })}
-          {rdp && <div className="v13-rc rd"><span className="who"><i className="v13-av rd sq" aria-hidden="true">r/</i><strong>{rdp.sub}</strong><span> · Reddit</span></span>
-            <span className="q">{`“${rdp.text[0]!.toUpperCase()}${rdp.text.slice(1)}”`}</span>
-            <a className="go" href="#reddit-card">See what players say ↓</a></div>}
-          {vg && <PointVote id={id} trait={vg.key} options={vg.options as [string, string][]} base={votes[p.key] ?? {}}/>}</div>
-      </details>; })}
-  </div>;
-}
 
 /** PadelRecs' price box: the padel shops (#679 data), in stock and cheapest first. The first in-stock shop is the one filled
  *  button with its own price and currency above it; up to 3 more shops sit under it as quiet links, the rest under "All N

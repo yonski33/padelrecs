@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { reviewerGrade, splitText, playersLean, disagreement, lineProblem, COVER_MIN, PLAYERS_MIN } from "../lib/thread/agree-grade";
+import { reviewerGrade, splitText, playersLean, disagreement, lineProblem, pickLine, overlapsOther, alsoWorthKnowing, COVER_MIN, PLAYERS_MIN } from "../lib/thread/agree-grade";
 
 // What they agree on (owner 2026-11-28): the fixed rules, pinned.
 const ARM: [string, string][] = [["very", "Very"], ["somewhat", "Somewhat"], ["not_really", "Not really"]];
@@ -56,4 +56,24 @@ test("every stored one-liner passes the check", () => {
   const d = JSON.parse(readFileSync("db/creators/review-points.json", "utf8")) as Record<string, Record<string, { points: { label: string; line: string }[] }>>;
   const bad = Object.entries(d).flatMap(([site, v]) => Object.entries(v).flatMap(([slug, x]) => x.points.filter(p => lineProblem(p.line)).map(p => `${site} ${slug} ${p.label}: ${p.line}`)));
   assert.deepEqual(bad, []);
+});
+
+test("a row's line never names another row's point; a clean phrase from its own side replaces it", () => {
+  const maneuver = /maneuv|manoeuv|handl|nimble|wield/i, power = /power|smash|pop|exit|punch|pace/i;
+  const bad = "A balance of power and control, with great maneuverability.";
+  assert.ok(overlapsOther(bad, [maneuver, power]));
+  assert.equal(pickLine(bad, ["precise placement on volleys", "good control at the net"], [maneuver, power]), "Precise placement on volleys.");
+  assert.equal(pickLine("Plenty of control in defence.", ["anything"], [maneuver]), "Plenty of control in defence.");
+  // No clean alternative: the stored line stays (never an empty row).
+  assert.equal(pickLine(bad, ["power and handling"], [maneuver, power]), bad);
+});
+
+test("also worth knowing: 3+ reviews with a clear side, words only", () => {
+  const exp = ["Finds it expensive for what it offers.", "Calls it pricey.", "Overpriced next to rivals.", "Plays great."];
+  assert.deepEqual(alsoWorthKnowing(exp).map(x => [x.key, x.text]), [["value", "Several reviewers find it expensive for what it offers."]]);
+  assert.deepEqual(alsoWorthKnowing(exp.slice(0, 2)), [], "two reviews are not enough");
+  const dur = ["The grit held up after months.", "Holds up well.", "Still gritty after 50 hours, durable.", "Started to delaminate.", "Durability is fine."];
+  assert.equal(alsoWorthKnowing(dur)[0]!.text, "Reviewers who used it for longer say it holds up well.");
+  assert.deepEqual(alsoWorthKnowing(exp, ["value"]), [], "a theme a row already covers is skipped");
+  for (const x of alsoWorthKnowing([...exp, ...dur])) assert.ok(!/\$|\d/.test(x.text), "no prices or numbers");
 });

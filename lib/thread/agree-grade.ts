@@ -86,3 +86,44 @@ export function lineProblem(line: string): string | null {
   } else if (OPENS_LIKE_SENTENCE.test(t) && !VERB.test(t)) return "a fragment with no verb";
   return null;
 }
+
+/** A row's one-liner (owner 2026-11-28): the stored line when it is a clean sentence that names no other row's point;
+ *  otherwise the first of the point's own phrases on its majority side that is. `others` are the other rows' point words. */
+export function pickLine(line: string, phrases: string[], others: RegExp[]): string {
+  const clean = (t: string) => !lineProblem(t) && !others.some(re => re.test(t));
+  if (clean(line)) return line;
+  const cap = (e: string) => { const t = e.trim(), l = t[0]!.toUpperCase() + t.slice(1); return /[.!?]$/.test(l) ? l : `${l}.`; };
+  return phrases.map(cap).find(p => p.split(/\s+/).length >= 3 && clean(p)) ?? line;
+}
+/** True when a line names another row's point (the overlap the owner flagged: "great maneuverability" under Control). */
+export const overlapsOther = (line: string, others: RegExp[]) => others.some(re => re.test(line));
+
+// "Also worth knowing" (owner 2026-11-28): themes outside the rows that 3+ reviews raise, read from each review's own text.
+// Words only, never prices; the side comes from clear wording, and a review that says both counts as mixed.
+type Theme = { key: string; mention: RegExp; pos: RegExp; neg: RegExp; say: Record<"pos" | "neg" | "mix", string> };
+const THEMES: Theme[] = [
+  { key: "value", mention: /\b(price|priced|pricey|expensive|cost(s|ly)?|value|worth (it|the money)|cheap|budget|affordable|overpriced|bargain)\b/i,
+    pos: /\b(good|great|solid|excellent) value\b|\bworth (it|the money|every)\b|\baffordable\b|\bbargain\b|\bfor the price\b|\bbudget[- ]friendly\b/i,
+    neg: /\b(expensive|pricey|overpriced|steep price|not worth|costly|hard to justify)\b/i,
+    say: { pos: "Reviewers who mention the price call it good value.", neg: "Several reviewers find it expensive for what it offers.", mix: "Reviewers are split on whether it is worth the money." } },
+  { key: "durability", mention: /\b(durab\w*|delaminat\w*|crack\w*|chipp?\w*|broke|broken|held up|holds up|holding up|wore|wears? (off|down|smooth)|lasted|long[- ]term)\b/i,
+    pos: /\b(held up|holds up|holding up|durable|no (signs of )?wear|still (gritty|like new|looks new)|lasted)\b/i,
+    neg: /\b(delaminat\w*|crack\w*|chipp?\w*|broke|broken|wore (off|down|smooth)|wears? (off|down|smooth)|peel\w*|lost (its )?(grit|pop))\b/i,
+    say: { pos: "Reviewers who used it for longer say it holds up well.", neg: "Several reviewers report wear or durability problems.", mix: "Durability reports are mixed." } },
+  { key: "grip", mention: /\b(grip|handle)\b/i, pos: /\b(comfortable|nice|great|good|love[sd]?) (grip|handle)\b|\b(grip|handle) (feels|is) (great|good|comfortable|nice)\b/i,
+    neg: /\b(grip|handle) (is |feels )?(too )?(thin|thick|small|short|long|slippery|hard)\b|\b(thin|thick|small|short|slippery) (grip|handle)\b/i,
+    say: { pos: "Reviewers like the grip and handle.", neg: "Several reviewers would change the grip or handle.", mix: "The grip and handle split reviewers." } },
+];
+/** The extra row's sentences: one per theme that 3+ reviews mention with a clear side. Skips themes the rows already cover. */
+export function alsoWorthKnowing(texts: string[], skip: string[] = []): { key: string; n: number; text: string }[] {
+  const out: { key: string; n: number; text: string }[] = [];
+  for (const t of THEMES) {
+    if (skip.includes(t.key)) continue;
+    let pos = 0, neg = 0, n = 0;
+    for (const x of texts) { if (!t.mention.test(x)) continue; const p = t.pos.test(x), q = t.neg.test(x); if (!p && !q) continue; n++; if (p && !q) pos++; else if (q && !p) neg++; }
+    if (n < 3) continue;
+    const side = pos * 2 > n ? "pos" : neg * 2 > n ? "neg" : "mix";
+    out.push({ key: t.key, n, text: t.say[side] });
+  }
+  return out;
+}
