@@ -1130,3 +1130,17 @@ body:has(.thc-v13top), body:has(.thc-v13top) .th { background: #FBF8F2; }
 /* PadelRecs v13 (2026-11-28): the padel shops' box sits in the hero's white box, without its own border. */
 .v13-shopbox { padding: 0; overflow: hidden; }
 .v13-shopbox > .thc-pbox { border: 0; background: transparent; box-shadow: none; }
+/* What they agree on, honest version (owner 2026-11-28): reviewers' bar = only the reviews that cover the point (green good,
+   yellow mixed, red poor) with a caption; players' bar = the vote box's three options; a disagreement said in words. */
+.v13-pt .bars { grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; }
+.v13-pt .bars .cap { grid-column: 2; font-size: 13px; line-height: 1.35; color: var(--muted); margin-bottom: 6px; }
+.v13-pt .bars .cap:last-child { margin-bottom: 0; }
+.v13-pt .seg3 { display: flex; gap: 2px; height: 14px; }
+.v13-pt .seg3 i { flex: 1; border-radius: 2px; max-width: 26px; }
+.v13-pt .bar3 { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #ECE6DA; }
+.v13-pt .bar3 i { display: block; height: 100%; }
+.v13-pt .seg3 i.pos, .v13-pt .bar3 i.pos { background: #62C878; }
+.v13-pt .seg3 i.mix, .v13-pt .bar3 i.mix { background: #EBC85A; }
+.v13-pt .seg3 i.neg, .v13-pt .bar3 i.neg { background: #E07A5F; }
+.v13-pt .l .apart { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 600; color: #8A5A00; }
+.v13-pt .gr.g2 { color: #2F6E22; }

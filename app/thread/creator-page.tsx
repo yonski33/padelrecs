@@ -41,6 +41,7 @@ import { expertPicks, outletKey, placeText, badgeOf, picksSummary, type ShownPic
 import { creatorPageFor, CREATOR_VIEW, CREATOR_MIN_REVIEWS, creatorPageOn, creatorPlainSite, thinCreatorPageOn } from "../../lib/thread/sites";
 import { Avatar, CreatorReviews } from "./live/creator-reviews";
 import { chapterTitle } from "../../lib/thread/chapter-title";
+import { reviewerGrade, splitText, playersLean, disagreement, PLAYERS_MIN } from "../../lib/thread/agree-grade";
 import { MentionsProvider, MentionText, type MentionTarget } from "./live/mention-links";
 import padelMentions from "../../db/creators/padel-mentions.json";
 import { selfFamily, yearContext, type MentionYears } from "../../lib/thread/mention-years";
@@ -321,13 +322,9 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   // What they agree on: only products with per-point tags (db/creators/review-points.json, none yet, so hidden).
   const points = ((reviewPoints as Record<string, Record<string, { points: AgreePoint[] }>>)[niche.id]?.[slug]?.points ?? [])
     .map(p => ({ ...p, reviews: p.reviews.filter(x => rs.some(y => y.id === x.review_id)) })).filter(p => p.reviews.length >= POINT_MIN);
-  // Players' share per point: the same counts the page's vote boxes show (traitGroup: stored and admin-set counts plus live
-  // votes; owner 2026-11-28), the "rates it well" option's share.
+  // Players per point: the vote boxes' own counts (traitGroup: stored and admin-set counts plus live votes; owner 2026-11-28),
+  // shown as all three options, never one option's share (lib/thread/agree-grade.ts playersLean).
   const tc = points.length ? await traitCounts() : null;
-  const pointPlayers: Record<string, { pct: number; n: number } | null> = Object.fromEntries(points.map(p => { const pv = POINT_VOTES[p.key];
-    if (!pv || !tc) return [p.key, null];
-    const g = traitGroup(tc, r.id, pv.key), n = Object.values(g).reduce((a, b) => a + b, 0);
-    return [p.key, n ? { pct: Math.round(100 * (g[pv.good] ?? 0) / n), n } : null]; }));
   const pointVotes: Record<string, Record<string, number>> = Object.fromEntries(points.flatMap(p => { const pv = POINT_VOTES[p.key];
     return pv && tc ? [[p.key, traitGroup(tc, r.id, pv.key)]] : []; }));
   const srcIcons = <span className="v13-ics" aria-hidden="true">{srcN.youtube > 0 && <span className="yt"/>}{srcN.tiktok > 0 && <span className="tt">♪</span>}{srcN.blog > 0 && <span className="bl">B</span>}</span>;
@@ -494,7 +491,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
               </div>
             </div>
           </div>
-          {points.length > 0 && <AgreePoints points={points} total={rs.length} id={r.id} players={pointPlayers} votes={pointVotes} voteGroups={traitGroupsFor(niche.id)}
+          {points.length > 0 && <AgreePoints points={points} total={rs.length} id={r.id} votes={pointVotes} voteGroups={traitGroupsFor(niche.id)}
             reddit={(rd?.highlights ?? []).map(h => ({ text: h.text, url: h.url, side: h.side === "neg" ? "neg" : "pos", sub: /reddit\.com\/r\/([^/]+)/i.exec(h.url)?.[1] ? `r/${/reddit\.com\/r\/([^/]+)/i.exec(h.url)![1]}` : "Reddit" }))}
             rs={rs.map(x => ({ id: x.id, creator: x.creator, kind: x.kind, avatar: profiles.get(x.creator)?.avatar ?? null, url: x.url, quote: x.quote, quoteAt: x.quoteAt, chapters: x.chapters }))}/>}
           {/* Often compared to (owner mock 2026-11-28): a row of cards under What they agree on, each linking to that
@@ -635,7 +632,6 @@ const PRICE_WORDS = /\$|\bdollars?\b|\bbucks\b|\bcheaper\b|\bpricier\b|\bexpensi
  *  phrases (never written for the page). `players` (a vote share on the same point) shows only from PLAYERS_MIN votes. */
 type AgreePoint = { key: string; label: string; line: string; reviews: { review_id: string; stance: "pos" | "mix" | "neg"; evidence: string }[];
   players?: { pct: number; n: number } };
-const PLAYERS_MIN = 20;
 /** A point shows once this many of the paddle's reviews cover it. */
 const POINT_MIN = 3;
 type PtReview = { id: string; creator: string; kind: string; avatar?: string | null; url: string; quote: string | null; quoteAt: number | null; chapters: [number, string][] };
@@ -658,41 +654,40 @@ const PADEL_POINT_VOTES: Record<string, { key: string; good: string }> = { sweet
 const POINT_WORDS_BY: Record<string, Record<string, RegExp>> = { pickleball: PB_POINT_WORDS, padel: PADEL_POINT_WORDS };
 const POINT_VOTES_BY: Record<string, Record<string, { key: string; good: string }>> = { pickleball: PB_POINT_VOTES, padel: PADEL_POINT_VOTES };
 const POINT_WORDS = POINT_WORDS_BY[niche.id] ?? PB_POINT_WORDS, POINT_VOTES = POINT_VOTES_BY[niche.id] ?? PB_POINT_VOTES;
-/** The grade under a point's name, from the share of all reviews that rate it well among those that cover it. */
-const gradeOf = (yes: number, n: number) => { const s = n ? yes / n : 0;
-  return s >= 0.85 ? { word: "Excellent", k: "g1" } : s >= 0.7 ? { word: "Great", k: "g1" } : s >= 0.55 ? { word: "Good", k: "g2" } : s >= 0.4 ? { word: "Okay", k: "g3" } : { word: "Weak", k: "g4" }; };
-type PlayerShare = { pct: number; n: number } | null;
-function AgreePoints({ points, total, rs, id, players, voteGroups, votes, reddit }: { points: AgreePoint[]; total: number; rs: PtReview[]; id: string;
+function AgreePoints({ points, total, rs, id, voteGroups, votes, reddit }: { points: AgreePoint[]; total: number; rs: PtReview[]; id: string;
   /** The Reddit summary's real phrases (each with its thread), for a Reddit card on the point it speaks to. */ reddit: RdPhrase[];
   /** Each point's vote group counts as the vote boxes show them. */ votes: Record<string, Record<string, number>>;
-  /** Players' share per point (the vote boxes' own counts), shown from PLAYERS_MIN votes. */ players: Record<string, PlayerShare>;
   voteGroups: import("../../lib/thread/traits").TraitGroup[] }) {
   return <div className="v13-part">
-    <div className="v13-ph"><strong>What they agree on</strong><span>Bars show how many rate it well. Tap for the reviews behind it.</span></div>
-    {points.map((p, pi) => { const n = p.reviews.length, yes = p.reviews.filter(x => x.stance === "pos").length, g = gradeOf(yes, n);
-      const pl = players[p.key] && players[p.key]!.n >= PLAYERS_MIN ? players[p.key] : null;
-      // The disagreement pill, only when reviewers and players conflict (owner 2026-11-28): one side rates it well (half or
-      // more) and the other is low (under 40%, where the bars turn orange), using the shares the bars show.
-      const rvPct = 100 * yes / total;
-      const apart = pl && ((rvPct >= 50 && pl.pct < 40) || (rvPct < 40 && pl.pct >= 50)) ? pl : null;
-      const low = g.k === "g3" || g.k === "g4";
+    <div className="v13-ph"><strong>What they agree on</strong><span>Bars count only the reviews that cover each point. Tap for the reviews behind it.</span></div>
+    {points.map((p, pi) => {
+      // Owner 2026-11-28: only the reviews that cover the point count; the word comes from their split (agree-grade.ts).
+      const split = { pos: p.reviews.filter(x => x.stance === "pos").length, mix: p.reviews.filter(x => x.stance === "mix").length,
+        neg: p.reviews.filter(x => x.stance === "neg").length }, g = reviewerGrade(split);
+      if (!g) return null;
+      const pv = POINT_VOTES[p.key], vg = pv ? voteGroups.find(v => v.key === pv.key) : undefined;
+      const lean = pv && vg && votes[p.key] ? playersLean(votes[p.key]!, vg.options, pv.good) : null;
+      const apart = lean ? disagreement(g.side, lean.side) : null;
       // The receipts: up to two reviews on the majority side, from different platforms where there are.
-      const side = yes * 2 >= n ? "pos" : p.reviews.filter(x => x.stance === "neg").length * 2 >= n ? "neg" : "mix";
+      const side = g.side;
       // Never the phrase the row's line already shows.
       const same = (e: string) => e.replace(/[.!?]$/, "").toLowerCase() === p.line.replace(/[.!?]$/, "").toLowerCase();
       const pool = [...p.reviews.filter(x => x.stance === side), ...p.reviews.filter(x => x.stance !== side)].filter(x => !same(x.evidence));
       const kindOf = (rid?: string) => rs.find(r => r.id === rid)?.kind;
       const first = pool[0], second = pool.slice(1).find(x => kindOf(x.review_id) !== kindOf(first?.review_id)) ?? pool[1];
       const receipts = [first, second].filter((x): x is NonNullable<typeof x> => !!x);
-      const vg = POINT_VOTES[p.key] ? voteGroups.find(v => v.key === POINT_VOTES[p.key]!.key) : undefined;
       // The Reddit phrase must be on the row's side (a "mix" row takes either): never "lack of grit" under good spin.
       const words = POINT_WORDS[p.key] ?? /$^/, rdp = reddit.find(h => words.test(h.text) && (side === "mix" || h.side === side)) ?? null;
       return <details key={p.key} className="v13-pt">
         <summary><span className="k"><strong>{p.label}</strong><span className={`gr ${g.k}`}>{g.word}</span></span>
-          <span className="l">{p.line}{apart && <>{" "}<span className={`v13-pill ${apart.pct >= 50 ? "pos" : "neg"}`}>{`${apart.pct}% of ${W.people}`}</span></>}</span>
+          <span className="l">{p.line}{apart && <span className="apart">{apart}</span>}</span>
           <span className="bars">
-            <span className="who">Reviewers</span><span className={`seg${low ? " low" : ""}`} aria-hidden="true">{Array.from({ length: total }, (_, i) => <i key={i} className={i < yes ? "on" : undefined}/>)}</span><strong>{`${yes}/${total}`}</strong>
-            {pl && <><span className="who">{W.People}</span><span className={`bar${pl.pct < 40 ? " low" : ""}`} aria-hidden="true"><i style={{ width: `${pl.pct}%` }}/></span><strong>{`${pl.pct}%`}</strong></>}
+            <span className="who">Reviewers</span>
+            <span className="seg3" aria-hidden="true">{(["pos", "mix", "neg"] as const).flatMap(k => Array.from({ length: split[k] }, (_, i) => <i key={`${k}${i}`} className={k}/>))}</span>
+            <span className="cap">{splitText(split, total)}</span>
+            {lean && <><span className="who">{W.People}</span>
+              <span className="bar3" aria-hidden="true">{lean.parts.map(x => x.count > 0 && <i key={x.key} className={x.tone} style={{ width: `${100 * x.count / lean.n}%` }}/>)}</span>
+              <span className="cap">{`${lean.text} · ${lean.parts.map(x => `${x.count} ${x.label.toLowerCase()}`).join(", ")}`}</span></>}
           </span>
           <span className="pl" aria-hidden="true"/></summary>
         <div className="v13-pt-b" style={{ gridTemplateColumns: `repeat(${receipts.length + (rdp ? 1 : 0) + (vg ? 1 : 0)}, minmax(0, 1fr))` }}>{receipts.map(x => { const v = rs.find(y => y.id === x.review_id)!;
