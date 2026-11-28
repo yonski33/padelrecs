@@ -52,9 +52,11 @@ test("one-liners: labels and sentences pass, broken fragments fail", () => {
     "With a good sweet spot.", "And not a reset tool.", "so lowercase start.", "No full stop"]) assert.ok(lineProblem(bad), bad);
 });
 
-test("every stored one-liner passes the check", () => {
-  const d = JSON.parse(readFileSync("db/creators/review-points.json", "utf8")) as Record<string, Record<string, { points: { label: string; line: string }[] }>>;
-  const bad = Object.entries(d).flatMap(([site, v]) => Object.entries(v).flatMap(([slug, x]) => x.points.filter(p => lineProblem(p.line)).map(p => `${site} ${slug} ${p.label}: ${p.line}`)));
+test("every row shows clean text: its written sentence, or else a one-liner that passes", () => {
+  const d = JSON.parse(readFileSync("db/creators/review-points.json", "utf8")) as Record<string, Record<string, { points: { label: string; line: string; sentence?: string; mark?: string }[] }>>;
+  const bad = Object.entries(d).flatMap(([site, v]) => Object.entries(v).flatMap(([slug, x]) => x.points
+    .filter(p => p.sentence ? sentenceProblem(p.sentence, p.mark ?? "") : lineProblem(p.line))
+    .map(p => `${site} ${slug} ${p.label}: ${p.sentence ?? p.line}`)));
   assert.deepEqual(bad, []);
 });
 
