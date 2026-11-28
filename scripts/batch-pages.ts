@@ -56,7 +56,7 @@ async function runSpent(s: State) {
   let total = spent(s);
   for (const d of await readdir(parent)) {
     const f = join(parent, d, "state.json");
-    if (!/^pb-(batch|pages)-/.test(d) || join(parent, d) === join(STAGE) || !existsSync(f)) continue;
+    if (!/^(pb|audio)-(batch|pages)-/.test(d) || join(parent, d) === join(STAGE) || !existsSync(f)) continue;
     total += Object.values((await readJson<State>(f)).usage ?? {}).reduce((a, u) => a + u.usd, 0);
   }
   return total;
@@ -118,13 +118,14 @@ const RULES = `Copy rules for every field:
 - Plain, dry English, no hype. Never claim that ${SITE} or anyone at the site tested the ${ITEM}.
 - Facts only from the material given. Every claim in the TL;DR needs 2+ reviews behind it. Counts must be exact ("two ${B.people}", "one reviewer"); when unsure, say "some" rather than inflate. Never state the total number of reviews or posts. In the Reddit box never give ANY exact count of ${B.people}, posts, comments or threads (see the reddit rules).
 - Keep sibling versions apart: a claim about another shape, thickness, generation or edition is not about this ${ITEM}. Leave it out or label it as that version.
-- Highlights are short phrases (2 to 7 words) copied character for character from your own text.`;
+- Highlights are short phrases (2 to 7 words) copied character for character from your own text.
+- Never the word "praise" (owner 2026-11-28: it reads as AI): write "like", "love" or "call it" instead.`;
 
 const SPEC = `Write three things for the ${ITEM} page of {NAME}:
 
 1. tldr: the page's TL;DR, one or two sentences, 15 to 35 words, in the form "<What it is, from the reviews>. The catch: <the main trade-off>." Use only points that 2 or more reviews make.
 
-2. wrapup ("In more detail", shown above the review table): ONE paragraph of 2 or 3 sentences. Open with who it suits or what reviewers praise. Then where mixed takes come from, comparisons and disagreements. You may name reviewers (channel or site names) when you attribute a specific finding. Give 2 to 4 highlights: tone "pos" for praise (shown yellow), "neg" for criticism (shown pink); at least one "pos", and at least one "neg" when there is criticism.
+2. wrapup ("In more detail", shown above the review table): ONE paragraph of 2 or 3 sentences. Open with who it suits or what reviewers praise. Then where mixed takes come from, comparisons and disagreements. You may name reviewers (channel or site names) when you attribute a specific finding. Also give the same content as blocks (the labelled review consensus, owner 2026-11-28): exactly three, in this order, labelled "Why reviewers like it" (what most reviews agree is good), "Watch out for" (the main criticisms and who disagrees) and "Who it suits" (who it fits and who it does not); each one or two plain sentences, 12 to 40 words, facts from 2+ reviews, no reviewer names. Give 2 to 4 highlights: tone "pos" for praise (shown yellow), "neg" for criticism (shown pink); at least one "pos", and at least one "neg" when there is criticism.
 
 3. reddit: the "${B.people[0]!.toUpperCase() + B.people.slice(1)} on Reddit and forums" box, written from the Reddit posts. Only if 4 or more posts are clearly about THIS ${ITEM}; otherwise null. Ignore posts about other ${ITEMS} or sibling versions, and posts that only mention the name. Fields:
 - used_post_ids: ids of the posts you used (only posts about this ${ITEM}).
@@ -143,13 +144,14 @@ const nul = (t: object) => ({ anyOf: [t, { type: "null" }] });
 const str = { type: "string" }, obj = (p: Record<string, unknown>) => ({ type: "object", properties: p, required: Object.keys(p), additionalProperties: false });
 const CONTENT = obj({
   tldr: str,
-  wrapup: obj({ paras: { type: "array", items: str }, highlights: { type: "array", items: obj({ text: str, tone: { type: "string", enum: ["pos", "neg"] } }) } }),
+  wrapup: obj({ paras: { type: "array", items: str },
+    blocks: { type: "array", items: obj({ label: { type: "string", enum: ["Why reviewers like it", "Watch out for", "Who it suits"] }, text: str }) }, highlights: { type: "array", items: obj({ text: str, tone: { type: "string", enum: ["pos", "neg"] } }) } }),
   reddit: nul(obj({ used_post_ids: { type: "array", items: str }, headline: str,
     tags: { type: "array", items: obj({ tone: { type: "string", enum: ["pos", "neg"] }, text: str, post_ids: { type: "array", items: str } }) },
     paras: { type: "array", items: str }, highlights: { type: "array", items: obj({ text: str, post_id: str }) } })),
 });
 const CHECK = obj({ result: { type: "string", enum: ["pass", "fixed", "reject"] }, problems: { type: "array", items: str }, content: nul(CONTENT) });
-type Content = { tldr: string; wrapup: { paras: string[]; highlights: { text: string; tone: "pos" | "neg" }[] };
+type Content = { tldr: string; wrapup: { paras: string[]; blocks: { label: string; text: string }[]; highlights: { text: string; tone: "pos" | "neg" }[] };
   reddit: null | { used_post_ids: string[]; headline: string; tags: { tone: "pos" | "neg"; text: string; post_ids: string[] }[]; paras: string[];
     highlights: { text: string; post_id: string }[] } };
 
@@ -285,7 +287,7 @@ async function build() {
       else {
         tally[c.result as "pass" | "fixed"]++;
         tldrs[slug] = content.tldr;
-        wrapups[slug] = { paras: content.wrapup.paras, highlights: content.wrapup.highlights };
+        wrapups[slug] = { ...(content.wrapup.blocks?.length === 3 ? { blocks: content.wrapup.blocks } : {}), paras: content.wrapup.paras, highlights: content.wrapup.highlights };
         const rd = state.noReddit ? null : content.reddit;
         if (rd) {
           tally.reddit_boxes++;
