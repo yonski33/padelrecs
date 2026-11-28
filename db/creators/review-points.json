@@ -104306,7 +104306,7 @@
     {
      "key": "glide",
      "label": "Glide",
-     "line": "So it does not carry far.",
+     "line": "A little less glide and carry than the Innova Thunderbird.",
      "reviews": [
       {
        "review_id": "cr_ede69472228ceabc",
@@ -105589,7 +105589,7 @@
     {
      "key": "glide",
      "label": "Glide",
-     "line": "The domed Fission copy flew far with great glide.",
+     "line": "Less glide and dome than they want in this slot.",
      "reviews": [
       {
        "review_id": "cr_a1c30460bd8c41b7",
@@ -108478,7 +108478,9 @@
        "stance": "pos",
        "evidence": "a great tool for learning the hyzer flip"
       }
-     ]
+     ],
+     "sentence": "Newer players find it a good way to learn the hyzer flip and a suitable first fairway driver, though not a first disc ever.",
+     "mark": "learn the hyzer flip"
     },
     {
      "key": "grip",
@@ -110661,7 +110663,7 @@
     {
      "key": "grip",
      "label": "Grip and plastic feel",
-     "line": "The plastic extremely grippy and fairly flexible.",
+     "line": "Feels like the Buzzz in the hand.",
      "reviews": [
       {
        "review_id": "cr_8fb64eb370d4ce92",
@@ -113212,7 +113214,7 @@
     {
      "key": "beginner",
      "label": "Beginner friendliness",
-     "line": "The Zone and Caliber forgiving of wobble.",
+     "line": "Not an easy disc.",
      "reviews": [
       {
        "review_id": "cr_5f71e748db764974",
@@ -115701,7 +115703,7 @@
     {
      "key": "glide",
      "label": "Glide",
-     "line": "The Big Z the farthest with huge glide.",
+     "line": "Makes it turn and glide forever.",
      "reviews": [
       {
        "review_id": "cr_4baf187b1d1c55a4",
@@ -116302,7 +116304,7 @@
     {
      "key": "beginner",
      "label": "Beginner friendliness",
-     "line": "As a good beginner disc.",
+     "line": "A new player could use it as a first distance driver.",
      "reviews": [
       {
        "review_id": "cr_10165e436628c07d",
@@ -116873,7 +116875,7 @@
     {
      "key": "glide",
      "label": "Glide",
-     "line": "With more glide than expected.",
+     "line": "Finds a sneaky bit of glide.",
      "reviews": [
       {
        "review_id": "cr_6c705faeb05bf70b",
@@ -118138,7 +118140,7 @@
     {
      "key": "fade",
      "label": "Fade",
-     "line": "While keeping a small fade.",
+     "line": "Fades out a bit quickly on low or nose-up hyzer throws.",
      "reviews": [
       {
        "review_id": "cr_54ec55f0eb6989c6",
@@ -120916,7 +120918,9 @@
        "stance": "pos",
        "evidence": "Calls the Mako3 a great beginner disc"
       }
-     ]
+     ],
+     "sentence": "It suits newer players and pros alike, and a beginner bag is a natural home for it while they are learning hyzer flips.",
+     "mark": "suits newer players"
     },
     {
      "key": "glide",
@@ -123938,7 +123942,9 @@
        "stance": "pos",
        "evidence": "a little high-speed turn and low-speed fade"
       }
-     ]
+     ],
+     "sentence": "It flies straight on flat shots and fades late, leaving a modest finish that still fades out after hyzer flips.",
+     "mark": "fades late"
     },
     {
      "key": "beginner",
@@ -127295,7 +127301,9 @@
        "stance": "neg",
        "evidence": "faded hard for a weaker arm"
       }
-     ]
+     ],
+     "sentence": "The finish divides opinion: some like how it finishes right off a hyzer, while a weaker arm finds it faded hard and off more than expected.",
+     "mark": "faded hard"
     },
     {
      "key": "grip",
@@ -127558,18 +127566,6 @@
        "review_id": "cr_6832c904b0346ed5",
        "stance": "pos",
        "evidence": "a small, dependable fade"
-      }
-     ]
-    },
-    {
-     "key": "beginner",
-     "label": "Beginner friendliness",
-     "line": "From beginners wanting a mostly straight flight.",
-     "reviews": [
-      {
-       "review_id": "cr_6832c904b0346ed5",
-       "stance": "pos",
-       "evidence": "from beginners wanting a mostly straight flight"
       }
      ]
     }
@@ -131236,7 +131232,9 @@
        "stance": "pos",
        "evidence": "Laser straight hyzer flips with huge glide."
       }
-     ]
+     ],
+     "sentence": "Glide is easy and long: it pops up and carries a great distance, with hyzer flips that feel workable and laser straight.",
+     "mark": "pops up and carries"
     },
     {
      "key": "beginner",
