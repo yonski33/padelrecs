@@ -325,6 +325,7 @@ export function agreeChips(rs: Pick<CreatorReview, "attrs">[], max = 3) {
 }
 /** A stance card's one line when the page has no written group line: one review, its key point; more, the attributes those
  *  reviews rate highest (Loved it) or lowest (Mixed, Not for me); else the newest one's key point. */
+// No "praise" (owner 2026-11-28): "Liked for".
 export function stanceLine(rs: Pick<CreatorReview, "attrs" | "stance" | "keyPoint" | "short" | "date">[], k: Stance): string {
   const own = rs.filter(r => r.stance === k).sort((a, b) => b.date.localeCompare(a.date));
   if (!own.length) return "None of the reviews.";
@@ -335,5 +336,5 @@ export function stanceLine(rs: Pick<CreatorReview, "attrs" | "stance" | "keyPoin
     .filter(x => x.n >= 2).sort((a, b) => b.n - a.n).slice(0, 2).map(x => x.l);
   if (!top.length) return one;
   const list = top.join(" and ");
-  return k === "pos" ? `Praise for the ${list}.` : k === "mix" ? `Doubts about the ${list}.` : `Low marks for the ${list}.`;
+  return k === "pos" ? `Liked for the ${list}.` : k === "mix" ? `Doubts about the ${list}.` : `Low marks for the ${list}.`;
 }
