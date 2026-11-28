@@ -54,7 +54,7 @@ import { playersWord } from "../../lib/thread/web-sources";
 import { StickyPrice } from "./live/sticky-price";
 import { GlanceTable } from "./live/glance-table";
 import { TraitVotes } from "./live/trait-votes";
-import { traitGroupsFor } from "../../lib/thread/traits";
+import { traitGroupsFor, audioCreatorGroupsFor } from "../../lib/thread/traits";
 import { traitSeed } from "../../lib/thread/trait-seed";
 import { creatorVoteGroups } from "../../lib/thread/creator-votes";
 import { siteSentiment } from "../../lib/thread/site-sentiment";
@@ -169,7 +169,9 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   // The bar and its counts are the site's own players (lib/thread/site-sentiment.ts, owner 2026-11-22); the creator reviews
   // keep their cards and a praise line ("Praised for spin in 13 reviews").
   const votes = siteSentiment(row);
-  const voteGroups = creatorVoteGroups(niche.id);
+  // AudioRecs: six boxes for this product's kind (wired, IEM, wireless, earbuds), seeded in db/thread/audio-traits.json.
+  const aw = AU ? (await (await import("../audio/context")).audioContext()).wire.get(r.id) : undefined;
+  const voteGroups = AU ? (aw ? audioCreatorGroupsFor(aw) : []) : creatorVoteGroups(niche.id);
   // Similar paddles (the mock's section 8): the product page's similar list, current models only, filled up to four from the
   // other staged paddles (same shape first). A staged paddle shows its reviews' takes and its lowest price; others their votes.
   const home = await creatorHome(niche.id), staged = home?.paddles ?? {};
@@ -326,7 +328,8 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   // shown as all three options, never one option's share (lib/thread/agree-grade.ts playersLean).
   const tc = points.length ? await traitCounts() : null;
   const pointVotes: Record<string, Record<string, number>> = Object.fromEntries(points.flatMap(p => { const pv = POINT_VOTES[p.key];
-    return pv && tc ? [[p.key, traitGroup(tc, r.id, pv.key)]] : []; }));
+    // AudioRecs (owner 2026-11-29): the players' share counts real site votes only, never the review-based prefill.
+    return pv && tc ? [[p.key, AU ? liveVotes(tc, r.id, pv.key) : traitGroup(tc, r.id, pv.key)]] : []; }));
   const srcIcons = <span className="v13-ics" aria-hidden="true">{srcN.youtube > 0 && <span className="yt"/>}{srcN.tiktok > 0 && <span className="tt">♪</span>}{srcN.blog > 0 && <span className="bl">B</span>}</span>;
   // At a glance (v13), copied from the mock (owner 2026-11-28): the expert lists, Reddit (lists first, owner 2026-11-28), then each reviewer; a round avatar
   // (r/, ★, the reviewer's photo or initials), the name over its source, the take pill, then the one line. Zebra rows.
@@ -652,6 +655,12 @@ const PADEL_POINT_VOTES: Record<string, { key: string; good: string }> = { sweet
  *  word, a thin good/mixed/poor strip, one sentence, +). Open: one block per covering review with its caption, the players'
  *  split when the point has a vote box, and a link to the reviews. Then "Also worth knowing" (themes 3+ reviews raise outside
  *  the rows) and the Reddit paragraph. Word, strip, blocks and caption all come from the same counts (agree-grade.ts). */
+/** One vote box's real site votes only (no review prefill, no owner override). */
+function liveVotes(t: Awaited<ReturnType<typeof traitCounts>>, id: string, trait: string): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [k, n] of t.votes) { const [r, tr, c] = k.split("|"); if (r === id && tr === trait) out[c!] = (out[c!] ?? 0) + n; }
+  return out;
+}
 function ShortRows({ points, total, votes, voteGroups, also, reddit }: { points: AgreePoint[]; total: number; also: string | null;
   votes: Record<string, Record<string, number>>; voteGroups: import("../../lib/thread/traits").TraitGroup[]; reddit: ReactNode }) {
   const rows = points.map(p => {
@@ -695,8 +704,19 @@ const SKIN_POINT_WORDS: Record<string, RegExp> = { hydration: /hydrat|moistur|dr
   scent: /scent|smell|fragran/i, cast: /cast|white|grey|gray/i, finish: /finish|dewy|glow|matte|shin|oily/i, eyes: /eyes?|milia/i,
   layering: /layer|pill|routine|under|over/i };
 const SKIN_POINT_VOTES: Record<string, { key: string; good: string }> = { gentle: { key: "irritation", good: "none" }, makeup: { key: "makeup", good: "fine" } };
-const POINT_WORDS_BY: Record<string, Record<string, RegExp>> = { pickleball: PB_POINT_WORDS, padel: PADEL_POINT_WORDS, skin: SKIN_POINT_WORDS };
-const POINT_VOTES_BY: Record<string, Record<string, { key: string; good: string }>> = { pickleball: PB_POINT_VOTES, padel: PADEL_POINT_VOTES, skin: SKIN_POINT_VOTES };
+/** AudioRecs' points (owner 2026-11-29: "per-type points, e.g. headphones: Sound, Soundstage, Comfort, Build, Needs an amp,
+ *  Value"): six per kind, the same as its vote boxes (lib/thread/traits.ts audioCreatorGroupsFor). Sound and soundstage are a
+ *  signature, not a rating, so they stay reviewers only; the others get the players' share from real site votes. */
+const AUDIO_POINT_WORDS: Record<string, RegExp> = { sound: /sound|tuning|signature|bass|mids|treble|warm|bright|neutral|balanced|v-shap/i,
+  soundstage: /soundstage|stage|imaging|separation|wide|intimate|spacious/i, comfort: /comfort|clamp|weight|heavy|light|pads?\b|headband|hot|ears? hurt/i,
+  fit: /\bfit|seal|tips?\b|falls? out|secure|nozzle|shells?\b/i, build: /build|plastic|metal|cable|sturd|durab|crack|broke|hinge|quality/i,
+  amp: /\bamp\b|amplif|dongle|easy to drive|hard to drive|power|scales?|impedance|source/i, anc: /noise cancel|\banc\b|isolat|transparen|ambient/i,
+  battery: /battery|charge|hours/i, calls: /\bmic\b|microphone|calls?\b/i, value: /value|price|worth|cheap|expensive|overpriced|money/i };
+const AUDIO_POINT_VOTES: Record<string, { key: string; good: string }> = { comfort: { key: "comfort", good: "all_day" }, fit: { key: "fit", good: "secure" },
+  build: { key: "build", good: "solid" }, amp: { key: "amp", good: "no" }, anc: { key: "anc", good: "excellent" },
+  battery: { key: "battery", good: "lasts_days" }, calls: { key: "calls", good: "clear" }, value: { key: "value", good: "worth_it" } };
+const POINT_WORDS_BY: Record<string, Record<string, RegExp>> = { pickleball: PB_POINT_WORDS, padel: PADEL_POINT_WORDS, skin: SKIN_POINT_WORDS, audio: AUDIO_POINT_WORDS };
+const POINT_VOTES_BY: Record<string, Record<string, { key: string; good: string }>> = { pickleball: PB_POINT_VOTES, padel: PADEL_POINT_VOTES, skin: SKIN_POINT_VOTES, audio: AUDIO_POINT_VOTES };
 const POINT_WORDS = POINT_WORDS_BY[niche.id] ?? PB_POINT_WORDS, POINT_VOTES = POINT_VOTES_BY[niche.id] ?? PB_POINT_VOTES;
 
 /** PadelRecs' price box: the padel shops (#679 data), in stock and cheapest first. The first in-stock shop is the one filled
