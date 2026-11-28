@@ -17538,6 +17538,468 @@
      "tone": "neg"
     }
    ]
+  },
+  "discraft-scorch": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the feel of the plastic and rim in some versions, one liked the glide, and one threw a Fuzed one 467 ft into a headwind and called it a bomber."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Distance was not great for some reviewers, one found the ESP underside weird in the hand, and another found a high shoulder slightly uncomfortable. One reviewer found it difficult to control at a high arm speed."
+    },
+    {
+     "label": "Version note",
+     "text": "Plastic and run decide the flight: the stock Z flipped and rolled easily, while Fuzed versions barely turned and flew far more overstable than the numbers suggest."
+    }
+   ],
+   "paras": [
+    "Reviewers like the feel of the plastic and rim in some versions, one liked the glide, and one threw a Fuzed one 467 ft into a headwind and called it a bomber. Distance was not great for some reviewers, one found the ESP underside weird in the hand, and another found a high shoulder slightly uncomfortable. One reviewer found it difficult to control at a high arm speed. Plastic and run decide the flight: the stock Z flipped and rolled easily, while Fuzed versions barely turned and flew far more overstable than the numbers suggest."
+   ],
+   "highlights": [
+    {
+     "text": "called it a bomber",
+     "tone": "pos"
+    },
+    {
+     "text": "flew far more overstable than the numbers suggest",
+     "tone": "neg"
+    },
+    {
+     "text": "difficult to control at a high arm speed",
+     "tone": "neg"
+    }
+   ]
+  },
+  "innova-arachnid": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers praise the very high glide and distance for a mid-range, and the flip up on hyzer with a little fade at the end. One reviewer found it beat the Innova Mako3 on two of three backhand distance rounds."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It turns over when thrown with power or at lighter weights, so it needs extra hyzer. Some reviewers dislike the feel in the hand, one dislikes the small bead, and one found the glide can stall it in a headwind."
+    },
+    {
+     "label": "Compared with the Fox",
+     "text": "Several reviewers see it as very close to the Innova Fox, and one calls it just a Fox with a bead."
+    }
+   ],
+   "paras": [
+    "Reviewers praise the very high glide and distance for a mid-range, and the flip up on hyzer with a little fade at the end. One reviewer found it beat the Innova Mako3 on two of three backhand distance rounds. It turns over when thrown with power or at lighter weights, so it needs extra hyzer. Some reviewers dislike the feel in the hand, one dislikes the small bead, and one found the glide can stall it in a headwind. Several reviewers see it as very close to the Innova Fox, and one calls it just a Fox with a bead."
+   ],
+   "highlights": [
+    {
+     "text": "very high glide",
+     "tone": "pos"
+    },
+    {
+     "text": "needs extra hyzer",
+     "tone": "neg"
+    },
+    {
+     "text": "just a Fox with a bead",
+     "tone": "neg"
+    }
+   ]
+  },
+  "discmania-p2x": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers found it stable, holding the angle it is thrown on, and one saw a gentle fade at the end. It suits short holes, wide hyzers and woods lines."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The plastic is stiff, and one reviewer found it a little slick when wet and the deep feel too much for small hands. One reviewer found low glide gives up distance, and one did not connect with it for putting at first."
+    },
+    {
+     "label": "Who it suits",
+     "text": "One reviewer calls it a great replacement for the Discmania P2 for slower arms, and another sees it as a candidate for the overstable putter slot."
+    }
+   ],
+   "paras": [
+    "Reviewers found it stable, holding the angle it is thrown on, and one saw a gentle fade at the end. It suits short holes, wide hyzers and woods lines. The plastic is stiff, and one reviewer found it a little slick when wet and the deep feel too much for small hands. One reviewer found low glide gives up distance, and one did not connect with it for putting at first. One reviewer calls it a great replacement for the Discmania P2 for slower arms, and another sees it as a candidate for the overstable putter slot."
+   ],
+   "highlights": [
+    {
+     "text": "holding the angle it is thrown on",
+     "tone": "pos"
+    },
+    {
+     "text": "The plastic is stiff",
+     "tone": "neg"
+    },
+    {
+     "text": "low glide gives up distance",
+     "tone": "neg"
+    }
+   ]
+  },
+  "streamline-boost": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the predictable, controlled flight and the finish that fights back in wind, and one likes the torque resistance on forehand. Some compare its flight to the Discmania PD, and one plans to swap it into the bag."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It does not push as far as some other overstable nine speeds, and one reviewer needs an anhyzer release for full distance. One reviewer found a V1 prototype so overstable that it made the MVP Resistor look neutral."
+    },
+    {
+     "label": "Version note",
+     "text": "Versions differ: one reviewer found the V1 prototype very overstable, another found a Proton prototype less overstable than tour footage suggested, and a third found the stock run flies like its flight numbers."
+    }
+   ],
+   "paras": [
+    "Reviewers like the predictable, controlled flight and the finish that fights back in wind, and one likes the torque resistance on forehand. Some compare its flight to the Discmania PD, and one plans to swap it into the bag. It does not push as far as some other overstable nine speeds, and one reviewer needs an anhyzer release for full distance. One reviewer found a V1 prototype so overstable that it made the MVP Resistor look neutral. Versions differ: one reviewer found the V1 prototype very overstable, another found a Proton prototype less overstable than tour footage suggested, and a third found the stock run flies like its flight numbers."
+   ],
+   "highlights": [
+    {
+     "text": "predictable, controlled flight",
+     "tone": "pos"
+    },
+    {
+     "text": "does not push as far",
+     "tone": "neg"
+    },
+    {
+     "text": "so overstable that it made the MVP Resistor look neutral",
+     "tone": "neg"
+    }
+   ]
+  },
+  "discraft-ares": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like how it holds its line in wind, including a headwind, and fades hard at the end. Several find it nice in the hand, and one calls it a distance driver a normal person can throw."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It is hard to turn over and has to be forced, and it gives up distance for slower arms. One reviewer found it too overstable backhand, and another says it comes crashing down when there is no wind."
+    },
+    {
+     "label": "Destroyer comparison",
+     "text": "Reviewers see it as Destroyer-like, with one finding it more stable than the Discmania DD3 despite identical flight numbers."
+    }
+   ],
+   "paras": [
+    "Reviewers like how it holds its line in wind, including a headwind, and fades hard at the end. Several find it nice in the hand, and one calls it a distance driver a normal person can throw. It is hard to turn over and has to be forced, and it gives up distance for slower arms. One reviewer found it too overstable backhand, and another says it comes crashing down when there is no wind. Reviewers see it as Destroyer-like, with one finding it more stable than the Discmania DD3 despite identical flight numbers."
+   ],
+   "highlights": [
+    {
+     "text": "holds its line in wind",
+     "tone": "pos"
+    },
+    {
+     "text": "hard to turn over",
+     "tone": "neg"
+    },
+    {
+     "text": "more stable than the Discmania DD3",
+     "tone": "pos"
+    }
+   ]
+  },
+  "mvp-orbital": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the effortless turnover distance, the hyzer flip and its use for rollers and long turnovers. It carried about as far as the MVP Wave and Axiom Vanish for one reviewer."
+    },
+    {
+     "label": "Watch out for",
+     "text": "At full arm speed it can roll or cut into the ground without staying on line. One reviewer finds it not suited to headwinds, another leaves it out for tight gaps, and one finds it not the best forehand disc in Neutron."
+    },
+    {
+     "label": "Plastic note",
+     "text": "One reviewer finds Eclipse holds a hyzer with almost no flip up, while the Neutron versions flip up and turn more."
+    }
+   ],
+   "paras": [
+    "Reviewers like the effortless turnover distance, the hyzer flip and its use for rollers and long turnovers. It carried about as far as the MVP Wave and Axiom Vanish for one reviewer. At full arm speed it can roll or cut into the ground without staying on line. One reviewer finds it not suited to headwinds, another leaves it out for tight gaps, and one finds it not the best forehand disc in Neutron. One reviewer finds Eclipse holds a hyzer with almost no flip up, while the Neutron versions flip up and turn more."
+   ],
+   "highlights": [
+    {
+     "text": "effortless turnover distance",
+     "tone": "pos"
+    },
+    {
+     "text": "not suited to headwinds",
+     "tone": "neg"
+    },
+    {
+     "text": "roll or cut into the ground",
+     "tone": "neg"
+    }
+   ]
+  },
+  "discraft-sled": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the thin, rounded profile and how it sits in the hand, plus a soft flip up and a fade at the end. It is useful for touch approaches and forehand throws."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Reviewers disagree on glide, with some finding it short and others finding more than the Kastaplast Berg. It can be very overstable at short range or turn over on a hyzer flip, and one reviewer found putting less comfortable with the thin rim coming out early."
+    },
+    {
+     "label": "Comparisons",
+     "text": "Some reviewers see a Kastaplast Berg with a rounded rim, while others find a flight closer to the Streamline Range or the Discraft Zone SS."
+    }
+   ],
+   "paras": [
+    "Reviewers like the thin, rounded profile and how it sits in the hand, plus a soft flip up and a fade at the end. It is useful for touch approaches and forehand throws. Reviewers disagree on glide, with some finding it short and others finding more than the Kastaplast Berg. It can be very overstable at short range or turn over on a hyzer flip, and one reviewer found putting less comfortable with the thin rim coming out early. Some reviewers see a Kastaplast Berg with a rounded rim, while others find a flight closer to the Streamline Range or the Discraft Zone SS."
+   ],
+   "highlights": [
+    {
+     "text": "a soft flip up and a fade at the end",
+     "tone": "pos"
+    },
+    {
+     "text": "disagree on glide",
+     "tone": "neg"
+    },
+    {
+     "text": "very overstable at short range",
+     "tone": "neg"
+    }
+   ]
+  },
+  "discmania-dd4": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers find a strong finish, and one says it holds the turn a while before a consistent fade. Two reviewers say it fights wind well, and one calls it a go-to driver."
+    },
+    {
+     "label": "Watch out for",
+     "text": "One reviewer got inconsistent releases, grip lock shanks and low throws from the prototype S-Line plastic, and another found a backup copy less overstable than the first. The large rim is also awkward for small hands in two views."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Reviewers point to faster arms wanting a wind fighting driver and far backhand throwers, and one also suggests it for slower forehand arm speeds."
+    }
+   ],
+   "paras": [
+    "Reviewers find a strong finish, and one says it holds the turn a while before a consistent fade. Two reviewers say it fights wind well, and one calls it a go-to driver. One reviewer got inconsistent releases, grip lock shanks and low throws from the prototype S-Line plastic, and another found a backup copy less overstable than the first. The large rim is also awkward for small hands in two views. Reviewers point to faster arms wanting a wind fighting driver and far backhand throwers, and one also suggests it for slower forehand arm speeds."
+   ],
+   "highlights": [
+    {
+     "text": "strong finish",
+     "tone": "pos"
+    },
+    {
+     "text": "fights wind well",
+     "tone": "pos"
+    },
+    {
+     "text": "inconsistent releases",
+     "tone": "neg"
+    }
+   ]
+  },
+  "discmania-drop": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers say it flies much like a Discraft Zone, and one calls it as close to a Discraft Zone as they have seen, with a little straight push and then a reliable fade. One likes the deeper rim for a comfortable power grip."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The caveats are small: one reviewer found it a bit too overstable on some holes, another found one hole too long for it, and the deeper rim sometimes stuck in the hand on forehands."
+    },
+    {
+     "label": "Plastic note",
+     "text": "One reviewer found the S-Line tackier in the hand than ESP, and another found the C-Line Horizon run a touch straighter than last year's S-Line."
+    }
+   ],
+   "paras": [
+    "Reviewers say it flies much like a Discraft Zone, and one calls it as close to a Discraft Zone as they have seen, with a little straight push and then a reliable fade. One likes the deeper rim for a comfortable power grip. The caveats are small: one reviewer found it a bit too overstable on some holes, another found one hole too long for it, and the deeper rim sometimes stuck in the hand on forehands. One reviewer found the S-Line tackier in the hand than ESP, and another found the C-Line Horizon run a touch straighter than last year's S-Line."
+   ],
+   "highlights": [
+    {
+     "text": "as close to a Discraft Zone",
+     "tone": "pos"
+    },
+    {
+     "text": "comfortable power grip",
+     "tone": "pos"
+    },
+    {
+     "text": "too overstable on some holes",
+     "tone": "neg"
+    }
+   ]
+  },
+  "mvp-dimension": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers find it straighter and less overstable than earlier Dimensions, then finishing with a reliable fade. One also likes it on forehand, where it comes out low and clean with good distance."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Reviewers say it needs plenty of arm speed: one puts the line at 60 mph or more, another at over 350 feet of power, and slower arms get a big meat hook. One found the large rim hard to grip with smaller hands."
+    },
+    {
+     "label": "Plastic note",
+     "text": "Flights differ by plastic and run: one reviewer found a Fission copy straighter than its numbers, while another found a signature Plasma run more overstable than last year's Fission run."
+    }
+   ],
+   "paras": [
+    "Reviewers find it straighter and less overstable than earlier Dimensions, then finishing with a reliable fade. One also likes it on forehand, where it comes out low and clean with good distance. Reviewers say it needs plenty of arm speed: one puts the line at 60 mph or more, another at over 350 feet of power, and slower arms get a big meat hook. One found the large rim hard to grip with smaller hands. Flights differ by plastic and run: one reviewer found a Fission copy straighter than its numbers, while another found a signature Plasma run more overstable than last year's Fission run."
+   ],
+   "highlights": [
+    {
+     "text": "straighter and less overstable than earlier Dimensions",
+     "tone": "pos"
+    },
+    {
+     "text": "needs plenty of arm speed",
+     "tone": "neg"
+    },
+    {
+     "text": "hard to grip with smaller hands",
+     "tone": "neg"
+    }
+   ]
+  },
+  "discraft-fossil": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers place it between the Discraft Zone and a more overstable disc such as the Discraft Kratos or Discraft Zone OS, with a straight line then a fade. One likes the plastic feel and thumb track, and another says it holds a forehand line under torque."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Reviewers report very little glide, and one says it went nowhere and gave the worst grip lock they had. Another found it too deep to flip comfortably."
+    },
+    {
+     "label": "Plastic note",
+     "text": "One reviewer found a prototype CT Swirl copy grippy but lost a big chunk of rim to a tree hit."
+    }
+   ],
+   "paras": [
+    "Reviewers place it between the Discraft Zone and a more overstable disc such as the Discraft Kratos or Discraft Zone OS, with a straight line then a fade. One likes the plastic feel and thumb track, and another says it holds a forehand line under torque. Reviewers report very little glide, and one says it went nowhere and gave the worst grip lock they had. Another found it too deep to flip comfortably. One reviewer found a prototype CT Swirl copy grippy but lost a big chunk of rim to a tree hit."
+   ],
+   "highlights": [
+    {
+     "text": "holds a forehand line under torque",
+     "tone": "pos"
+    },
+    {
+     "text": "very little glide",
+     "tone": "neg"
+    },
+    {
+     "text": "worst grip lock",
+     "tone": "neg"
+    }
+   ]
+  },
+  "innova-sync": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers find it flies straight with a soft finish and holds hyzer, and several like the hand feel. Star is the more stable plastic and handles power, while DX is softer with more turn and flip."
+    },
+    {
+     "label": "Watch out for",
+     "text": "One reviewer finds the shallow profile tougher to grip with bigger hands, and another finds it a little tight for forehand throws. One found it adds little over a straight putter already in the bag, and another found it leaks over a little when thrown hard."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Reviewers point to beginners through advanced players, beadless fans and players with smaller hands."
+    }
+   ],
+   "paras": [
+    "Reviewers find it flies straight with a soft finish and holds hyzer, and several like the hand feel. Star is the more stable plastic and handles power, while DX is softer with more turn and flip. One reviewer finds the shallow profile tougher to grip with bigger hands, and another finds it a little tight for forehand throws. One found it adds little over a straight putter already in the bag, and another found it leaks over a little when thrown hard. Reviewers point to beginners through advanced players, beadless fans and players with smaller hands."
+   ],
+   "highlights": [
+    {
+     "text": "flies straight with a soft finish",
+     "tone": "pos"
+    },
+    {
+     "text": "tougher to grip with bigger hands",
+     "tone": "neg"
+    },
+    {
+     "text": "a little tight for forehand",
+     "tone": "neg"
+    }
+   ]
+  },
+  "discmania-founder": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers find it flips up easily and makes rollers easy, with a long flight from very little effort. One calls it a fun disc they will keep throwing, and another calls it easy effortless distance for beginners."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Reviewers find the flip hard to control: it is too flippy for some lines, turns over on hyzer and can be touchy. One says it is a terrible disc to learn backhand with."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners and slower arms are the main audience, along with players who want a roller. Reviewers with real arm speed prefer the Innova Rollo or the Discraft Archer."
+    }
+   ],
+   "paras": [
+    "Reviewers find it flips up easily and makes rollers easy, with a long flight from very little effort. One calls it a fun disc they will keep throwing, and another calls it easy effortless distance for beginners. Reviewers find the flip hard to control: it is too flippy for some lines, turns over on hyzer and can be touchy. One says it is a terrible disc to learn backhand with. Beginners and slower arms are the main audience, along with players who want a roller. Reviewers with real arm speed prefer the Innova Rollo or the Discraft Archer."
+   ],
+   "highlights": [
+    {
+     "text": "easy effortless distance for beginners",
+     "tone": "pos"
+    },
+    {
+     "text": "hard to control",
+     "tone": "neg"
+    },
+    {
+     "text": "too flippy for some lines",
+     "tone": "neg"
+    }
+   ]
+  },
+  "discraft-joy": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the smaller, blunt shape and the feel in the hand, and find a straight, controllable flight that holds an angle. Several compare it closely with the Discraft Buzzz or Discraft Buzzz SS."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Reviewers disagree on stability: some find it closer to a minus two turn than the rated minus one, while others find it stable and reluctant to turn. One found the low speed lets wind lift it, and another says it lacks workability."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Reviewers point to smaller hands and players who like small-diameter discs."
+    }
+   ],
+   "paras": [
+    "Reviewers like the smaller, blunt shape and the feel in the hand, and find a straight, controllable flight that holds an angle. Several compare it closely with the Discraft Buzzz or Discraft Buzzz SS. Reviewers disagree on stability: some find it closer to a minus two turn than the rated minus one, while others find it stable and reluctant to turn. One found the low speed lets wind lift it, and another says it lacks workability. Reviewers point to smaller hands and players who like small-diameter discs."
+   ],
+   "highlights": [
+    {
+     "text": "straight, controllable flight",
+     "tone": "pos"
+    },
+    {
+     "text": "feel in the hand",
+     "tone": "pos"
+    },
+    {
+     "text": "lacks workability",
+     "tone": "neg"
+    }
+   ]
   }
  },
  "skin": {
