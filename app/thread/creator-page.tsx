@@ -11,7 +11,7 @@
 import { Fragment, type ReactNode } from "react";
 import { Shell } from "./shell";
 import { racketData, type RvCard } from "./racket-data";
-import { threadRows, skinOf, traitCounts, traitGroup } from "./data";
+import { threadRows, skinOf, traitCounts, traitGroup, realVotes } from "./data";
 import { styleTag, reviewerLean, voteLean, levelTag } from "../../lib/thread/style-tag";
 import { plural } from "./ui";
 import { niche } from "../../lib/niche";
@@ -168,7 +168,12 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   const thinTldr = thin && PADEL && rs.length >= 2 ? written : null;
   // The bar and its counts are the site's own players (lib/thread/site-sentiment.ts, owner 2026-11-22); the creator reviews
   // keep their cards and a praise line ("Praised for spin in 13 reviews").
-  const votes = siteSentiment(row);
+  // AudioRecs (owner 2026-11-29): its rows' pos/mix/neg come from Reddit and web review sentiment, so the votes bar counts
+  // real site votes only (realVotes) and shows from PLAYERS_MIN; under that, the sentiment is said in words, no counts.
+  const real = AU ? await realVotes(r.id) : null;
+  const votes = siteSentiment(real ?? row);
+  const auSentiment = AU && row && row.pos + row.mix + row.neg > 0 ? toneOf(row.pos, row.neg, row.pos + row.mix + row.neg) : null;
+  const showVotes = !AU || votes.total >= PLAYERS_MIN;
   // AudioRecs: six boxes for this product's kind (wired, IEM, wireless, earbuds), seeded in db/thread/audio-traits.json.
   const aw = AU ? (await (await import("../audio/context")).audioContext()).wire.get(r.id) : undefined;
   const voteGroups = AU ? (aw ? audioCreatorGroupsFor(aw) : []) : creatorVoteGroups(niche.id);
@@ -298,7 +303,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   const mxIndex = mxAll.filter(k => k.id === r.id || mxIds.includes(k.id));
   const mxTargets: Record<string, MentionTarget> = Object.fromEntries(mxIds.flatMap(id => { const x = allRows.find(y => y.id === id); if (!x) return [];
     const votes = x.pos + x.mix + x.neg;
-    return [[id, { id, slug: x.slug, name: shown(x.name, x.year), href: th(x.href), pic: x.pic ?? null, loved: votes ? Math.round(100 * x.pos / votes) : null, votes,
+    return [[id, { id, slug: x.slug, name: shown(x.name, x.year), href: th(x.href), pic: x.pic ?? null, loved: !AU && votes ? Math.round(100 * x.pos / votes) : null, votes: AU ? 0 : votes,
       price: staged[x.slug]?.price?.usd ?? null }]]; }));
   const mxProps = { index: mxIndex, targets: mxTargets, selfId: r.id, selfSlug: slug, unit: W.people, noun: niche.words.one };
 
@@ -356,7 +361,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
     return { ...x, quote: x.quote && norm(x.quote) === kp ? null : x.quote, stood: x.stood && norm(x.stood) === kp ? null : x.stood,
       trade: x.trade && norm(x.trade) === kp ? null : x.trade, summary: rest.length && norm(first ?? "") === kp ? rest.join(" ") : x.summary }; }) : shownFeed;
   const voteBox = <section id="vote" className="thc-box1 thc-vote">
-    <PollCard id={r.id} reviews={{ positive: row?.pos ?? 0, mixed: row?.mix ?? 0, negative: row?.neg ?? 0 }} question={SKIN ? "Tried it? Vote and rate it." : LT || CF || AU ? `${W.usedIt} Vote and rate it.` : "Played it? Vote and rate it."} countLine/>
+    <PollCard id={r.id} reviews={real ? { positive: real.pos, mixed: real.mix, negative: real.neg } : { positive: row?.pos ?? 0, mixed: row?.mix ?? 0, negative: row?.neg ?? 0 }} question={SKIN ? "Tried it? Vote and rate it." : LT || CF || AU ? `${W.usedIt} Vote and rate it.` : "Played it? Vote and rate it."} countLine/>
     {voteGroups.length > 0 && <TraitVotes id={r.id} seed={traitSeed(niche.id, r.id)} groups={voteGroups} title={W.traitsTitle} tieNone {...(SKIN ? { of: d.judged } : {})}/>}
     {VOTE_SOURCE_NOTE[niche.id] && <p className="thc-vote-note">{VOTE_SOURCE_NOTE[niche.id]}</p>}
   </section>;
@@ -379,18 +384,19 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
           <div className="v13-photo">{pic ? <img src={pic} alt={name}/> : <span className="th-ph" aria-hidden="true"/>}</div>
           <div className="v13-hero-m">
             <span className="v13-meta">{[brand?.name, shownStyle ? STYLE_WORD[shownStyle] : null, ...specs.slice(0, 2),
-              `from ${plural(rs.length, "review")} and ${votes.total.toLocaleString("en-US")} ${W.person} ${votes.total === 1 ? "vote" : "votes"}`].filter(Boolean).join(" · ")}</span>
+              showVotes ? `from ${plural(rs.length, "review")} and ${votes.total.toLocaleString("en-US")} ${W.person} ${votes.total === 1 ? "vote" : "votes"}` : `from ${plural(rs.length, "review")}`].filter(Boolean).join(" · ")}</span>
             <h1>{name}</h1>
             {/* The TL;DR as a smaller line under the name (owner 2026-11-28, as the mock), no label and no +/- points. */}
             {/* Two lines at most (owner 2026-11-28): the TL;DR's first sentence, clamped in CSS. */}
             {tldr && <p className="v13-tldr">{tldr.split(/(?<=[.!?])\s+(?=[A-Z])/)[0]}</p>}
             {row?.newer && <span className="thc-specline">{"Previous model. Replaced by the "}<a href={th(row.newer.href)}>{withoutYear(row.newer.name)}</a>{"."}</span>}
-            <div className="v13-votes">
+            {!showVotes ? auSentiment && <div className="v13-votes"><span className="h"><strong>{`Reddit and reviews: ${auSentiment.word.toLowerCase()}`}</strong><a href="#vote">Vote ↓</a></span></div>
+            : <div className="v13-votes">
               <span className="h"><strong>{`${votes.total.toLocaleString("en-US")} ${W.person} ${votes.total === 1 ? "vote" : "votes"}`}</strong><a href="#vote">Vote ↓</a></span>
               {votes.total > 0 ? <><span className="bar" aria-hidden="true">{KEYS.map(k => votes[k] > 0 && <i key={k} className={k} style={{ flex: votes[k] }}/>)}</span>
                 <span className="cnt">{KEYS.map(k => <span key={k}><i className={k} aria-hidden="true"/>{`${votes[k].toLocaleString("en-US")} ${k === "pos" ? "loved" : k === "mix" ? "mixed" : "not for me"}`}</span>)}</span></>
                 : <span className="thc-none">No votes yet. Be the first.</span>}
-            </div>
+            </div>}
           </div>
         </div>
         {/* PadelRecs: the padel shops' box (each shop's own price and currency), as on the current layout. */}
@@ -426,13 +432,14 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
             {(plus.length > 0 || minus) && <span className="thc-pts2">{plus.map(t => <span key={t} className="pos">{`✓ ${t}`}</span>)}{minus && <span className="neg">{`✕ ${minus}`}</span>}</span>}
           </div>}
           {/* The site's own players (owner 2026-11-22, #651): the bar and shares, never the creator reviews. */}
-          <div className="thc-vbox">
+          {!showVotes ? auSentiment && <div className="thc-vbox"><span className="thc-vbox-h"><strong>{`Reddit and reviews: ${auSentiment.word.toLowerCase()}`}</strong><a href="#vote">Vote ↓</a></span></div>
+          : <div className="thc-vbox">
             <span className="thc-vbox-h"><strong>{`${votes.total.toLocaleString("en-US")} ${W.person} ${votes.total === 1 ? "vote" : "votes"}`}</strong>{!PLAIN && <a href="#vote">Vote ↓</a>}</span>
             {votes.total > 0 ? <><span className="thc-vbar" aria-hidden="true">{KEYS.map(k => votes[k] > 0 && <i key={k} className={k} style={{ flex: votes[k] }}/>)}</span>
               {/* 4a: raw counts with colour dots, so the three add up to the total. */}
               <span className="thc-vcnt">{KEYS.map(k => <span key={k}><i className={k} aria-hidden="true"/>{`${votes[k].toLocaleString("en-US")} ${k === "pos" ? "loved" : k === "mix" ? "mixed" : "not for me"}`}</span>)}</span></>
               : <span className="thc-none">{PLAIN ? "No votes yet." : "No votes yet. Be the first."}</span>}
-          </div>
+          </div>}
         </div>
         {shops.length > 0 ? <div className="thc-head-r"><ShopBox offers={shops}/></div>
           : (buy.length > 0 || cta) && <div className="thc-head-r">
