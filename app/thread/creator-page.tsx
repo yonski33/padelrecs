@@ -394,7 +394,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
           </div>
         </div>
         {/* PadelRecs: the padel shops' box (each shop's own price and currency), as on the current layout. */}
-        {shops.length > 0 ? <div className="v13-buy v13-shopbox"><ShopBox offers={shops}/></div>
+        {shops.length > 0 ? <V13ShopBox offers={shops}/>
         : (cta || buy.length > 0) && <section id="buy" className="v13-buy">
           {low && <span className="p"><strong>{usd(low.price)}</strong><span>{`lowest of ${plural(buy.length, "shop")}`}</span></span>}
           {cta && <a className="v13-cta" href={cta.url} target="_blank" rel={cta.rel}>{`Check price at ${top ? shortShop(top.shop) : shop?.where ?? "the shop"} ↗`}</a>}
@@ -738,6 +738,23 @@ function ShopBox({ offers }: { offers: ShopOffer[] }) {
     {listed.length > 0 && <div className="thc-pbox-list">{listed.map(row)}</div>}
     {more.length > 0 && <details className="thc-pbox-more"><summary>{`All ${offers.length} shops`}</summary><div className="thc-pbox-list">{more.map(row)}</div></details>}
     <span className="thc-note">{`${day ? `Checked ${day}. ` : ""}Each shop's own price and currency; shipping varies.${offers.some(o => o.affiliate) ? " Some links are affiliate links." : ""}`}</span>
+  </section>;
+}
+
+/** PadelRecs on the v13 page (owner 2026-11-28: "like on pickleball, showing only the cheapest price with show N other"):
+ *  the first in-stock shop's price (the list is in stock and cheapest first), the one filled button, every other shop behind
+ *  "Show N other shops". Prices are never converted, so the line under the price counts shops and never says "lowest". */
+function V13ShopBox({ offers }: { offers: ShopOffer[] }) {
+  const inStock = offers.filter(o => o.inStock), top = inStock[0] ?? null, rest = offers.filter(o => o !== top), day = newestCheck(offers);
+  return <section id="buy" className="v13-buy">
+    {top ? <span className="p"><strong>{top.price}</strong><span>{`in stock at ${plural(inStock.length, "shop")}`}</span></span>
+      : <span className="p"><span className="out">Sold out at every shop listed</span></span>}
+    {top && <a className="v13-cta shop" href={top.href} target="_blank" rel={top.rel}>{`Check price at ${top.short} ↗`}</a>}
+    {rest.length > 0 && <details className="v13-shops"><summary>{`Show ${plural(rest.length, "other shop")}`}</summary>
+      {rest.map(o => <span key={o.href} className="row"><span className="nm" title={o.shop}>{o.short}</span><strong>{o.inStock ? o.price : "Sold out"}</strong>
+        <a className="thc-mono" href={o.href} target="_blank" rel={o.rel}>check ↗</a></span>)}
+      <span className="thc-note">{`${day ? `Checked ${day}. ` : ""}Each shop's own price and currency; shipping varies.${offers.some(o => o.affiliate) ? " Some links are affiliate links." : ""}`}</span></details>}
+    {rest.length === 0 && day && <span className="thc-note">{`Checked ${day}. Shipping varies.`}</span>}
   </section>;
 }
 
