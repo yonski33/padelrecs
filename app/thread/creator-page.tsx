@@ -711,10 +711,12 @@ const AUDIO_POINT_WORDS: Record<string, RegExp> = { sound: /sound|tuning|signatu
   soundstage: /soundstage|stage|imaging|separation|wide|intimate|spacious/i, comfort: /comfort|clamp|weight|heavy|light|pads?\b|headband|hot|ears? hurt/i,
   fit: /\bfit|seal|tips?\b|falls? out|secure|nozzle|shells?\b/i, build: /build|plastic|metal|cable|sturd|durab|crack|broke|hinge|quality/i,
   amp: /\bamp\b|amplif|dongle|easy to drive|hard to drive|power|scales?|impedance|source/i, anc: /noise cancel|\banc\b|isolat|transparen|ambient/i,
-  battery: /battery|charge|hours/i, calls: /\bmic\b|microphone|calls?\b/i, value: /value|price|worth|cheap|expensive|overpriced|money/i };
+  battery: /battery|charge|hours/i, calls: /\bmic\b|microphone|calls?\b/i, value: /value|price|worth|cheap|expensive|overpriced|money/i,
+  detail: /detail|resolv|resolution|clarity|micro/i };
 const AUDIO_POINT_VOTES: Record<string, { key: string; good: string }> = { comfort: { key: "comfort", good: "all_day" }, fit: { key: "fit", good: "secure" },
   build: { key: "build", good: "solid" }, amp: { key: "amp", good: "no" }, anc: { key: "anc", good: "excellent" },
-  battery: { key: "battery", good: "lasts_days" }, calls: { key: "calls", good: "clear" }, value: { key: "value", good: "worth_it" } };
+  battery: { key: "battery", good: "lasts_days" }, calls: { key: "calls", good: "clear" }, value: { key: "value", good: "worth_it" },
+  detail: { key: "detail", good: "lots" } };
 const POINT_WORDS_BY: Record<string, Record<string, RegExp>> = { pickleball: PB_POINT_WORDS, padel: PADEL_POINT_WORDS, skin: SKIN_POINT_WORDS, audio: AUDIO_POINT_WORDS };
 const POINT_VOTES_BY: Record<string, Record<string, { key: string; good: string }>> = { pickleball: PB_POINT_VOTES, padel: PADEL_POINT_VOTES, skin: SKIN_POINT_VOTES, audio: AUDIO_POINT_VOTES };
 const POINT_WORDS = POINT_WORDS_BY[niche.id] ?? PB_POINT_WORDS, POINT_VOTES = POINT_VOTES_BY[niche.id] ?? PB_POINT_VOTES;
