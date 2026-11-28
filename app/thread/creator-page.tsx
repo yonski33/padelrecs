@@ -724,8 +724,15 @@ const AUDIO_POINT_VOTES: Record<string, { key: string; good: string }> = { comfo
   build: { key: "build", good: "solid" }, amp: { key: "amp", good: "no" }, anc: { key: "anc", good: "excellent" },
   battery: { key: "battery", good: "lasts_days" }, calls: { key: "calls", good: "clear" }, value: { key: "value", good: "worth_it" },
   detail: { key: "detail", good: "lots" } };
-const POINT_WORDS_BY: Record<string, Record<string, RegExp>> = { pickleball: PB_POINT_WORDS, padel: PADEL_POINT_WORDS, skin: SKIN_POINT_WORDS, audio: AUDIO_POINT_WORDS };
-const POINT_VOTES_BY: Record<string, Record<string, { key: string; good: string }>> = { pickleball: PB_POINT_VOTES, padel: PADEL_POINT_VOTES, skin: SKIN_POINT_VOTES, audio: AUDIO_POINT_VOTES };
+/** DiscGolfRecs' five points (owner OK 2026-11-29, short version on discgolf): glide, turn and high-speed stability, fade,
+ *  grip and plastic feel, beginner friendliness. Only the three whose vote box has a "rates it well" end (lib/thread/traits.ts
+ *  DISCGOLF_TRAIT_GROUPS) get a players' share; stability and fade votes are a direction, not a rating, so they stay reviewers only. */
+const DG_POINT_WORDS: Record<string, RegExp> = { glide: /glid|float|hang time|carry/i, stability: /\bturn|flip|understable|overstable|high.speed|holds? (its|the|a) line/i,
+  fade: /\bfad(e|es|ing)\b|hook|dump|finish/i, grip: /grip|tacky|slick|plastic feel|in the hand|\brim\b/i, beginner: /beginner|newer|new players?|slow(er)? arms?|easy to throw/i };
+const DG_POINT_VOTES: Record<string, { key: string; good: string }> = { glide: { key: "glide", good: "lots" }, grip: { key: "grip", good: "great" },
+  beginner: { key: "level", good: "beginner" } };
+const POINT_WORDS_BY: Record<string, Record<string, RegExp>> = { pickleball: PB_POINT_WORDS, padel: PADEL_POINT_WORDS, skin: SKIN_POINT_WORDS, audio: AUDIO_POINT_WORDS, discgolf: DG_POINT_WORDS };
+const POINT_VOTES_BY: Record<string, Record<string, { key: string; good: string }>> = { pickleball: PB_POINT_VOTES, padel: PADEL_POINT_VOTES, skin: SKIN_POINT_VOTES, audio: AUDIO_POINT_VOTES, discgolf: DG_POINT_VOTES };
 const POINT_WORDS = POINT_WORDS_BY[niche.id] ?? PB_POINT_WORDS, POINT_VOTES = POINT_VOTES_BY[niche.id] ?? PB_POINT_VOTES;
 
 /** PadelRecs' price box: the padel shops (#679 data), in stock and cheapest first. The first in-stock shop is the one filled

@@ -121,6 +121,8 @@ export function sentenceProblem(s: string, mark: string, others: RegExp[] = []):
 export const OVERLAP_WORDS: Record<string, Record<string, RegExp>> = {
   pickleball: { power: /\bpower(ful)?\b/i, spin: /\bspin\b/i, sweet: /\bsweet spot\b/i, resets: /\bresets?\b|\bdinks?\b|\bdinking\b/i, comfort: /\barm\b|\belbow\b|\bcomfort(able)?\b|\bvibration\b/i },
   padel: { power: /\bpower(ful)?\b/i, control: /\bcontrol\b/i, sweet: /\bsweet spot\b/i, comfort: /\barm\b|\belbow\b|\bcomfort(able)?\b|\bvibration\b/i, maneuver: /\bmaneuv\w*|\bmanoeuv\w*|\bhandling\b/i },
+  discgolf: { glide: /\bglid\w*|\bfloat\w*|\bhang time\b/i, stability: /\bturn(s|ing|over)?\b|(?<!hyzer )\bflip\w*|\bhigh[- ]speed\b/i, fade: /\bfad(e|es|ing)\b|\bhook\w*/i,
+    grip: /\bgrip\w*|\btacky\b|\bslick\b/i, beginner: /\bbeginners?\b|\bnew(er)? players?\b/i },
   skin: { hydration: /\bhydrat\w*|\bmoistur\w*/i, texture: /\btexture\b/i, gentle: /\birritat\w*|\bsting\w*|\bgentle\b/i, results: /\bresults?\b/i,
     makeup: /\bunder makeup\b/i, clean: /\bcleans\w*\b/i, scent: /\bscent\b|\bfragrance\b|\bsmell\w*/i, cast: /\bwhite cast\b/i, finish: /\bfinish\b/i, eyes: /\beyes?\b/i, layering: /\blayer\w*/i },
   // AudioRecs (2026-11-29): the plain names of its points; "sound" is too common a word to police across rows.
