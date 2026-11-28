@@ -123,4 +123,8 @@ export const OVERLAP_WORDS: Record<string, Record<string, RegExp>> = {
   padel: { power: /\bpower(ful)?\b/i, control: /\bcontrol\b/i, sweet: /\bsweet spot\b/i, comfort: /\barm\b|\belbow\b|\bcomfort(able)?\b|\bvibration\b/i, maneuver: /\bmaneuv\w*|\bmanoeuv\w*|\bhandling\b/i },
   skin: { hydration: /\bhydrat\w*|\bmoistur\w*/i, texture: /\btexture\b/i, gentle: /\birritat\w*|\bsting\w*|\bgentle\b/i, results: /\bresults?\b/i,
     makeup: /\bunder makeup\b/i, clean: /\bcleans\w*\b/i, scent: /\bscent\b|\bfragrance\b|\bsmell\w*/i, cast: /\bwhite cast\b/i, finish: /\bfinish\b/i, eyes: /\beyes?\b/i, layering: /\blayer\w*/i },
+  // AudioRecs (2026-11-29): the plain names of its points; "sound" is too common a word to police across rows.
+  audio: { soundstage: /\bsoundstage\b|\bimaging\b/i, comfort: /\bcomfort(able)?\b|\bclamp\w*/i, fit: /\bfit\b|\bseal\b/i, build: /\bbuild\b|\bcable\b/i,
+    amp: /\bamp\b|\bamplifier\b|\bdongle\b/i, anc: /\bnoise cancel\w*|\bANC\b/i, battery: /\bbattery\b/i, calls: /\bcalls?\b|\bmic\b|\bmicrophone\b/i,
+    value: /\bvalue\b|\bworth\b/i, detail: /\bdetail\w*\b/i },
 };

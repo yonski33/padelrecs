@@ -129,6 +129,14 @@ export function audioGroupsFor(p: { kind: string | null; wireless: boolean; anc:
   if (p.wireless) return [A.sound, p.anc ? A.anc : A.detail, A.comfort, A.calls, A.battery, A.build, A.best_for, A.glasses, A.value];
   return [A.sound, A.detail, A.soundstage, A.comfort, A.build, A.use, A.glasses, A.amp, A.value];
 }
+/** The six boxes on an AudioRecs creator page (owner 2026-11-28: "set up the 6 vote boxes"), by kind, from the nine above:
+ *  the sound first, then what that kind's reviews and listeners talk about most. */
+export function audioCreatorGroupsFor(p: { kind: string | null; wireless: boolean; anc: boolean }): TraitGroup[] {
+  if (p.kind === "Earbuds") return [A.sound, p.anc ? A.anc : A.detail, A.fit, A.battery, A.calls, A.value];
+  if (p.kind === "IEM") return [A.sound, A.soundstage, A.fit, A.build, A.amp, A.value];
+  if (p.wireless) return [A.sound, p.anc ? A.anc : A.detail, A.comfort, A.battery, A.calls, A.value];
+  return [A.sound, A.soundstage, A.comfort, A.build, A.amp, A.value];
+}
 /** SimRacingRecs' groups per gear type (owner 2026-11-20). Wheelbases: its product mock ("How does it play?" there, Heat in
  *  place of the mock's stray Pop, as its README lists). Pedals, wheels, cockpits and shifters: the same idea in their terms. */
 const SR_LEVEL: TraitGroup = { key: "level", title: "Best for", options: [["beginner", "Beginner"], ["intermediate", "Intermediate"], ["advanced", "Advanced"]] };
