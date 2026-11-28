@@ -282,7 +282,13 @@ async function build() {
     else if (c.result === "reject") { tally.reject++; why = `rejected: ${c.problems.join("; ")}`; }
     else {
       const content: Content = c.result === "pass" && !c.content ? w : c.content;
-      const probs = codeCheck(state.noReddit ? { ...content, reddit: null } : content, i);
+      let probs = codeCheck(state.noReddit ? { ...content, reddit: null } : content, i);
+      // Highlights alone (a phrase not found in the wrap-up text): drop those highlights and check again, if one is left.
+      if (probs.length && probs.every(x => x.startsWith("wrapup highlight not in text"))) {
+        const txt = content.wrapup.paras.join(" ");
+        content.wrapup.highlights = content.wrapup.highlights.filter(h => txt.includes(h.text));
+        if (content.wrapup.highlights.length) probs = codeCheck(state.noReddit ? { ...content, reddit: null } : content, i);
+      }
       if (probs.length) { tally.code_fail++; why = `code check: ${probs.join("; ")}`; }
       else {
         tally[c.result as "pass" | "fixed"]++;

@@ -67,7 +67,7 @@ const AUDIO: BatchNiche = {
   keyPointExample: "Natural, neutral reference sound, light on sub bass.",
   redditSecond: "fit and comfort, build and cable problems, comparisons and complaints",
   skinType: false,
-  nameStop: /^(audio|hifi|headphones?|headphone|iems?|earbuds?|review|reviews|sound|tech|official|channel|show)$/i,
+  nameStop: /^(audio|hifi|headphones?|headphone|iems?|earbuds?|review|reviews|sound|tech|official|channel|show|with|the|and|from|music)$/i,
   writerExtra: "Shop-owned review channels (a shop's own reviewer who really listens and gives opinions, e.g. headphones.com, Apos Audio, Linsoul) are KEPT; set disclosure to \"shop\". A unit sent by a shop for review is \"sent by a shop\", by the maker \"sent by the brand\"; affiliate links or discount codes in the description are disclosures too. Brand-owned channels are dropped. AI-voiced or re-upload channels with no real person listening are dropped. In a multi-product or \"vs\" video, keep only the claims about THIS product and set starts_at to where its part begins.",
   testing: "listening time, sources and amps used, measurements, or direct comparisons with other headphones",
 };

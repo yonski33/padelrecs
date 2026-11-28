@@ -386,7 +386,8 @@ function codeCheck(c: Card, s: Source): string[] {
   if (blocked(s.url) || BLOCK_CREATORS.test(s.creator)) p.push("blocked source");
   if (/pickleheads/i.test(s.creator) && (c.creator_score || /\b\d+(\.\d+)?\s*(out of|\/)\s*\d+/i.test(all))) p.push("Pickleheads score in text");
   if (c.quote && c.quote.split(/\s+/).length >= 15) p.push("quote 15+ words");
-  if (c.quote && s.text && !norm(s.text).includes(norm(c.quote))) p.push("quote not in source");
+  // Transcripts may carry "[m:ss]" caption times (AudioRecs, TubeAlfred): a quote can run across them.
+  if (c.quote && s.text && !norm(s.text.replace(/\[\d{1,2}:\d{2}(?::\d{2})?\]/g, " ")).includes(norm(c.quote))) p.push("quote not in source");
   if (c.creator_score && !(c.creator_score.scale > 0 && c.creator_score.value <= c.creator_score.scale)) p.push("creator_score scale");
   return p;
 }
@@ -412,7 +413,9 @@ async function build() {
       if (!c || c.error) { tally.errors++; skipped.push({ url: s.url, why: `checker ${c?.error ?? "missing"}` }); continue; }
       if (c.result === "pass" && !c.card) c.card = w.card; // a pass may come back without repeating the card
       if (c.result === "reject" || !c.card) { tally.reject++; skipped.push({ url: s.url, why: `checker rejected: ${(c.problems ?? []).join("; ")}` }); continue; }
-      const card: Card = c.card, probs = codeCheck(card, s);
+      const card: Card = c.card; let probs = codeCheck(card, s);
+      // An off-length "Read more" paragraph alone: drop it (the card is complete without it) and check again.
+      if (probs.length && probs.every(x => x.startsWith("summary_more"))) { card.summary_more = null; probs = codeCheck(card, s); }
       if (probs.length) { tally.code_fail++; skipped.push({ url: s.url, why: `code check: ${probs.join("; ")}`, result: c.result }); continue; }
       tally[c.result as "pass" | "fixed" | "unchecked"]++;
       const qAt = card.quote && s.video_id ? await quoteAt(s.video_id, card.quote, tDir) : null;
