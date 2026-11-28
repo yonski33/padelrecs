@@ -42363,6 +42363,53 @@
   "babolat-viper-soft-juan-lebron-3-0-2026": {
    "points": [
     {
+     "key": "power",
+     "label": "Power",
+     "line": "Attacking power with easier handling than the standard Viper.",
+     "reviews": [
+      {
+       "review_id": "cr_533285e268498e52",
+       "stance": "pos",
+       "evidence": "Attacking power with easier handling than the standard Viper."
+      },
+      {
+       "review_id": "cr_d7f635b10cb86f71",
+       "stance": "pos",
+       "evidence": "Very strong volleys, lobs and wall exits with plenty of power."
+      },
+      {
+       "review_id": "cr_23c0ef74ac7391e6",
+       "stance": "mix",
+       "evidence": "Less explosive in smashes and still demanding"
+      },
+      {
+       "review_id": "cr_87d096c840562a14",
+       "stance": "pos",
+       "evidence": "Much softer feel with the power kept and forgiving off-centre hits."
+      },
+      {
+       "review_id": "cr_3daa11894a1dd56f",
+       "stance": "mix",
+       "evidence": "Places the power one step below the regular Viper."
+      },
+      {
+       "review_id": "cr_3e0f2be934eb8fc3",
+       "stance": "pos",
+       "evidence": "Combines power with good handling and ball feel for advanced players."
+      },
+      {
+       "review_id": "cr_1b25b8b6edd573ee",
+       "stance": "pos",
+       "evidence": "more ball output give speed with less effort."
+      },
+      {
+       "review_id": "cr_1110c0577dfa1ba9",
+       "stance": "pos",
+       "evidence": "Ball exit is generous and almost automatic from the back of the court."
+      }
+     ]
+    },
+    {
      "key": "sweet",
      "label": "Sweet spot",
      "line": "Slightly bigger sweet spot and easier defence than the regular Viper.",
@@ -42388,11 +42435,6 @@
        "evidence": "Slightly bigger sweet spot and easier defence than the regular Viper."
       },
       {
-       "review_id": "cr_87d096c840562a14",
-       "stance": "pos",
-       "evidence": "Much softer feel with the power kept and forgiving off-centre hits."
-      },
-      {
        "review_id": "cr_e98905db70e1bc8d",
        "stance": "pos",
        "evidence": "Control and a forgiving sweet spot despite the diamond shape."
@@ -42411,20 +42453,13 @@
        "review_id": "cr_1b25b8b6edd573ee",
        "stance": "pos",
        "evidence": "Bigger sweet spot and more ball output give speed with less effort."
-      },
-      {
-       "review_id": "cr_1110c0577dfa1ba9",
-       "stance": "mix",
-       "evidence": "a medium-small yet forgiving sweet spot"
       }
-     ],
-     "sentence": "Split on size: some find the sweet spot bigger and forgiving off centre, while a few call it only average or small.",
-     "mark": "forgiving"
+     ]
     },
     {
      "key": "maneuver",
      "label": "Maneuverability",
-     "line": "Very easy handling for an offensive racket at 366 g.",
+     "line": "More comfortable, easier to handle and with a slightly better sweet spot.",
      "reviews": [
       {
        "review_id": "cr_533285e268498e52",
@@ -42432,19 +42467,24 @@
        "evidence": "manageable weight for an attacking racket"
       },
       {
+       "review_id": "cr_b6b04e9036a31595",
+       "stance": "pos",
+       "evidence": "more comfortable, easier to handle and with a slightly better sweet spot"
+      },
+      {
        "review_id": "cr_d7f635b10cb86f71",
        "stance": "neg",
-       "evidence": "limited manoeuvrability"
+       "evidence": "Calls manoeuvrability limited, needing a stronger arm."
       },
       {
        "review_id": "cr_87d096c840562a14",
        "stance": "neg",
-       "evidence": "Still head heavy"
+       "evidence": "Still head heavy, and off-centre hits do not travel as far."
       },
       {
        "review_id": "cr_3daa11894a1dd56f",
        "stance": "pos",
-       "evidence": "very easy handling for an offensive racket at 366 g"
+       "evidence": "Calls the handling spectacular for an offensive racket at 366 g"
       },
       {
        "review_id": "cr_3e0f2be934eb8fc3",
@@ -42461,43 +42501,7 @@
        "stance": "pos",
        "evidence": "good manoeuvrability despite the high balance"
       }
-     ],
-     "sentence": "Easy enough to handle for an attacking racket, though a couple still feel it is head heavy with limited manoeuvrability.",
-     "mark": "limited manoeuvrability"
-    },
-    {
-     "key": "power",
-     "label": "Power",
-     "line": "Attacking power with easier handling than the standard Viper.",
-     "reviews": [
-      {
-       "review_id": "cr_533285e268498e52",
-       "stance": "pos",
-       "evidence": "Attacking power with easier handling than the standard Viper."
-      },
-      {
-       "review_id": "cr_d7f635b10cb86f71",
-       "stance": "pos",
-       "evidence": "Very strong volleys, lobs and wall exits with plenty of power."
-      },
-      {
-       "review_id": "cr_23c0ef74ac7391e6",
-       "stance": "mix",
-       "evidence": "Less explosive in smashes"
-      },
-      {
-       "review_id": "cr_87d096c840562a14",
-       "stance": "pos",
-       "evidence": "Soft carbon plating keeps the power of the Technical."
-      },
-      {
-       "review_id": "cr_3e0f2be934eb8fc3",
-       "stance": "pos",
-       "evidence": "Combines power with good handling and ball feel for advanced players."
-      }
-     ],
-     "sentence": "Plenty of power, especially on volleys, lobs and wall exits, with only one reviewer finding it less explosive in smashes.",
-     "mark": "Plenty of power"
+     ]
     },
     {
      "key": "control",
@@ -42512,12 +42516,12 @@
       {
        "review_id": "cr_e98905db70e1bc8d",
        "stance": "mix",
-       "evidence": "Control and a forgiving sweet spot despite the diamond shape."
+       "evidence": "Feels more reactive, so force is harder to control at times."
       },
       {
        "review_id": "cr_3daa11894a1dd56f",
        "stance": "pos",
-       "evidence": "Predictable ball exit and very easy handling for an offensive racket"
+       "evidence": "Predictable ball exit and very easy handling for an offensive racket at 366 g."
       },
       {
        "review_id": "cr_3e0f2be934eb8fc3",
@@ -42529,15 +42533,18 @@
        "stance": "neg",
        "evidence": "Less control at high speed and on volleys than the hard version."
       }
-     ],
-     "sentence": "Control is mostly liked, with a dry touch and predictable ball exit, though one finds less of it at high speed and on volleys.",
-     "mark": "predictable ball exit"
+     ]
     },
     {
      "key": "comfort",
      "label": "Arm comfort",
-     "line": "More comfortable in defense.",
+     "line": "Finds it more comfortable, easier to handle.",
      "reviews": [
+      {
+       "review_id": "cr_b6b04e9036a31595",
+       "stance": "pos",
+       "evidence": "Finds it more comfortable, easier to handle"
+      },
       {
        "review_id": "cr_1b25b8b6edd573ee",
        "stance": "pos",
@@ -42545,8 +42552,7 @@
       }
      ]
     }
-   ],
-   "also": "The hard plastic edge of the handle can hurt the little finger of low grippers, and some also find the feel hard or the price a bit high."
+   ]
   },
   "bullpadel-hack-04-2025": {
    "points": [
@@ -45544,14 +45550,29 @@
      "line": "Little power because of the medium-low balance.",
      "reviews": [
       {
+       "review_id": "cr_dff790b0a4e685e2",
+       "stance": "pos",
+       "evidence": "Smash feels explosive while the racket stays light"
+      },
+      {
+       "review_id": "cr_d7d80542831b67d5",
+       "stance": "mix",
+       "evidence": "Comfortable and controlled, but not among the most powerful."
+      },
+      {
        "review_id": "cr_0cac8f285bb72139",
        "stance": "mix",
-       "evidence": "Not a cannon, and loses life outside the sweet spot."
+       "evidence": "Not a cannon"
+      },
+      {
+       "review_id": "cr_3c3c3fc425a0dbda",
+       "stance": "mix",
+       "evidence": "puts control ahead of power"
       },
       {
        "review_id": "cr_7b6735c71d2682e6",
        "stance": "mix",
-       "evidence": "Less powerful than the Pearl and Flow, less precise than the Wonder."
+       "evidence": "Less powerful than the Pearl and Flow"
       },
       {
        "review_id": "cr_59bd845ca4de2b72",
@@ -45561,73 +45582,71 @@
       {
        "review_id": "cr_f29b3d68d71183fb",
        "stance": "mix",
-       "evidence": "Smaller sweet spot, less free power at low pace, and a harder feel."
+       "evidence": "Smaller sweet spot, less free power at low pace"
       }
-     ],
-     "sentence": "Not a cannon: the medium-low balance gives little power, with less free pace at low speed.",
-     "mark": "Not a cannon"
+     ]
     },
     {
      "key": "control",
      "label": "Control",
-     "line": "Rates control, handling and ball exit highly.",
+     "line": "Calls control available without losing power.",
      "reviews": [
+      {
+       "review_id": "cr_dff790b0a4e685e2",
+       "stance": "pos",
+       "evidence": "Calls control available without losing power"
+      },
+      {
+       "review_id": "cr_d7d80542831b67d5",
+       "stance": "pos",
+       "evidence": "Control feels secure, with no sense the ball will escape to the glass."
+      },
       {
        "review_id": "cr_0cac8f285bb72139",
        "stance": "pos",
-       "evidence": "Rates control, handling and ball exit highly"
+       "evidence": "Handling, control and feeling on every shot."
+      },
+      {
+       "review_id": "cr_3c3c3fc425a0dbda",
+       "stance": "pos",
+       "evidence": "clearly more control than the others"
       },
       {
        "review_id": "cr_7b6735c71d2682e6",
        "stance": "pos",
-       "evidence": "with really good ball control and a nice feel"
+       "evidence": "really good ball control and a nice feel"
       },
       {
-       "review_id": "cr_59bd845ca4de2b72",
+       "review_id": "cr_f29b3d68d71183fb",
        "stance": "pos",
-       "evidence": "Calls it a polyvalent racket that handles every phase of play well."
-      },
-      {
-       "review_id": "cr_f29b3d68d71183fb",
-       "stance": "mix",
-       "evidence": "Fibrix does not give full carbon control"
+       "evidence": "more control than past Vertex Woman models"
       }
-     ],
-     "sentence": "Control and ball exit rate highly with a nice feel, though one reviewer notes the Fibrix material does not give full carbon control.",
-     "mark": "nice feel"
-    },
-    {
-     "key": "sweet",
-     "label": "Sweet spot",
-     "line": "Notes that off-centre hits lose life noticeably.",
-     "reviews": [
-      {
-       "review_id": "cr_0cac8f285bb72139",
-       "stance": "neg",
-       "evidence": "Notes that off-centre hits lose life noticeably."
-      },
-      {
-       "review_id": "cr_59bd845ca4de2b72",
-       "stance": "mix",
-       "evidence": "a fairly central sweet spot"
-      },
-      {
-       "review_id": "cr_f29b3d68d71183fb",
-       "stance": "neg",
-       "evidence": "Smaller sweet spot, less free power at low pace, and a harder feel."
-      }
-     ],
-     "sentence": "A small sweet spot for most, with off-centre hits losing life noticeably, though one calls it fairly central."
+     ]
     },
     {
      "key": "comfort",
      "label": "Arm comfort",
-     "line": "Says the low weight does not load the arm.",
+     "line": "The vibration system is credited with reducing arm fatigue.",
      "reviews": [
+      {
+       "review_id": "cr_dff790b0a4e685e2",
+       "stance": "pos",
+       "evidence": "the vibration system is credited with reducing arm fatigue"
+      },
+      {
+       "review_id": "cr_d7d80542831b67d5",
+       "stance": "pos",
+       "evidence": "Calls it a medium-soft, comfortable racket"
+      },
       {
        "review_id": "cr_0cac8f285bb72139",
        "stance": "pos",
-       "evidence": "says the low weight does not load the arm"
+       "evidence": "the low weight does not load the arm"
+      },
+      {
+       "review_id": "cr_3c3c3fc425a0dbda",
+       "stance": "pos",
+       "evidence": "so it is comfortable in defence"
       },
       {
        "review_id": "cr_7b6735c71d2682e6",
@@ -45639,19 +45658,32 @@
        "stance": "mix",
        "evidence": "Notes some vibration and less stability on blocks."
       }
-     ],
-     "sentence": "Comfortable on court, and the low weight does not load the arm, though one notes some vibration.",
-     "mark": "low weight does not load the arm"
+     ]
     },
     {
      "key": "maneuver",
      "label": "Maneuverability",
-     "line": "Light, handy racket that favours control over finishing power.",
+     "line": "Light enough to manoeuvre.",
      "reviews": [
+      {
+       "review_id": "cr_dff790b0a4e685e2",
+       "stance": "pos",
+       "evidence": "light enough to manoeuvre"
+      },
+      {
+       "review_id": "cr_d7d80542831b67d5",
+       "stance": "pos",
+       "evidence": "a bit better handling thanks to the lower balance"
+      },
       {
        "review_id": "cr_0cac8f285bb72139",
        "stance": "pos",
        "evidence": "Light, handy racket that favours control over finishing power."
+      },
+      {
+       "review_id": "cr_3c3c3fc425a0dbda",
+       "stance": "pos",
+       "evidence": "Finds it light and very manageable"
       },
       {
        "review_id": "cr_59bd845ca4de2b72",
@@ -45661,11 +45693,36 @@
       {
        "review_id": "cr_f29b3d68d71183fb",
        "stance": "pos",
-       "evidence": "Great handling and spin, with more control than past Vertex Woman models."
+       "evidence": "Great handling and spin"
       }
-     ],
-     "sentence": "Light and handy, with great manoeuvrability and excellent slice shots, so handling is a clear strength.",
-     "mark": "great manoeuvrability"
+     ]
+    },
+    {
+     "key": "sweet",
+     "label": "Sweet spot",
+     "line": "Off-centre hits lose life noticeably.",
+     "reviews": [
+      {
+       "review_id": "cr_0cac8f285bb72139",
+       "stance": "neg",
+       "evidence": "off-centre hits lose life noticeably"
+      },
+      {
+       "review_id": "cr_3c3c3fc425a0dbda",
+       "stance": "pos",
+       "evidence": "Notes a good sweet spot"
+      },
+      {
+       "review_id": "cr_59bd845ca4de2b72",
+       "stance": "mix",
+       "evidence": "a fairly central sweet spot"
+      },
+      {
+       "review_id": "cr_f29b3d68d71183fb",
+       "stance": "neg",
+       "evidence": "Smaller sweet spot"
+      }
+     ]
     }
    ]
   },
@@ -46481,12 +46538,27 @@
     {
      "key": "power",
      "label": "Power",
-     "line": "Finds smashes powerful and the placed bandeja very good.",
+     "line": "Plenty of inertia toward power.",
      "reviews": [
+      {
+       "review_id": "cr_2a98b7d940d53b4e",
+       "stance": "mix",
+       "evidence": "the low weight means adding more arm acceleration"
+      },
+      {
+       "review_id": "cr_0cc3faffaed582f1",
+       "stance": "pos",
+       "evidence": "plenty of inertia toward power"
+      },
       {
        "review_id": "cr_8f2fe9280b020031",
        "stance": "pos",
        "evidence": "Finds smashes powerful and the placed bandeja very good"
+      },
+      {
+       "review_id": "cr_91b7b854a0baeb83",
+       "stance": "pos",
+       "evidence": "Easy, brutal power with heavy deep balls and devastating smashes."
       },
       {
        "review_id": "cr_a7b0a792b3ba6d06",
@@ -46496,25 +46568,49 @@
       {
        "review_id": "cr_28d3d0896df9567f",
        "stance": "pos",
-       "evidence": "Easy power and good help on volleys and smashes"
+       "evidence": "Easy power and good help on volleys and smashes."
       },
       {
        "review_id": "cr_a10c88c369c593d2",
        "stance": "mix",
        "evidence": "Notes less power, saying it is not a cannonball"
+      },
+      {
+       "review_id": "cr_5a0af0d3bb3d93fb",
+       "stance": "mix",
+       "evidence": "with a little less raw power"
+      },
+      {
+       "review_id": "cr_9fce5325985c2bf1",
+       "stance": "neg",
+       "evidence": "Finds the power clearly below the Pro"
       }
-     ],
-     "sentence": "Smashes and volleys come out powerful and the placed bandeja is very good, though one says it is not a cannonball."
+     ]
     },
     {
      "key": "maneuver",
      "label": "Maneuverability",
-     "line": "Easy handling at the net.",
+     "line": "The lighter weight lets the wrist work well without feeling late.",
      "reviews": [
       {
-       "review_id": "cr_8f2fe9280b020031",
+       "review_id": "cr_2a98b7d940d53b4e",
        "stance": "pos",
-       "evidence": "a bit less weight that spares the arm when pushing"
+       "evidence": "the racket very manageable for its light weight"
+      },
+      {
+       "review_id": "cr_0cc3faffaed582f1",
+       "stance": "pos",
+       "evidence": "The lighter weight lets the wrist work well without feeling late"
+      },
+      {
+       "review_id": "cr_098f44a7cc19a514",
+       "stance": "pos",
+       "evidence": "Moves fluidly in the air and follows the arm"
+      },
+      {
+       "review_id": "cr_91b7b854a0baeb83",
+       "stance": "neg",
+       "evidence": "Handling feels heavy in the hand, especially on last-resort smashes."
       },
       {
        "review_id": "cr_a7b0a792b3ba6d06",
@@ -46530,19 +46626,43 @@
        "review_id": "cr_a10c88c369c593d2",
        "stance": "pos",
        "evidence": "Finds it clearly more manoeuvrable than the Pro"
+      },
+      {
+       "review_id": "cr_5a0af0d3bb3d93fb",
+       "stance": "pos",
+       "evidence": "it moves best on defence thanks to a lower balance"
+      },
+      {
+       "review_id": "cr_9fce5325985c2bf1",
+       "stance": "pos",
+       "evidence": "an easier, lighter and more manageable diamond racket"
       }
-     ],
-     "sentence": "Easy to handle at the net and clearly more manoeuvrable, though a lone voice notes it takes a little more work."
+     ]
     },
     {
      "key": "control",
      "label": "Control",
-     "line": "Touch shots such as the chiquita harder to control.",
+     "line": "Controls better than last year's version.",
      "reviews": [
+      {
+       "review_id": "cr_2a98b7d940d53b4e",
+       "stance": "pos",
+       "evidence": "the ball coming out quickly and staying under control"
+      },
+      {
+       "review_id": "cr_0cc3faffaed582f1",
+       "stance": "pos",
+       "evidence": "controls better than last year's version"
+      },
       {
        "review_id": "cr_8f2fe9280b020031",
        "stance": "mix",
        "evidence": "touch shots such as the chiquita harder to control"
+      },
+      {
+       "review_id": "cr_098f44a7cc19a514",
+       "stance": "pos",
+       "evidence": "volleys, defence and smashes all come with less effort"
       },
       {
        "review_id": "cr_28d3d0896df9567f",
@@ -46553,20 +46673,43 @@
        "review_id": "cr_a10c88c369c593d2",
        "stance": "pos",
        "evidence": "better defence, precise touch shots such as chiquita and lob"
+      },
+      {
+       "review_id": "cr_5a0af0d3bb3d93fb",
+       "stance": "pos",
+       "evidence": "shots stay under control"
+      },
+      {
+       "review_id": "cr_9fce5325985c2bf1",
+       "stance": "pos",
+       "evidence": "excellent ball control and a good sweet spot"
       }
-     ],
-     "sentence": "Split on control: some like the precise touch shots and better defence, while others find the chiquita harder to control and lose some at high pace.",
-     "mark": "precise touch shots"
+     ]
     },
     {
      "key": "sweet",
      "label": "Sweet spot",
-     "line": "Calls the sweet spot average and the racket poor off centre.",
+     "line": "Wishes the sweet spot were a little bigger.",
      "reviews": [
       {
-       "review_id": "cr_8f2fe9280b020031",
+       "review_id": "cr_2a98b7d940d53b4e",
        "stance": "neg",
+       "evidence": "Wishes the sweet spot were a little bigger"
+      },
+      {
+       "review_id": "cr_8f2fe9280b020031",
+       "stance": "mix",
        "evidence": "Calls the sweet spot average and the racket poor off centre"
+      },
+      {
+       "review_id": "cr_098f44a7cc19a514",
+       "stance": "pos",
+       "evidence": "The sweet spot sits medium to medium-high"
+      },
+      {
+       "review_id": "cr_91b7b854a0baeb83",
+       "stance": "pos",
+       "evidence": "a fairly wide sweet spot that rarely gives dead hits"
       },
       {
        "review_id": "cr_a7b0a792b3ba6d06",
@@ -46575,22 +46718,40 @@
       },
       {
        "review_id": "cr_28d3d0896df9567f",
+       "stance": "mix",
+       "evidence": "the sweet spot is probably a bit smaller"
+      },
+      {
+       "review_id": "cr_5a0af0d3bb3d93fb",
        "stance": "neg",
-       "evidence": "Thinks the sweet spot is probably a bit smaller"
+       "evidence": "so it punishes off-centre contact, especially in defence"
+      },
+      {
+       "review_id": "cr_9fce5325985c2bf1",
+       "stance": "pos",
+       "evidence": "excellent ball control and a good sweet spot"
       }
-     ],
-     "sentence": "Average sweet spot that is not very large, with the racket poor off centre.",
-     "mark": "poor off centre"
+     ]
     },
     {
      "key": "comfort",
      "label": "Arm comfort",
-     "line": "No arm discomfort even over a long match.",
+     "line": "Less demanding on the arm than the Pro.",
      "reviews": [
+      {
+       "review_id": "cr_0cc3faffaed582f1",
+       "stance": "pos",
+       "evidence": "less demanding on the arm than the Pro"
+      },
       {
        "review_id": "cr_8f2fe9280b020031",
        "stance": "pos",
-       "evidence": "no arm discomfort even over a long match"
+       "evidence": "Rates vibration damping excellent, with no arm discomfort"
+      },
+      {
+       "review_id": "cr_91b7b854a0baeb83",
+       "stance": "pos",
+       "evidence": "Calls the feel rigid but very comfortable"
       },
       {
        "review_id": "cr_a7b0a792b3ba6d06",
@@ -48357,10 +48518,89 @@
   "nox-at10-genius-12k-2025": {
    "points": [
     {
+     "key": "power",
+     "label": "Power",
+     "line": "Uneven plate response and little power on smashes.",
+     "reviews": [
+      {
+       "review_id": "cr_c3d3b5064b0d9718",
+       "stance": "pos",
+       "evidence": "a tiny bit more power on the 12K on overheads"
+      },
+      {
+       "review_id": "cr_5455566735331a4f",
+       "stance": "pos",
+       "evidence": "Reactive power on volleys and smashes with little effort"
+      },
+      {
+       "review_id": "cr_475f579db35de62a",
+       "stance": "neg",
+       "evidence": "Uneven plate response and little power on smashes."
+      },
+      {
+       "review_id": "cr_58fd6c873cd8edb5",
+       "stance": "mix",
+       "evidence": "Not a power racket for aggressive hitters."
+      },
+      {
+       "review_id": "cr_94c14da4489b582d",
+       "stance": "mix",
+       "evidence": "the 18K may give a bit more"
+      },
+      {
+       "review_id": "cr_0bb1c8648572238b",
+       "stance": "mix",
+       "evidence": "on faster balls it needs more push and the ball floats more easily"
+      }
+     ]
+    },
+    {
+     "key": "maneuver",
+     "label": "Maneuverability",
+     "line": "Staying easy to handle.",
+     "reviews": [
+      {
+       "review_id": "cr_c3d3b5064b0d9718",
+       "stance": "pos",
+       "evidence": "it moves really well in defence"
+      },
+      {
+       "review_id": "cr_5455566735331a4f",
+       "stance": "pos",
+       "evidence": "staying easy to handle"
+      },
+      {
+       "review_id": "cr_7e6a0f0d40cbb488",
+       "stance": "pos",
+       "evidence": "good manoeuvrability for a racket that is not super light"
+      },
+      {
+       "review_id": "cr_475f579db35de62a",
+       "stance": "pos",
+       "evidence": "Spin and handling are very good."
+      },
+      {
+       "review_id": "cr_94c14da4489b582d",
+       "stance": "pos",
+       "evidence": "Moves very quickly in defense and at the net"
+      },
+      {
+       "review_id": "cr_0bb1c8648572238b",
+       "stance": "pos",
+       "evidence": "very comfortable and manoeuvrable at a medium-low pace"
+      }
+     ]
+    },
+    {
      "key": "control",
      "label": "Control",
-     "line": "Keeps the same control as the 18K.",
+     "line": "Has great control when getting the racket underneath low balls.",
      "reviews": [
+      {
+       "review_id": "cr_c3d3b5064b0d9718",
+       "stance": "pos",
+       "evidence": "has great control when getting the racket underneath low balls"
+      },
       {
        "review_id": "cr_5455566735331a4f",
        "stance": "pos",
@@ -48369,46 +48609,44 @@
       {
        "review_id": "cr_7e6a0f0d40cbb488",
        "stance": "pos",
-       "evidence": "Safe from the back of the court"
+       "evidence": "calls it safe from the back of the court"
       },
       {
        "review_id": "cr_58fd6c873cd8edb5",
        "stance": "pos",
        "evidence": "Defensive help and control with a wide sweet spot"
-      }
-     ]
-    },
-    {
-     "key": "power",
-     "label": "Power",
-     "line": "Reactive power on volleys and smashes with little effort.",
-     "reviews": [
-      {
-       "review_id": "cr_5455566735331a4f",
-       "stance": "pos",
-       "evidence": "Reactive power on volleys and smashes with little effort"
       },
       {
-       "review_id": "cr_58fd6c873cd8edb5",
-       "stance": "mix",
-       "evidence": "Not a power racket for aggressive hitters."
+       "review_id": "cr_0bb1c8648572238b",
+       "stance": "pos",
+       "evidence": "good control on blocks"
       }
      ]
     },
     {
      "key": "sweet",
      "label": "Sweet spot",
-     "line": "A wide sweet spot.",
+     "line": "Does not ask for perfect contact.",
      "reviews": [
       {
        "review_id": "cr_7e6a0f0d40cbb488",
        "stance": "pos",
-       "evidence": "a wide sweet spot"
+       "evidence": "with a wide sweet spot"
+      },
+      {
+       "review_id": "cr_475f579db35de62a",
+       "stance": "neg",
+       "evidence": "the plate feels uneven, so some shots land clean and others die"
       },
       {
        "review_id": "cr_58fd6c873cd8edb5",
        "stance": "pos",
-       "evidence": "Defensive help and control with a wide sweet spot"
+       "evidence": "with a wide sweet spot and a teardrop shape"
+      },
+      {
+       "review_id": "cr_0bb1c8648572238b",
+       "stance": "pos",
+       "evidence": "does not ask for perfect contact"
       }
      ]
     },
@@ -48426,28 +48664,15 @@
        "review_id": "cr_7e6a0f0d40cbb488",
        "stance": "mix",
        "evidence": "Octagonal grip edges are noticeable and cost some comfort at first."
-      }
-     ]
-    },
-    {
-     "key": "maneuver",
-     "label": "Maneuverability",
-     "line": "Stays easy to handle.",
-     "reviews": [
-      {
-       "review_id": "cr_5455566735331a4f",
-       "stance": "pos",
-       "evidence": "while staying easy to handle"
       },
       {
-       "review_id": "cr_7e6a0f0d40cbb488",
+       "review_id": "cr_0bb1c8648572238b",
        "stance": "pos",
-       "evidence": "good manoeuvrability for a racket that is not super light"
+       "evidence": "Feels very comfortable at low speed"
       }
      ]
     }
-   ],
-   "also": "Grip is split: one finds it comfortable and adaptable despite feeling thin, while another notices the octagonal edges and suggests an overgrip to soften them."
+   ]
   },
   "nox-at10-genius-12k-alum-xtrem-2026": {
    "points": [
@@ -50059,9 +50284,41 @@
   "siux-diablo-pro-4-2025": {
    "points": [
     {
+     "key": "sweet",
+     "label": "Sweet spot",
+     "line": "The sweet spot is extremely wide and the feel stays uniform off-centre.",
+     "reviews": [
+      {
+       "review_id": "cr_84a0d54ca519bdfb",
+       "stance": "mix",
+       "evidence": "Rates the sweet spot and spin as average"
+      },
+      {
+       "review_id": "cr_f2c60f5f730102ec",
+       "stance": "pos",
+       "evidence": "The sweet spot is extremely wide and the feel stays uniform off-centre."
+      },
+      {
+       "review_id": "cr_62e1cba415984ce6",
+       "stance": "pos",
+       "evidence": "with a wide sweet spot and very good touch"
+      },
+      {
+       "review_id": "cr_bb05132da845106b",
+       "stance": "mix",
+       "evidence": "One tester finds the sweet spot hard to hit away from the center."
+      },
+      {
+       "review_id": "cr_339794f0f079e355",
+       "stance": "pos",
+       "evidence": "a large but not huge sweet spot"
+      }
+     ]
+    },
+    {
      "key": "power",
      "label": "Power",
-     "line": "Finds power scarce in cold conditions.",
+     "line": "Power is not something to expect from this racket.",
      "reviews": [
       {
        "review_id": "cr_84a0d54ca519bdfb",
@@ -50069,18 +50326,21 @@
        "evidence": "the ball exit very lively"
       },
       {
+       "review_id": "cr_f2c60f5f730102ec",
+       "stance": "neg",
+       "evidence": "Power is not something to expect from this racket."
+      },
+      {
        "review_id": "cr_62e1cba415984ce6",
        "stance": "mix",
-       "evidence": "power is not at the top level"
+       "evidence": "Notes power is not at the top level"
       },
       {
        "review_id": "cr_339794f0f079e355",
        "stance": "neg",
-       "evidence": "Finds power scarce in cold conditions"
+       "evidence": "Finds power scarce in cold conditions with a used ball"
       }
-     ],
-     "sentence": "Power is a split call: one reviewer finds the ball exit very lively, another says it is not at the top level, and one finds it scarce in cold conditions.",
-     "mark": "the ball exit very lively"
+     ]
     },
     {
      "key": "control",
@@ -50090,53 +50350,12 @@
       {
        "review_id": "cr_84a0d54ca519bdfb",
        "stance": "pos",
-       "evidence": "Excellent control and lively ball exit for aggressive play"
+       "evidence": "Excellent control and lively ball exit for aggressive play."
       },
       {
-       "review_id": "cr_62e1cba415984ce6",
+       "review_id": "cr_f2c60f5f730102ec",
        "stance": "pos",
-       "evidence": "Very consistent across strokes, with great touch"
-      },
-      {
-       "review_id": "cr_339794f0f079e355",
-       "stance": "mix",
-       "evidence": "the high rebound can cost control at fast pace"
-      }
-     ],
-     "sentence": "Control rates highly, called excellent and very consistent across strokes, though the high rebound can cost some control at fast pace."
-    },
-    {
-     "key": "sweet",
-     "label": "Sweet spot",
-     "line": "Rates the sweet spot and spin as average.",
-     "reviews": [
-      {
-       "review_id": "cr_84a0d54ca519bdfb",
-       "stance": "mix",
-       "evidence": "Rates the sweet spot and spin as average"
-      },
-      {
-       "review_id": "cr_62e1cba415984ce6",
-       "stance": "pos",
-       "evidence": "a wide sweet spot and very good touch"
-      },
-      {
-       "review_id": "cr_339794f0f079e355",
-       "stance": "mix",
-       "evidence": "a large but not huge sweet spot"
-      }
-     ],
-     "sentence": "Sweet spot opinions differ, from wide to large but not huge to just average, so it lands as a mixed bag."
-    },
-    {
-     "key": "maneuver",
-     "label": "Maneuverability",
-     "line": "Great touch, handling and a wide sweet spot.",
-     "reviews": [
-      {
-       "review_id": "cr_84a0d54ca519bdfb",
-       "stance": "neg",
-       "evidence": "Bulky to move and hard to use in defensive recoveries"
+       "evidence": "Sees it as a fit for beginner or lower-intermediate players who value control."
       },
       {
        "review_id": "cr_62e1cba415984ce6",
@@ -50145,11 +50364,49 @@
       },
       {
        "review_id": "cr_339794f0f079e355",
-       "stance": "pos",
-       "evidence": "Finds the handling very good"
+       "stance": "mix",
+       "evidence": "the high rebound can cost control at fast pace"
       }
-     ],
-     "sentence": "Handling gets mostly good marks, though one finds it bulky to move and hard to use in defensive recoveries."
+     ]
+    },
+    {
+     "key": "maneuver",
+     "label": "Maneuverability",
+     "line": "Very consistent across strokes, with great touch, handling and a wide sweet spot.",
+     "reviews": [
+      {
+       "review_id": "cr_84a0d54ca519bdfb",
+       "stance": "neg",
+       "evidence": "Bulky to move and hard to use in defensive recoveries."
+      },
+      {
+       "review_id": "cr_f2c60f5f730102ec",
+       "stance": "pos",
+       "evidence": "Finds it very soft and very manageable"
+      },
+      {
+       "review_id": "cr_62e1cba415984ce6",
+       "stance": "pos",
+       "evidence": "Very consistent across strokes, with great touch, handling and a wide sweet spot."
+      },
+      {
+       "review_id": "cr_339794f0f079e355",
+       "stance": "pos",
+       "evidence": "Fast handling and easy depth at medium pace with little gesture."
+      }
+     ]
+    },
+    {
+     "key": "comfort",
+     "label": "Arm comfort",
+     "line": "A bridge piece cuts vibration.",
+     "reviews": [
+      {
+       "review_id": "cr_f2c60f5f730102ec",
+       "stance": "pos",
+       "evidence": "A bridge piece cuts vibration"
+      }
+     ]
     }
    ]
   },
@@ -51005,12 +51262,12 @@
     {
      "key": "maneuver",
      "label": "Maneuverability",
-     "line": "Finds it lighter than expected at around 350 grams.",
+     "line": "Light teardrop racket that mixes power and control well.",
      "reviews": [
       {
        "review_id": "cr_f786aa123eab8dd1",
        "stance": "pos",
-       "evidence": "Finds it lighter than expected at around 350 grams"
+       "evidence": "Light teardrop racket that mixes power and control well."
       },
       {
        "review_id": "cr_3e14c176742ebdef",
@@ -51023,56 +51280,46 @@
        "evidence": "Fast head speed with very stable blocks."
       },
       {
-       "review_id": "cr_9b4ae3c9bba43a38",
+       "review_id": "cr_64b1689b7afdff44",
        "stance": "pos",
-       "evidence": "Finds the handling excellent"
-      }
-     ],
-     "sentence": "Lighter than expected and easy to swing, with fast head speed and handling that comes across as excellent."
-    },
-    {
-     "key": "power",
-     "label": "Power",
-     "line": "Light weight with solid power, easy overheads and good control on lobs.",
-     "reviews": [
-      {
-       "review_id": "cr_f786aa123eab8dd1",
-       "stance": "pos",
-       "evidence": "Light weight with solid power, easy overheads and good control on lobs"
+       "evidence": "easy to handle at the net and at the back"
       },
       {
-       "review_id": "cr_d171441fac1a48b4",
+       "review_id": "cr_d851166b89e90b77",
        "stance": "pos",
-       "evidence": "real punch on the smash"
-      },
-      {
-       "review_id": "cr_9b4ae3c9bba43a38",
-       "stance": "mix",
-       "evidence": "Very handy racket that lacks a touch of top power."
-      }
-     ],
-     "sentence": "Real punch on the smash and solid power on overheads, though one reviewer says it lacks a touch of top power.",
-     "mark": "Real punch on the smash"
-    },
-    {
-     "key": "control",
-     "label": "Control",
-     "line": "Controllable at high pace.",
-     "reviews": [
-      {
-       "review_id": "cr_f786aa123eab8dd1",
-       "stance": "pos",
-       "evidence": "Light weight with solid power, easy overheads and good control on lobs"
-      },
-      {
-       "review_id": "cr_3e14c176742ebdef",
-       "stance": "pos",
-       "evidence": "controllable at high pace"
+       "evidence": "Excellent handling on all groundstrokes"
       },
       {
        "review_id": "cr_9b4ae3c9bba43a38",
        "stance": "pos",
        "evidence": "Excellent handling and cuts, with the smash rated 10."
+      }
+     ]
+    },
+    {
+     "key": "power",
+     "label": "Power",
+     "line": "Light weight with solid power, easy overheads.",
+     "reviews": [
+      {
+       "review_id": "cr_f786aa123eab8dd1",
+       "stance": "pos",
+       "evidence": "Light weight with solid power, easy overheads"
+      },
+      {
+       "review_id": "cr_d171441fac1a48b4",
+       "stance": "pos",
+       "evidence": "Powerful and stable, yet clearly more agile than the range leader."
+      },
+      {
+       "review_id": "cr_64b1689b7afdff44",
+       "stance": "pos",
+       "evidence": "still gives speed when pushed"
+      },
+      {
+       "review_id": "cr_9b4ae3c9bba43a38",
+       "stance": "mix",
+       "evidence": "lacks a touch of top power"
       }
      ]
     },
@@ -51084,7 +51331,7 @@
       {
        "review_id": "cr_3e14c176742ebdef",
        "stance": "pos",
-       "evidence": "Very manageable, with a good sweet spot"
+       "evidence": "with a good sweet spot"
       },
       {
        "review_id": "cr_d171441fac1a48b4",
@@ -51092,23 +51339,48 @@
        "evidence": "Reduced sweet spot punishes off-centre hits"
       },
       {
+       "review_id": "cr_d851166b89e90b77",
+       "stance": "mix",
+       "evidence": "the sweet spot is perhaps a little larger"
+      },
+      {
        "review_id": "cr_9b4ae3c9bba43a38",
        "stance": "mix",
        "evidence": "Calls the sweet spot good, though off-centre hits lose something"
       }
-     ],
-     "sentence": "Opinions split here: some call it a good sweet spot, while others say off-centre hits lose something or get punished.",
-     "mark": "a good sweet spot"
+     ]
     },
     {
-     "key": "comfort",
-     "label": "Arm comfort",
-     "line": "Feels more comfortable on the wrist than the plain string on the Siux.",
+     "key": "control",
+     "label": "Control",
+     "line": "Good control on lobs.",
      "reviews": [
       {
        "review_id": "cr_f786aa123eab8dd1",
        "stance": "pos",
-       "evidence": "feels more comfortable on the wrist than the plain string on the Siux"
+       "evidence": "good control on lobs"
+      },
+      {
+       "review_id": "cr_3e14c176742ebdef",
+       "stance": "pos",
+       "evidence": "controllable at high pace"
+      },
+      {
+       "review_id": "cr_64b1689b7afdff44",
+       "stance": "pos",
+       "evidence": "Feel and control with power on demand"
+      }
+     ]
+    },
+    {
+     "key": "comfort",
+     "label": "Arm comfort",
+     "line": "Feels more comfortable on the wrist than the plain string.",
+     "reviews": [
+      {
+       "review_id": "cr_f786aa123eab8dd1",
+       "stance": "pos",
+       "evidence": "feels more comfortable on the wrist than the plain string"
       }
      ]
     }
@@ -52927,6 +53199,1123 @@
        "review_id": "cr_55b54af235a908c3",
        "stance": "pos",
        "evidence": "dry but without vibration"
+      }
+     ]
+    }
+   ]
+  },
+  "head-radical-motion-2026": {
+   "points": [
+    {
+     "key": "control",
+     "label": "Control",
+     "line": "Padel is a control sport for them.",
+     "reviews": [
+      {
+       "review_id": "cr_64d518d03151f784",
+       "stance": "pos",
+       "evidence": "padel is a control sport for them"
+      },
+      {
+       "review_id": "cr_a140c057391ca8e8",
+       "stance": "pos",
+       "evidence": "Calls handling and control excellent"
+      },
+      {
+       "review_id": "cr_1985266e51d72141",
+       "stance": "pos",
+       "evidence": "while keeping a lot of control"
+      },
+      {
+       "review_id": "cr_2207f53c0fdd2f34",
+       "stance": "pos",
+       "evidence": "a perfect mix of control, speed and handling"
+      },
+      {
+       "review_id": "cr_9e6878c6e9b792f4",
+       "stance": "pos",
+       "evidence": "a lot of control on the volley"
+      }
+     ]
+    },
+    {
+     "key": "power",
+     "label": "Power",
+     "line": "Flat smashes risk falling short.",
+     "reviews": [
+      {
+       "review_id": "cr_64d518d03151f784",
+       "stance": "mix",
+       "evidence": "Maybe not for hard-hitting pros."
+      },
+      {
+       "review_id": "cr_a140c057391ca8e8",
+       "stance": "neg",
+       "evidence": "Flat smashes risk falling short"
+      },
+      {
+       "review_id": "cr_1985266e51d72141",
+       "stance": "pos",
+       "evidence": "it has punch on viboras and bajadas"
+      },
+      {
+       "review_id": "cr_9e6878c6e9b792f4",
+       "stance": "neg",
+       "evidence": "Little power and no rough surface"
+      }
+     ]
+    },
+    {
+     "key": "maneuver",
+     "label": "Maneuverability",
+     "line": "Finds it very maneuverable because the balance is lower.",
+     "reviews": [
+      {
+       "review_id": "cr_64d518d03151f784",
+       "stance": "pos",
+       "evidence": "Finds it very maneuverable because the balance is lower"
+      },
+      {
+       "review_id": "cr_a140c057391ca8e8",
+       "stance": "pos",
+       "evidence": "Calls handling and control excellent"
+      },
+      {
+       "review_id": "cr_2207f53c0fdd2f34",
+       "stance": "pos",
+       "evidence": "Stays easy to handle in defense"
+      },
+      {
+       "review_id": "cr_9e6878c6e9b792f4",
+       "stance": "pos",
+       "evidence": "Big sweet spot, plenty of control and very easy handling."
+      }
+     ]
+    },
+    {
+     "key": "sweet",
+     "label": "Sweet spot",
+     "line": "A sweet spot that seems very big.",
+     "reviews": [
+      {
+       "review_id": "cr_64d518d03151f784",
+       "stance": "pos",
+       "evidence": "a sweet spot that seems very big"
+      },
+      {
+       "review_id": "cr_a140c057391ca8e8",
+       "stance": "pos",
+       "evidence": "a sweet spot improved over 2024"
+      },
+      {
+       "review_id": "cr_9e6878c6e9b792f4",
+       "stance": "pos",
+       "evidence": "a large sweet spot"
+      }
+     ]
+    },
+    {
+     "key": "comfort",
+     "label": "Arm comfort",
+     "line": "Comfort is very good.",
+     "reviews": [
+      {
+       "review_id": "cr_a140c057391ca8e8",
+       "stance": "pos",
+       "evidence": "Comfort is very good."
+      },
+      {
+       "review_id": "cr_1985266e51d72141",
+       "stance": "pos",
+       "evidence": "Armchair comfort and easy defense"
+      },
+      {
+       "review_id": "cr_9e6878c6e9b792f4",
+       "stance": "pos",
+       "evidence": "Reports no elbow discomfort"
+      }
+     ]
+    }
+   ]
+  },
+  "head-extreme-motion-2026": {
+   "points": [
+    {
+     "key": "power",
+     "label": "Power",
+     "line": "It is not a free-power racket.",
+     "reviews": [
+      {
+       "review_id": "cr_980c4a70ab032715",
+       "stance": "pos",
+       "evidence": "very good power on the forward shot"
+      },
+      {
+       "review_id": "cr_83cf687904e2fd63",
+       "stance": "pos",
+       "evidence": "Finds plenty of power despite the high balance"
+      },
+      {
+       "review_id": "cr_3fe17a12d88700d3",
+       "stance": "pos",
+       "evidence": "Strong power combined with surprisingly light, comfortable handling."
+      },
+      {
+       "review_id": "cr_3680e2ed0aa2efe0",
+       "stance": "mix",
+       "evidence": "it is not a free-power racket"
+      },
+      {
+       "review_id": "cr_913f7899ce019479",
+       "stance": "mix",
+       "evidence": "smashes lose bite when force replaces technique"
+      },
+      {
+       "review_id": "cr_650457f93a706c9e",
+       "stance": "mix",
+       "evidence": "Smashes over the three metre line did not reward much"
+      },
+      {
+       "review_id": "cr_1a40c6511e5dc429",
+       "stance": "mix",
+       "evidence": "Power sits slightly below the Pro without full body commitment."
+      }
+     ]
+    },
+    {
+     "key": "control",
+     "label": "Control",
+     "line": "A good relationship between power and control.",
+     "reviews": [
+      {
+       "review_id": "cr_980c4a70ab032715",
+       "stance": "pos",
+       "evidence": "a good relationship between power and control"
+      },
+      {
+       "review_id": "cr_83cf687904e2fd63",
+       "stance": "pos",
+       "evidence": "Wall exits and lob defence are fine when contact is clean"
+      },
+      {
+       "review_id": "cr_3fe17a12d88700d3",
+       "stance": "pos",
+       "evidence": "Gives control 8.5"
+      },
+      {
+       "review_id": "cr_3680e2ed0aa2efe0",
+       "stance": "pos",
+       "evidence": "gives better feel and control than before"
+      },
+      {
+       "review_id": "cr_913f7899ce019479",
+       "stance": "mix",
+       "evidence": "they feel slightly less control of the ball"
+      },
+      {
+       "review_id": "cr_650457f93a706c9e",
+       "stance": "pos",
+       "evidence": "comfortable for slow defensive ball control"
+      }
+     ]
+    },
+    {
+     "key": "maneuver",
+     "label": "Maneuverability",
+     "line": "Pro technology in a lighter, better balanced frame with great handling.",
+     "reviews": [
+      {
+       "review_id": "cr_980c4a70ab032715",
+       "stance": "mix",
+       "evidence": "moves more easily in defence than the Extreme Pro despite the high balance"
+      },
+      {
+       "review_id": "cr_83cf687904e2fd63",
+       "stance": "mix",
+       "evidence": "the higher balance is slightly felt in defence"
+      },
+      {
+       "review_id": "cr_3680e2ed0aa2efe0",
+       "stance": "pos",
+       "evidence": "From the baseline it moves well and feels trustworthy"
+      },
+      {
+       "review_id": "cr_913f7899ce019479",
+       "stance": "pos",
+       "evidence": "Very manageable despite the diamond shape, thanks to a controlled weight."
+      },
+      {
+       "review_id": "cr_650457f93a706c9e",
+       "stance": "pos",
+       "evidence": "Finds it very agile in defense and at the net despite the diamond shape"
+      },
+      {
+       "review_id": "cr_1a40c6511e5dc429",
+       "stance": "pos",
+       "evidence": "Pro technology in a lighter, better balanced frame with great handling."
+      }
+     ]
+    },
+    {
+     "key": "sweet",
+     "label": "Sweet spot",
+     "line": "A good sweet spot that suits intermediate to advanced players.",
+     "reviews": [
+      {
+       "review_id": "cr_83cf687904e2fd63",
+       "stance": "pos",
+       "evidence": "a good sweet spot that suits intermediate to advanced players"
+      },
+      {
+       "review_id": "cr_3fe17a12d88700d3",
+       "stance": "neg",
+       "evidence": "Sweet spot is not generous and spin is below expectations."
+      },
+      {
+       "review_id": "cr_3680e2ed0aa2efe0",
+       "stance": "pos",
+       "evidence": "Better feel and a more generous sweet spot than the Extreme Pro."
+      },
+      {
+       "review_id": "cr_650457f93a706c9e",
+       "stance": "pos",
+       "evidence": "The sweet spot is huge"
+      }
+     ]
+    },
+    {
+     "key": "comfort",
+     "label": "Arm comfort",
+     "line": "Vibrations are barely noticeable.",
+     "reviews": [
+      {
+       "review_id": "cr_83cf687904e2fd63",
+       "stance": "pos",
+       "evidence": "Vibrations are barely noticeable."
+      },
+      {
+       "review_id": "cr_3fe17a12d88700d3",
+       "stance": "pos",
+       "evidence": "vibrations 8"
+      },
+      {
+       "review_id": "cr_1a40c6511e5dc429",
+       "stance": "pos",
+       "evidence": "with a more comfortable feel"
+      }
+     ]
+    }
+   ]
+  },
+  "starvie-triton-plus-power-2026": {
+   "points": [
+    {
+     "key": "power",
+     "label": "Power",
+     "line": "Finds the ball exit incredible and the power easy.",
+     "reviews": [
+      {
+       "review_id": "cr_190fbf7eaeeb6b8d",
+       "stance": "pos",
+       "evidence": "Finds the ball exit incredible and the power easy"
+      },
+      {
+       "review_id": "cr_54270bfe63058988",
+       "stance": "pos",
+       "evidence": "Powerful, spin-friendly and hard, but not for everyone."
+      },
+      {
+       "review_id": "cr_ad2efb0130f01407",
+       "stance": "pos",
+       "evidence": "powerful and not punishing at the back"
+      },
+      {
+       "review_id": "cr_bab6b7c8b9878c71",
+       "stance": "pos",
+       "evidence": "Finds smashes powerful but misses some mass in the head"
+      }
+     ]
+    },
+    {
+     "key": "sweet",
+     "label": "Sweet spot",
+     "line": "Notes the sweet spot is not big.",
+     "reviews": [
+      {
+       "review_id": "cr_190fbf7eaeeb6b8d",
+       "stance": "neg",
+       "evidence": "Notes the sweet spot is not big"
+      },
+      {
+       "review_id": "cr_0ea0d9fa26a48105",
+       "stance": "neg",
+       "evidence": "Finds the sweet spot very small and harder to find"
+      },
+      {
+       "review_id": "cr_54270bfe63058988",
+       "stance": "mix",
+       "evidence": "a slightly bigger sweet spot than the 2024 and 2025 editions, though smashes need the right contact point"
+      },
+      {
+       "review_id": "cr_bab6b7c8b9878c71",
+       "stance": "pos",
+       "evidence": "an easier ball exit, a larger sweet spot and clearly more comfort"
+      }
+     ]
+    },
+    {
+     "key": "maneuver",
+     "label": "Maneuverability",
+     "line": "Finds it manoeuvrable and compact on impact.",
+     "reviews": [
+      {
+       "review_id": "cr_190fbf7eaeeb6b8d",
+       "stance": "mix",
+       "evidence": "Finds it fairly maneuverable for a Triton, though not very light in hand"
+      },
+      {
+       "review_id": "cr_54270bfe63058988",
+       "stance": "pos",
+       "evidence": "Finds it manoeuvrable and compact on impact"
+      },
+      {
+       "review_id": "cr_ad2efb0130f01407",
+       "stance": "pos",
+       "evidence": "Describes it as very light with the balance toward the hand"
+      },
+      {
+       "review_id": "cr_bab6b7c8b9878c71",
+       "stance": "pos",
+       "evidence": "Calls it very maneuverable, with good spin and fluid volleys"
+      }
+     ]
+    },
+    {
+     "key": "control",
+     "label": "Control",
+     "line": "Control is limited, so overhitting sends the ball long.",
+     "reviews": [
+      {
+       "review_id": "cr_190fbf7eaeeb6b8d",
+       "stance": "neg",
+       "evidence": "Control is limited, so overhitting sends the ball long."
+      },
+      {
+       "review_id": "cr_ad2efb0130f01407",
+       "stance": "mix",
+       "evidence": "it is not for players who want to feel the ball or play in cold places"
+      }
+     ]
+    },
+    {
+     "key": "comfort",
+     "label": "Arm comfort",
+     "line": "Almost no vibration.",
+     "reviews": [
+      {
+       "review_id": "cr_54270bfe63058988",
+       "stance": "pos",
+       "evidence": "almost no vibration"
+      },
+      {
+       "review_id": "cr_bab6b7c8b9878c71",
+       "stance": "pos",
+       "evidence": "an easier ball exit, a larger sweet spot and clearly more comfort"
+      }
+     ]
+    }
+   ]
+  },
+  "head-extreme-pro-2026": {
+   "points": [
+    {
+     "key": "power",
+     "label": "Power",
+     "line": "One of the rackets with the greatest power on the market.",
+     "reviews": [
+      {
+       "review_id": "cr_275535fb51d7eeb8",
+       "stance": "pos",
+       "evidence": "one of the rackets with the greatest power on the market"
+      },
+      {
+       "review_id": "cr_9bc003f3df7b3bfd",
+       "stance": "pos",
+       "evidence": "plenty of power when the ball is hit centrally"
+      },
+      {
+       "review_id": "cr_4a7decf05ef3f070",
+       "stance": "pos",
+       "evidence": "Calls the power incredible"
+      },
+      {
+       "review_id": "cr_250f673e553eff09",
+       "stance": "pos",
+       "evidence": "the Extreme Pro gives more ball output"
+      }
+     ]
+    },
+    {
+     "key": "control",
+     "label": "Control",
+     "line": "Better control of ball speed.",
+     "reviews": [
+      {
+       "review_id": "cr_2fbd35855f9b69c3",
+       "stance": "pos",
+       "evidence": "better control of ball speed"
+      },
+      {
+       "review_id": "cr_275535fb51d7eeb8",
+       "stance": "mix",
+       "evidence": "controllable once given more speed"
+      },
+      {
+       "review_id": "cr_4a7decf05ef3f070",
+       "stance": "pos",
+       "evidence": "demands a lot without losing control"
+      },
+      {
+       "review_id": "cr_250f673e553eff09",
+       "stance": "pos",
+       "evidence": "digs into the ball and keeps control"
+      }
+     ]
+    },
+    {
+     "key": "sweet",
+     "label": "Sweet spot",
+     "line": "Rates the sweet spot as large.",
+     "reviews": [
+      {
+       "review_id": "cr_2fbd35855f9b69c3",
+       "stance": "pos",
+       "evidence": "Rates the sweet spot as large"
+      },
+      {
+       "review_id": "cr_275535fb51d7eeb8",
+       "stance": "mix",
+       "evidence": "Calls the sweet spot not very large"
+      },
+      {
+       "review_id": "cr_9bc003f3df7b3bfd",
+       "stance": "neg",
+       "evidence": "Notes a limited sweet spot"
+      },
+      {
+       "review_id": "cr_4a7decf05ef3f070",
+       "stance": "pos",
+       "evidence": "Finds a big sweet spot"
+      }
+     ]
+    },
+    {
+     "key": "maneuver",
+     "label": "Maneuverability",
+     "line": "Finds it heavy to move and hard to handle in defence.",
+     "reviews": [
+      {
+       "review_id": "cr_2fbd35855f9b69c3",
+       "stance": "mix",
+       "evidence": "Better handling and ball speed control than the Coello Pro"
+      },
+      {
+       "review_id": "cr_275535fb51d7eeb8",
+       "stance": "neg",
+       "evidence": "Finds it heavy to move and hard to handle in defence"
+      },
+      {
+       "review_id": "cr_9bc003f3df7b3bfd",
+       "stance": "neg",
+       "evidence": "harder to prepare the swing for their slight arm"
+      },
+      {
+       "review_id": "cr_4a7decf05ef3f070",
+       "stance": "mix",
+       "evidence": "Feels the diamond shape a bit heavy to move at the back of the court"
+      }
+     ]
+    },
+    {
+     "key": "comfort",
+     "label": "Arm comfort",
+     "line": "A trained arm is needed.",
+     "reviews": [
+      {
+       "review_id": "cr_2fbd35855f9b69c3",
+       "stance": "mix",
+       "evidence": "a trained arm is needed"
+      },
+      {
+       "review_id": "cr_275535fb51d7eeb8",
+       "stance": "pos",
+       "evidence": "was not uncomfortable"
+      },
+      {
+       "review_id": "cr_250f673e553eff09",
+       "stance": "mix",
+       "evidence": "strains arm and shoulder in long matches"
+      }
+     ]
+    }
+   ]
+  },
+  "nox-at10-genius-18k-alum-2027": {
+   "points": [
+    {
+     "key": "power",
+     "label": "Power",
+     "line": "Surprising smash power in a teardrop shape.",
+     "reviews": [
+      {
+       "review_id": "cr_376a3c2737875dc6",
+       "stance": "pos",
+       "evidence": "surprising smash power in a teardrop shape"
+      },
+      {
+       "review_id": "cr_ecfd4bbe8ad18d4a",
+       "stance": "pos",
+       "evidence": "calls it the most powerful AT10 in recent years"
+      },
+      {
+       "review_id": "cr_31c2a0ec11df52ac",
+       "stance": "mix",
+       "evidence": "Rates smash power as decent, mainly on flat smashes."
+      },
+      {
+       "review_id": "cr_c990d536156f3869",
+       "stance": "pos",
+       "evidence": "more power on fast ones"
+      },
+      {
+       "review_id": "cr_22340d24b14c0081",
+       "stance": "mix",
+       "evidence": "Not a pick for out and out power"
+      }
+     ]
+    },
+    {
+     "key": "maneuver",
+     "label": "Maneuverability",
+     "line": "Combination of control, maneuverability and surprising smash power.",
+     "reviews": [
+      {
+       "review_id": "cr_376a3c2737875dc6",
+       "stance": "pos",
+       "evidence": "Combination of control, maneuverability and surprising smash power"
+      },
+      {
+       "review_id": "cr_ecfd4bbe8ad18d4a",
+       "stance": "pos",
+       "evidence": "Most powerful AT10 in years and easy to move."
+      },
+      {
+       "review_id": "cr_31c2a0ec11df52ac",
+       "stance": "pos",
+       "evidence": "Very fast to move and easy to use at the net."
+      },
+      {
+       "review_id": "cr_22340d24b14c0081",
+       "stance": "pos",
+       "evidence": "makes it easier to swing and steadier on contact"
+      }
+     ]
+    },
+    {
+     "key": "control",
+     "label": "Control",
+     "line": "Versatile teardrop that favors control and still smashes well.",
+     "reviews": [
+      {
+       "review_id": "cr_376a3c2737875dc6",
+       "stance": "pos",
+       "evidence": "Versatile teardrop that favors control and still smashes well."
+      },
+      {
+       "review_id": "cr_c990d536156f3869",
+       "stance": "pos",
+       "evidence": "more control on slow balls"
+      },
+      {
+       "review_id": "cr_22340d24b14c0081",
+       "stance": "pos",
+       "evidence": "Maneuverable, controlled racket for advanced players, not pure power."
+      }
+     ]
+    },
+    {
+     "key": "comfort",
+     "label": "Arm comfort",
+     "line": "Finds the aerial game very comfortable.",
+     "reviews": [
+      {
+       "review_id": "cr_376a3c2737875dc6",
+       "stance": "pos",
+       "evidence": "Finds the aerial game very comfortable"
+      },
+      {
+       "review_id": "cr_31c2a0ec11df52ac",
+       "stance": "mix",
+       "evidence": "may help players whose elbow hurt with harder Nox models"
+      },
+      {
+       "review_id": "cr_22340d24b14c0081",
+       "stance": "pos",
+       "evidence": "takes vibration out of the arm"
+      }
+     ]
+    },
+    {
+     "key": "sweet",
+     "label": "Sweet spot",
+     "line": "Smaller sweet spot, less spin and a very high price.",
+     "reviews": [
+      {
+       "review_id": "cr_ecfd4bbe8ad18d4a",
+       "stance": "neg",
+       "evidence": "Smaller sweet spot, less spin and a very high price."
+      },
+      {
+       "review_id": "cr_31c2a0ec11df52ac",
+       "stance": "mix",
+       "evidence": "Notes a sweet spot slightly smaller than last year"
+      }
+     ]
+    }
+   ]
+  },
+  "babolat-viper-soft-juan-lebron-3-1-2027": {
+   "points": [
+    {
+     "key": "control",
+     "label": "Control",
+     "line": "Says control is really good for a feel player.",
+     "reviews": [
+      {
+       "review_id": "cr_1ec10d9fb6816a5e",
+       "stance": "pos",
+       "evidence": "Says control is really good for a feel player"
+      },
+      {
+       "review_id": "cr_7234590bf6f8cef0",
+       "stance": "pos",
+       "evidence": "Finds very good control at fast pace"
+      },
+      {
+       "review_id": "cr_115fb70eb9922fbe",
+       "stance": "neg",
+       "evidence": "slightly less control than the regular model"
+      },
+      {
+       "review_id": "cr_d9466010d6b55955",
+       "stance": "pos",
+       "evidence": "Finds the Soft very firm yet precise"
+      }
+     ]
+    },
+    {
+     "key": "sweet",
+     "label": "Sweet spot",
+     "line": "More forgiveness and softer arm feel.",
+     "reviews": [
+      {
+       "review_id": "cr_1ec10d9fb6816a5e",
+       "stance": "pos",
+       "evidence": "more forgiveness and softer arm feel"
+      },
+      {
+       "review_id": "cr_ea1024920f014e7a",
+       "stance": "neg",
+       "evidence": "especially off the sweet spot"
+      },
+      {
+       "review_id": "cr_7234590bf6f8cef0",
+       "stance": "neg",
+       "evidence": "a sweet spot slightly smaller than a Bullpadel"
+      },
+      {
+       "review_id": "cr_d9466010d6b55955",
+       "stance": "pos",
+       "evidence": "a very large sweet spot and no mishit slowing the ball"
+      }
+     ]
+    },
+    {
+     "key": "power",
+     "label": "Power",
+     "line": "Gets more power from it because it moves quicker.",
+     "reviews": [
+      {
+       "review_id": "cr_1ec10d9fb6816a5e",
+       "stance": "pos",
+       "evidence": "Gets more power from it because it moves quicker"
+      },
+      {
+       "review_id": "cr_7234590bf6f8cef0",
+       "stance": "mix",
+       "evidence": "Calls it powerful but says the player has to provide the speed"
+      },
+      {
+       "review_id": "cr_115fb70eb9922fbe",
+       "stance": "pos",
+       "evidence": "Rates it as powerful and best for intermediate to advanced players"
+      }
+     ]
+    },
+    {
+     "key": "maneuver",
+     "label": "Maneuverability",
+     "line": "More manageable, with a more human feel than the hardest Viper.",
+     "reviews": [
+      {
+       "review_id": "cr_1ec10d9fb6816a5e",
+       "stance": "pos",
+       "evidence": "Gets more power from it because it moves quicker"
+      },
+      {
+       "review_id": "cr_ea1024920f014e7a",
+       "stance": "pos",
+       "evidence": "More manageable, with a more human feel than the hardest Viper."
+      },
+      {
+       "review_id": "cr_115fb70eb9922fbe",
+       "stance": "pos",
+       "evidence": "Notes it moves better and gives depth more easily"
+      }
+     ]
+    },
+    {
+     "key": "comfort",
+     "label": "Arm comfort",
+     "line": "More forgiveness and softer arm feel.",
+     "reviews": [
+      {
+       "review_id": "cr_1ec10d9fb6816a5e",
+       "stance": "pos",
+       "evidence": "more forgiveness and softer arm feel"
+      },
+      {
+       "review_id": "cr_ea1024920f014e7a",
+       "stance": "neg",
+       "evidence": "the lighter weight means the arm feels the impact"
+      }
+     ]
+    }
+   ]
+  },
+  "starvie-triton-plus-balance-2026": {
+   "points": [
+    {
+     "key": "power",
+     "label": "Power",
+     "line": "A lot of power on volleys.",
+     "reviews": [
+      {
+       "review_id": "cr_6a76321486c8b75a",
+       "stance": "pos",
+       "evidence": "a lot of power on volleys"
+      },
+      {
+       "review_id": "cr_aa7e15c45de710aa",
+       "stance": "pos",
+       "evidence": "Gains ball speed without applying much force in attack."
+      },
+      {
+       "review_id": "cr_a4c96ec49e311069",
+       "stance": "pos",
+       "evidence": "Says power comes easier up to the rubber's limit"
+      },
+      {
+       "review_id": "cr_8f4ff0f96b931474",
+       "stance": "pos",
+       "evidence": "Calls it a power racket that is still quite comfortable"
+      },
+      {
+       "review_id": "cr_0c45722085532c1e",
+       "stance": "mix",
+       "evidence": "while the Power pushes a little harder"
+      },
+      {
+       "review_id": "cr_e69a307a242c41f5",
+       "stance": "pos",
+       "evidence": "speed arrives when they want it"
+      },
+      {
+       "review_id": "cr_deb42a37051b5afe",
+       "stance": "pos",
+       "evidence": "still excellent"
+      }
+     ]
+    },
+    {
+     "key": "sweet",
+     "label": "Sweet spot",
+     "line": "Calls the sweet spot big.",
+     "reviews": [
+      {
+       "review_id": "cr_5a944aaf7d46ec11",
+       "stance": "pos",
+       "evidence": "fairly generous for a diamond shape"
+      },
+      {
+       "review_id": "cr_6a76321486c8b75a",
+       "stance": "pos",
+       "evidence": "Calls the sweet spot big."
+      },
+      {
+       "review_id": "cr_a4c96ec49e311069",
+       "stance": "pos",
+       "evidence": "slightly more ball output and sweet spot from the medium rubber"
+      },
+      {
+       "review_id": "cr_8f4ff0f96b931474",
+       "stance": "pos",
+       "evidence": "Sweet spot is noticeably larger than older Tritons."
+      },
+      {
+       "review_id": "cr_0c45722085532c1e",
+       "stance": "pos",
+       "evidence": "slightly bigger sweet spot"
+      },
+      {
+       "review_id": "cr_e69a307a242c41f5",
+       "stance": "pos",
+       "evidence": "hitting outside the sweet spot is manageable"
+      },
+      {
+       "review_id": "cr_deb42a37051b5afe",
+       "stance": "pos",
+       "evidence": "larger sweet spot than the Power"
+      }
+     ]
+    },
+    {
+     "key": "maneuver",
+     "label": "Maneuverability",
+     "line": "Much more maneuverable version of an iconic offensive diamond racket.",
+     "reviews": [
+      {
+       "review_id": "cr_5a944aaf7d46ec11",
+       "stance": "pos",
+       "evidence": "much more maneuverable version of an iconic offensive diamond racket"
+      },
+      {
+       "review_id": "cr_6a76321486c8b75a",
+       "stance": "pos",
+       "evidence": "so it is a bit more maneuverable"
+      },
+      {
+       "review_id": "cr_aa7e15c45de710aa",
+       "stance": "pos",
+       "evidence": "so it handles a bit better"
+      },
+      {
+       "review_id": "cr_a4c96ec49e311069",
+       "stance": "pos",
+       "evidence": "better handling thanks to higher balance with lower weight"
+      },
+      {
+       "review_id": "cr_8f4ff0f96b931474",
+       "stance": "neg",
+       "evidence": "Diamond shape is harder to move around with."
+      },
+      {
+       "review_id": "cr_0c45722085532c1e",
+       "stance": "pos",
+       "evidence": "Fast, maneuverable and generous at the net"
+      },
+      {
+       "review_id": "cr_e69a307a242c41f5",
+       "stance": "mix",
+       "evidence": "Slightly top heavy"
+      }
+     ]
+    },
+    {
+     "key": "control",
+     "label": "Control",
+     "line": "Head heavy balance is not ideal for defending from the back.",
+     "reviews": [
+      {
+       "review_id": "cr_5a944aaf7d46ec11",
+       "stance": "mix",
+       "evidence": "Head heavy balance is not ideal for defending from the back."
+      },
+      {
+       "review_id": "cr_6a76321486c8b75a",
+       "stance": "pos",
+       "evidence": "nice secure lobs"
+      },
+      {
+       "review_id": "cr_aa7e15c45de710aa",
+       "stance": "mix",
+       "evidence": "Gives up some control in attack compared with the previous Triton."
+      },
+      {
+       "review_id": "cr_deb42a37051b5afe",
+       "stance": "mix",
+       "evidence": "make defence harder than on lower-balance rackets"
+      }
+     ]
+    },
+    {
+     "key": "comfort",
+     "label": "Arm comfort",
+     "line": "Helps reduce vibrations.",
+     "reviews": [
+      {
+       "review_id": "cr_5a944aaf7d46ec11",
+       "stance": "pos",
+       "evidence": "helps reduce vibrations"
+      },
+      {
+       "review_id": "cr_e69a307a242c41f5",
+       "stance": "mix",
+       "evidence": "has no shock shield anti vibration system"
+      }
+     ]
+    }
+   ]
+  },
+  "bullpadel-hack-04-hybrid-2025": {
+   "points": [
+    {
+     "key": "control",
+     "label": "Control",
+     "line": "Defends well from the back.",
+     "reviews": [
+      {
+       "review_id": "cr_53682767501e37ed",
+       "stance": "pos",
+       "evidence": "it stays aggressive without losing the compass"
+      },
+      {
+       "review_id": "cr_33b49bef664d36b0",
+       "stance": "pos",
+       "evidence": "Defends well from the back"
+      },
+      {
+       "review_id": "cr_02bce3a4bed2a5e0",
+       "stance": "pos",
+       "evidence": "Very good control and handling, with a dry touch"
+      },
+      {
+       "review_id": "cr_c033b00b26468846",
+       "stance": "pos",
+       "evidence": "it gives a lot of control and suits defense"
+      },
+      {
+       "review_id": "cr_c98723abbffa4541",
+       "stance": "pos",
+       "evidence": "Expects to defend better because of the shape"
+      },
+      {
+       "review_id": "cr_a35742abb9212669",
+       "stance": "pos",
+       "evidence": "similar sensations with a little more control"
+      }
+     ]
+    },
+    {
+     "key": "maneuver",
+     "label": "Maneuverability",
+     "line": "The balance makes the fairly heavy frame handle well from the back.",
+     "reviews": [
+      {
+       "review_id": "cr_53682767501e37ed",
+       "stance": "pos",
+       "evidence": "the balance makes the fairly heavy frame handle well from the back"
+      },
+      {
+       "review_id": "cr_33b49bef664d36b0",
+       "stance": "pos",
+       "evidence": "Handling is very easy at 380 g"
+      },
+      {
+       "review_id": "cr_9f1f20fa4c8559a9",
+       "stance": "pos",
+       "evidence": "very easy to move"
+      },
+      {
+       "review_id": "cr_02bce3a4bed2a5e0",
+       "stance": "pos",
+       "evidence": "Finds the handling very good"
+      },
+      {
+       "review_id": "cr_c98723abbffa4541",
+       "stance": "neg",
+       "evidence": "Lacks the mobility of a lighter racket"
+      },
+      {
+       "review_id": "cr_a35742abb9212669",
+       "stance": "pos",
+       "evidence": "a handling that does not feel heavy"
+      }
+     ]
+    },
+    {
+     "key": "power",
+     "label": "Power",
+     "line": "Firm feel and modest ball exit, and the smash is not its strongest point.",
+     "reviews": [
+      {
+       "review_id": "cr_33b49bef664d36b0",
+       "stance": "mix",
+       "evidence": "Firm feel and modest ball exit, and the smash is not its strongest point"
+      },
+      {
+       "review_id": "cr_9f1f20fa4c8559a9",
+       "stance": "mix",
+       "evidence": "the víbora loses some ball output"
+      },
+      {
+       "review_id": "cr_02bce3a4bed2a5e0",
+       "stance": "mix",
+       "evidence": "Little help for finishing"
+      },
+      {
+       "review_id": "cr_a35742abb9212669",
+       "stance": "mix",
+       "evidence": "Finishes come out shorter than on the Hack 04"
+      }
+     ]
+    },
+    {
+     "key": "sweet",
+     "label": "Sweet spot",
+     "line": "Finds the sweet spot very good.",
+     "reviews": [
+      {
+       "review_id": "cr_33b49bef664d36b0",
+       "stance": "pos",
+       "evidence": "Finds the sweet spot very good"
+      },
+      {
+       "review_id": "cr_9f1f20fa4c8559a9",
+       "stance": "pos",
+       "evidence": "Rates the sweet spot wider than standard"
+      },
+      {
+       "review_id": "cr_02bce3a4bed2a5e0",
+       "stance": "pos",
+       "evidence": "the sweet spot slightly bigger than expected"
+      },
+      {
+       "review_id": "cr_a35742abb9212669",
+       "stance": "pos",
+       "evidence": "even a larger sweet spot than the Hack 04"
+      }
+     ]
+    },
+    {
+     "key": "comfort",
+     "label": "Arm comfort",
+     "line": "Sends a little tiredness to the arm after the two matches, though no pain.",
+     "reviews": [
+      {
+       "review_id": "cr_53682767501e37ed",
+       "stance": "mix",
+       "evidence": "sends a little tiredness to the arm after the two matches, though no pain"
       }
      ]
     }
