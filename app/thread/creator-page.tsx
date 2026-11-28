@@ -655,8 +655,16 @@ const PADEL_POINT_WORDS: Record<string, RegExp> = { power: /power|smash|pop|exit
   sweet: /sweet ?spot|forgiv|off.?cent|mishit|tolerant/i, comfort: /\barm\b|elbow|wrist|shoulder|vibrat|comfort/i, maneuver: /maneuv|manoeuv|handl|light|quick|nimble|wield/i };
 const PADEL_POINT_VOTES: Record<string, { key: string; good: string }> = { sweet: { key: "sweet_spot", good: "big" },
   comfort: { key: "arm", good: "very" }, maneuver: { key: "maneuver", good: "very" } };
-const POINT_WORDS_BY: Record<string, Record<string, RegExp>> = { pickleball: PB_POINT_WORDS, padel: PADEL_POINT_WORDS };
-const POINT_VOTES_BY: Record<string, Record<string, { key: string; good: string }>> = { pickleball: PB_POINT_VOTES, padel: PADEL_POINT_VOTES };
+/** SkinRecs' points (PM 2026-11-28, v13 on skin): five per product type, from twelve (db/creators/review-points.json carries
+ *  each point's label). Only the two with a matching vote box (lib/thread/traits.ts SKIN_TRAIT_GROUPS) get a players' share. */
+const SKIN_POINT_WORDS: Record<string, RegExp> = { hydration: /hydrat|moistur|dry|tight|flak|plump/i, texture: /textur|feel|light|heavy|greasy|sticky|absorb|sink|spread/i,
+  gentle: /gentle|sting|burn|irritat|red|sensitive|break ?out|purg|calm/i, results: /result|clear|bright|smooth|fade|spot|line|glow|even/i,
+  makeup: /makeup|foundation|pill|under/i, clean: /clean|remov|melt|makeup|sunscreen|dirt/i, after: /tight|strip|soft|after/i,
+  scent: /scent|smell|fragran/i, cast: /cast|white|grey|gray/i, finish: /finish|dewy|glow|matte|shin|oily/i, eyes: /eyes?|milia/i,
+  layering: /layer|pill|routine|under|over/i };
+const SKIN_POINT_VOTES: Record<string, { key: string; good: string }> = { gentle: { key: "irritation", good: "none" }, makeup: { key: "makeup", good: "fine" } };
+const POINT_WORDS_BY: Record<string, Record<string, RegExp>> = { pickleball: PB_POINT_WORDS, padel: PADEL_POINT_WORDS, skin: SKIN_POINT_WORDS };
+const POINT_VOTES_BY: Record<string, Record<string, { key: string; good: string }>> = { pickleball: PB_POINT_VOTES, padel: PADEL_POINT_VOTES, skin: SKIN_POINT_VOTES };
 const POINT_WORDS = POINT_WORDS_BY[niche.id] ?? PB_POINT_WORDS, POINT_VOTES = POINT_VOTES_BY[niche.id] ?? PB_POINT_VOTES;
 /** The grade under a point's name, from the share of all reviews that rate it well among those that cover it. */
 const gradeOf = (yes: number, n: number) => { const s = n ? yes / n : 0;
