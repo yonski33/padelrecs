@@ -25398,5 +25398,1957 @@
     }
    ]
   }
+ },
+ "audio": {
+  "sennheiser-hdb-630": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the clean, detailed sound, the five-band parametric EQ in the app, comfortable pads and battery life of more than 50 hours with ANC on."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Noise cancelling trails the Sony WH-1000XM6, transparency mode is weak or muffled, and touch controls trigger by accident or freeze. Fit and seal also change the bass, especially with glasses."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Listeners who put sound and EQ control first and can accept noise cancelling short of the best. It suits less anyone who puts noise cancelling first or wants a compact case."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it for sound-first listeners who want a clean, detailed tuning, a five-band parametric EQ in the app, comfortable cups and battery life of roughly 54 to 60 hours with ANC on. Opinions split on the stock tuning: Super* Review finds it V-shaped, muddy and bright until EQ is applied, while GadgetryTech and RTINGS Audio find the default sound close to perfect or balanced. Noise cancelling is the common weak point against the Sony WH-1000XM6, and transparency mode and touch controls draw complaints from several reviewers."
+   ],
+   "highlights": [
+    {
+     "text": "five-band parametric EQ",
+     "tone": "pos"
+    },
+    {
+     "text": "close to perfect",
+     "tone": "pos"
+    },
+    {
+     "text": "Noise cancelling is the common weak point",
+     "tone": "neg"
+    }
+   ]
+  },
+  "apple-airpods-pro-3": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree the noise cancelling is very strong, a clear step up from the Apple AirPods Pro 2, and that the new tips fit more securely. Several also report battery of around eight hours with noise cancelling on."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Sound tuning divides reviewers, with the bass called fatiguing, sluggish or boosted by some. Android users lose features, and two reviewers report a hollow background sound with noise cancelling on that clears after toggling transparency mode."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits iPhone and other Apple users who want strong noise cancelling for flights and commutes, or an upgrade from the Apple AirPods Pro 2. Less suited to Android users, listeners who want EQ, and intense workouts."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like these for Apple users, pointing to a more secure fit and noise cancelling that SoundGuys ranks among the best in earbuds. Sound is where takes split: SoundGuys and zollotech like the fuller sound and stronger bass, while The Headphone Show calls the treble sibilant and the bass sluggish and plans to return its pair. Arthur Winer and 6 Months Later both report a hollow background sound that clears after toggling transparency mode, and Linus Tech Tips finds Android use limited."
+   ],
+   "highlights": [
+    {
+     "text": "a more secure fit",
+     "tone": "pos"
+    },
+    {
+     "text": "among the best in earbuds",
+     "tone": "pos"
+    },
+    {
+     "text": "hollow background sound",
+     "tone": "neg"
+    },
+    {
+     "text": "Android use limited",
+     "tone": "neg"
+    }
+   ]
+  },
+  "bose-quietcomfort-ultra-headphones-2nd-gen": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Comfort is the most common strength, thanks to light weight and low clamping force, and several reviews also like the USB-C lossless wired audio and the natural transparency mode."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The update is a small step over the first generation, and the default tuning is bass heavy or dark with a limited EQ. Noise cancelling is strong to some reviewers and only average to others."
+    },
+    {
+     "label": "Who it suits",
+     "text": "People who want an all-day comfortable travel headphone with USB-C wired listening. First generation users gain little from upgrading, and anyone wanting detailed sound tweaking will find the EQ limiting."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the comfort, with Joshua Chang and RecordingNOW calling it among the most comfortable headphones they have used, and several also like the USB-C lossless audio. Noise cancelling is where views split: 6 Months Later called it the best they had heard, while Erin Lawrence found it just okay and RecordingNOW placed it third in its group behind Apple AirPods Max 2 and Sony WH-1000XM6. Several see the update as a small step over the first generation Bose QuietComfort Ultra Headphones, and SoundGuys, The Headphone Show and 6 Months Later point to a bass-heavy or dark default tuning that sits behind a limited EQ."
+   ],
+   "highlights": [
+    {
+     "text": "among the most comfortable headphones",
+     "tone": "pos"
+    },
+    {
+     "text": "a small step over the first generation",
+     "tone": "neg"
+    },
+    {
+     "text": "bass-heavy or dark default tuning",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sennheiser-momentum-5-wireless": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the all-day comfort, very long battery life and noticeably better noise cancelling than the Sennheiser Momentum 4 Wireless. Several also like the user replaceable battery and the slimmer carry case."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Bass and sub bass run strong, sometimes boomy, and the app has only fixed EQ bands with no parametric option. Noise cancelling trails the top Sony, Bose and Apple models for several reviewers, though one rates it on par."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits Bluetooth buyers who want a warm, bass forward sound, long battery and comfort for long sessions. Less suited to listeners wanting a neutral sound with parametric EQ, who may prefer the Sennheiser HDB 630."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it for all-day comfort, very long battery life and noise cancelling that improves on the Sennheiser Momentum 4 Wireless, with a user replaceable battery and a slim case as extras. Opinions split on the sound: Darko Audio hears a relaxed, layered mid-range, while The Headphone Show finds the bass overbearing and the treble edgy, and DMS and SoundGuys also report strong bass emphasis. The Sennheiser HDB 630 comes up often as the cleaner, more EQ-friendly alternative, and several reviewers still rank Sony WH-1000XM6 and Bose QuietComfort Ultra Headphones (2nd Gen) ahead on noise cancelling."
+   ],
+   "highlights": [
+    {
+     "text": "all-day comfort",
+     "tone": "pos"
+    },
+    {
+     "text": "very long battery life",
+     "tone": "pos"
+    },
+    {
+     "text": "finds the bass overbearing",
+     "tone": "neg"
+    },
+    {
+     "text": "strong bass emphasis",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-wf-1000xm6": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Noise cancelling is the main draw, with many reviewers calling it among the best in earbuds. Sound is clean and detailed with clear vocals, and several find it more refined than the Sony WF-1000XM5."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Fit is the weak spot: chunky buds and firm foam tips caused soreness or a poor seal for some, and the bigger case drew complaints. Bass can also run heavy with noise cancelling on."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits people who put noise cancelling and sound first and will swap tips to get a good seal. Less convincing for those who value transparency mode, or for those with a Sony WF-1000XM5 whose fit already works."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Sony WF-1000XM6 for its noise cancelling and a clean, detailed sound, with SoundGuys, Tom's Guide and CNET the most enthusiastic. Mixed takes come from fit and tuning: This is Tech Today finds the bass still overwhelming and the smaller buds unsteady, 6 Months Later got sore ears, and EL JEFE REVIEWS found the stock bass muddy, the treble tiring and battery short at 6 to 6.5 hours. Several reviewers give it the edge over Apple AirPods Pro 3 on sound and noise cancelling, while Apple AirPods Pro 3 keeps the lead on transparency mode."
+   ],
+   "highlights": [
+    {
+     "text": "clean, detailed sound",
+     "tone": "pos"
+    },
+    {
+     "text": "smaller buds unsteady",
+     "tone": "neg"
+    },
+    {
+     "text": "short at 6 to 6.5 hours",
+     "tone": "neg"
+    }
+   ]
+  },
+  "bose-quietcomfort-ultra-earbuds-2nd-gen": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews call the noise cancelling among the best in earbuds, and several like the secure, comfortable fit and a full, bass-forward sound with clear vocals."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Battery is about six hours per charge, the case is bulky or feels plastic, and the three-band EQ is limited. Touch controls also trigger accidentally for some reviewers."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Travellers and commuters who put noise cancelling first, plus runners who want a secure fit. Less suited to anyone needing long battery life, a flexible EQ, or an upgrade from the first generation."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like these for their very strong noise cancelling and secure fit, with Erin Lawrence and RonOnTech both putting outdoor noise reduction at about 98%. Sound gets a more mixed reception: The Headphone Show finds the default tuning a bass-heavy V and wants parametric EQ, while Picky Audio and RonOnTech find the three-band EQ limiting. Mike O'Brien and RonOnTech see only small changes over the Bose QuietComfort Ultra Earbuds and advise anyone with that pair not to upgrade."
+   ],
+   "highlights": [
+    {
+     "text": "very strong noise cancelling",
+     "tone": "pos"
+    },
+    {
+     "text": "secure fit",
+     "tone": "pos"
+    },
+    {
+     "text": "three-band EQ limiting",
+     "tone": "neg"
+    },
+    {
+     "text": "only small changes",
+     "tone": "neg"
+    }
+   ]
+  },
+  "meze-alba": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the small, comfortable shell, the natural mild V-shaped tuning with punchy, controlled bass, and good separation. Several also like the included USB-C dongle or adapter."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Treble is the split point: some hear the lower or upper treble as sharp or metallic, and tips matter, while others hear it smooth and airy. Detail is solid rather than class leading."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners who want a fun, moderately bass-boosted but natural sound, newcomers, and small ears. Less suited to bass heads, fans of a lean analytical sound, or anyone sensitive to treble."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Meze Alba as a small, comfortable single dynamic driver IEM with a mild V-shaped, natural tuning, and it suits listeners who want an enjoyable sound rather than neutral monitoring. Mixed takes come from the treble: Precogvision finds the upper treble metallic and the stock tips a deal breaker, and Super* Review warns the lower treble is sharp and can fatigue, while Prime Audio Reviews and iiWi Reviews hear smooth, airy treble. Comparisons split too, as Precogvision prefers the Sennheiser IE 200 for long listening, while Super* Review finds the Sennheiser IE 200 flat and unengaging."
+   ],
+   "highlights": [
+    {
+     "text": "small, comfortable single dynamic driver IEM",
+     "tone": "pos"
+    },
+    {
+     "text": "the stock tips a deal breaker",
+     "tone": "neg"
+    },
+    {
+     "text": "smooth, airy treble",
+     "tone": "pos"
+    }
+   ]
+  },
+  "bose-quietcomfort-headphones-2nd-gen": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews call it light and very comfortable, and rate its noise cancelling and transparency as strong, close to the Bose QuietComfort Ultra Headphones (2nd Gen) in several comparisons."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find the plastic build cheap, and there is no wear detection. Battery stays at 24 hours, stock bass runs heavy, the three-band EQ is basic, and the mic struggles in noise."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Fits people who put comfort and noise cancelling first and do not need high-res Bluetooth. Less suited to workouts, or to buyers wanting finer detail and more EQ control."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it for comfort and noise cancelling, with Picky Audio, RecordingNOW and DHRME all putting its fit at or near the top of what they have tested. Mixed takes come from sound and build: Picky Audio finds the stock bass booming and DHRME hears sharp treble, while Mike O'Brien finds it less clear than the Bose QuietComfort Ultra Headphones (2nd Gen) and several reviewers note plastic construction. Against the Sony WH-1000XM4C, Aaron X Loud and Wireless likes the noise cancelling and call mic more, while DHRME prefers the Sony for sound, battery and build."
+   ],
+   "highlights": [
+    {
+     "text": "comfort and noise cancelling",
+     "tone": "pos"
+    },
+    {
+     "text": "stock bass booming",
+     "tone": "neg"
+    },
+    {
+     "text": "plastic construction",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sennheiser-momentum-4-wireless": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree on strong, bass-forward sound, very long battery life and a comfortable fit, with wind noise on calls handled well."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Noise cancelling trails the Sony WH-1000XM5 in several reviews, and some find the stock bass heavy. A few also dislike the thin headband padding or the touch controls."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners who put sound and battery life first and don't mind using EQ. Less suited to frequent flyers or heavy callers who want the best noise cancelling."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Sennheiser Momentum 4 Wireless for bass-forward sound, a battery rated at 60 hours and a comfortable fit, and it suits people who put sound quality ahead of noise cancelling. Noise cancelling is the common reservation: Digital Trends, Darko Audio and EL JEFE REVIEWS put it behind the Sony WH-1000XM5, while SoundGuys, the one mixed review, measured less noise cut than Apple AirPods Max, found the Bluetooth codecs dated and found the band padding painful on long flights. Opinions on the bass differ, with RecordingNOW finding the stock tuning boomy until EQ is applied and Mark Ellis Reviews calling it deep and clean."
+   ],
+   "highlights": [
+    {
+     "text": "bass-forward sound",
+     "tone": "pos"
+    },
+    {
+     "text": "behind the Sony WH-1000XM5",
+     "tone": "neg"
+    },
+    {
+     "text": "painful on long flights",
+     "tone": "neg"
+    }
+   ]
+  },
+  "audio-technica-ath-m50x": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the sturdy, folding build, the detachable cables and an engaging sound that works straight from a phone or computer without an amp. Isolation is also solid."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Treble and tuning draw mixed reactions, from missing shine above 10 kHz to peaks that make sibilants fuzzy. Soundstage is modest, and some reviewers find the pads warm over time."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits studio and editing work, and portable or field use where a durable, easy-to-drive closed-back matters. It is a weaker fit for classical listeners or anyone wanting a neutral, wide-sounding headphone."
+    }
+   ],
+   "paras": [
+    "Reviewers like the M50x for its sturdy, folding build, detachable locking cables and easy-to-drive, engaging sound, and Passion for Sound recommends it as a first step into good headphones. Opinions split on the tuning: askdrtk found the response close to the source, while The Headphone Show heard boosted mid bass and a narrow peak near 4k, and Podcastage missed clarity above 10 kHz. Comparisons vary too: Marques Brownlee sees little reason to upgrade from the Audio-Technica ATH-M50 beyond the removable cable, and askdrtk thinks the Audio-Technica ATH-M40x may sound slightly more natural."
+   ],
+   "highlights": [
+    {
+     "text": "sturdy, folding build",
+     "tone": "pos"
+    },
+    {
+     "text": "detachable locking cables",
+     "tone": "pos"
+    },
+    {
+     "text": "missed clarity above 10 kHz",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sennheiser-hd-650": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the clear, natural mids, with vocals and instruments distinct, and a balanced sound that stays non-fatiguing. Comfort over long sessions and replaceable parts also come up."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The soundstage is described as narrow or closed in, and some find sub bass light, though one reviewer hears plentiful bass. There is almost no isolation and sound leaks out."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits mixing, critical listening and relaxed home listening for those who want neutral sound without EQ. Less suited to bass heads or travel, and listeners who already have the Sennheiser HD 600 may see little reason to switch."
+    }
+   ],
+   "paras": [
+    "Reviewers like the HD 650 most for its mids and comfort, and it suits mixing and relaxed listening at a desk. Mixed takes come mainly from comparisons with the Sennheiser HD 600: the Honest Audiophile finds the HD 650 too thick and warm on some amps and prefers the Sennheiser HD 600, metal571 calls it the warm, gooey one and not worth the step up, and askdrtk sees too little change to switch. Bass and soundstage also split opinion, as the Honest Audiophile hears plentiful bass and a good soundstage, while Russell Writes Reviews and Heart of Fire Productions find the bass light and the stage narrow."
+   ],
+   "highlights": [
+    {
+     "text": "its mids and comfort",
+     "tone": "pos"
+    },
+    {
+     "text": "too thick and warm",
+     "tone": "neg"
+    },
+    {
+     "text": "bass light and the stage narrow",
+     "tone": "neg"
+    }
+   ]
+  },
+  "moondrop-chu-ii": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the fun, impactful bass, the small metal shell and the detachable cable, and several call it good value for the money."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Mids are recessed or warm and treble tame in several reviews, technical performance is average, and some find the shell shape awkward. Nozzle oxidation is flagged by two reviewers, while a couple hear sibilance."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits casual listeners and newcomers who want a bass-forward, forgiving sound for music, films and games. It fits less well for anyone who wants clear vocals and strong detail."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a cheap, bass-forward set for casual music, films and games, with Ryan-Thomas, LesModio and Audio Amigo the most enthusiastic and crinacle calling it a blind buy. Mixed takes come from the midrange and treble: TheSoundTV and RealAudioReviews hear recessed or warm mids and tame treble, Dracomies finds vocals thin and sibilant, and Super* Review calls the sound average. Fit also splits opinion, as Super* Review finds the shells comfortable while RealAudioReviews and LesModio report an awkward fit or discomfort."
+   ],
+   "highlights": [
+    {
+     "text": "cheap, bass-forward set",
+     "tone": "pos"
+    },
+    {
+     "text": "calling it a blind buy",
+     "tone": "pos"
+    },
+    {
+     "text": "recessed or warm mids",
+     "tone": "neg"
+    },
+    {
+     "text": "awkward fit",
+     "tone": "neg"
+    }
+   ]
+  },
+  "truthear-hexa": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Many reviews like the neutral tuning, clean detail and instrument separation, along with a compact, well built shell and treble that stays smooth without harshness."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Bass is light, especially mid bass, so drums lack punch and slam. Some reviewers also find the wide nozzle hard to fit, and two call the stock cable thin or poor."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners who want neutral, detailed sound for long sessions. It is less suited to bass lovers or anyone wanting impact and a colourful, energetic tonality."
+    }
+   ],
+   "paras": [
+    "Reviewers who like neutral, detailed tuning, including Super* Review, Prime Audio Reviews, The Headphone Show, WhatsNew and Ken Creates, like its clean instrument separation, smooth extended treble and compact shells. Mixed takes come mostly from the bass: ChipTunes Audio finds the sound boring, and Jaytiss hears the bass as anemic, while in-Ear Fetish finds it engaging rather than boring. Comparisons split too, with Super* Review placing Moondrop Blessing 2 ahead technically and Prime Audio Reviews preferring Tin HiFi T3 Plus for a more dynamic sound."
+   ],
+   "highlights": [
+    {
+     "text": "smooth extended treble",
+     "tone": "pos"
+    },
+    {
+     "text": "clean instrument separation",
+     "tone": "pos"
+    },
+    {
+     "text": "hears the bass as anemic",
+     "tone": "neg"
+    }
+   ]
+  },
+  "truthear-pure": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews like the warm, natural tuning and the smooth, non-fatiguing treble. Small, low-profile shells are comfortable for long sessions, and several reviewers find the bass punchier than on the Truthear Hexa."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Bass and lower-mid bloom can congest or cloud vocals, and the Truthear Hexa is clearer and more detailed. Fit stability and tip choice matter, and some reviewers find staging only okay."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits newcomers and listeners who want a cozy, relaxed neutral sound with safe treble. It fits less well for anyone who dislikes warm IEMs or wants crisp clarity for classical and jazz."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Truthear Pure as a relaxed, natural take on neutral, with smooth treble and shells that stay comfortable for long sessions, and The Headphone Show, Prime Audio Reviews, Bedrock Reviews and Super* Review all loved it. The mixed takes from Gizaudio and Vortex Reviews come down to the low end, which they find muddy or too thick, and to the Truthear Hexa, which they find thinner and brighter but clearer. The Headphone Show and ATechReviews prefer the Pure to the Hexa, while Gizaudio prefers the Hexa and Vortex Reviews calls the two side grades."
+   ],
+   "highlights": [
+    {
+     "text": "relaxed, natural take on neutral",
+     "tone": "pos"
+    },
+    {
+     "text": "smooth treble",
+     "tone": "pos"
+    },
+    {
+     "text": "muddy or too thick",
+     "tone": "neg"
+    },
+    {
+     "text": "thinner and brighter but clearer",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sennheiser-ie-600": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the small, light shell that stays comfortable for hours and the strong, well-controlled bass. Several also like the engaging tuning with good imaging and separation."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The stock silicone tips seal poorly for several reviewers, and the MMCX cable is loose or non-standard. Treble can turn spicy or splashy, and some call it pricey for what it offers."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits listeners who want a punchy, engaging sound in a very small shell and will swap the tips. It fits less well for anyone sensitive to bright treble."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Sennheiser IE 600 as a tiny, comfortable all-rounder with strong bass and an engaging, detailed sound, and some suggest budgeting for better tips. Treble is where takes split: Z Reviews calls the tuning gentle and smooth, Gizaudio finds it sparkly and sometimes too much, and Joshua Valour hears light treble with little air. Many compare it with the Sennheiser IE 900, which Amplify Audio Reviews, Passion for Sound and Joshua Valour rate higher on technical ability or bass, while The Headphone Show recommends the IE 600 for most people because of its smoother sound."
+   ],
+   "highlights": [
+    {
+     "text": "tiny, comfortable all-rounder",
+     "tone": "pos"
+    },
+    {
+     "text": "strong bass",
+     "tone": "pos"
+    },
+    {
+     "text": "sparkly and sometimes too much",
+     "tone": "neg"
+    }
+   ]
+  },
+  "audeze-lcd-x": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the textured, punchy bass, detailed and believable mids, and the sturdy metal build, with the 2021 tuning seen as a clear improvement on earlier units."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The weight of 600 g or more tires the neck over long sessions, and the open back can slip off during movement. Soundstage and upper-mid tuning draw mixed takes, from narrow to very large."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Desk, studio and gaming listeners who want detail and impact and accept a heavy headphone. It suits less well anyone wanting a headphone for travel or a light fit."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the LCD-X for textured, punchy bass, organic mids and a solid metal build, and it suits desk and studio listening better than travel, though weight is the common complaint. Takes split on soundstage, with Reviews By WaveTheory and The Headphone Show hearing a large stage while Joshua Valour and RTINGS Audio find it modest. Tuning notes also differ by edition, as The Headphone Show and Reviews By WaveTheory say the 2021 revision fixed most of the old version's problems, while GadgetryTech still hears a slightly veiled upper midrange."
+   ],
+   "highlights": [
+    {
+     "text": "textured, punchy bass",
+     "tone": "pos"
+    },
+    {
+     "text": "solid metal build",
+     "tone": "pos"
+    },
+    {
+     "text": "weight is the common complaint",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sennheiser-momentum-true-wireless-5": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the clear, natural sound, the slim and comfortable shell, and the user replaceable batteries in both the earbuds and the case."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Noise cancelling and call microphones trail Apple AirPods Pro 3 and some rivals, touch or tap controls can be fiddly, and some find the fit loose at first."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Music first listeners who value sound and repairable batteries. Less suited to people who need top noise cancelling, strong call microphones or a locked-in fit for hiking."
+    }
+   ],
+   "paras": [
+    "Reviewers like the clear, natural sound and the user replaceable batteries, and it suits music first listeners best. Mixed takes come from calls and isolation: Crafting Worlds calls the microphone the main failing, while SoundGuys and CEONTHEMAKING put Apple AirPods Pro 3 ahead on noise cancelling. HiFi Brothers sees only a slight step up from the Sennheiser Momentum True Wireless 4, whereas EL JEFE REVIEWS rates the sound above Sony WF-1000XM6."
+   ],
+   "highlights": [
+    {
+     "text": "user replaceable batteries",
+     "tone": "pos"
+    },
+    {
+     "text": "clear, natural sound",
+     "tone": "pos"
+    },
+    {
+     "text": "microphone the main failing",
+     "tone": "neg"
+    },
+    {
+     "text": "ahead on noise cancelling",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sennheiser-hd-490-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree it is very light and comfortable, with soft pads and moderate clamp. The two included pad sets give a choice of extra low end or a more balanced sound."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Some reviewers find the sound close to the Sennheiser HD 560S, and some find it underwhelming or loose in the bass for the money. Reviewers disagree on how easy it is to drive."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits mixers, producers and gamers who wear headphones for hours and want an open back with more low end than the Sennheiser HD 600. Less compelling for anyone who values the Sennheiser HD 650 sound or wants the best value."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Sennheiser HD 490 PRO most for its light, soft, low-clamp comfort and for pads that give a choice of a fuller low end or a more balanced sound, with Riffs, Beards & Gear and SoundGuys both using it for mixing. Mixed takes come from value and tuning: The Headphone Show finds the mixing pads close to the Sennheiser HD 560S and prefers the Sennheiser HD 6XX, GadgetryTech rates the Sennheiser HD 650 clearly better on technicalities, and Joshua Valour calls the bass loose and sees a lateral move from the Sennheiser HD 650. Drive demands are also disputed, as Audiophile Heaven finds it hard to drive from most sources while The Headphone Show finds it fine from a laptop."
+   ],
+   "highlights": [
+    {
+     "text": "light, soft, low-clamp comfort",
+     "tone": "pos"
+    },
+    {
+     "text": "calls the bass loose",
+     "tone": "neg"
+    },
+    {
+     "text": "hard to drive from most sources",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-ult-wear": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the strong, switchable ULT bass and the noise cancelling that comes close to the Sony WH-1000XM5. Several also like the natural transparency mode and the comfortable fit."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The sound is not balanced, and the strongest ULT bass level can turn boomy or muddy. The plastic build feels less premium than the Sony WH-1000XM5, and some find the clamp heavy."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Bass lovers who want adjustable bass and strong noise cancelling. It does not suit anyone after neutral, balanced sound, since the Sony WH-1000XM5 is more balanced."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly recommend the Sony ULT WEAR to bass lovers who want strong noise cancelling, which several rate as close to the Sony WH-1000XM5. Opinions split on sound quality: Erin Lawrence and WhatGear hear clear mids and highs, while Brian MacDuff and CNET find it dull or muddy, and Aaron X Loud and Wireless finds the second ULT mode boomy. Plastic build and strong clamp come up in several reviews, and RTINGS Audio notes the fit struggles with glasses."
+   ],
+   "highlights": [
+    {
+     "text": "strong noise cancelling",
+     "tone": "pos"
+    },
+    {
+     "text": "dull or muddy",
+     "tone": "neg"
+    },
+    {
+     "text": "Plastic build and strong clamp",
+     "tone": "neg"
+    }
+   ]
+  },
+  "bowers-wilkins-pi8": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree on clean, balanced, detailed sound with an open soundstage, and several like the comfortable fit. The case can retransmit wired audio from a 3.5 mm or USB-C source, which many find useful."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Noise cancelling ranges from top tier to only okay, and the app and touch controls are basic, with no EQ presets. Some reviewers also find call quality mediocre."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners who put sound quality first and want comfortable earbuds with wired input options. Less ideal for those who want strong noise cancelling, detailed app control or heavy bass."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Pi8 for clean, balanced sound with a wide soundstage, and it suits listeners who put sound quality first. Opinion splits on noise cancelling: Flossy Carter calls it top tier, while Mark Ellis Reviews and Picky Audio rate it as only okay, and Aaron X Loud and Wireless finds it a step below the Bowers & Wilkins Pi7 S2. DHRME and Aaron X Loud and Wireless were mixed overall, citing awkward touch controls, a soft mic, Android stutter and a minimum volume that is too loud."
+   ],
+   "highlights": [
+    {
+     "text": "clean, balanced sound with a wide soundstage",
+     "tone": "pos"
+    },
+    {
+     "text": "awkward touch controls",
+     "tone": "neg"
+    },
+    {
+     "text": "only okay",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-wf-1000xm5": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the noise cancelling, which several rank among the best, along with the small, light shells and clear sound that can be shaped in the app EQ."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Fit depends on tips, with some reviewers struggling to get a seal or a secure hold. Transparency mode trails Apple's earbuds, and Apple users may prefer those."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits Android users who want strong noise cancelling and a light, comfortable fit, especially with LDAC. Less suited to Apple users, or anyone who cannot get a good seal with the stock tips."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like these as small, light earbuds with strong noise cancelling and clear sound that can be shaped in the app EQ, with Android users on LDAC getting the most from them. Mixed takes come from tuning and fit: SoundGuys found the default tuning too bassy and the fit hard to get right, Mark Ellis Reviews started with a flat, dull sound until fixing it in the app, and ShortCircuit called the response very neutral. Noise cancelling is also split, with Tech Spurt calling it the best they have tried on true wireless earbuds while Mark Ellis Reviews found it disappointing next to Apple AirPods Pro 2."
+   ],
+   "highlights": [
+    {
+     "text": "strong noise cancelling",
+     "tone": "pos"
+    },
+    {
+     "text": "small, light earbuds",
+     "tone": "pos"
+    },
+    {
+     "text": "too bassy",
+     "tone": "neg"
+    },
+    {
+     "text": "disappointing next to Apple AirPods Pro 2",
+     "tone": "neg"
+    }
+   ]
+  },
+  "beyerdynamic-dt-770-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the long-session comfort of the velour pads, the wide soundstage for a closed back and the durable metal and plastic build. Several also hear fast, unboosted bass."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The treble lift can sound sibilant or brittle, pads wear out, and the cable is fixed or short. Higher impedance versions suit an interface or amp better than a phone."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits gaming, home studio work, tracking and general listening. Less suited to transport, since it does not fold, or to anyone sensitive to bright treble."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Beyerdynamic DT 770 PRO for its comfort, wide soundstage for a closed back and tough build, and Savvy Music Tech Tutorials and Stream Gear Talk recommend it for home studio and gaming. The disagreement is over the treble and the version: askdrtk finds the highs sibilant or brittle on the 250 ohm, while The Headphone Show hears the lift stay smooth on the 80 ohm. Wheezy Tech points to unit variance and pad wear, and Audio University says the 250 ohm needs an interface or amp."
+   ],
+   "highlights": [
+    {
+     "text": "wide soundstage for a closed back",
+     "tone": "pos"
+    },
+    {
+     "text": "sibilant or brittle",
+     "tone": "neg"
+    }
+   ]
+  },
+  "focal-bathys": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews like the detailed, open sound with a wide soundstage for a closed back, along with a premium build of leather and aluminium."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Noise cancelling is good at best and trails the top rivals for several reviewers, and the weight and strong clamp tire some heads. Some find the bass light, though the app's five band equaliser can help."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Listeners who put sound quality first and want a wireless pair with a wired DAC option. Frequent travellers needing top noise cancelling, or anyone sensitive to clamp force, may do better elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Focal Bathys mostly for its detailed, open sound and premium build, and it suits listeners who put sound quality ahead of noise cancelling. The split is on noise cancelling: Darko Audio rates it above the Sony WH-1000XM5, while ShortCircuit and RecordingNOW call it middling to below average, and GearUP with Aaron puts it just below the Sony WH-1000XM5. Comfort also divides reviewers, with ShortCircuit and Flossy Carter finding the cups comfortable and Darko Audio, RecordingNOW and Super* Review finding it heavy or tiring from the clamp."
+   ],
+   "highlights": [
+    {
+     "text": "detailed, open sound",
+     "tone": "pos"
+    },
+    {
+     "text": "middling to below average",
+     "tone": "neg"
+    }
+   ]
+  },
+  "kiwi-ears-astral": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the detailed, resolving sound, clear and natural vocals and accurate imaging, along with deep, controlled sub bass. Many find it works well for both games and music."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Upper treble can feel sharp or tiring for sensitive listeners, especially at higher volumes, and bass impact is light for some. The shells are large and the accessories are minimal."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners who want a clean, technical, balanced set for games and music and can handle some treble energy. Less suited to treble-sensitive listeners, bass heads or anyone wanting strong mid bass."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Astral for its detailed, U-shaped sound, clear vocals and imaging that suits games and music, with Gizaudio and Audio-In Reviews singling out its resolution and separation. Opinions split on the treble, which Jay Audio finds fatiguing at higher volumes and the Honest Audiophile calls right on the edge of too much, while Prime Audio hears no sibilance. They also split on bass, which Prime Audio finds light in impact while in-Ear Fetish hears weight; Jaytiss is the outlier on imaging and micro detail, and several reviewers note the shells are big."
+   ],
+   "highlights": [
+    {
+     "text": "detailed, U-shaped sound",
+     "tone": "pos"
+    },
+    {
+     "text": "right on the edge of too much",
+     "tone": "neg"
+    },
+    {
+     "text": "Jaytiss is the outlier on imaging",
+     "tone": "neg"
+    }
+   ]
+  },
+  "thieaudio-origin": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviewers like the deep, punchy bass from the bone conduction driver, which mostly keeps vocals and treble clear, and several hear a wide, big soundstage."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Treble can turn sharp or hot on busy tracks, the very large shells fit some ears poorly or tire over time, and cleaner Thieaudio sets such as the Thieaudio Monarch MK3 win on detail."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Bass lovers and experienced hobbyists who want a fun, full set suit it best. People wanting neutral bass levels, newcomers and anyone unsure about large shells should look elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Thieaudio Origin for its deep, punchy bone conduction bass and wide staging, and it suits bass lovers who want a fun, full set. Mixed takes come from treble and bass amount: Jay Audio hears sharp treble on snare heavy tracks, Jaytiss finds the 6K area hot with resolution short for the tier, and Super* Review calls the bass overbearing and the shells too large for their ear. Against the Thieaudio Monarch MK3, DucBloke finds the Origin ahead only in bass and sub bass, while Jay Audio also rates the Monarch MK3 and Thieaudio Hype 10 as cleaner all-rounders."
+   ],
+   "highlights": [
+    {
+     "text": "deep, punchy bone conduction bass",
+     "tone": "pos"
+    },
+    {
+     "text": "sharp treble on snare heavy tracks",
+     "tone": "neg"
+    },
+    {
+     "text": "shells too large for their ear",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dan-clark-audio-noire-x": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the comfort for long sessions, the detailed and spacious presentation, and the strong value for a closed-back planar."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Treble is where opinions split: some hear sibilance or a peak that fatigues, while another finds it smooth. Glued pads and a finish that shows marks also come up."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners who want a comfortable, detailed closed-back planar for long sessions. Less suited to treble-sensitive listeners."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Dan Clark Audio Noire X for comfort, detail and a spacious closed-back sound, and it suits listeners who want a planar they can wear for long sessions. Opinion splits on the treble: The Headphone Show hears airy treble with sibilance only when loud, GadgetryTech hears a peak near 7,000 Hz that grates, and Reviews By WaveTheory finds it smooth and fatigue-free. Against the Dan Clark Audio E3, The Headphone Show finds it less refined and Reviews By WaveTheory finds it hits a ceiling sooner, while GadgetryTech prefers its tuning."
+   ],
+   "highlights": [
+    {
+     "text": "comfort, detail and a spacious closed-back sound",
+     "tone": "pos"
+    },
+    {
+     "text": "a peak near 7,000 Hz that grates",
+     "tone": "neg"
+    }
+   ]
+  },
+  "audeze-mm-100": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews agree on the solid metal build, a comfortable fit with plush pads, and smooth treble without sibilance, plus clear, detailed mids and vocals."
+    },
+    {
+     "label": "Watch out for",
+     "text": "A shouty bump around 3 kHz shows up in several reviews, and some find the bass thin without EQ. The stock cable is long and bulky, and the open back lets in room noise."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits desk, mixing and relaxed listening for people comfortable applying a little EQ. Less fitting for portable use or anyone who wants a strictly neutral or bright sound."
+    }
+   ],
+   "paras": [
+    "Reviewers like the MM-100 for its solid metal build, comfortable fit and smooth, sibilance-free treble, and it suits desk, mixing and relaxed listening. Opinions split on the tuning: Z Reviews hears a warm, soft sound, The Headphone Show calls it honest and near neutral, and Reviews By WaveTheory finds the mids shouty and thin, with the HIFIMAN Sundara warmer and fuller. Bass is another split, with GadgetryTech finding it flat to 20 Hz and The Techne needing EQ for punch out of the box."
+   ],
+   "highlights": [
+    {
+     "text": "solid metal build",
+     "tone": "pos"
+    },
+    {
+     "text": "comfortable fit",
+     "tone": "pos"
+    },
+    {
+     "text": "mids shouty and thin",
+     "tone": "neg"
+    }
+   ]
+  },
+  "beyerdynamic-dt-700-pro-x": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the soft velour pads and all-day comfort, the strong passive isolation, and a sturdy build with detachable cables and replaceable parts. The 48 ohm drivers also run loud from a laptop or phone."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Some reviewers find detail only fine, and one hears it as dull and over damped. Large heads and large ears may find the clamp and round cups tight."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits monitoring, mixing, editing, voiceover and gaming in noisy spaces, driven straight from a phone or computer. It is less suited to audiophiles who want detail and soundstage."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a closed-back for mixing, editing, gaming and noisy homes, citing soft velour pads, strong passive isolation and a sturdy build with detachable cables and replaceable parts. Mixed takes come from the sound: The Headphone Show hears a smooth, mild V-shape with only fine detail, and DMS finds it dull and over damped, while Home Studio Academy and Mic And Cam like the detailed, natural sound. Against the Beyerdynamic DT 770 PRO, Mic And Cam calls the sound gap minimal and advises anyone already happy with the older model to skip it."
+   ],
+   "highlights": [
+    {
+     "text": "strong passive isolation",
+     "tone": "pos"
+    },
+    {
+     "text": "a sturdy build",
+     "tone": "pos"
+    },
+    {
+     "text": "dull and over damped",
+     "tone": "neg"
+    }
+   ]
+  },
+  "truthear-zero-red": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the natural, neutral tuning with a deep sub bass that avoids bloat, clean and clear mids, and safe treble that stays out of the way."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The wide nozzle and big shell tire some ears, and several reviewers find the technicalities soft, with a small or compressed soundstage. Views split on the 10 ohm adapter, which some prefer to leave off."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners who want a safe, natural tuning with strong sub bass for calm music, editing or casual gaming, provided the ear tips fit. Less suited to small ears or anyone chasing lively detail."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the neutral tuning with a deep, clean sub bass, clear mids and safe treble, and it suits calm or casual listening. Opinions split on the 10 ohm adapter, which Fresh Reviews needs for gaming, while Prime Audio Reviews and The Headphone Show prefer the sound without it. Against the Truthear Zero, The Headphone Show hears far less shouty upper mids and Fresh Reviews calls it a smoother listen, but Fresh Reviews still keeps the original as its top budget pick, and the wide nozzle and soft technicalities draw complaints from several reviewers."
+   ],
+   "highlights": [
+    {
+     "text": "deep, clean sub bass",
+     "tone": "pos"
+    },
+    {
+     "text": "safe treble",
+     "tone": "pos"
+    },
+    {
+     "text": "wide nozzle",
+     "tone": "neg"
+    },
+    {
+     "text": "soft technicalities",
+     "tone": "neg"
+    }
+   ]
+  },
+  "hifiman-arya-organic": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the wide, open soundstage, strong detail and comfort over long sessions, and several hear a bigger, livelier sound than the HIFIMAN Arya Stealth."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The treble is bright and can turn harsh or sibilant, especially at higher volume or on rock, so EQ helps. Bass punch is debated, and the stock cable draws criticism."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners who want a lively, airy sound for acoustic, jazz and classical, or who are happy to EQ. Treble-sensitive listeners and anyone needing isolation should look elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it for its wide, open soundstage, strong detail and comfort over long sessions, and it suits acoustic, jazz and classical best. Several reviewers hear a bigger, livelier sound than the HIFIMAN Arya Stealth, but The Headphone Show prefers the HIFIMAN Arya Stealth without EQ because it is less bright. Bass is where views split: Soundnews and Reviews By WaveTheory hear harder-hitting bass, while Desktop HIFI and The Headphone Show find it less punchy."
+   ],
+   "highlights": [
+    {
+     "text": "wide, open soundstage",
+     "tone": "pos"
+    },
+    {
+     "text": "strong detail",
+     "tone": "pos"
+    }
+   ]
+  },
+  "sennheiser-hd-560s": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the flat, neutral tuning with good detail and imaging, a soundstage wider than the Sennheiser HD 6XX, and a light fit that stays comfortable for hours."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Bass is light and lacks punch, treble can sound sharp or harsh on some recordings, and the clamp is tight at first. The plastic build and stock cable also draw complaints."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners, mixing and analytical listening, and anyone wanting a neutral reference or a single all-rounder. It does not suit bass lovers or anyone wanting a big, wide soundstage."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Sennheiser HD 560S as a flat, neutral open-back with good detail and imaging, and The Sound Analyst suggests it as a first neutral pair for beginners. Takes differ on the top end: The Headphone Show hears an aggressive edge from about 4.5k to 6k, and Z Reviews finds it harsh on poor recordings with solid state but much better with a tube amp. Against the Sennheiser HD 6XX it gains bass extension and soundstage, though The Headphone Show rates the HD 6XX ahead for instrument separation and smoother treble."
+   ],
+   "highlights": [
+    {
+     "text": "flat, neutral open-back",
+     "tone": "pos"
+    },
+    {
+     "text": "good detail and imaging",
+     "tone": "pos"
+    },
+    {
+     "text": "harsh on poor recordings",
+     "tone": "neg"
+    }
+   ]
+  },
+  "focal-bathys-mg": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers hear detailed, refined sound with strong bass and good instrument separation, and rate it a step up from the original Focal Bathys. Several also like the leather build and comfort."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Cost is the main complaint, since the gains over the original Focal Bathys feel small to some. Noise cancelling is good but not class leading, and some find the tuning flat or laid-back."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Sound-first listeners who want premium wireless. It fits less well for those who want maximum noise blocking, travel use or value."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Focal Bathys MG for detailed, refined sound and a step up from the original Focal Bathys, with RecordingNOW, The Absolute Sound and SECRETS of Home Theater and High Fidelity all positive. Takes turn mixed on tuning and value: APOPHIS TECH AND REVIEWS finds it flatter and less warm than the original and recommends it only to reference listeners, while Youthman | CommunityAV finds the gains over the standard model small for the extra cost. RecordingNOW, The Headphone Show and The Absolute Sound all call the noise cancelling good but not class leading."
+   ],
+   "highlights": [
+    {
+     "text": "detailed, refined sound",
+     "tone": "pos"
+    },
+    {
+     "text": "small for the extra cost",
+     "tone": "neg"
+    },
+    {
+     "text": "good but not class leading",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-mdr-mv1": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the deep, punchy bass that stays controlled for an open back, and call the headphone very light and comfortable. Several also find it easy to drive from a laptop or phone."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Treble runs bright for some, with harsh or gritty peaks, and several reviewers hear distant, hollow or dipped mids. Opinions on soundstage split, from narrow to very wide."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits people who want bass-forward, comfortable open-back headphones for desk, gaming or mixing use. Less suited to listeners wanting neutral or mid-forward sound, or to treble-sensitive ears."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Sony MDR-MV1 for its very light, comfortable fit and deep bass that stays controlled for an open back, with Super* Review, Return Remorse and GGChrono all enjoying the punch. Treble is where takes split: Jaytiss finds it harsh and peaky above about 3K, while Return Remorse calls it bright but not sibilant and Super* Review finds it smooth. Comparisons vary too, with Return Remorse giving it a slight sound edge over the Sennheiser HD 490 Pro, Super* Review preferring the Sennheiser HD 600 overall for mids, and Christian Svedin treating it as a revealing tool for mixing."
+   ],
+   "highlights": [
+    {
+     "text": "very light, comfortable fit",
+     "tone": "pos"
+    },
+    {
+     "text": "deep bass that stays controlled",
+     "tone": "pos"
+    },
+    {
+     "text": "harsh and peaky above about 3K",
+     "tone": "neg"
+    }
+   ]
+  },
+  "bose-quietcomfort-headphones": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree these are light and comfortable for hours, with strong noise cancelling and simple physical buttons that they prefer to touch controls."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Sound tuning splits reviewers, from emphasized bass and highs to bass that is missing, and the three band app equalizer is limited. Some also find older Bose models nearly as good."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits travelers, commuters and people working or editing who want light, comfortable noise cancelling with physical buttons. Less suited to anyone wanting flexible tuning controls."
+    }
+   ],
+   "paras": [
+    "Reviewers like these for light, low-clamp comfort, strong noise cancelling and simple physical buttons, which suits long flights, commuting and desk work. Sound is where takes split: SoundGuys hears pushed up bass and highs with a peak between 6 and 8 kHz, Treborray finds the bass missing, Pauly Perry and Ultratec call the sound very good, and The Headphone Show found a left and right imbalance on both units it measured. SoundGuys and Fstoppers both point to the Bose QuietComfort 45 as a sensible alternative."
+   ],
+   "highlights": [
+    {
+     "text": "light, low-clamp comfort",
+     "tone": "pos"
+    },
+    {
+     "text": "strong noise cancelling",
+     "tone": "pos"
+    },
+    {
+     "text": "finds the bass missing",
+     "tone": "neg"
+    },
+    {
+     "text": "left and right imbalance",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-wf-c710n": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the noise cancelling, with several saying it comes close to pricier Sony earbuds. They also like the Sound Connect app's EQ options and the long battery life."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The default tuning needs equalizer work, being bass heavy for some and flat for others. Two reviewers say the buds slip out during exercise, and some find ambient mode or mics in noise lacking."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits people who want strong noise cancelling and app customisation and don't mind tweaking the EQ. Less suited to workouts or frequent calls in noisy places."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Sony WF-C710N for noise cancelling that several say gets close to pricier Sony models, plus a deep Sound Connect app and long battery life. Opinions split on sound: GadgetsBoy finds it very bass heavy out of the box, while Aaron X Loud and Wireless calls the default tuning flat and recessed, and both lean on the equalizer. Fit is another split, as SoundGuys and Rouben Cherchian advise against exercise while Teoh on Tech finds the fit secure enough for running after a bus."
+   ],
+   "highlights": [
+    {
+     "text": "deep Sound Connect app",
+     "tone": "pos"
+    },
+    {
+     "text": "very bass heavy out of the box",
+     "tone": "neg"
+    },
+    {
+     "text": "flat and recessed",
+     "tone": "neg"
+    }
+   ]
+  },
+  "meze-105-aer": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the comfort, plush pads and sturdy build, along with a warm, punchy sound with good bass and natural mids."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Treble opinions split: some hear it relaxed, others a prickly or shouty upper range. Several find it less detailed than the Meze 109 Pro, and two are cool on it for FPS gaming."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits home listeners who want a full, relaxed sound for long sessions in a quiet room. Less suited to neutral or analytical seekers, FPS gaming, or anyone needing isolation."
+    }
+   ],
+   "paras": [
+    "Reviewers like the comfort, build and full, warm sound, and several call it easy to drive, though WaveTheory found it needs a capable amp and a good cable to keep the treble smooth. Treble is the main split: GREQ Reviews, iiWi Reviews and GadgetryTech hear it as relaxed, while Joshua Valour and Super* Review hear a shout or prickly edge in the upper mids and lower treble. Comparisons with the Meze 109 Pro (GadgetryTech, Currawong, Passion for Sound) cast it as the safer or more coloured sibling with less detail, and Joshua Valour would pick the 109 Pro."
+   ],
+   "highlights": [
+    {
+     "text": "full, warm sound",
+     "tone": "pos"
+    },
+    {
+     "text": "prickly edge in the upper mids",
+     "tone": "neg"
+    },
+    {
+     "text": "less detail",
+     "tone": "neg"
+    }
+   ]
+  },
+  "hifiman-arya-stealth": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the wide, precise imaging and staging, the detailed but mostly smooth sound, and the light, comfortable fit for long sessions."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Some reviewers find the clamp firm and the treble bright on certain recordings, and several say it needs a proper amplifier. Bass punch is called light by some."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners wanting an open-back all-rounder with a big stage for desk listening, backed by a decent amp. Bass heads and anyone needing portability or a phone-driven setup should look elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as an all-round open-back for listeners who want wide, precise staging and long-session comfort, provided it has a decent amplifier. Tonality is where takes split: The Audio Stuff hears it as warm and full with no treble boost, and Amplify Audio Reviews finds the treble lively but smooth, while GirlOnAMission hears bright treble that turns sharp on some pop recordings. Bass is also mixed, with Amplify Audio Reviews hearing impact and fast decay and EODMoney finding it short on punch."
+   ],
+   "highlights": [
+    {
+     "text": "wide, precise staging",
+     "tone": "pos"
+    },
+    {
+     "text": "long-session comfort",
+     "tone": "pos"
+    },
+    {
+     "text": "bright treble that turns sharp",
+     "tone": "neg"
+    }
+   ]
+  },
+  "hifiman-edition-xs": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the wide, open soundstage and precise imaging, along with detail that stays clear without turning harsh. Several also find it comfortable for long sessions thanks to the pads and swivelling cups."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Treble can run hot or zingy on some tracks and mids can sound recessed or thin, which EQ can fix. Plastic parts feel cheap to several reviewers, and small heads may struggle with fit."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners who want a wide, detailed open-back planar for use at a desk, especially with larger heads and some EQ. It is a poorer fit for travel, noisy rooms or small heads."
+    }
+   ],
+   "paras": [
+    "Reviewers such as Isaac Brown and cheapaudioman like the Edition XS for its wide soundstage, detail and comfortable fit. Takes split on tonality: King of Headphones finds the mids recessed and the treble hot, The Headphone Show hears a zingy upper treble that EQ can tame, and Super* Review hears a dip that leaves vocals thin. Comparisons differ too, with King of Headphones putting the Focal Clear ahead, while Steve Guttenberg Audiophiliac finds it clearer than the Sennheiser HD 6XX but smaller than the HIFIMAN HE1000."
+   ],
+   "highlights": [
+    {
+     "text": "wide soundstage, detail",
+     "tone": "pos"
+    },
+    {
+     "text": "zingy upper treble",
+     "tone": "neg"
+    },
+    {
+     "text": "leaves vocals thin",
+     "tone": "neg"
+    }
+   ]
+  },
+  "hifiman-he400se": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the clean, detailed planar sound, with fast, textured bass, good imaging and a build that feels solid for a low-cost open back. Many call it a strong value."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It needs a capable amp, as phones and dongles give thin bass or cut out, and the stock cable is poor. Some reviewers also hear sibilance, and the soundstage can feel narrow."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Newcomers to planars who have a decent amp or DAC and want a clean, focused sound. It fits less well for portable-only use or anyone sensitive to treble sibilance."
+    }
+   ],
+   "paras": [
+    "Most reviewers like the HIFIMAN HE400se as a low-cost first planar for use with an amp, and Old Guy Hifi, Home Studio Basics and Desktop HIFI call it a strong value with clear, textured bass. Takes split on tuning and staging: Joshua Valour finds the soundstage narrow and the vocals dry and prefers the HIFIMAN HE400i 2020, while TotallydubbedHD rates the soundstage as the standout, and Reviews By WaveTheory hears a treble peak with the stock cable. Power and the stock cable come up often, with cheapaudioman and Reviews By WaveTheory finding portable gear struggles to drive it."
+   ],
+   "highlights": [
+    {
+     "text": "a low-cost first planar",
+     "tone": "pos"
+    },
+    {
+     "text": "strong value",
+     "tone": "pos"
+    },
+    {
+     "text": "finds the soundstage narrow",
+     "tone": "neg"
+    },
+    {
+     "text": "a treble peak with the stock cable",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sennheiser-ie-200": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Several reviewers like the small, light, comfortable shell and a balanced, mild V-shaped tuning with controlled bass and smooth, relaxed mids that suits most genres."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The stock cable is thin and noisy, and the thin silicone tips are hard to seal. The nozzle vent makes bass depend on tip position, and some reviewers find technical performance only middling."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits listeners who want an easygoing sound from a very small shell and will swap in a better cable and tips. It fits less well anyone wanting strong imaging or an out-of-the-box fit."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the small, light shell and the mild V-shaped tuning, with EL JEFE REVIEWS and ShortCircuit the most positive and the rest mixed. Much of the disagreement is about tonal and technical level: crinacle calls it balanced but lacking the character of the Sennheiser IE 600, Super* Review hears middling technical performance, and WhatsNew finds a treble spike around 15 to 16 kHz that needs EQ. Most reviewers dislike the thin stock cable and tips, and the MMCX sockets only take Sennheiser-specific replacement cables."
+   ],
+   "highlights": [
+    {
+     "text": "small, light shell",
+     "tone": "pos"
+    },
+    {
+     "text": "mild V-shaped tuning",
+     "tone": "pos"
+    },
+    {
+     "text": "thin stock cable and tips",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sennheiser-accentum-wireless": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the very long battery life, the light build and a bass-forward but fairly balanced sound, plus an app with EQ and a natural transparency mode."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Clamping force is tight for many, especially on large heads or with glasses, and the plastic build feels cheap to some. Noise cancelling is decent but behind the best, and the mic struggles in wind."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits budget buyers who want long battery life and good sound more than top isolation, especially on smaller heads. Less suited to frequent flyers, large heads or heavy phone callers outdoors."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Accentum Wireless as a light, long-lasting pair for budget buyers who want sound over top noise cancelling, with SoundGuys, Flossy Carter and In Depth Tech Reviews the most positive. Mixed takes come from fit and build: The Headphone Show, GYMCADDY, LeechTM and The Consumer's Friend find the clamp too tight or the plastic cheap, while Flossy Carter finds little clamping force. Comparisons split too, as several reviewers hear the Sennheiser Momentum 4 Wireless as better, and SoundGuys prefers the Accentum Wireless to the Bose QuietComfort Headphones nine times out of 10 while naming the Sony WH-CH720N as the closest alternative."
+   ],
+   "highlights": [
+    {
+     "text": "light, long-lasting pair",
+     "tone": "pos"
+    },
+    {
+     "text": "sound over top noise cancelling",
+     "tone": "pos"
+    },
+    {
+     "text": "clamp too tight",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sennheiser-hd-550": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the clean, natural mid-range, the light clamp and plush pads, and the fact that it runs well from a laptop or phone without a separate amp."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Treble has a lift in places, from a 3 to 4 kHz peak to a spike near 10 kHz, and bass is lean or not hard hitting for some. The build is mostly plastic."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners who want a simple wired open-back for music, movies and gaming without an amp. Bass heavy listeners and anyone sensitive to treble may want EQ or another headphone."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the HD 550 as a light, easy to drive open-back for music, movies and gaming, with natural mids and less clamp than the Sennheiser HD 560S. Mixed takes come from the treble: Super* Review hears a slightly sharp lower treble and prefers the Sennheiser HD 505 for smoothness, while Christian Svedin finds a 3 to 4 kHz peak that is a little aggressive on distorted guitars. Against the Sennheiser HD 600, ShortCircuit says the HD 550 makes it almost pointless for simple wired listening, whereas GGChrono still points anyone going deeper toward the HD 600."
+   ],
+   "highlights": [
+    {
+     "text": "natural mids",
+     "tone": "pos"
+    },
+    {
+     "text": "slightly sharp lower treble",
+     "tone": "neg"
+    },
+    {
+     "text": "prefers the Sennheiser HD 505 for smoothness",
+     "tone": "neg"
+    }
+   ]
+  },
+  "kiwi-ears-ke4": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews call it comfortable enough for long wear, with a smooth, natural tuning, a bass lift and good detail, separation and imaging for the money."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The bass can be boomy or soft and push back vocals, especially female ones, and the upper mids are recessed for some. Driver flex crinkles on insertion in a couple of reviews."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners wanting a lush, natural all-rounder with more low end than neutral, and immersive gaming. Less suited to fans of female vocals or competitive shooter play."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a comfortable, natural-sounding all-rounder with a bass lift, and most find the shells easy to wear for hours. Opinions split on the low end and midrange: The Headphone Show hears boomy bass swamping the midrange and GadgetryTech finds the upper mids recessed, while the Honest Audiophile hears controlled bass and open, natural mids. in-Ear Fetish found it flat and boring, and Fresh Reviews rated it better for Valorant and music than for Apex Legends or Call of Duty, where busy fights get congested."
+   ],
+   "highlights": [
+    {
+     "text": "comfortable, natural-sounding all-rounder",
+     "tone": "pos"
+    },
+    {
+     "text": "boomy bass swamping the midrange",
+     "tone": "neg"
+    },
+    {
+     "text": "controlled bass and open, natural mids",
+     "tone": "pos"
+    }
+   ]
+  },
+  "kiwi-ears-cadenza": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews call the fit light and comfortable and the treble smooth and non-fatiguing, which makes it easy to wear for hours and a forgiving first IEM."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Some reviewers find detail modest and bass punch light, though others hear plentiful bass. A couple of reviews call stereo separation and imaging narrow, which hurts it for competitive gaming."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Relaxed listening, casual gaming, commuting and first-time buyers. Bass heads, detail seekers and competitive shooter players are less well served."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Kiwi Ears Cadenza as a light, comfortable, forgiving budget IEM for relaxed listening, with non-fatiguing treble. Bass is where takes differ: Ryan-Thomas and Paulex57 find it plentiful or punchy, while SoundGuys and LesModio find it light on punch. Imaging splits too, with Ryan-Thomas and Haranero Studios happy with footstep positioning, while UpgradeLemonade, finding the staging narrow next to TRN TA1 Max, advises saving up for that one if gaming is the goal."
+   ],
+   "highlights": [
+    {
+     "text": "light, comfortable, forgiving budget IEM",
+     "tone": "pos"
+    },
+    {
+     "text": "non-fatiguing treble",
+     "tone": "pos"
+    },
+    {
+     "text": "finding the staging narrow",
+     "tone": "neg"
+    }
+   ]
+  },
+  "simgot-supermix-4": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews agree on accurate imaging and clear separation for competitive games, plus controlled, punchy sub bass. Several also find the fit comfortable and well isolating."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Upper mids and treble can turn shouty, thin or fatiguing, and the low impedance makes the sound shift with the source and tips. Some also find the lower mids lean."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Gamers and listeners who want clarity and punch, ideally from a low output impedance source. It suits treble-sensitive listeners and bassheads wanting more weight less well."
+    }
+   ],
+   "paras": [
+    "Reviewers like the SuperMix 4 mostly for gaming, where Wasabi, LesModio and Jaeky describe accurate imaging and clear positioning, and Jaeky and Precogvision like the punchy bass. Mixed takes come from the upper range: Dracomies returned it as harsh and murky on vocals, GadgetryTech hears a metallic, thin top end, and Precogvision finds forward upper mids fatiguing. Source and tips matter too, as Prime Audio Reviews and Jaeky both warn that the low impedance makes the sound shift, and Dracomies found the bass changed a lot with different tips."
+   ],
+   "highlights": [
+    {
+     "text": "accurate imaging and clear positioning",
+     "tone": "pos"
+    },
+    {
+     "text": "forward upper mids fatiguing",
+     "tone": "neg"
+    },
+    {
+     "text": "metallic, thin top end",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-wh-ch720n": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews describe it as very light and comfortable for long sessions, with long battery life and useful app features such as an equalizer and multipoint pairing."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviews rate noise cancelling as average to decent, though others like it for travel and commuting. The plastic build, missing carry case and muddy or dull mids come up too."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Commuters, travellers and casual listeners who want comfort, battery and features over refined sound or top noise cancelling. Less suited to anyone wanting premium materials or strong noise cancelling."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Sony WH-CH720N for its very light, comfortable fit and long battery life, and most see it as a fit for commuters and casual listeners. Opinions split on noise cancelling: Aaron X Loud and Wireless finds it close to the Sony WH-1000XM4, while SoundGuys rates it average and finds the JLab JBuds Lux ANC cancels more, and Babbling Boolean says the Sony WH-1000XM5 is much stronger. Sound ranges from punchy and clear (Tech Influence) to muddy bass and a treble peak (SoundGuys), and the plastic build and missing carry case come up repeatedly."
+   ],
+   "highlights": [
+    {
+     "text": "very light, comfortable fit",
+     "tone": "pos"
+    },
+    {
+     "text": "long battery life",
+     "tone": "pos"
+    },
+    {
+     "text": "muddy bass and a treble peak",
+     "tone": "neg"
+    },
+    {
+     "text": "plastic build and missing carry case",
+     "tone": "neg"
+    }
+   ]
+  },
+  "7hz-divine": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the clean, detailed sound, forward and vocal-friendly mids, and treble that stays smooth and controlled for a planar. It is also easy to drive from simple dongles."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The stock cable is thick, stiff and supplied only as 3.5 mm single ended. Bass is read as both modest and quite heavy, and fit and top-end brightness vary between reviewers."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Vocal lovers, clarity seekers and planar fans who want a neutral-leaning tune. Bass heads and anyone wanting a warm, relaxed sound are pointed elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the 7Hz Divine for its clean, detailed planar sound, with vocals and smooth treble the usual highlights, and it suits vocal lovers and planar fans who do not want a bass-heavy set. Opinions split on bass and tuning: Super* Review hears a warm, very bassy mild V shape, while Gizaudio and Jaytiss call the bass moderate or say it is not for bass heads, and the Honest Audiophile finds the upper mids and 8k rise can run bright on cold sources. Against the 7Hz Diablo, Gizaudio, the Honest Audiophile and AndyAudioVault prefer the Divine as the more balanced, technical set, leaving the Diablo to bass lovers."
+   ],
+   "highlights": [
+    {
+     "text": "clean, detailed planar sound",
+     "tone": "pos"
+    },
+    {
+     "text": "smooth treble",
+     "tone": "pos"
+    },
+    {
+     "text": "very bassy mild V shape",
+     "tone": "neg"
+    }
+   ]
+  },
+  "moondrop-space-travel-2": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the natural, fatigue-free tuning, the app with a parametric EQ and community presets, and the light, comfortable fit. Several call it good value for a budget pair."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Noise cancelling is mild to modest, and transparency mode sounds unnatural or tinny to some. The case is awkward, there is no volume control, and a few find the bass light or the treble dull."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits budget buyers who want natural sound, EQ tinkering and dual device use. Less suited to anyone wanting strong noise cancelling, a sparkly treble or a well-designed case."
+    }
+   ],
+   "paras": [
+    "Reviewers like it most as a budget pair with natural, fatigue-free tuning and a very flexible app EQ, and Gamesky and Gizaudio both call it good value. Mixed takes come from comparisons with the original Moondrop Space Travel: Gizaudio finds the second generation upgrades nearly everything, while SoundGuys finds the original sounds better out of the box and TheHopelessGeek sees only an iterative update. Noise cancelling is the other split, with several reviewers finding it mild, and Gizaudio and Kenneth Tanaka both point to the Moondrop Mocha as stronger."
+   ],
+   "highlights": [
+    {
+     "text": "natural, fatigue-free tuning",
+     "tone": "pos"
+    },
+    {
+     "text": "very flexible app EQ",
+     "tone": "pos"
+    },
+    {
+     "text": "finding it mild",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-linkbuds-clip": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews describe a light, secure clip that stays comfortable for hours while keeping traffic, voices and household sounds audible. Several also find battery life strong and call quality decent or better."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Bass is light in the stock tuning, and volume can fall short in noisy places. Touch controls are called finicky or unresponsive, the case is thick, and there is no wireless charging."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits long workdays, calls, podcasts and chores. Less suited to bass lovers, noisy commutes or focused music listening."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the LinkBuds Clip as a light, comfortable open earbud for long workdays, calls and podcasts, and Kevin The Tech Ninja wore it for eight hours without noticing it. Mixed takes come from the sound: SoundGuys and Steve DOES find bass thin, and Picky Audio calls the stock tuning nearly bass-less, though Picky Audio gets punchy bass with a heavy EQ while Steve DOES says the EQ does not fully fix it. Comparisons split too, with The French Glow rating it above Bose Ultra Open for calls and outdoor use, while Picky Audio ranks it fifth among clip-ons behind the HUAWEI FreeClip 2."
+   ],
+   "highlights": [
+    {
+     "text": "a light, comfortable open earbud",
+     "tone": "pos"
+    },
+    {
+     "text": "nearly bass-less",
+     "tone": "neg"
+    }
+   ]
+  },
+  "audio-technica-ath-m40x": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Several reviews describe a clean, fairly neutral sound with usable bass and clear treble, in a foldable closed-back with a detachable cable that suits mixing and production work."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Stock pads and headband tire many reviewers on long sessions, and some measurements show boomy mid bass and a tiny soundstage. Others find the sound neutral and the fit comfortable."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits producers and budget buyers wanting a closed-back studio headphone, ideally with replacement pads. Less suited to casual listeners wanting boosted bass or a wide soundstage."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Audio-Technica ATH-M40x as an affordable closed-back for mixing and production, with Kevin Shroff and askdrtk finding it neutral and faithful and Podcastage calling the bass tight and full without turning muddy. Mixed takes come from tuning, as Wheezy Tech and metal571 measure boosted mid bass and a very small soundstage while DMS finds it slightly V-shaped and lifeless. Against the Audio-Technica ATH-M50x, Kevin Shroff and DMS prefer the M40x, SoundGuys and Wheezy Tech find the ATH-M50x stronger in the low end, and stock pads draw complaints from several reviewers."
+   ],
+   "highlights": [
+    {
+     "text": "affordable closed-back",
+     "tone": "pos"
+    },
+    {
+     "text": "tight and full without turning muddy",
+     "tone": "pos"
+    },
+    {
+     "text": "boosted mid bass",
+     "tone": "neg"
+    },
+    {
+     "text": "stock pads draw complaints",
+     "tone": "neg"
+    }
+   ]
+  },
+  "focal-azurys": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree the build is light and comfortable enough for long wear, and several like the natural, clear midrange and vocals. Two also note it is easy to drive."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Treble is the main complaint, heard as glary, dry or splashy by several reviewers, while one finds it smooth. The single-ended cable also draws criticism, since it limits use with some players and amps."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Fits commuters, office users and wired listeners who want a light, comfortable closed-back. Less suited to treble-sensitive listeners, who may prefer the open-back Focal Hadenys."
+    }
+   ],
+   "paras": [
+    "Reviewers who like it, such as Infinite Baffle and Reviews By WaveTheory, point to a light, comfortable build and a natural, organic midrange that suits commuting, office use and sound-first listening. Mixed takes come mostly from the treble: The Headphone Show finds a 3.5 kHz bump that reads as glare, Super* Review hears dry, papery treble, and Scarz calls it too airy and splashy with the stock pads. Comparisons often favour siblings, as The Headphone Show and SECRETS of Home Theater and High Fidelity both prefer the open-back Focal Hadenys, while Super* Review picks the Focal Bathys for smoother sound and noise cancelling."
+   ],
+   "highlights": [
+    {
+     "text": "light, comfortable build",
+     "tone": "pos"
+    },
+    {
+     "text": "natural, organic midrange",
+     "tone": "pos"
+    },
+    {
+     "text": "dry, papery treble",
+     "tone": "neg"
+    },
+    {
+     "text": "too airy and splashy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "thieaudio-valhalla": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the bass, describing it as clean, textured or dense, along with strong imaging and a wide, easy to pinpoint stage. Several also find the mids smooth and coherent."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The titanium shells are large and heavy, with hot spots or seal trouble for some, and several reviewers fault the stock cable. Treble divides opinion, and some find the spend hard to justify."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Listeners who want a technical, slightly warm set with strong bass and imaging, and whose ears take big shells. Less suited to treble sensitive listeners or small ears."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Valhalla for its dense, textured balanced armature bass, wide stage and sharp imaging, and it suits listeners who want a technical, slightly warm set. Treble is where takes split: Audio Amigo hears sparkle that never turns shouty, while Precogvision hears a pronounced peak around 15 kHz and DucBloke hears a little sibilance that they tamed with EQ. Fit and value also divide opinion, with Super* Review calling it hard to justify and SushiiFi rating the Thieaudio Monarch Mk4 as better value, while Precogvision gets hot spots from the heavy shell after a couple of hours."
+   ],
+   "highlights": [
+    {
+     "text": "dense, textured balanced armature bass",
+     "tone": "pos"
+    },
+    {
+     "text": "pronounced peak around 15 kHz",
+     "tone": "neg"
+    },
+    {
+     "text": "hot spots from the heavy shell",
+     "tone": "neg"
+    }
+   ]
+  },
+  "beyerdynamic-dt-990-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Many reviews find the light fit and soft velour pads comfortable for long sessions, and like the clear detail and wide, open soundstage for gaming footsteps and mixing."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Bass is light for several reviewers, the treble can be bright or sibilant, and the open back leaks sound. The 250 ohm version wants an amp and the cable is fixed."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Gamers and people mixing at a desk with an interface or amp. Less suited to bass lovers, or to use straight from a phone."
+    }
+   ],
+   "paras": [
+    "Reviewers like the light, soft velour pads and the clear, open soundstage, which suit gaming and mixing. Opinions split on the sound: ZapFeed calls it balanced and natural with bass that is not overpowering, while Consumer Tech Review, The Techne and Jack Picks find the bass thin, and The Techne and askdrtk hear bright, sometimes fatiguing treble. Build and cable draw complaints too: the cable is fixed, ZapFeed's first pair broke at plastic headband parts, and SoundGuys points to the Beyerdynamic DT 900 PRO X as the newer option with lower impedance."
+   ],
+   "highlights": [
+    {
+     "text": "light, soft velour pads",
+     "tone": "pos"
+    },
+    {
+     "text": "clear, open soundstage",
+     "tone": "pos"
+    },
+    {
+     "text": "bright, sometimes fatiguing treble",
+     "tone": "neg"
+    }
+   ]
+  },
+  "moondrop-chu-iii": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the small, comfortable all-metal shell and an easy, relaxed tuning with punchy bass and tamed treble, which makes it simple to listen to and easy to drive from a dongle."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Sub bass is light in some reviews, and others hear muddy or congested bass and mids. The soundstage is called intimate or shallow, and some prefer the Moondrop Chu II for vocals and separation."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Newcomers, gamers and casual listeners who want a small, comfortable wired set with a smooth tuning. It is less suited to audiophiles who want detail or bass-focused listeners who want deep sub bass."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a small, comfortable all-metal wired IEM with a relaxed, bass-forward tuning that suits newcomers and casual listeners. Takes split on the details: Gizaudio, ian fann and Super* Review find it smoother and easier to listen to than the Moondrop Chu II, while SoundGuys and Precogvision hear light sub bass and hollow or recessed mids. Gekoboii and Super* Review also note muddy or congested moments, and Gekoboii saw nozzle wear within a week or two."
+   ],
+   "highlights": [
+    {
+     "text": "relaxed, bass-forward tuning",
+     "tone": "pos"
+    },
+    {
+     "text": "light sub bass",
+     "tone": "neg"
+    },
+    {
+     "text": "muddy or congested moments",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sennheiser-hd-600": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the natural, balanced midrange, especially vocals and timbre, along with clean treble that is not harsh and a light build that many find comfortable for long sessions."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Sub bass rolls off, so electronic music lacks impact, and the soundstage is intimate, though some reviews find it wide enough. The clamp is firm at first and the 300 ohm load wants a good amplifier."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits listeners who want a neutral reference for mixing, editing and vocal-led music at a desk with a capable amplifier. It fits less well for heavy bass, a wide stage or portable use."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Sennheiser HD 600 as a neutral, vocal-friendly reference for mixing, editing and long desk sessions, and askdrtk, Z Reviews and Christian Svedin all recommend it for production work. Mixed takes come from bass, space and value: iiWi Reviews finds the soundstage narrow and the purchase poor value locally, while The Headphoneer hears a wall of sound next to the Sennheiser HD 490 PRO, which it calls a straight upgrade for detail and dynamics. Christian Svedin finds the stage wider than the Sennheiser HD 650, whereas Super* Review and The Headphone Show call it intimate."
+   ],
+   "highlights": [
+    {
+     "text": "neutral, vocal-friendly reference",
+     "tone": "pos"
+    },
+    {
+     "text": "soundstage narrow",
+     "tone": "neg"
+    },
+    {
+     "text": "wall of sound",
+     "tone": "neg"
+    }
+   ]
+  },
+  "hifiman-sundara": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the balanced, detailed sound, sharp imaging and a soundstage that is good for the money, along with comfort that holds up over long sessions."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The stock cable is a repeated complaint, and some reviews find the build feels cheap or heavy. Treble can run bright, bass can be lean, and the soundstage is not class leading for a few."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits beginners and value-minded listeners who want an open back for music, classical and jazz included, and who have an amp with decent power. Bass heads should look elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Sundara for balanced, detailed sound, precise imaging and comfort over long sessions, and Tom's Guide says the sound is good enough to overlook the build. Mixed takes come from the soundstage and treble: Joshua Valour finds the soundstage a little disappointing and Audiophilia hears it as focused and close rather than wide, while GadgetryTech calls it great but behind the Sennheiser HD 560S and HIFIMAN Edition XS. Reviews By WaveTheory, Joshua Valour and Audiophilia find the treble bright, and The Headphone Show reviewed a stealth revision with new pads, so its bass and mid findings are for that version."
+   ],
+   "highlights": [
+    {
+     "text": "balanced, detailed sound",
+     "tone": "pos"
+    },
+    {
+     "text": "a little disappointing",
+     "tone": "neg"
+    },
+    {
+     "text": "focused and close rather than wide",
+     "tone": "neg"
+    }
+   ]
+  },
+  "moondrop-aria-2": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the comfortable fit, the solid metal build and bass with good impact that does not swamp the mix. Several also point to the swappable cable and useful imaging for gaming."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The shells are heavy, and the ear tired after about an hour for one reviewer. The safe tuning can feel boring, treble lacks sparkle, and the box holds few tip choices."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits first-time buyers and gamers who want a comfortable, balanced IEM, including those with a balanced-output source. Less suited to anyone who wants a fun, bass-heavy or sparkly sound."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a comfortable, well-built budget IEM, with Headfonics calling it a no-brainer for a first IEM and Ryan Ho calling it one of the best choices at the budget end. Mixed takes come from the tuning: Dracomies and Justin Tran find it safe and not very engaging, while Fresh Reviews found it fatiguing and bright in CS2 with weak separation. Stage opinions also split, with Teknickel hearing a larger, wider stage than its predecessor while Justin Tran and the Honest Audiophile find it average."
+   ],
+   "highlights": [
+    {
+     "text": "no-brainer for a first IEM",
+     "tone": "pos"
+    },
+    {
+     "text": "one of the best choices at the budget end",
+     "tone": "pos"
+    },
+    {
+     "text": "safe and not very engaging",
+     "tone": "neg"
+    }
+   ]
+  },
+  "7hz-zero-2": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree on the deep sub bass rumble, smooth treble that stays fatigue free, and light shells, with clearly more bass than the 7Hz Salnotes Zero."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The stock cable and stock tips get criticised, and the fit can be shallow or press on the ear. Some reviewers also find it less detailed than the 7Hz Salnotes Zero."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits newcomers and gamers who want a warm, fun sound with strong bass. Less suited to fans of the original who want the extra detail of the 7Hz Salnotes Zero."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Zero:2 as a warm, bass-forward budget IEM for newcomers, with smooth treble and shells light enough to wear all day. Mixed takes come mostly from comparisons with the 7Hz Salnotes Zero: Prime Audio Reviews and Perrivan Audio note less detail, and ACHO Reviews still prefers the original, while The Headphone Show hears glare in the lower treble from the shallow fit. Some reviewers also rate its bass over the Moondrop Chu II, though WhatsNew finds the extra bass loose and suggests a little EQ."
+   ],
+   "highlights": [
+    {
+     "text": "warm, bass-forward budget IEM",
+     "tone": "pos"
+    },
+    {
+     "text": "smooth treble",
+     "tone": "pos"
+    },
+    {
+     "text": "less detail",
+     "tone": "neg"
+    },
+    {
+     "text": "glare in the lower treble",
+     "tone": "neg"
+    }
+   ]
+  }
  }
 }

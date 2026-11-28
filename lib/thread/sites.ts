@@ -127,7 +127,7 @@ export const reviewerPagesOn = (nicheId: string) => REVIEWER_PAGES[nicheId] ?? f
 /** Review consensus as 2-3 labelled blocks (owner pilot 2026-11-28, "Why reviewers like it" / "Watch out for" / one optional
  *  note) in place of one paragraph, where db/creators/reviewer-wrapups.json has `blocks`. Padel, skin and disc golf switch on
  *  here once theirs are rewritten. */
-export const CONSENSUS_BLOCKS: Record<string, boolean> = { pickleball: true, padel: true, skin: true, discgolf: true };
+export const CONSENSUS_BLOCKS: Record<string, boolean> = { pickleball: true, padel: true, skin: true, discgolf: true, audio: true };
 export const consensusBlocksOn = (nicheId: string) => CONSENSUS_BLOCKS[nicheId] ?? false;
 /** Paddle page v13 (owner handoff 2026-11-28, "yes lets do it on pickaball"): one "What everyone says" card (the short
  *  version, what they agree on, often compared to, at a glance), then "One by one" and "Community". Only products with
