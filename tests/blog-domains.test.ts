@@ -7,10 +7,9 @@ import { blogDomainVerdict, hostOf, vettedSchemas } from "../lib/blog-domains";
 const allowed = JSON.parse(readFileSync("db/allowed-blog-domains.json", "utf8")) as Record<string, string[] | string>;
 const banned = JSON.parse(readFileSync("db/banned-domains.json", "utf8")) as Record<string, string[] | string>;
 const schemas = JSON.parse(readFileSync("deployment/targets.json", "utf8")).nicheSchemas as Record<string, string>;
-// Expert-list outlets that were not in the 2026-11-28 vetting; they wait for the owner's call. Never add to this list: vet a new
+// Expert-list outlets waiting for the owner's call (none: the 7 from 2026-11-28 were approved 2026-11-29). Never add to this list: vet a new
 // outlet and put its domain in db/allowed-blog-domains.json (or db/banned-domains.json).
-const EXPERT_PENDING = new Set(["laptoprecs:businessinsider.com", "laptoprecs:clubic.com", "laptoprecs:digitalcameraworld.com", "laptoprecs:musicradar.com",
-  "laptoprecs:pcgamesn.com", "pickleballrecs:pickleballscience.org", "pickleballrecs:thedinkpickleball.com"]);
+const EXPERT_PENDING = new Set<string>([]);
 
 test("no domain is both vetted and banned on a site", () => {
   for (const [s, list] of Object.entries(allowed)) {
