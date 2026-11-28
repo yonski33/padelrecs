@@ -42407,7 +42407,9 @@
        "stance": "pos",
        "evidence": "Ball exit is generous and almost automatic from the back of the court."
       }
-     ]
+     ],
+     "sentence": "Keeps plenty of attacking power while being easier to handle, though a couple find it less explosive on smashes.",
+     "mark": "attacking power"
     },
     {
      "key": "sweet",
@@ -42454,7 +42456,8 @@
        "stance": "pos",
        "evidence": "Bigger sweet spot and more ball output give speed with less effort."
       }
-     ]
+     ],
+     "sentence": "Split on the sweet spot: several like that it is slightly bigger and more forgiving, while others call it only average, with off-centre balls dying."
     },
     {
      "key": "maneuver",
@@ -42501,7 +42504,8 @@
        "stance": "pos",
        "evidence": "good manoeuvrability despite the high balance"
       }
-     ]
+     ],
+     "sentence": "Handles well for an attacking racket, though a few still feel the head weight and say it takes some strength to swing."
     },
     {
      "key": "control",
@@ -42533,7 +42537,8 @@
        "stance": "neg",
        "evidence": "Less control at high speed and on volleys than the hard version."
       }
-     ]
+     ],
+     "sentence": "A dry touch and predictable ball exit, though some find it harder to control at high speed and on volleys."
     },
     {
      "key": "comfort",
@@ -42552,7 +42557,8 @@
       }
      ]
     }
-   ]
+   ],
+   "also": "The ball exit is rated highly, but some find the price a bit high and say its value only works if it drops."
   },
   "bullpadel-hack-04-2025": {
    "points": [
@@ -45584,7 +45590,8 @@
        "stance": "mix",
        "evidence": "Smaller sweet spot, less free power at low pace"
       }
-     ]
+     ],
+     "sentence": "Split on power: smashes feel explosive for such a light racket, but most say it is smooth and steady rather than a cannon."
     },
     {
      "key": "control",
@@ -45621,7 +45628,9 @@
        "stance": "pos",
        "evidence": "more control than past Vertex Woman models"
       }
-     ]
+     ],
+     "sentence": "Secure and reliable, with really good ball control, a nice feel and no sense the ball will escape to the glass.",
+     "mark": "really good ball control"
     },
     {
      "key": "comfort",
@@ -45658,7 +45667,9 @@
        "stance": "mix",
        "evidence": "Notes some vibration and less stability on blocks."
       }
-     ]
+     ],
+     "sentence": "Comfortable on court, with the vibration system and low weight easing arm strain, though one notes some vibration on blocks.",
+     "mark": "Comfortable on court"
     },
     {
      "key": "maneuver",
@@ -45695,7 +45706,9 @@
        "stance": "pos",
        "evidence": "Great handling and spin"
       }
-     ]
+     ],
+     "sentence": "Light, handy and very manageable, with the lower balance giving slightly better handling and great slice shots.",
+     "mark": "very manageable"
     },
     {
      "key": "sweet",
@@ -45722,7 +45735,9 @@
        "stance": "neg",
        "evidence": "Smaller sweet spot"
       }
-     ]
+     ],
+     "sentence": "Split on the sweet spot: some note a good, fairly central one, while others call it small, and off-centre hits lose life noticeably.",
+     "mark": "off-centre hits lose life noticeably"
     }
    ]
   },
@@ -46585,7 +46600,9 @@
        "stance": "neg",
        "evidence": "Finds the power clearly below the Pro"
       }
-     ]
+     ],
+     "sentence": "Smashes and deep balls feel powerful, though a few say it is less of a cannonball than the heavier model.",
+     "mark": "less of a cannonball"
     },
     {
      "key": "maneuver",
@@ -46637,7 +46654,9 @@
        "stance": "pos",
        "evidence": "an easier, lighter and more manageable diamond racket"
       }
-     ]
+     ],
+     "sentence": "Light and quick through the air, with easy handling at the net, though one says it feels heavy on last-resort smashes.",
+     "mark": "easy handling at the net"
     },
     {
      "key": "control",
@@ -46684,7 +46703,9 @@
        "stance": "pos",
        "evidence": "excellent ball control and a good sweet spot"
       }
-     ]
+     ],
+     "sentence": "Shots stay under control, with good defence and touch, though a couple notice some loss of control at high pace.",
+     "mark": "Shots stay under control"
     },
     {
      "key": "sweet",
@@ -46731,7 +46752,9 @@
        "stance": "pos",
        "evidence": "excellent ball control and a good sweet spot"
       }
-     ]
+     ],
+     "sentence": "Split on the sweet spot: some call it fairly wide, others find it small, so it punishes off-centre contact.",
+     "mark": "punishes off-centre contact"
     },
     {
      "key": "comfort",
@@ -46758,9 +46781,12 @@
        "stance": "pos",
        "evidence": "the block 9 with no vibration"
       }
-     ]
+     ],
+     "sentence": "Easy on the arm, with excellent damping and no arm discomfort despite a rigid feel.",
+     "mark": "no arm discomfort"
     }
-   ]
+   ],
+   "also": "The grip feels comfortable, with only a slight loss in extreme heat. Some see it as a good fit for hitters who cannot handle the Pro, women included."
   },
   "head-coello-motion-2026": {
    "points": [
@@ -48552,7 +48578,8 @@
        "stance": "mix",
        "evidence": "on faster balls it needs more push and the ball floats more easily"
       }
-     ]
+     ],
+     "sentence": "Split on power: some feel reactive pop on volleys and smashes, while others say it is not a power racket for aggressive hitters."
     },
     {
      "key": "maneuver",
@@ -48589,7 +48616,9 @@
        "stance": "pos",
        "evidence": "very comfortable and manoeuvrable at a medium-low pace"
       }
-     ]
+     ],
+     "sentence": "Easy to handle, and it moves very quickly in defense and at the net.",
+     "mark": "moves very quickly in defense"
     },
     {
      "key": "control",
@@ -48621,7 +48650,9 @@
        "stance": "pos",
        "evidence": "good control on blocks"
       }
-     ]
+     ],
+     "sentence": "Control is a strength, feeling safe from the back of the court and solid on blocks and low balls.",
+     "mark": "safe from the back of the court"
     },
     {
      "key": "sweet",
@@ -48648,7 +48679,9 @@
        "stance": "pos",
        "evidence": "does not ask for perfect contact"
       }
-     ]
+     ],
+     "sentence": "A wide sweet spot that forgives imperfect contact, though one reviewer says the plate feels uneven and some shots die.",
+     "mark": "wide sweet spot"
     },
     {
      "key": "comfort",
@@ -48670,9 +48703,12 @@
        "stance": "pos",
        "evidence": "Feels very comfortable at low speed"
       }
-     ]
+     ],
+     "sentence": "Comfort splits opinion: very comfortable at low speed for some, while others notice the grip edges at first.",
+     "mark": "very comfortable at low speed"
     }
-   ]
+   ],
+   "also": "The custom grip divides people: some find it adaptable once they get used to it, others dislike the noticeable octagonal edges and suggest an overgrip."
   },
   "nox-at10-genius-12k-alum-xtrem-2026": {
    "points": [
@@ -50313,7 +50349,8 @@
        "stance": "pos",
        "evidence": "a large but not huge sweet spot"
       }
-     ]
+     ],
+     "sentence": "A wide sweet spot with a uniform feel off-centre, though one tester says it is hard to hit away from the center."
     },
     {
      "key": "power",
@@ -50340,7 +50377,9 @@
        "stance": "neg",
        "evidence": "Finds power scarce in cold conditions with a used ball"
       }
-     ]
+     ],
+     "sentence": "Split on power: one finds the ball exit very lively, while others say it is not top level or scarce in cold conditions.",
+     "mark": "ball exit very lively"
     },
     {
      "key": "control",
@@ -50367,7 +50406,8 @@
        "stance": "mix",
        "evidence": "the high rebound can cost control at fast pace"
       }
-     ]
+     ],
+     "sentence": "Good control and touch that suit players who value control, though the high rebound can cost some at fast pace."
     },
     {
      "key": "maneuver",
@@ -50394,7 +50434,8 @@
        "stance": "pos",
        "evidence": "Fast handling and easy depth at medium pace with little gesture."
       }
-     ]
+     ],
+     "sentence": "Soft, manageable and quick in the hand, though one calls it bulky to move in defensive recoveries."
     },
     {
      "key": "comfort",
@@ -50408,7 +50449,8 @@
       }
      ]
     }
-   ]
+   ],
+   "also": "The handle splits opinion: one finds the grip chubby and uncomfortable for the little finger, while another says the clear varnish still gives good thread grip."
   },
   "siux-electra-pro-st4-2025": {
    "points": [
@@ -51294,7 +51336,9 @@
        "stance": "pos",
        "evidence": "Excellent handling and cuts, with the smash rated 10."
       }
-     ]
+     ],
+     "sentence": "Light and easy to handle at the net and at the back, with fast head speed and excellent handling on groundstrokes.",
+     "mark": "easy to handle at the net and at the back"
     },
     {
      "key": "power",
@@ -51321,7 +51365,8 @@
        "stance": "mix",
        "evidence": "lacks a touch of top power"
       }
-     ]
+     ],
+     "sentence": "Solid power in a light frame, with easy overheads and speed when pushed, though one says it lacks a touch of top power."
     },
     {
      "key": "sweet",
@@ -51348,7 +51393,9 @@
        "stance": "mix",
        "evidence": "Calls the sweet spot good, though off-centre hits lose something"
       }
-     ]
+     ],
+     "sentence": "Split on the sweet spot: some call it good, while others say off-centre hits lose something and want it a little larger.",
+     "mark": "a little larger"
     },
     {
      "key": "control",
@@ -51370,7 +51417,9 @@
        "stance": "pos",
        "evidence": "Feel and control with power on demand"
       }
-     ]
+     ],
+     "sentence": "Controllable at high pace and good on lobs, with a nice feel on every shot.",
+     "mark": "Controllable at high pace"
     },
     {
      "key": "comfort",
@@ -51384,7 +51433,8 @@
       }
      ]
     }
-   ]
+   ],
+   "also": "A rough 3D surface adds grip, and the long handle gives good leverage on aerial shots, with sharp drilling that helps players who use plenty of spin."
   },
   "wilson-bela-lt-v2-5-2024": {
    "points": [
@@ -53236,7 +53286,8 @@
        "stance": "pos",
        "evidence": "a lot of control on the volley"
       }
-     ]
+     ],
+     "sentence": "Control is excellent, with several calling padel a control sport for them and noting plenty of control on volleys."
     },
     {
      "key": "power",
@@ -53263,7 +53314,9 @@
        "stance": "neg",
        "evidence": "Little power and no rough surface"
       }
-     ]
+     ],
+     "sentence": "Split on power: one reviewer finds punch on viboras and bajadas, while others say flat smashes risk falling short.",
+     "mark": "flat smashes risk falling short"
     },
     {
      "key": "maneuver",
@@ -53290,7 +53343,9 @@
        "stance": "pos",
        "evidence": "Big sweet spot, plenty of control and very easy handling."
       }
-     ]
+     ],
+     "sentence": "Very maneuverable thanks to the lower balance, and it stays easy to handle in defense.",
+     "mark": "stays easy to handle in defense"
     },
     {
      "key": "sweet",
@@ -53312,7 +53367,8 @@
        "stance": "pos",
        "evidence": "a large sweet spot"
       }
-     ]
+     ],
+     "sentence": "The sweet spot is large, and one notes it improved over 2024."
     },
     {
      "key": "comfort",
@@ -53334,9 +53390,12 @@
        "stance": "pos",
        "evidence": "Reports no elbow discomfort"
       }
-     ]
+     ],
+     "sentence": "Comfort is very good, with one player reporting no elbow discomfort at all.",
+     "mark": "Comfort is very good"
     }
-   ]
+   ],
+   "also": "On grip, one finds the double carbon adds grip and effect, while another says the smooth surface gives little grip for drop shots."
   },
   "head-extreme-motion-2026": {
    "points": [
@@ -53380,7 +53439,9 @@
        "stance": "mix",
        "evidence": "Power sits slightly below the Pro without full body commitment."
       }
-     ]
+     ],
+     "sentence": "Split on power: plenty on forward shots for many, while others say smashes lose bite when force replaces technique.",
+     "mark": "smashes lose bite"
     },
     {
      "key": "control",
@@ -53417,7 +53478,9 @@
        "stance": "pos",
        "evidence": "comfortable for slow defensive ball control"
       }
-     ]
+     ],
+     "sentence": "Reliable in defence when contact is clean, though one notes slightly less control of the ball.",
+     "mark": "when contact is clean"
     },
     {
      "key": "maneuver",
@@ -53454,7 +53517,8 @@
        "stance": "pos",
        "evidence": "Pro technology in a lighter, better balanced frame with great handling."
       }
-     ]
+     ],
+     "sentence": "Agile in defence and at the net, even with the diamond shape and a slightly higher balance that some can feel."
     },
     {
      "key": "sweet",
@@ -53481,7 +53545,8 @@
        "stance": "pos",
        "evidence": "The sweet spot is huge"
       }
-     ]
+     ],
+     "sentence": "A big, forgiving sweet spot, though one reviewer says it is not generous."
     },
     {
      "key": "comfort",
@@ -53503,9 +53568,12 @@
        "stance": "pos",
        "evidence": "with a more comfortable feel"
       }
-     ]
+     ],
+     "sentence": "Comfortable, with vibrations barely noticeable and a softer feel than before.",
+     "mark": "vibrations barely noticeable"
     }
-   ]
+   ],
+   "also": "The rough surface and soft cap go down well, but some find the handle volume large, the bumper cap low on feedback and the supplied strap basic."
   },
   "starvie-triton-plus-power-2026": {
    "points": [
@@ -53534,7 +53602,8 @@
        "stance": "pos",
        "evidence": "Finds smashes powerful but misses some mass in the head"
       }
-     ]
+     ],
+     "sentence": "Power comes easily, with strong smashes and incredible ball exit, though one wishes for more mass in the head."
     },
     {
      "key": "sweet",
@@ -53561,7 +53630,8 @@
        "stance": "pos",
        "evidence": "an easier ball exit, a larger sweet spot and clearly more comfort"
       }
-     ]
+     ],
+     "sentence": "Split on the sweet spot: several call it small and hard to find, while others say it is bigger than before."
     },
     {
      "key": "maneuver",
@@ -53588,7 +53658,8 @@
        "stance": "pos",
        "evidence": "Calls it very maneuverable, with good spin and fluid volleys"
       }
-     ]
+     ],
+     "sentence": "Maneuverable, with a compact feel on impact, though one notes it is not especially light in hand."
     },
     {
      "key": "control",
@@ -53624,7 +53695,8 @@
       }
      ]
     }
-   ]
+   ],
+   "also": "The handle runs a touch thin and one needed an overgrip, though the long grip holds the hand easily."
   },
   "head-extreme-pro-2026": {
    "points": [
@@ -53653,7 +53725,8 @@
        "stance": "pos",
        "evidence": "the Extreme Pro gives more ball output"
       }
-     ]
+     ],
+     "sentence": "Power keeps coming up, called incredible and among the strongest on the market when you hit centrally."
     },
     {
      "key": "control",
@@ -53680,7 +53753,9 @@
        "stance": "pos",
        "evidence": "digs into the ball and keeps control"
       }
-     ]
+     ],
+     "sentence": "Better control of ball speed while still digging into the ball, though one notes it needs more speed first.",
+     "mark": "Better control of ball speed"
     },
     {
      "key": "sweet",
@@ -53707,7 +53782,9 @@
        "stance": "pos",
        "evidence": "Finds a big sweet spot"
       }
-     ]
+     ],
+     "sentence": "Split on the sweet spot: some find it big, while others call it limited or not very large.",
+     "mark": "not very large"
     },
     {
      "key": "maneuver",
@@ -53734,7 +53811,9 @@
        "stance": "mix",
        "evidence": "Feels the diamond shape a bit heavy to move at the back of the court"
       }
-     ]
+     ],
+     "sentence": "Several find it heavy to move and hard to handle in defence, though one likes the handling over another model.",
+     "mark": "heavy to move"
     },
     {
      "key": "comfort",
@@ -53756,9 +53835,12 @@
        "stance": "mix",
        "evidence": "strains arm and shoulder in long matches"
       }
-     ]
+     ],
+     "sentence": "Arm comfort depends on the player: fine for one reviewer, while others say a trained arm is needed and it strains in long matches.",
+     "mark": "a trained arm is needed"
     }
-   ]
+   ],
+   "also": "The weight and balance make it feel heavy at the back of the court, while the rough surface keeps helping on volleys."
   },
   "nox-at10-genius-18k-alum-2027": {
    "points": [
@@ -53792,7 +53874,9 @@
        "stance": "mix",
        "evidence": "Not a pick for out and out power"
       }
-     ]
+     ],
+     "sentence": "Surprising smash power for a teardrop, though a couple say it is only decent on flat smashes and not for out and out power.",
+     "mark": "Surprising smash power"
     },
     {
      "key": "maneuver",
@@ -53819,7 +53903,9 @@
        "stance": "pos",
        "evidence": "makes it easier to swing and steadier on contact"
       }
-     ]
+     ],
+     "sentence": "Very fast to move and easy to use at the net, and a few say it swings easily too.",
+     "mark": "easy to use at the net"
     },
     {
      "key": "control",
@@ -53841,7 +53927,9 @@
        "stance": "pos",
        "evidence": "Maneuverable, controlled racket for advanced players, not pure power."
       }
-     ]
+     ],
+     "sentence": "Leans toward control, with more control on slow balls, while still smashing well enough to suit advanced players.",
+     "mark": "more control on slow balls"
     },
     {
      "key": "comfort",
@@ -53863,7 +53951,9 @@
        "stance": "pos",
        "evidence": "takes vibration out of the arm"
       }
-     ]
+     ],
+     "sentence": "Comfortable, taking vibration out of the arm, and one reviewer thinks it may help players whose elbow hurt with harder models.",
+     "mark": "taking vibration out of the arm"
     },
     {
      "key": "sweet",
@@ -53911,7 +54001,9 @@
        "stance": "pos",
        "evidence": "Finds the Soft very firm yet precise"
       }
-     ]
+     ],
+     "sentence": "Control is really good for a feel player, even at a fast pace, though one notes slightly less than the regular model.",
+     "mark": "Control is really good"
     },
     {
      "key": "sweet",
@@ -53938,7 +54030,8 @@
        "stance": "pos",
        "evidence": "a very large sweet spot and no mishit slowing the ball"
       }
-     ]
+     ],
+     "sentence": "Split on the sweet spot: some find it very large, while others feel it is slightly smaller than a Bullpadel."
     },
     {
      "key": "power",
@@ -53960,7 +54053,8 @@
        "stance": "pos",
        "evidence": "Rates it as powerful and best for intermediate to advanced players"
       }
-     ]
+     ],
+     "sentence": "Powerful and suited to intermediate to advanced players, though one reviewer says the player has to provide the speed."
     },
     {
      "key": "maneuver",
@@ -53982,7 +54076,9 @@
        "stance": "pos",
        "evidence": "Notes it moves better and gives depth more easily"
       }
-     ]
+     ],
+     "sentence": "Moves quicker and feels more manageable, with one noting it moves better and gives depth more easily.",
+     "mark": "moves better"
     },
     {
      "key": "comfort",
@@ -54045,7 +54141,8 @@
        "stance": "pos",
        "evidence": "still excellent"
       }
-     ]
+     ],
+     "sentence": "The power arrives when wanted, with plenty of pop on volleys and a pleasant feel, though one finds the sibling model pushes a little harder."
     },
     {
      "key": "sweet",
@@ -54087,7 +54184,9 @@
        "stance": "pos",
        "evidence": "larger sweet spot than the Power"
       }
-     ]
+     ],
+     "sentence": "A big sweet spot, fairly generous for a diamond shape, and hitting outside it stays manageable.",
+     "mark": "fairly generous for a diamond shape"
     },
     {
      "key": "maneuver",
@@ -54129,7 +54228,9 @@
        "stance": "mix",
        "evidence": "Slightly top heavy"
       }
-     ]
+     ],
+     "sentence": "A bit more maneuverable and better to handle, though one reviewer says the diamond shape is harder to move around with.",
+     "mark": "A bit more maneuverable"
     },
     {
      "key": "control",
@@ -54156,7 +54257,8 @@
        "stance": "mix",
        "evidence": "make defence harder than on lower-balance rackets"
       }
-     ]
+     ],
+     "sentence": "Split on control: the lobs feel secure, but the head heavy balance is not ideal for defending and gives up some control in attack."
     },
     {
      "key": "comfort",
@@ -54175,7 +54277,8 @@
       }
      ]
     }
-   ]
+   ],
+   "also": "The long handle suits two-handed backhands and the bridge helps cut vibrations, though one notes the plastic handle edge can hurt a low grip."
   },
   "bullpadel-hack-04-hybrid-2025": {
    "points": [
@@ -54214,7 +54317,9 @@
        "stance": "pos",
        "evidence": "similar sensations with a little more control"
       }
-     ]
+     ],
+     "sentence": "Plenty of control, and it defends well from the back while staying aggressive without losing the compass.",
+     "mark": "defends well from the back"
     },
     {
      "key": "maneuver",
@@ -54251,7 +54356,9 @@
        "stance": "pos",
        "evidence": "a handling that does not feel heavy"
       }
-     ]
+     ],
+     "sentence": "Very easy to move despite the weight, though one reviewer misses the mobility of a lighter racket.",
+     "mark": "Very easy to move"
     },
     {
      "key": "power",
@@ -54278,7 +54385,9 @@
        "stance": "mix",
        "evidence": "Finishes come out shorter than on the Hack 04"
       }
-     ]
+     ],
+     "sentence": "The ball exit is modest and the smash is not its strongest point, so finishes come out shorter than on the Hack 04.",
+     "mark": "the smash is not its strongest point"
     },
     {
      "key": "sweet",
@@ -54305,7 +54414,8 @@
        "stance": "pos",
        "evidence": "even a larger sweet spot than the Hack 04"
       }
-     ]
+     ],
+     "sentence": "The sweet spot is very good, with several saying it is wider or bigger than standard or than they expected."
     },
     {
      "key": "comfort",
@@ -54319,7 +54429,8 @@
       }
      ]
     }
-   ]
+   ],
+   "also": "Grip splits opinion: the faint rough surface gives less bite for spin and the overgrip feels thick, but movable dampers and handle weights let players tune the balance."
   }
  },
  "skin": {
