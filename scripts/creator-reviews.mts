@@ -20,6 +20,7 @@ import { connect } from "./connection";
 import { niche } from "../lib/niche";
 import { forSchema, migrationsTable } from "../db/migrations";
 import { slugify } from "../lib/slug";
+import { blogDomainVerdict } from "../lib/blog-domains";
 
 const SITES = new Set(["pickleball", "skin", "padel", "laptop", "discgolf", "coffee", "audio"]);
 if (!SITES.has(niche.id)) throw new Error(`Creator reviews are on PickleballRecs, SkinRecs, PadelRecs, LaptopRecs, DiscGolfRecs, CoffeeRecs and AudioRecs only: run with NICHE=pickleball, skin, padel, laptop, discgolf, coffee or audio (got ${niche.id}).`);
@@ -363,6 +364,15 @@ async function main() {
       if (stray.length) problems.push(`key points for unknown ids: ${stray.join(", ")}`);
     }
     const bad = built.reviews.filter(r => !r.stance || !r.summary || !["youtube", "blog", "tiktok"].includes(r.platform as string));
+    // Blog sources must be vetted (owner 2026-11-28): a blog review from a banned domain, or one not on the site's vetted list
+    // (db/allowed-blog-domains.json), stops the import. Vet a new blog first, then add its domain to that file.
+    const blogVerdicts = built.reviews.filter(r => r.platform === "blog").map(r => ({ r, v: blogDomainVerdict(S, String(r.url)) }));
+    const refused = blogVerdicts.filter(x => x.v === "banned" || x.v === "unvetted");
+    if (refused.length) {
+      for (const { r, v } of refused) console.error(`  ${v.toUpperCase()} blog: ${r.slug} · ${r.creator} · ${r.url}`);
+      throw new Error(`${refused.length} blog reviews from banned or unvetted domains; vet them and add them to db/allowed-blog-domains.json, or drop them`);
+    }
+    if (blogVerdicts.some(x => x.v === "unchecked")) console.warn(`Note: ${S} has no vetted blog list yet (db/allowed-blog-domains.json), so its blog domains are not checked.`);
     const noChannel = built.reviews.filter(r => !r.channel_url);
 
     // Per-paddle table.
