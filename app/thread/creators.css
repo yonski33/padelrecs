@@ -1153,7 +1153,7 @@ body:has(.thc-v13top), body:has(.thc-v13top) .th { background: #FBF8F2; }
 .v13-row2 > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 150px minmax(0, 1fr) 22px; gap: 18px; align-items: center; padding: 12px 2px; }
 .v13-row2 > summary::-webkit-details-marker { display: none; }
 .v13-row2 .k { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.v13-row2 .k strong { font-size: 15px; white-space: nowrap; }
+.v13-row2 .k strong { font-size: 15px; line-height: 1.25; overflow-wrap: break-word; }
 .v13-row2 .gr { font-size: 12.5px; font-weight: 600; }
 .v13-row2 .gr.g1, .v13-row2 .gr.g2 { color: #2F6E22; } .v13-row2 .gr.g3 { color: #9A6A00; } .v13-row2 .gr.g4 { color: #A3401C; }
 .v13-row2 .sv-split { display: flex; flex: none; width: 64px; padding: 0; background: none; border: 0; height: 4px; border-radius: 999px; overflow: hidden; gap: 1px; margin-top: 2px; }
