@@ -63,7 +63,7 @@ export function disagreement(reviewers: Grade["side"], players: Lean["side"]): s
 // One-liners: a short label ("Small sweet spot.") or a sentence with a verb. A line that opens like a sentence ("The feel firm
 // but comfortable.", "On drives, dinks and drops.") but has no verb is a broken fragment.
 const VERB = /\b(is|are|was|were|be|been|has|have|had|feels?|felt|gives?|gave|makes?|made|plays?|played|helps?|helped|works?|keeps?|kept|lets?|stays?|stayed|goes|went|go|comes?|came|sits?|sat|needs?|needed|lacks?|holds?|held|offers?|adds?|added|delivers?|stands?|stood|turns?|runs?|ran|takes?|took|brings?|brought|rewards?|punishes|loses|lost|grips?|bites?|calls?|finds?|found|rates?|says?|said|notes?|likes?|liked|loves?|describes?|reports?|suits?|wants?|struggles?|launch(es)?|can|could|will|would|may|might|must|does|did|do|seems?|seemed|looks?|sounds?|tends?|allows?|requires?|wore|wears?|vibrates?|strain(s|ed)?|shines?|tire[sd]?|costs?|means|absorbs?|creates?|generates?|produces?|reacts?|responds?)\b/i;
-const OPENS_LIKE_SENTENCE = /^(the|this|that|its|it|it's|on|in|at|for|with|from|of|by|to|than|as|when|while|because)\b/i;
+const OPENS_LIKE_SENTENCE = /^(its|it's|on|in|at|for|with|from|of|by|to|than|as|when|while|because)\b/i;
 const CONJUNCTION_START = /^(and|but|or|so)\b/i;
 /** "The biggest sweet spot of any paddle tested." reads as a label, not a broken sentence. */
 const SUPERLATIVE_LABEL = /^the (\w+est|best|most|least)\b/i;
@@ -72,8 +72,17 @@ export function lineProblem(line: string): string | null {
   if (!/^[A-Z0-9"“]/.test(t)) return "does not start with a capital";
   if (!/[.!?]$/.test(t)) return "no closing full stop";
   if (CONJUNCTION_START.test(t)) return "starts with a conjunction";
-  // The word after a leading "The" is the subject ("The feel firm…", "The pop high…"), so it never counts as the verb.
-  const body = t.replace(/^(the|this|that|its)\s+\S+/i, "");
-  if (OPENS_LIKE_SENTENCE.test(t) && !VERB.test(body) && !SUPERLATIVE_LABEL.test(t)) return "a fragment with no verb";
+  const words = t.replace(/[.!?,;:]/g, "").split(/\s+/);
+  const verbish = (w?: string) => !!w && (VERB.test(w) || (/^[a-z]+(s|ed)$/i.test(w) && !/^(less|plus|this|its|was|has|is|as|us|yes|ss)$/i.test(w) && !/ss$/i.test(w)));
+  if (/^(it|this|that|they|he|she)$/i.test(words[0]!)) {
+    // A pronoun subject: any verb-like word after it makes a sentence ("It never pills.", "This gives extra glow.").
+    if (!words.slice(1).some(verbish)) return "a fragment with no verb";
+  } else if (/^the$/i.test(words[0]!)) {
+    // "The <subject> <verb>…": the verb sits right after a one- or two-word subject ("The stock paddle vibrates…",
+    // "The feel is firm…"); "The feel firm…" or "The sweet spot wide." has none. Superlative labels pass.
+    const rest = words.slice(2), plain = (w: string) => !/^(less|plus|this|its|was|has|is|as|us|yes)$/i.test(w) && !/ss$/i.test(w);
+    const ok = rest.some(w => VERB.test(w)) || rest.slice(0, 3).some(w => /^[a-z]+s$/i.test(w) && plain(w)) || rest.slice(0, 2).some(w => /^[a-z]+ed$/i.test(w));
+    if (!SUPERLATIVE_LABEL.test(t) && !ok) return "a fragment with no verb";
+  } else if (OPENS_LIKE_SENTENCE.test(t) && !VERB.test(t)) return "a fragment with no verb";
   return null;
 }
