@@ -40,7 +40,7 @@ import bestFor from "../../db/creators/best-for.json";
 import { expertPicks, outletKey, placeText, badgeOf, picksSummary, type ShownPick } from "../../lib/thread/expert-lists";
 import { creatorPageFor, CREATOR_VIEW, CREATOR_MIN_REVIEWS, creatorPageOn, creatorPlainSite, thinCreatorPageOn } from "../../lib/thread/sites";
 import { Avatar, CreatorReviews } from "./live/creator-reviews";
-import { reviewerGrade, splitText, playersLean, disagreement, pickLine, alsoWorthKnowing, PLAYERS_MIN } from "../../lib/thread/agree-grade";
+import { reviewerGrade, splitText, playersLean, disagreement, pickLine, PLAYERS_MIN } from "../../lib/thread/agree-grade";
 import { MentionsProvider, MentionText, type MentionTarget } from "./live/mention-links";
 import padelMentions from "../../db/creators/padel-mentions.json";
 import { selfFamily, yearContext, type MentionYears } from "../../lib/thread/mention-years";
@@ -318,6 +318,8 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
     return { ...x, line: l && !PRICE_WORDS.test(l) ? l : null, ...(o && selfHome ? contrast(o, selfHome) : { plus: null, minus: null }) }; });
   const compared = [...cmpAll.filter(x => x.men > 0), ...cmpAll.filter(x => x.men === 0 && (x.plus || x.minus || x.line)), ...cmpAll.filter(x => x.men === 0 && !x.plus && !x.minus && !x.line)].slice(0, 3);
   // What they agree on: only products with per-point tags (db/creators/review-points.json, none yet, so hidden).
+  // "Also worth knowing" (owner 2026-11-28): written with the row sentences, from review themes outside the rows; none, no row.
+  const pointsAlso = (reviewPoints as Record<string, Record<string, { also?: string }>>)[niche.id]?.[slug]?.also || null;
   const points = ((reviewPoints as Record<string, Record<string, { points: AgreePoint[] }>>)[niche.id]?.[slug]?.points ?? [])
     .map(p => ({ ...p, reviews: p.reviews.filter(x => rs.some(y => y.id === x.review_id)) })).filter(p => p.reviews.length >= POINT_MIN);
   // Players per point: the vote boxes' own counts (traitGroup: stored and admin-set counts plus live votes; owner 2026-11-28),
@@ -481,7 +483,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
               {/* Short version prose (owner mock 2026-11-28): what reviewers like, the catch, then Reddit in its own words,
                   never the long Reddit card's opening (reddit-roundups.json `short`). One yellow marker throughout. */}
               {points.length > 0 ? <ShortRows points={points} total={rs.length} votes={pointVotes} voteGroups={traitGroupsFor(niche.id)}
-                texts={rs.map(x => [x.summary, (x as { more?: string | null }).more, (x as { stood?: string | null }).stood, (x as { trade?: string | null }).trade].filter(Boolean).join(" "))}
+                also={pointsAlso}
                 reddit={rdLine && <><mark className="on">On Reddit and forums</mark>{", "}{rd?.short ? markAll(rd.short.text, [rd.short.mark]) : rdLine[0]!.toLowerCase() + rdLine.slice(1)}</>}/>
               : <div className="v13-prose3">
                 {wrap?.blocks?.length ? <>
@@ -628,7 +630,8 @@ const PRICE_WORDS = /\$|\bdollars?\b|\bbucks\b|\bcheaper\b|\bpricier\b|\bexpensi
 /** One "What they agree on" point (pilot 2026-11-28, db/creators/review-points.json): the reviews that cover it, each tagged
  *  pos / mix / neg with a short phrase copied word for word from our own summary of that review. `line` is one of those
  *  phrases (never written for the page). `players` (a vote share on the same point) shows only from PLAYERS_MIN votes. */
-type AgreePoint = { key: string; label: string; line: string; reviews: { review_id: string; stance: "pos" | "mix" | "neg"; evidence: string }[];
+type AgreePoint = { key: string; label: string; line: string;
+  /** The written row sentence and its one marker phrase (owner 2026-11-28); the line is the fallback. */ sentence?: string; mark?: string; reviews: { review_id: string; stance: "pos" | "mix" | "neg"; evidence: string }[];
   players?: { pct: number; n: number } };
 /** A point shows once this many of the paddle's reviews cover it. */
 const POINT_MIN = 3;
@@ -649,18 +652,18 @@ const PADEL_POINT_VOTES: Record<string, { key: string; good: string }> = { sweet
  *  word, a thin good/mixed/poor strip, one sentence, +). Open: one block per covering review with its caption, the players'
  *  split when the point has a vote box, and a link to the reviews. Then "Also worth knowing" (themes 3+ reviews raise outside
  *  the rows) and the Reddit paragraph. Word, strip, blocks and caption all come from the same counts (agree-grade.ts). */
-function ShortRows({ points, total, votes, voteGroups, texts, reddit }: { points: AgreePoint[]; total: number; texts: string[];
+function ShortRows({ points, total, votes, voteGroups, also, reddit }: { points: AgreePoint[]; total: number; also: string | null;
   votes: Record<string, Record<string, number>>; voteGroups: import("../../lib/thread/traits").TraitGroup[]; reddit: ReactNode }) {
   const rows = points.map(p => {
     const split = { pos: p.reviews.filter(x => x.stance === "pos").length, mix: p.reviews.filter(x => x.stance === "mix").length,
       neg: p.reviews.filter(x => x.stance === "neg").length }, g = reviewerGrade(split);
     return g ? { p, split, g } : null; }).filter((x): x is NonNullable<typeof x> => !!x);
   const keys = rows.map(x => x.p.key);
-  const extra = alsoWorthKnowing(texts, keys);
   return <div className="v13-rows">
     {rows.map(({ p, split, g }) => {
       const others = keys.filter(k => k !== p.key).map(k => POINT_WORDS[k]).filter((x): x is RegExp => !!x);
-      const line = pickLine(p.line, p.reviews.filter(x => g.side === "mix" || x.stance === g.side).map(x => x.evidence), others);
+      const line = p.sentence ? markAll(p.sentence, p.mark ? [p.mark] : [])
+        : pickLine(p.line, p.reviews.filter(x => g.side === "mix" || x.stance === g.side).map(x => x.evidence), others);
       const pv = POINT_VOTES[p.key], vg = pv ? voteGroups.find(v => v.key === pv.key) : undefined;
       const lean = pv && vg && votes[p.key] ? playersLean(votes[p.key]!, vg.options, pv.good) : null;
       const apart = lean ? disagreement(g.side, lean.side) : null;
@@ -680,7 +683,7 @@ function ShortRows({ points, total, votes, voteGroups, texts, reddit }: { points
           {first && <a className="go" href={`#cr-${first.review_id}`}>See the reviews ↓</a>}
         </div>
       </details>; })}
-    {extra.length > 0 && <div className="v13-row2 x"><span className="k"><strong>Also worth knowing</strong></span><span className="l">{extra.map(x => x.text).join(" ")}</span></div>}
+    {also && <div className="v13-row2 x"><span className="k"><strong>Also worth knowing</strong></span><span className="l">{also}</span></div>}
     {reddit && <p className="v13-rd2">{reddit}</p>}
   </div>;
 }

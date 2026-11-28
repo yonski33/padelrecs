@@ -98,32 +98,29 @@ export function pickLine(line: string, phrases: string[], others: RegExp[]): str
 /** True when a line names another row's point (the overlap the owner flagged: "great maneuverability" under Control). */
 export const overlapsOther = (line: string, others: RegExp[]) => others.some(re => re.test(line));
 
-// "Also worth knowing" (owner 2026-11-28): themes outside the rows that 3+ reviews raise, read from each review's own text.
-// Words only, never prices; the side comes from clear wording, and a review that says both counts as mixed.
-type Theme = { key: string; mention: RegExp; pos: RegExp; neg: RegExp; say: Record<"pos" | "neg" | "mix", string> };
-const THEMES: Theme[] = [
-  { key: "value", mention: /\b(price|priced|pricey|expensive|cost(s|ly)?|value|worth (it|the money)|cheap|budget|affordable|overpriced|bargain)\b/i,
-    pos: /\b(good|great|solid|excellent) value\b|\bworth (it|the money|every)\b|\baffordable\b|\bbargain\b|\bfor the price\b|\bbudget[- ]friendly\b/i,
-    neg: /\b(expensive|pricey|overpriced|steep price|not worth|costly|hard to justify)\b/i,
-    say: { pos: "Reviewers who mention the price call it good value.", neg: "Several reviewers find it expensive for what it offers.", mix: "Reviewers are split on whether it is worth the money." } },
-  { key: "durability", mention: /\b(durab\w*|delaminat\w*|crack\w*|chipp?\w*|broke|broken|held up|holds up|holding up|wore|wears? (off|down|smooth)|lasted|long[- ]term)\b/i,
-    pos: /\b(held up|holds up|holding up|durable|no (signs of )?wear|still (gritty|like new|looks new)|lasted)\b/i,
-    neg: /\b(delaminat\w*|crack\w*|chipp?\w*|broke|broken|wore (off|down|smooth)|wears? (off|down|smooth)|peel\w*|lost (its )?(grit|pop))\b/i,
-    say: { pos: "Reviewers who used it for longer say it holds up well.", neg: "Several reviewers report wear or durability problems.", mix: "Durability reports are mixed." } },
-  { key: "grip", mention: /\b(grip|handle)\b/i, pos: /\b(comfortable|nice|great|good|love[sd]?) (grip|handle)\b|\b(grip|handle) (feels|is) (great|good|comfortable|nice)\b/i,
-    neg: /\b(grip|handle) (is |feels )?(too )?(thin|thick|small|short|long|slippery|hard)\b|\b(thin|thick|small|short|slippery) (grip|handle)\b/i,
-    say: { pos: "Reviewers like the grip and handle.", neg: "Several reviewers would change the grip or handle.", mix: "The grip and handle split reviewers." } },
-];
-/** The extra row's sentences: one per theme that 3+ reviews mention with a clear side. Skips themes the rows already cover. */
-export function alsoWorthKnowing(texts: string[], skip: string[] = []): { key: string; n: number; text: string }[] {
-  const out: { key: string; n: number; text: string }[] = [];
-  for (const t of THEMES) {
-    if (skip.includes(t.key)) continue;
-    let pos = 0, neg = 0, n = 0;
-    for (const x of texts) { if (!t.mention.test(x)) continue; const p = t.pos.test(x), q = t.neg.test(x); if (!p && !q) continue; n++; if (p && !q) pos++; else if (q && !p) neg++; }
-    if (n < 3) continue;
-    const side = pos * 2 > n ? "pos" : neg * 2 > n ? "neg" : "mix";
-    out.push({ key: t.key, n, text: t.say[side] });
-  }
-  return out;
+/** Code check on a written row sentence (owner 2026-11-28): a real sentence of 6+ words with a verb, singular "sweet spot",
+ *  no banned words, dashes or prices, the marker phrase found inside it, and no other row's point. Null when it passes. */
+const BANNED_WORDS = /\b(prais(e|es|ed|ing)|verdict|we|us|our|best|perfect|game[- ]changer)\b/i;
+export function sentenceProblem(s: string, mark: string, others: RegExp[] = []): string | null {
+  const t = s.trim();
+  if (t.split(/\s+/).length < 6) return "under 6 words";
+  const lp = lineProblem(t); if (lp) return lp;
+  if (!VERB.test(t) && !/\b\w+(s|ed|ing)\b/.test(t)) return "no verb";
+  if (/\bsweet spots\b/i.test(t)) return "plural sweet spots";
+  if (BANNED_WORDS.test(t)) return `banned word "${t.match(BANNED_WORDS)![0]}"`;
+  if (/[—–]/.test(t)) return "dash";
+  if (/[$€£]|\b\d+\s?(dollars?|usd|eur|euros?)\b/i.test(t)) return "price";
+  if (mark && !t.includes(mark)) return "marker not in the sentence";
+  if (others.some(re => re.test(t))) return "names another row's point";
+  return null;
 }
+
+/** The core words that name each row's point, for the "names another row's point" check (owner 2026-11-28: "great
+ *  maneuverability" under Control). Narrower than the pages' matching words: "pop up" or "pace" in a sweet spot sentence is
+ *  not a power claim. */
+export const OVERLAP_WORDS: Record<string, Record<string, RegExp>> = {
+  pickleball: { power: /\bpower(ful)?\b/i, spin: /\bspin\b/i, sweet: /\bsweet spot\b/i, resets: /\bresets?\b|\bdinks?\b|\bdinking\b/i, comfort: /\barm\b|\belbow\b|\bcomfort(able)?\b|\bvibration\b/i },
+  padel: { power: /\bpower(ful)?\b/i, control: /\bcontrol\b/i, sweet: /\bsweet spot\b/i, comfort: /\barm\b|\belbow\b|\bcomfort(able)?\b|\bvibration\b/i, maneuver: /\bmaneuv\w*|\bmanoeuv\w*|\bhandling\b/i },
+  skin: { hydration: /\bhydrat\w*|\bmoistur\w*/i, texture: /\btexture\b/i, gentle: /\birritat\w*|\bsting\w*|\bgentle\b/i, results: /\bresults?\b/i,
+    makeup: /\bunder makeup\b/i, clean: /\bcleans\w*\b/i, scent: /\bscent\b|\bfragrance\b|\bsmell\w*/i, cast: /\bwhite cast\b/i, finish: /\bfinish\b/i, eyes: /\beyes?\b/i, layering: /\blayer\w*/i },
+};

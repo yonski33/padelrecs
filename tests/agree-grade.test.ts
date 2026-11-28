@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { reviewerGrade, splitText, playersLean, disagreement, lineProblem, pickLine, overlapsOther, alsoWorthKnowing, COVER_MIN, PLAYERS_MIN } from "../lib/thread/agree-grade";
+import { reviewerGrade, splitText, playersLean, disagreement, lineProblem, pickLine, overlapsOther, sentenceProblem, COVER_MIN, PLAYERS_MIN } from "../lib/thread/agree-grade";
 
 // What they agree on (owner 2026-11-28): the fixed rules, pinned.
 const ARM: [string, string][] = [["very", "Very"], ["somewhat", "Somewhat"], ["not_really", "Not really"]];
@@ -68,12 +68,14 @@ test("a row's line never names another row's point; a clean phrase from its own 
   assert.equal(pickLine(bad, ["power and handling"], [maneuver, power]), bad);
 });
 
-test("also worth knowing: 3+ reviews with a clear side, words only", () => {
-  const exp = ["Finds it expensive for what it offers.", "Calls it pricey.", "Overpriced next to rivals.", "Plays great."];
-  assert.deepEqual(alsoWorthKnowing(exp).map(x => [x.key, x.text]), [["value", "Several reviewers find it expensive for what it offers."]]);
-  assert.deepEqual(alsoWorthKnowing(exp.slice(0, 2)), [], "two reviews are not enough");
-  const dur = ["The grit held up after months.", "Holds up well.", "Still gritty after 50 hours, durable.", "Started to delaminate.", "Durability is fine."];
-  assert.equal(alsoWorthKnowing(dur)[0]!.text, "Reviewers who used it for longer say it holds up well.");
-  assert.deepEqual(alsoWorthKnowing(exp, ["value"]), [], "a theme a row already covers is skipped");
-  for (const x of alsoWorthKnowing([...exp, ...dur])) assert.ok(!/\$|\d/.test(x.text), "no prices or numbers");
+
+test("written row sentences: real sentences, singular sweet spot, marker inside, no other row's point", () => {
+  const ok = "Most reviewers find the sweet spot big and forgiving, with a few noting dead spots near the edge.";
+  assert.equal(sentenceProblem(ok, "big and forgiving"), null);
+  assert.equal(sentenceProblem("Large sweet spots.", ""), "under 6 words");
+  assert.equal(sentenceProblem("Reviewers say the sweet spots feel big and forgiving overall.", ""), "plural sweet spots");
+  assert.equal(sentenceProblem(ok, "huge sweet spot"), "marker not in the sentence");
+  assert.match(sentenceProblem("Reviewers praise the control at the net in fast exchanges.", "")!, /banned word/);
+  assert.equal(sentenceProblem("Control is good, with great maneuverability at the net.", "", [/maneuv/i]), "names another row's point");
+  assert.equal(sentenceProblem("Several reviewers find it expensive at $250 for what it offers.", ""), "price");
 });
