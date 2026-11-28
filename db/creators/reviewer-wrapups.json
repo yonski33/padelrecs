@@ -12491,7 +12491,8 @@
      "text": "run too flippy",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight and easy to control for slower arms. Flight varies by plastic and weight."
   },
   "innova-wraith": {
    "blocks": [
@@ -12520,7 +12521,8 @@
      "text": "turn over easily as arm strength grows",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy-to-control distance for average arms. Stability swings a lot by plastic."
   },
   "westside-harp": {
    "blocks": [
@@ -12553,7 +12555,8 @@
      "text": "stability shifts noticeably between plastics",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Reliable overstable approach disc that holds a line. Stability shifts with plastic and wear."
   },
   "kastaplast-berg": {
    "blocks": [
@@ -12582,7 +12585,8 @@
      "text": "weak putter with an odd rim",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds its line and drops soft. Needs power, and some dislike the feel."
   },
   "innova-mako3": {
    "blocks": [
@@ -12615,7 +12619,8 @@
      "text": "turns over on forehand throws",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies straight and easy in tight woods. Won't fix a bad release."
   },
   "axiom-hex": {
    "blocks": [
@@ -12644,7 +12649,8 @@
      "text": "more stable than expected",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, comfy mid with easy glide. Stability varies by plastic."
   },
   "innova-destroyer": {
    "blocks": [
@@ -12673,7 +12679,8 @@
      "text": "dumps at the end of the flight",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Dependable fade for hard throws. Stability swings a lot by plastic, weight and wear."
   },
   "discraft-buzzz": {
    "blocks": [
@@ -12702,7 +12709,8 @@
      "text": "beats in quickly",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight and predictable, holds its line. Flight shifts with plastic and wear."
   },
   "axiom-envy": {
    "blocks": [
@@ -12731,7 +12739,8 @@
      "text": "turn over with forehand torque",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Long glide and a reliable fade. Stability shifts with plastic and run."
   },
   "discraft-zone": {
    "blocks": [
@@ -12760,7 +12769,8 @@
      "text": "feel slick and skip",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds its line in wind and fades reliably. Plastic changes the flight."
   },
   "latitude-64-pure": {
    "blocks": [
@@ -12789,7 +12799,8 @@
      "text": "turns over with extra power",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies straight and glides well. Turns over when thrown hard."
   },
   "mvp-trail": {
    "blocks": [
@@ -12822,7 +12833,8 @@
      "text": "stability varies by plastic and run",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy distance and a near straight flight. Stability shifts by plastic and run."
   },
   "mvp-wave": {
    "blocks": [
@@ -12855,7 +12867,8 @@
      "text": "hyzers out when powered down",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy distance for slower arms, with a gentle fade. Flips over hard with power."
   },
   "latitude-64-river": {
    "blocks": [
@@ -12884,7 +12897,8 @@
      "text": "flippy and touchy",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glides far and forgives slower arms. Flips easily and flights vary."
   },
   "innova-teebird3": {
    "blocks": [
@@ -12913,7 +12927,8 @@
      "text": "less glide than the Innova TeeBird",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Handles wind and runs a bit faster. Glides less, and runs can vary."
   },
   "mvp-detour": {
    "blocks": [
@@ -12946,7 +12961,8 @@
      "text": "touchy when thrown hard",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips up from a hyzer and holds its line. Burns over if thrown hard."
   },
   "streamline-pilot": {
    "blocks": [
@@ -12979,7 +12995,8 @@
      "text": "fly more overstable than Electron",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight and glidey, holds its lines. Flight shifts with plastic."
   },
   "innova-teebird": {
    "blocks": [
@@ -13008,7 +13025,8 @@
      "text": "find the DX very flippy",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, reliable and forgiving with good glide. Plastic changes how it flies."
   },
   "mvp-tesla": {
    "blocks": [
@@ -13041,7 +13059,8 @@
      "text": "flight shifts a lot by plastic",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds its line, then fades reliably. Fades harder than the numbers say."
   },
   "mvp-reactor": {
    "blocks": [
@@ -13074,7 +13093,8 @@
      "text": "little turn when new",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds its line and fades late, even on forehands. Little turn when new."
   },
   "axiom-insanity": {
    "blocks": [
@@ -13103,7 +13123,8 @@
      "text": "flight varies widely by plastic and copy",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy distance for slower arms. Flight varies a lot by copy."
   },
   "axiom-proxy": {
    "blocks": [
@@ -13132,7 +13153,8 @@
      "text": "flips more than intended",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Point and shoot line that holds. Base plastics can flip over."
   },
   "axiom-pyro": {
    "blocks": [
@@ -13161,7 +13183,8 @@
      "text": "low glide",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Dependable overstable mid that holds its line. Low glide limits distance."
   },
   "discraft-luna": {
    "blocks": [
@@ -13190,7 +13213,8 @@
      "text": "flippy or inconsistent",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glidey and comfortable to throw. Stability swings by plastic and run."
   },
   "dynamic-discs-judge": {
    "blocks": [
@@ -13219,7 +13243,8 @@
      "text": "bead, which not everyone likes",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, glidey and dependable for putts and approaches. The bead splits opinion."
   },
   "innova-aviar": {
    "blocks": [
@@ -13277,7 +13302,8 @@
      "text": "short on distance",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Dependable fade for forehands and wind. Short on distance for slower arms."
   },
   "innova-leopard": {
    "blocks": [
@@ -13306,7 +13332,8 @@
      "text": "turn over and roll more",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight and forgiving for slower arms. Beat-in copies turn over more."
   },
   "innova-mamba": {
    "blocks": [
@@ -13335,7 +13362,8 @@
      "text": "struggle in headwinds",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy distance for slower arms with hyzer flips. Flight varies by plastic."
   },
   "innova-pig": {
    "blocks": [
@@ -13364,7 +13392,8 @@
      "text": "beat-in copies get flippier",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Drops and sticks where it lands. Beats in and gets flippier."
   },
   "latitude-64-fuse": {
    "blocks": [
@@ -13393,7 +13422,8 @@
      "text": "flip and turn over",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glidey and easy to flip for slower arms. Turns over with power."
   },
   "innova-shryke": {
    "blocks": [
@@ -13422,7 +13452,8 @@
      "text": "turning over too much",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Long, gliding flights with a late turn. Gets pushy in headwinds."
   },
   "innova-roc3": {
    "blocks": [
@@ -13451,7 +13482,8 @@
      "text": "powered forehands get squirrely",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Dependable midrange that holds lines and fades reliably. The bead feels off to some."
   },
   "mvp-resistor": {
    "blocks": [
@@ -13484,7 +13516,8 @@
      "text": "stability varies by run and plastic",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Reliable hard fade for forehands and headwinds. Short, and stability varies by run."
   },
   "kastaplast-reko": {
    "blocks": [
@@ -13517,7 +13550,8 @@
      "text": "turns over when thrown hard",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Neutral and grippy, holds its line. Turns over when thrown hard."
   },
   "mvp-volt": {
    "blocks": [
@@ -13546,7 +13580,8 @@
      "text": "flight varies by plastic and copy",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Fights wind with a reliable fade. Flight varies by plastic and copy."
   },
   "innova-valkyrie": {
    "blocks": [
@@ -13575,7 +13610,8 @@
      "text": "too stable for slow arms",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy glide and distance for slower arms. Stability swings a lot by plastic."
   },
   "innova-sidewinder": {
    "blocks": [
@@ -13604,7 +13640,8 @@
      "text": "struggles in wind",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips up and finishes in an S-curve. Wind and strong arms flip it over."
   },
   "innova-roc": {
    "blocks": [
@@ -13633,7 +13670,8 @@
      "text": "dislike the dome and bead",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight and controllable, holds its line. Dome and bead feel poor."
   },
   "mvp-atom": {
    "blocks": [
@@ -13662,7 +13700,8 @@
      "text": "shifts a lot between plastics and runs",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight and glidey for putts and upshots. Stability varies by plastic."
   },
   "axiom-tempo": {
    "blocks": [
@@ -13691,7 +13730,8 @@
      "text": "too straight",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, repeatable flight with a reliable fade. Some find it too straight."
   },
   "discmania-fd": {
    "blocks": [
@@ -13720,7 +13760,8 @@
      "text": "turn too much on flat throws",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, glidey and easy to control. Stability swings by plastic and run."
   },
   "discmania-p2": {
    "blocks": [
@@ -13749,7 +13790,8 @@
      "text": "uncomfortable in a power grip",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, reliable fade that holds in wind. Deep rim won't fit every hand."
   },
   "innova-beast": {
    "blocks": [
@@ -13778,7 +13820,8 @@
      "text": "squirrelly into a headwind",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy, straight distance without a big arm. Stability swings by plastic."
   },
   "innova-eagle": {
    "blocks": [
@@ -13807,7 +13850,8 @@
      "text": "too stable for slower arms",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Controllable turn and a hard fade. Stability swings a lot by run."
   },
   "innova-leopard3": {
    "blocks": [
@@ -13836,7 +13880,8 @@
      "text": "turns and burns for faster arms",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips up easily and holds turnover lines. Burns out with power."
   },
   "innova-rhyno": {
    "blocks": [
@@ -13865,7 +13910,8 @@
      "text": "Domed copies feel worse in hand",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies straight and fights wind. Domed copies feel off and it won't go far."
   },
   "innova-roadrunner": {
    "blocks": [
@@ -13894,7 +13940,8 @@
      "text": "turn it over into a roller",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips up easy and glides far. Turns over when thrown hard."
   },
   "innova-thunderbird": {
    "blocks": [
@@ -13927,7 +13974,8 @@
      "text": "very overstable for lower arm speeds",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Dependable control driver that holds its line. Stability swings by run."
   },
   "kastaplast-kaxe": {
    "blocks": [
@@ -13956,7 +14004,8 @@
      "text": "less overstable than the stated numbers",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Predictable and controllable for any skill level. Flies less overstable than rated."
   },
   "discmania-essence": {
    "blocks": [
@@ -13985,7 +14034,8 @@
      "text": "roll it over and burn",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glides far and flips up easy. More power rolls it over."
   },
   "kastaplast-svea": {
    "blocks": [
@@ -14051,7 +14101,8 @@
      "text": "chipped and rough already",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Fast distance, holds in headwinds, reliable fade. Overstable for slower arms."
   },
   "mvp-relay": {
    "blocks": [
@@ -14117,7 +14168,8 @@
      "text": "fades hard rather than carrying forward",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies straight and finishes with a fade. Stability shifts by plastic."
   },
   "mvp-watt": {
    "blocks": [
@@ -14150,7 +14202,8 @@
      "text": "grip locks",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Dead straight and glidy, holds its angle. Barely fades though."
   },
   "prodigy-a2": {
    "blocks": [
@@ -14183,7 +14236,8 @@
      "text": "drop out of the sky",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Reliable overstability that holds up in wind. Little glide, so it drops early."
   },
   "streamline-range": {
    "blocks": [
@@ -14216,7 +14270,8 @@
      "text": "no correction for an off line release",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies straight and sits where it lands. No forgiveness for bad releases."
   },
   "streamline-trace": {
    "blocks": [
@@ -14249,7 +14304,8 @@
      "text": "turn much more than the numbers say",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, glidey and wind-tolerant. Light copies turn more than expected."
   },
   "westside-tursas": {
    "blocks": [
@@ -14282,7 +14338,8 @@
      "text": "stall or stay on its side",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glides far and flips up easily. Rolls over on anhyzers and overhand."
   },
   "discmania-md3": {
    "blocks": [
@@ -14311,7 +14368,8 @@
      "text": "slippery when wet",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, glidey and holds its line. Forehands feel awkward, new copies run slick."
   },
   "discraft-buzzz-ss": {
    "blocks": [
@@ -14340,7 +14398,8 @@
      "text": "bigger arms get a turnover mid",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, glidey and easy to throw. Turns over for bigger arms."
   },
   "discraft-heat": {
    "blocks": [
@@ -14369,7 +14428,8 @@
      "text": "flips over easily",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy, glidy distance at low power. Flips over with more arm."
   },
   "gateway-wizard": {
    "blocks": [
@@ -14398,7 +14458,8 @@
      "text": "too tall to putt with",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight flight with a reliable fade. Late fade can be too much on long putts."
   },
   "innova-invader": {
    "blocks": [
@@ -14427,7 +14488,8 @@
      "text": "beating in very quickly",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Comfortable feel and a straight, reliable line. Beats in quickly and gets flippy."
   },
   "innova-orc": {
    "blocks": [
@@ -14514,7 +14576,8 @@
      "text": "turns over hard for strong arms",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Big glide and easy distance. Turns over hard for strong arms."
   },
   "innova-toro": {
    "blocks": [
@@ -14543,7 +14606,8 @@
      "text": "too beefy for brand new",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Overstable, drops where thrown, fights anhyzers. Too beefy for slow arms."
   },
   "kastaplast-falk": {
    "blocks": [
@@ -14572,7 +14636,8 @@
      "text": "turns over too much on forehands",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glides forever and flips easily for slower arms. Turns over on hard throws."
   },
   "axiom-pixel": {
    "blocks": [
@@ -14601,7 +14666,8 @@
      "text": "too deep for their putting",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight and glidey, holds its line. Deep rim isn't for everyone."
   },
   "kastaplast-jarn": {
    "blocks": [
@@ -14630,7 +14696,8 @@
      "text": "not a clear upgrade",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Fades hard and holds in headwinds. Adds little over a trusted approach disc."
   },
   "latitude-64-claymore": {
    "blocks": [
@@ -14688,7 +14755,8 @@
      "text": "stability varies by plastic and run",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, controllable flight with a reliable fade. Stability varies by plastic and run."
   },
   "latitude-64-grace": {
    "blocks": [
@@ -14717,7 +14785,8 @@
      "text": "varies a lot between plastics and runs",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Long, glidey, near straight flights. Stability swings between plastics and runs."
   },
   "latitude-64-saint": {
    "blocks": [
@@ -14746,7 +14815,8 @@
      "text": "less stable than its label suggests",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glidey and easy to throw far. Less stable than expected."
   },
   "mvp-deflector": {
    "blocks": [
@@ -14779,7 +14849,8 @@
      "text": "very little glide and distance",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Reliable overstable mid that fights wind. Little glide, so situational only."
   },
   "mvp-glitch": {
    "blocks": [
@@ -14812,7 +14883,8 @@
      "text": "struggles in wind",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds any line with easy glide. Gets pushed around in wind."
   },
   "prodigy-pa-3": {
    "blocks": [
@@ -14845,7 +14917,8 @@
      "text": "prominent bead and flat, shallow feel",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies straight with a soft fade. The bead feels odd to some."
   },
   "westside-underworld": {
    "blocks": [
@@ -14878,7 +14951,8 @@
      "text": "copies get flippier as they wear",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy turnover with plenty of glide. Flips too easily at full power."
   },
   "discmania-dd3": {
    "blocks": [
@@ -14907,7 +14981,8 @@
      "text": "thin flight plate or sharp rim",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glides far and is easy to throw. Stability swings by plastic and copy."
   },
   "discmania-pd": {
    "blocks": [
@@ -14936,7 +15011,8 @@
      "text": "too much for slower arms",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Reliable overstable fade that holds an anhyzer. New C-Line can overpower slower arms."
   },
   "dynamic-discs-escape": {
    "blocks": [
@@ -14969,7 +15045,8 @@
      "text": "beats in fast",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Smooth glide and easy control. Turns over in headwinds and beats in."
   },
   "dynamic-discs-warden": {
    "blocks": [
@@ -14998,7 +15075,8 @@
      "text": "float past the basket",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, glidey and comfy to grip. Base plastics beat in fast."
   },
   "innova-boss": {
    "blocks": [
@@ -15027,7 +15105,8 @@
      "text": "beats in quickly and turns flippy",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Big distance and stable on hyzers. Beats in fast, wide rim is awkward."
   },
   "innova-gorgon": {
    "blocks": [
@@ -15056,7 +15135,8 @@
      "text": "burn over or roll",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy turn and plenty of glide. Flippy plastic can burn out in wind."
   },
   "innova-nova": {
    "blocks": [
@@ -15089,7 +15169,8 @@
      "text": "tear or separate after tree hits",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Dead straight and grippy for putts and approaches. Rim can tear on trees."
   },
   "kastaplast-lots": {
    "blocks": [
@@ -15118,7 +15199,8 @@
      "text": "differs noticeably between runs and weights",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, grippy flight with good distance. Stability varies between runs."
   },
   "latitude-64-diamond": {
    "blocks": [
@@ -15147,7 +15229,8 @@
      "text": "rolls with any real power",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Turns over easily and glides for slower arms. Burns out with real power."
   },
   "latitude-64-saint-pro": {
    "blocks": [
@@ -15176,7 +15259,8 @@
      "text": "turns more than wanted when thrown hard",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glides far with a dependable fade. Turns over for faster arms."
   },
   "mvp-anode": {
    "blocks": [
@@ -15205,7 +15289,8 @@
      "text": "overpowered throws turn over",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, glidey and grippy on any line. Deep rim won't suit every grip."
   },
   "mvp-entropy": {
    "blocks": [
@@ -15238,7 +15323,8 @@
      "text": "less overstable than marketed",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Pushes straight and fades hard. Little glide, less overstable than advertised."
   },
   "mvp-ion": {
    "blocks": [
@@ -15304,7 +15390,8 @@
      "text": "low glide limits distance",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies straight and holds up in wind. Low glide limits distance."
   },
   "mvp-uplink": {
    "blocks": [
@@ -15333,7 +15420,8 @@
      "text": "overpowered throws turn hard or roll out",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy hyzer flips and glide. Turns over or rolls out when overpowered."
   },
   "prodigy-m4": {
    "blocks": [
@@ -15366,7 +15454,8 @@
      "text": "new copies fade more",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Comfortable, glidey and holds its line. Stability varies by plastic and run."
   },
   "streamline-lift": {
    "blocks": [
@@ -15395,7 +15484,8 @@
      "text": "fly much more stable than the numbers",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips up and rides straight on hyzer. Older Eclipse runs fly far more stable."
   },
   "westside-hatchet": {
    "blocks": [
@@ -15465,7 +15555,8 @@
      "text": "deeper rim may not suit smaller hands",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, glidy flight with a familiar rim. Fades little, so it can run long."
   },
   "axiom-paradox": {
    "blocks": [
@@ -15494,7 +15585,8 @@
      "text": "flip too much on some course shots",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips up easy for hyzer flips and rollers. Burns out without clean angles."
   },
   "discmania-origin": {
    "blocks": [
@@ -15523,7 +15615,8 @@
      "text": "flippier than listed",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy hyzer flips and gentle turn. Flight varies a lot by run."
   },
   "discraft-passion": {
    "blocks": [
@@ -15552,7 +15645,8 @@
      "text": "too flippy once it beats in",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, controllable flight with easy glide. Turns over once beat in."
   },
   "dynamic-discs-emac-truth": {
    "blocks": [
@@ -15581,7 +15675,8 @@
      "text": "too stable to flip up",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies far and holds its angle with a dependable fade. Can be too stable to flip."
   },
   "dynamic-discs-felon": {
    "blocks": [
@@ -15610,7 +15705,8 @@
      "text": "loses some stability and confidence",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Overstable with a straight run and good glide. Stability varies by plastic and wear."
   },
   "innova-caiman": {
    "blocks": [
@@ -15639,7 +15735,8 @@
      "text": "does not go far",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flat, comfortable and overstable, good in wind and on forehands. Better for advanced arms."
   },
   "innova-fox": {
    "blocks": [
@@ -15668,7 +15765,8 @@
      "text": "flipping it over by accident",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips over easily and glides far. Touchy for hard throwers."
   },
   "innova-gator": {
    "blocks": [
@@ -15697,7 +15795,8 @@
      "text": "short range tool",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds straight, then fades hard, even in headwinds. Low glide keeps it short."
   },
   "innova-rollo": {
    "blocks": [
@@ -15726,7 +15825,8 @@
      "text": "overturns easily when thrown hard",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips up and rolls easily at slow speeds. Overturns when thrown hard."
   },
   "innova-tl3": {
    "blocks": [
@@ -15784,7 +15884,8 @@
      "text": "prone to grip lock on release",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Small bead putts well and glides far. Feel won't suit everyone."
   },
   "prodigy-a3": {
    "blocks": [
@@ -15817,7 +15918,8 @@
      "text": "very little glide",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Overstable approach disc with a grippy thin bead. Overlaps discs you likely own."
   },
   "westside-stag": {
    "blocks": [
@@ -15850,7 +15952,8 @@
      "text": "less usable as arm speed rises",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy turnovers and long glide at low power. Flips over with more arm speed."
   },
   "westside-sword": {
    "blocks": [
@@ -15883,7 +15986,8 @@
      "text": "flights vary so much",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flippy, easy distance for slower arms. Flight swings a lot between plastics."
   },
   "axiom-aspect": {
    "blocks": [
@@ -15912,7 +16016,8 @@
      "text": "gives up distance",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Very overstable and holds its line in wind. No turn, so it gives up distance."
   },
   "innova-kc-aviar": {
    "blocks": [
@@ -15941,7 +16046,8 @@
      "text": "slick, stiff plastic",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Stable, predictable and glides well. Stiff plastic feels slick in the hand."
   },
   "innova-lynx": {
    "blocks": [
@@ -15974,7 +16080,8 @@
      "text": "turn over into rollers",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glidey and easy to throw at slower speeds. Forehands tend to turn over."
   },
   "innova-shark": {
    "blocks": [
@@ -16032,7 +16139,8 @@
      "text": "too flippy for their angles",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glidey and easy to flip for anhyzer lines. Turns over too easily."
   },
   "latitude-64-peak": {
    "blocks": [
@@ -16061,7 +16169,8 @@
      "text": "too deep or too rounded over",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Throws well for slower arms. Putting feel splits people."
   },
   "prodigy-d-model-s": {
    "blocks": [
@@ -16142,7 +16251,8 @@
      "text": "very overstable for a backhand thrower",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Pushes straight, then fades reliably in wind. Can run too overstable."
   },
   "axiom-bokeh": {
    "paras": [
@@ -16157,7 +16267,8 @@
      "text": "sits so close to both",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies neutral and far on any angle. Close to the Axiom Crave."
   },
   "axiom-time-lapse": {
    "paras": [
@@ -16172,7 +16283,8 @@
      "text": "the 157 g Fission very flippy",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Goes far with lots of glide. Fission turns and beats in fast."
   },
   "discmania-cloud-breaker": {
    "paras": [
@@ -16187,7 +16299,8 @@
      "text": "too much disc for some shorter holes",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glides far and holds a line in wind. Flight shifts between runs."
   },
   "discmania-dd1": {
    "paras": [
@@ -16202,7 +16315,8 @@
      "text": "significantly flippier",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies straight and holds up in wind. Gives up some glide and distance."
   },
   "discmania-fd3": {
    "paras": [
@@ -16217,7 +16331,8 @@
      "text": "too beefy for their arm speed",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Dependable overstable flight that pushes straight. Stability swings between runs and plastics."
   },
   "discmania-function": {
    "paras": [
@@ -16247,7 +16362,8 @@
      "text": "still wobbles and flips up",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Stable mid that rides its line. Some forehands still wobble."
   },
   "discmania-logic": {
    "paras": [
@@ -16262,7 +16378,8 @@
      "text": "far more flip",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Shallow, grippy and flies straight. Lost some head-to-head approach tests."
   },
   "discmania-premier-dd1": {
    "paras": [
@@ -16277,7 +16394,8 @@
      "text": "too flippy to bag",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Goes far and holds its turn. Burns over with power."
   },
   "discmania-premier-fd": {
    "paras": [
@@ -16296,7 +16414,8 @@
      "text": "a little more push and glide",
      "tone": "pos"
     }
-   ]
+   ],
+   "headline": "Goes far and glides well. Runs more stable than a typical fairway."
   },
   "discraft-archer": {
    "paras": [
@@ -16349,7 +16468,8 @@
      "text": "turning over with wobble",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Stable putter feel with a late finish. Forehand is shakier."
   },
   "discraft-cicada": {
    "paras": [
@@ -16372,7 +16492,8 @@
      "text": "flippier than the listed numbers",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glides far and flips up easily. Flight varies by run and plastic."
   },
   "discraft-cigarra": {
    "paras": [
@@ -16391,7 +16512,8 @@
      "text": "but still touchy",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, controllable and comfy in the hand. Stability reports vary a lot."
   },
   "discraft-drive": {
    "paras": [
@@ -16410,7 +16532,8 @@
      "text": "found it shortest of a group",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies straight and goes far with little effort. Can fall out early at slower speeds."
   },
   "discraft-force": {
    "paras": [
@@ -16433,7 +16556,8 @@
      "text": "top one percent of arm speeds",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds hyzer lines and handles headwinds. Needs a strong arm to go far."
   },
   "discraft-malita": {
    "paras": [
@@ -16456,7 +16580,8 @@
      "text": "unsure it earns a bag spot",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, glidey and easy to hold. Power can make it turn over."
   },
   "discraft-nuke": {
    "paras": [
@@ -16475,7 +16600,8 @@
      "text": "needs serious power",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Goes very far with a strong arm. The big rim is uncomfortable."
   },
   "discraft-raptor": {
    "paras": [
@@ -16494,7 +16620,8 @@
      "text": "matched its distance",
      "tone": "pos"
     }
-   ]
+   ],
+   "headline": "Overstable with glide and a reliable fade. Stability varies by plastic."
   },
   "discraft-thrasher": {
    "paras": [
@@ -16509,7 +16636,8 @@
      "text": "not one for headwinds",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips easily and goes far on slow arms. Poor in headwinds."
   },
   "discraft-undertaker": {
    "paras": [
@@ -16528,7 +16656,8 @@
      "text": "had become flippy",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds its line in a headwind with a reliable fade. Titanium copies can turn flippy."
   },
   "discraft-zone-ss": {
    "paras": [
@@ -16547,7 +16676,8 @@
      "text": "low glide",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, easy approach flight. Turns over with any wobble."
   },
   "dynamic-discs-justice": {
    "paras": [
@@ -16566,7 +16696,8 @@
      "text": "feels comfortable on forehands",
      "tone": "pos"
     }
-   ]
+   ],
+   "headline": "Fights wind and finishes hard out of anhyzers. Gives up distance."
   },
   "kastaplast-berg-x": {
    "paras": [
@@ -16585,7 +16716,8 @@
      "text": "a crutch for newer players",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "More fade and forehand power than the standard. Some barely notice the difference."
   },
   "kastaplast-idog": {
    "paras": [
@@ -16604,7 +16736,8 @@
      "text": "went farther than the Innova TeeBird",
      "tone": "pos"
     }
-   ]
+   ],
+   "headline": "Straight, controllable flight with a dependable fade. Stability varies from run to run."
   },
   "latitude-64-compass": {
    "paras": [
@@ -16623,7 +16756,8 @@
      "text": "less stable than hoped",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, glidey and comfortable. Stability shifts with plastic and wind."
   },
   "latitude-64-rive": {
    "paras": [
@@ -16642,7 +16776,8 @@
      "text": "tops out around a speed 12",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Carries far with a dependable fade. Needs real arm speed."
   },
   "mvp-control": {
    "paras": [
@@ -16661,7 +16796,8 @@
      "text": "fades earlier and goes shorter",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Overstable, holds its line, feels good on forehands. Fades early, gives up distance."
   },
   "mvp-stasis": {
    "paras": [
@@ -16684,7 +16820,8 @@
      "text": "Distance is the main limit",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds a line and drops close to the basket. Comes up short on distance."
   },
   "prodigy-d1": {
    "paras": [
@@ -16737,7 +16874,8 @@
      "text": "touchy on forehand and sidearm throws",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glides well and flips easily for turnovers. Turns over when thrown hard."
   },
   "streamline-ascend": {
    "paras": [
@@ -16786,7 +16924,8 @@
      "text": "too weird",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Controllable, very overstable, and glides better than listed. Skips for some players."
   },
   "thought-space-athletics-praxis": {
    "paras": [
@@ -16801,7 +16940,8 @@
      "text": "soft runs feel gummy",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds its line and glides straight. Stability shifts between plastics."
   },
   "trash-panda-inner-core": {
    "paras": [
@@ -16816,7 +16956,8 @@
      "text": "plastic gummy or slick",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds its line with plenty of glide. Plastic can feel slick."
   },
   "climo-discs-osprey": {
    "blocks": [
@@ -16845,7 +16986,8 @@
      "text": "keep flipping when the angle is wrong",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips easily and gives slower arms distance. Touchy in headwinds."
   },
   "dga-aftershock": {
    "blocks": [
@@ -16932,7 +17074,8 @@
      "text": "took getting used to",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds its line with a steady fade and good glide. Rim takes getting used to."
   },
   "dga-blast": {
    "blocks": [
@@ -16990,7 +17133,8 @@
      "text": "too much disc for their arm",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds its line with an easy turn and a reliable fade. Stability shifts with plastic."
   },
   "dga-quake": {
    "blocks": [
@@ -17019,7 +17163,8 @@
      "text": "disc for every hole",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds up in wind and on forehands. A specialist, not for every hole."
   },
   "dga-rift": {
    "blocks": [
@@ -17048,7 +17193,8 @@
      "text": "turns a little on flat releases",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Controllable midrange with good glide for woods lines. Turns a little on flat throws."
   },
   "dga-sail": {
    "blocks": [
@@ -17077,7 +17223,8 @@
      "text": "takes some adjustment of release angle",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Lots of glide for slower arms and easy turnovers. Takes some dialing in."
   },
   "dga-surf": {
    "blocks": [
@@ -17160,7 +17307,8 @@
      "text": "release flat or on anhyzer",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips up easy from a hyzer and glides far. Less use flat."
   },
   "discraft-kratos": {
    "blocks": [
@@ -17185,7 +17333,8 @@
      "text": "fade closer to two than three",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Controllable on hyzer and flat lines, comfy to putt. Fade is milder than expected."
   },
   "doomsday-discs-chemtrail": {
    "blocks": [
@@ -17214,7 +17363,8 @@
      "text": "Hard forehands, especially into headwinds",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips up from hyzer and rides easy. Hard forehands can flip over."
   },
   "hooligan-discs-flip": {
    "blocks": [
@@ -17268,7 +17418,8 @@
      "text": "deep rim is awkward for some grips",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Reliable fade and steady in wind. The deep rim feels off for some grips."
   },
   "infinite-discs-anubis": {
    "blocks": [
@@ -17351,7 +17502,8 @@
      "text": "large speed 13 rim is less comfortable",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flips up and carries far on little effort. Big rim, touchy."
   },
   "infinite-discs-scepter": {
    "blocks": [
@@ -17380,7 +17532,8 @@
      "text": "headwinds and power throwers should beware",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Fights out hard from every angle and holds in wind. New copies can be too much."
   },
   "mint-discs-jackalope": {
    "blocks": [
@@ -17405,7 +17558,8 @@
      "text": "too unpredictable in wind",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Easy flip to flat for slower arms. Flips fast into a headwind."
   },
   "mint-discs-lobster": {
    "blocks": [
@@ -17463,7 +17617,8 @@
      "text": "less glide and distance",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds a line in headwinds with a dependable fade. Short on glide."
   },
   "trash-panda-dune": {
    "blocks": [
@@ -17488,7 +17643,8 @@
      "text": "needed extra hyzer",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies flat and straight, holds its line. Forehands can turn over."
   },
   "trash-panda-ozone": {
    "blocks": [
@@ -17542,7 +17698,8 @@
      "text": "Little turn shows out of the box",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Holds its line with a steady fade. Shows little turn fresh out of the box."
   },
   "discraft-scorch": {
    "blocks": [
@@ -17575,7 +17732,8 @@
      "text": "difficult to control at a high arm speed",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies far and flips easily. Plastic and run change everything."
   },
   "innova-arachnid": {
    "blocks": [
@@ -17608,7 +17766,8 @@
      "text": "just a Fox with a bead",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Glides far and flips up on hyzer. Turns over with power."
   },
   "discmania-p2x": {
    "blocks": [
@@ -17674,7 +17833,8 @@
      "text": "so overstable that it made the MVP Resistor look neutral",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Controlled, predictable flight that holds in wind. Gives up some distance."
   },
   "discraft-ares": {
    "blocks": [
@@ -17707,7 +17867,8 @@
      "text": "more stable than the Discmania DD3",
      "tone": "pos"
     }
-   ]
+   ],
+   "headline": "Holds its line in wind and fades hard. Tough to turn over."
   },
   "mvp-orbital": {
    "blocks": [
@@ -17773,7 +17934,8 @@
      "text": "very overstable at short range",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Soft flip and a clean fade at the end. Glide and stability vary by reviewer."
   },
   "discmania-dd4": {
    "blocks": [
@@ -17938,7 +18100,8 @@
      "text": "a little tight for forehand",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Flies straight with a soft finish. Shallow rim can feel tight."
   },
   "discmania-founder": {
    "blocks": [
@@ -18004,7 +18167,8 @@
      "text": "lacks workability",
      "tone": "neg"
     }
-   ]
+   ],
+   "headline": "Straight, controllable and comfy in small hands. Stability reports vary."
   }
  },
  "skin": {
