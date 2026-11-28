@@ -1179,3 +1179,6 @@ body:has(.thc-v13top), body:has(.thc-v13top) .th { background: #FBF8F2; }
   .v13-row2 .k { grid-column: 1; } .v13-row2 .l { grid-column: 1; grid-row: 2; } .v13-row2 .pm { grid-column: 2; grid-row: 1; }
   .v13-row2 .pan { margin: 0 0 14px; max-width: none; }
 }
+/* PadelRecs v13 price box (owner 2026-11-28, as on PickleballRecs): the site's own accent on the one button. */
+body:has(.thc) .thc a.v13-cta.shop { background: var(--acc, #F4EC6E); }
+.v13-buy .p .out { color: var(--muted); font-size: 14px; }
