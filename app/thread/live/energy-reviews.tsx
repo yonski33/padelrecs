@@ -63,7 +63,7 @@ export function EnergyReviews({ reviews, sub, lines, reddit, experts }: { review
     </details>; };
   const chip = (on: boolean, label: string, click: () => void) => <button key={label} type="button" className="er-chip" aria-pressed={on} onClick={click}>{label}</button>;
   return <VideoProvider><section id="reviews" className="er">
-    <div className="en-h2"><h2>What people said</h2><span>{sub}</span></div>
+    <div className="en-h2"><h2>What people say</h2><span>{sub}</span></div>
     <div className="er-chips" role="group" aria-label="Filter reviews">
       {chip(!filtered, `All (${reviews.length})`, () => { setOnly(null); setSrc(null); })}
       {stances.map(([k, n]) => chip(only === k, `${STANCE_LABEL[k]} (${n})`, () => setOnly(only === k ? null : k)))}
