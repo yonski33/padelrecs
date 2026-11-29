@@ -15,7 +15,9 @@ import { splitText, type Grade, type Lean, type Split } from "../../lib/thread/a
 import "./energy.css";
 
 export type EnergyRow = { key: string; label: string; grade: Grade; split: Split; line: ReactNode; lean: Lean | null; apart: string | null; /** The first covering review in the row's lean, for "See the reviews". */ first: string | null };
-export type EnergyCompare = { key: string; href: string; brand: string | null; name: string; men: number; plus: string | null; minus: string | null; line: string | null };
+export type EnergyCompare = { key: string; href: string; pic: string | null; brand: string | null; name: string; men: number; plus: string | null; minus: string | null; line: string | null };
+export type EnergyMore = { key: string; href: string; pic: string | null; brand: string | null; name: string; line: string | null;
+  loved: { pct: number; n: number } | null; price: string | null };
 export type EnergyPick = { key: string; badge: string; outlet: string; list: string; reason: string | null; url: string; watch: boolean };
 
 const KEYS = ["pos", "mix", "neg"] as const;
@@ -40,7 +42,7 @@ export function EnergyPage(p: {
   reviews: { pos: number; mix: number; neg: number; total: number; word: string };
   price: ReactNode; built: { v: number | null; l: string }[]; howHref: string;
   headline: string | null; also: string | null;
-  rows: EnergyRow[]; fit: ReactNode; compared: EnergyCompare[]; picks: EnergyPick[]; picksMore: number;
+  rows: EnergyRow[]; fit: ReactNode; compared: EnergyCompare[]; picks: EnergyPick[]; picksMore: number; more: EnergyMore[];
   feed: ReactNode; vote: ReactNode; discussion: ReactNode; sticky: ReactNode;
 }) {
   const v = p.votes, hero = v.total >= p.playersMin, pct = v.total ? Math.round((100 * v.pos) / v.total) : 0;
@@ -133,6 +135,8 @@ export function EnergyPage(p: {
       {p.compared.length > 0 && <div className="en-cmp-l">
         <h2>Often compared to</h2>
         <div className="en-cmp-g">{p.compared.map(c => <a key={c.key} className="en-cc" href={c.href}>
+          {/* A small photo of the paddle (owner 2026-11-29). */}
+          <span className="en-cc-pic">{c.pic ? <img src={c.pic} alt="" loading="lazy"/> : null}</span>
           <span className="en-cc-s">{[c.brand, c.men > 0 ? `in ${c.men} ${c.men === 1 ? "review" : "reviews"}` : null].filter(Boolean).join(" · ")}</span>
           <strong>{c.name}</strong>
           {c.plus && <span className="pos">{`+ ${c.plus}`}</span>}
@@ -158,6 +162,19 @@ export function EnergyPage(p: {
       {p.vote}
       {p.discussion}
     </section>
+    {/* More paddles to look at (owner 2026-11-29: "something more after this"): the similar paddles not already in Often
+        compared to, with their photo, the players' loved share from PLAYERS_MIN votes, and the lowest price when there is one. */}
+    {p.more.length > 0 && <section className="en-more">
+      <div className="en-h2"><h2>More paddles to look at</h2><span>Similar paddles players also check out</span></div>
+      <div className="en-more-g">{p.more.slice(0, p.more.length >= 8 ? 8 : 4).map(m => <a key={m.key} className="en-mc" href={m.href}>
+        <span className="pic">{m.pic ? <img src={m.pic} alt="" loading="lazy"/> : null}</span>
+        {m.brand && <span className="br">{m.brand}</span>}
+        <strong>{m.name}</strong>
+        {m.line && <span className="ln">{m.line}</span>}
+        {m.loved && <span className="lv"><span className="bar" aria-hidden="true"><i style={{ width: `${m.loved.pct}%` }}/></span>{`${m.loved.pct}% loved it`}</span>}
+        <span className="ft">{m.price && <span className="pr">{`from ${m.price}`}</span>}<span className="go">See the paddle ›</span></span>
+      </a>)}</div>
+    </section>}
     {p.sticky}
   </div>;
 }
