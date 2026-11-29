@@ -268,3 +268,8 @@ body:has(.thc) .thc-en .er-list .thc-card.thc-tt-c { display: grid; grid-templat
 body:has(.thc) .thc-en .er-list .thc-tt-c .thc-media { order: 0; padding: 0; flex: none; }
 body:has(.thc) .thc-en .er-list .thc-tt-c .thc-card-b { padding: 0; }
 body:has(.thc) .thc-en .er-list .thc-tt-c a.thc-tt-cover { width: 112px; }
+/* Discussion: one card, not a card in a card (the comments carry their own .th-card). */
+body:has(.thc) .thc-en .en-comm > section.thc-comments { background: none; border: 0; box-shadow: none; padding: 0; }
+body:has(.thc) .thc-en .en-comm .thc-comments #comments.th-card { background: #fff; border: 3px solid var(--en-ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--en-ink); margin: 0; }
+/* The vote box stays in view beside a long discussion (desktop only). */
+@media (min-width: 761px) { .thc-en .en-comm > #vote { position: sticky; top: 84px; } }
