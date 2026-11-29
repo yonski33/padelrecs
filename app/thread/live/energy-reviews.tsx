@@ -14,11 +14,16 @@ type Src = "youtube" | "blog" | "tiktok";
 
 const ini = (n: string) => n.replace(/^the\s+/i, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]!.toUpperCase()).join("");
 
+/** At a glance rows before "Show all N". */
+const GLANCE_FIRST = 5;
+/** Review cards shown under At a glance before Unzip (owner 2026-11-29: "the first row of videos"). */
+const CARDS_FIRST = 2;
+
 export function EnergyReviews({ reviews, reddit, side, sub, lines }: { reviews: ReviewEntry[]; reddit: ReactNode; sub: string;
   /** Beside the Reddit card: the expert lists box (owner 2026-11-29). */ side?: ReactNode;
   /** Each review's one-line key point, for At a glance (owner 2026-11-29). */ lines: Record<string, string> }) {
   const [only, setOnly] = useState<Stance | null>(null), [src, setSrc] = useState<Src | null>(null), [open, setOpen] = useState(false);
-  const [lit, setLit] = useState<string | null>(null);
+  const [lit, setLit] = useState<string | null>(null), [gAll, setGAll] = useState(false);
   // A "See the reviews ↓" link to a card that is still zipped opens the list, then scrolls to the card and lights it briefly.
   useEffect(() => {
     const click = (e: MouseEvent) => {
@@ -40,14 +45,16 @@ export function EnergyReviews({ reviews, reddit, side, sub, lines }: { reviews: 
   const chip = (on: boolean, label: string, click: () => void) => <button key={label} type="button" className="er-chip" aria-pressed={on} onClick={click}>{label}</button>;
   // At a glance (owner 2026-11-29): the reviewers' side beside Reddit's, one line each, a tap opens the reviews at that card.
   const glance = <div className="er-gl">
-    <div className="er-gl-h"><strong>At a glance</strong><span>{`All ${reviews.length} reviewers, one line each. Tap one to jump to their review.`}</span></div>
-    <div className="er-gl-list">{reviews.map(x => <a key={x.id} className="er-gl-r" href={`#cr-${x.id}`}>
+    <div className="er-gl-h"><strong>At a glance</strong><span>{"One line from each reviewer. Tap one to jump to their review."}</span></div>
+    <div className="er-gl-list">{(gAll ? reviews : reviews.slice(0, GLANCE_FIRST)).map(x => <a key={x.id} className="er-gl-r" href={`#cr-${x.id}`}>
       <span className="who">{x.avatar ? <img className="av" src={x.avatar} alt="" width={28} height={28} loading="lazy"/> : <span className={`av ${x.stance}`} aria-hidden="true">{ini(x.creator)}</span>}
         <span className="nm"><strong>{x.creator}</strong><span>{x.kind === "youtube" ? "YouTube" : x.kind === "tiktok" ? "TikTok" : "Blog"}</span></span></span>
       <span className={`tk ${x.stance}`}>{STANCE_LABEL[x.stance as Stance]}</span>
       <span className="ln">{lines[x.id] ?? x.short}</span>
       <span className="ar" aria-hidden="true">›</span>
     </a>)}</div>
+    {/* Expand in place (owner 2026-11-29: no scrolling box). */}
+    {reviews.length > GLANCE_FIRST && <button type="button" className="er-gl-more" onClick={() => setGAll(!gAll)}>{gAll ? "Show fewer ↑" : `Show all ${reviews.length} ↓`}</button>}
   </div>;
   return <VideoProvider><section id="reviews" className="er">
     <div className="en-h2"><h2>What people said</h2><span>{sub}</span></div>
@@ -63,10 +70,10 @@ export function EnergyReviews({ reviews, reddit, side, sub, lines }: { reviews: 
       {side}
     </div>}
     {!filtered && glance}
-    {(open || filtered) && shown.length > 0 && <div className="er-list">{shown.map(x => <Card key={x.id} x={x} lit={lit === x.id}/>)}</div>}
+    {shown.length > 0 && <div className="er-list">{(open || filtered ? shown : shown.slice(0, CARDS_FIRST)).map(x => <Card key={x.id} x={x} lit={lit === x.id}/>)}</div>}
     {filtered && shown.length === 0 && <p className="er-none">No reviews match this filter.</p>}
     {/* One way to open the cards (owner 2026-11-29). */}
-    {!filtered && <button type="button" className="er-unzip" aria-expanded={open} onClick={() => { if (open) document.getElementById("reviews")?.scrollIntoView({ block: "start" }); setOpen(!open); }}>
-      {open ? "Zip reviews back ▴" : `Unzip all ${reviews.length} reviews ▾`}</button>}
+    {!filtered && reviews.length > CARDS_FIRST && <button type="button" className="er-unzip" aria-expanded={open} onClick={() => { if (open) document.getElementById("reviews")?.scrollIntoView({ block: "start" }); setOpen(!open); }}>
+      {open ? "Zip reviews back ▴" : `Unzip ${reviews.length - CARDS_FIRST} more reviews ▾`}</button>}
   </section></VideoProvider>;
 }
