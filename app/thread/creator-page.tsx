@@ -31,7 +31,7 @@ import { padelListData } from "./padel-list-data";
 import { configAxisFor, configCell, configSite, textSlugs } from "../../lib/thread/creator-config";
 import { creatorPage, creatorSlugs, creatorHome, thinCreatorPage } from "../../lib/thread/creator-data";
 import { contrast } from "../../lib/thread/creator-home";
-import { threadTitle } from "../../lib/thread/web-sources";
+import { threadTitle, thumbOf, dayLabel } from "../../lib/thread/web-sources";
 import roundups from "../../db/creators/reddit-roundups.json";
 import wrapups from "../../db/creators/reviewer-wrapups.json";
 import tldrs from "../../db/creators/tldrs.json";
@@ -424,8 +424,8 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
           headline={wrap?.headline ?? null} also={pointsAlso}
           rows={eRows}
           fit={<CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want to see your match" energy/>}
-          compared={[...cmpAll.filter(x => x.men > 0), ...cmpAll.filter(x => x.men === 0 && (x.plus || x.minus || x.line)), ...cmpAll.filter(x => x.men === 0 && !x.plus && !x.minus && !x.line)].slice(0, 4).map(({ x, href, men, line, plus: pl, minus: mi }) => ({ key: x.id, href: th(href), pic: x.pic ?? null, brand: (x as { brand?: string | null }).brand || null, name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), men, plus: pl, minus: mi, line }))}
-          more={simRows.filter(x => ![...cmpAll.filter(c => c.men > 0), ...cmpAll.filter(c => c.men === 0 && (c.plus || c.minus || c.line)), ...cmpAll.filter(c => c.men === 0 && !c.plus && !c.minus && !c.line)].slice(0, 4).some(c => c.x.id === x.id)).slice(0, 8).map(x => { const t = x.pos + x.mix + x.neg, p = staged[x.slug]?.price;
+          compared={compared.map(({ x, href, men, line, plus: pl, minus: mi }) => ({ key: x.id, href: th(href), pic: x.pic ?? null, brand: (x as { brand?: string | null }).brand || null, name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), men, plus: pl, minus: mi, line }))}
+          more={simRows.filter(x => !compared.some(c => c.x.id === x.id)).slice(0, 8).map(x => { const t = x.pos + x.mix + x.neg, p = staged[x.slug]?.price;
             return { key: x.id, href: th(toSim(x).href), pic: x.pic ?? null, brand: (x as { brand?: string | null }).brand || null,
               name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), line: x.line ?? (x.best ? `Best for ${x.best}.` : null),
               loved: t >= PLAYERS_MIN ? { pct: Math.round((100 * x.pos) / t), n: t } : null, price: p ? usd(p.usd) : null }; })}
@@ -433,9 +433,33 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
             sub={[plural(rs.length, "review"), rdTone ? "Reddit and forums" : null].filter(Boolean).join(" · ")}
             reddit={rdTone && (rd || reddit.length > 0) ? { sub: `Summary of ${W.person} posts`, take: rdTone.word, tone: rdTone.k, line: rd?.headline ?? rdLine ?? "",
               body: rd ? <div id="reddit-card"><RedditBox rd={rd} noHead/></div> : <div id="reddit-card"><RedditRoundup items={reddit}/></div> } : null}
-            experts={ePicks.length > 0 ? { sub: plural(picks.length, "list"), take: bb?.tone === "top" ? "Top pick" : bb && /^#\d+$/.test(bb.text) ? `${bb.text} pick` : "Picked",
-              tone: "xp", line: `${ePicks[0]!.badge} at ${ePicks[0]!.outlet}${picks.length > 1 ? `, and ${plural(picks.length - 1, "more list")}` : ""}.`,
-              body: <ExpertBox picks={ePicks} more={Math.max(0, picks.length - ePicks.length)}/> } : null}/></MentionsProvider>}
+            experts={null}/></MentionsProvider>}
+          xp={ePicks.length > 0 ? <ExpertBox picks={ePicks} more={Math.max(0, picks.length - ePicks.length)}/> : null}
+          glimpse={(() => {
+            // The best video for the glimpse: a YouTube review with a quote, loved first, else the first review.
+            const best = v13Feed.find(x => x.kind === "youtube" && x.quote && x.stance === "pos") ?? v13Feed.find(x => x.kind === "youtube") ?? v13Feed[0];
+            const redditNode = rd ? <RedditBox rd={rd}/> : reddit.length > 0 ? <RedditRoundup items={reddit}/> : null;
+            if (!best && !redditNode) return null;
+            const thumb = best?.kind === "youtube" ? thumbOf(best.url) : best?.cover ?? null;
+            const len = best?.len ? `${Math.floor(best.len / 60)}:${String(best.len % 60).padStart(2, "0")}` : null;
+            return <section className="en-glimpse">
+              <div className="en-h2"><h2>What people said</h2><span>{[plural(rs.length, "review"), rdTone ? "Reddit and forums" : null].filter(Boolean).join(" · ")}</span></div>
+              <div className={`er-top${redditNode && best ? "" : " one"}`}>
+                {redditNode && <div className="er-rd">{redditNode}</div>}
+                {best && <a className="en-vid" href={`#cr-${best.id}`}>
+                  {thumb && <span className="vth"><img src={thumb} alt="" loading="lazy"/><span className="pl" aria-hidden="true"/>{len && <span className="vlen">{len}</span>}</span>}
+                  <span className="b">
+                    <span className="m"><strong>{best.creator}</strong><span className={`tk ${best.stance}`}>{STANCE_LABEL[best.stance]}</span><span className="s">{`${platform(best)}${dayLabel(best.date) ? ` · ${dayLabel(best.date)}` : ""}`}</span></span>
+                    {best.quote && <span className="q">{`“${best.quote}”`}</span>}
+                    {best.stood && <span className="pm"><b className="pos">+</b>{` ${best.stood}`}</span>}
+                    {best.trade && <span className="pm"><b className="neg">−</b>{` ${best.trade}`}</span>}
+                    {best.bestFor && <span className="bf">{`Best for: ${best.bestFor.who}`}</span>}
+                    <span className="go">Open the review ↓</span>
+                  </span>
+                </a>}
+              </div>
+              <a className="er-unzip en-all" href="#reviews">{`See all ${rs.length} reviews ↓`}</a>
+            </section>; })()}
           vote={voteBox}
           discussion={<section className="thc-sec2 thc-comments"><Comments page={`racket:${r.id}`} title="Discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []}/></section>}
           sticky={stick && <StickyPrice name={name} pic={pic} price={stick.price} priceWord={stick.word} cta={stick.cta}/>}/>

@@ -414,3 +414,34 @@ body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-
 /* Inside an opened row the row itself is the title: no second "Players on Reddit and forums" / "Expert lists" heading. */
 .thc-en .ew-body .thc-rd .thc-card-top, .thc-en .ew-body .en-xp-h { display: none; }
 .thc-en .ew-body .thc-sum mark { background: #FFF200; border-radius: 4px; padding: 0 3px; font-weight: 400; }
+
+/* The glimpse under How it plays (owner 2026-11-29): Reddit beside the best video, then See all N reviews. */
+.en-glimpse { display: flex; flex-direction: column; gap: 14px; }
+.en-glimpse .er-top { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.thc-en .en-glimpse .thc-rd { background: #fff; border: 2px solid var(--en-ink); border-radius: 18px; margin: 0; width: 100%; }
+.thc-en .en-glimpse .thc-rd-h { font-family: 'Bricolage Grotesque', 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; }
+.thc-en .en-glimpse .thc-sum { font-size: 15px; line-height: 1.65; }
+.thc-en .en-glimpse .thc-sum mark { background: #FFF200; border-radius: 4px; padding: 0 3px; font-weight: 400; }
+.thc-en .en a.en-vid { background: #fff; border: 2px solid var(--en-ink); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; align-self: start; }
+.en-vid .vth { position: relative; display: block; height: 170px; background: linear-gradient(135deg, #27272a, #3f3f46); border-bottom: 2px solid var(--en-ink); }
+.en-vid .vth img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.en-vid .pl { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: #dc2626; }
+.en-vid .pl::after { content: ""; position: absolute; left: 18px; top: 14px; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.en-vid .vth .vlen { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,0.75); color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 4px; }
+.en-vid .b { padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; }
+.en-vid .m { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.en-vid .m strong { font-size: 15px; }
+.en-vid .tk { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+.en-vid .tk.pos { background: #dcfce7; color: #166534; } .en-vid .tk.mix { background: #fef3c7; color: #854d0e; } .en-vid .tk.neg { background: #fee2e2; color: #991b1b; }
+.en-vid .s { font-size: 11px; color: var(--en-mut); }
+.en-vid .q { font-family: 'Bricolage Grotesque', 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 17px; line-height: 1.25; }
+.en-vid .pm { font-size: 13px; line-height: 1.4; } .en-vid .pm b.pos { color: #166534; } .en-vid .pm b.neg { color: #991b1b; }
+.en-vid .bf { font-size: 12px; color: var(--en-txt); border-top: 1px dashed #d4d4d8; padding-top: 6px; }
+.en-vid .go { font-weight: 800; font-size: 13px; }
+.thc-en .en a.en-all { align-self: center; text-decoration: none; display: inline-block; }
+.en-cmp { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.en-cmp:not(.one) .en-cmp-g { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .en-glimpse .er-top, .en-cmp { grid-template-columns: minmax(0, 1fr); } .en-cmp:not(.one) .en-cmp-g { grid-template-columns: minmax(0, 1fr); } }
+
+.thc-en .en a.en-all { border: 3px solid var(--en-ink); box-shadow: 4px 4px 0 var(--en-ink); background: var(--en-lime); border-radius: 999px; padding: 12px 26px; font-weight: 800; font-size: 16px; color: var(--en-ink); }
+.en-glimpse .er-top { align-items: start; }
