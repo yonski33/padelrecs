@@ -165,18 +165,18 @@ body:has(.thc-en) { background: #fffef7; }
 /* The first review beside Reddit: the previous design's card, narrower (owner 2026-11-29: "just a bit more shrinked"):
    the thumbnail on top, the boxes stacked, a smaller quote. */
 .er-first { display: flex; min-width: 0; }
-.thc-en .er-first .thc-card { margin: 0; width: 100%; background: #fff; border-radius: 18px; gap: 12px; padding: 0 0 14px; overflow: hidden; align-content: flex-start; }
-.thc-en .er-first .thc-media { order: 0; flex: 1 1 100%; gap: 0; }
-.thc-en .er-first a.thc-thumb { border-radius: 0; aspect-ratio: auto; height: 170px; border-bottom: 2px solid var(--en-ink); }
-.thc-en .er-first .thc-chap { margin: 8px 14px 0; }
-.thc-en .er-first .thc-card-b { flex: 1 1 100%; padding: 0 14px; gap: 8px; }
-.thc-en .er-first .thc-q { font-size: 17px; }
-.thc-en .er-first .thc-boxes { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-.thc-en .er-first .thc-box { padding: 8px 10px; }
-.thc-en .er-first .thc-sum { font-size: 14px; line-height: 1.55; }
-.thc-en .er-first .thc-tt-m { flex: 1 1 100%; padding: 14px 14px 0; }
-.er-list { display: flex; flex-direction: column; gap: 14px; }
-.thc-en .er-list .thc-card { margin: 0; background: #fff; border-radius: 18px; }
+.thc-en :is(.er-first, .er-list) .thc-card { margin: 0; width: 100%; background: #fff; border-radius: 18px; gap: 12px; padding: 0 0 14px; overflow: hidden; align-content: flex-start; }
+.thc-en :is(.er-first, .er-list) .thc-media { order: 0; flex: 1 1 100%; gap: 0; }
+.thc-en :is(.er-first, .er-list) a.thc-thumb { border-radius: 0; aspect-ratio: auto; height: 170px; border-bottom: 2px solid var(--en-ink); }
+.thc-en :is(.er-first, .er-list) .thc-chap { margin: 8px 14px 0; }
+.thc-en :is(.er-first, .er-list) .thc-card-b { flex: 1 1 100%; padding: 0 14px; gap: 8px; }
+.thc-en :is(.er-first, .er-list) .thc-q { font-size: 17px; }
+.thc-en :is(.er-first, .er-list) .thc-boxes { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.thc-en :is(.er-first, .er-list) .thc-box { padding: 8px 10px; }
+.thc-en :is(.er-first, .er-list) .thc-sum { font-size: 14px; line-height: 1.55; }
+.thc-en :is(.er-first, .er-list) .thc-tt-m { flex: 1 1 100%; padding: 14px 14px 0; }
+/* Unzipped reviews two per row (owner 2026-11-29), each in the first card's narrow style; one per row on phones. */
+.er-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .er-none { margin: 0; font-size: 14px; color: var(--en-mut); }
 .thc-en button.er-unzip { align-self: center; border: 3px solid var(--en-ink); box-shadow: 4px 4px 0 var(--en-ink); background: var(--en-lime); border-radius: 999px; padding: 12px 26px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; min-height: 48px; color: var(--en-ink); }
 .thc-en button.er-unzip:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 var(--en-ink); }
@@ -226,12 +226,12 @@ body:has(.thc-en) { background: #fffef7; }
 .thc-en .er-rd .thc-sum mark { background: #FFF200; border-radius: 4px; padding: 0 3px; font-weight: 400; }
 /* The narrower first card, tighter (owner 2026-11-29). Reddit keeps its own height beside it. */
 .er-top { align-items: start; }
-body:has(.thc) .thc-en .er-first .thc-sum, body:has(.thc) .thc-en .er-first .thc-sum.vid { font-size: 14px; line-height: 1.55; }
-body:has(.thc) .thc-en .er-first .thc-box-t { font-size: 14px; line-height: 1.35; }
-body:has(.thc) .thc-en .er-first .thc-box-h { font-size: 11px; }
-body:has(.thc) .thc-en .er-first .thc-box-s { font-size: 12px; }
-body:has(.thc) .thc-en .er-first .thc-name { font-size: 18px; }
-body:has(.thc) .thc-en .er-first .thc-tag { font-size: 12px; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-sum, body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-sum.vid { font-size: 14px; line-height: 1.55; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-box-t { font-size: 14px; line-height: 1.35; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-box-h { font-size: 11px; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-box-s { font-size: 12px; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-name { font-size: 18px; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-tag { font-size: 12px; }
 /* The first card leaves out the Stood out / Trade-off / Best for boxes (owner 2026-11-29); the unzipped cards keep them. */
 body:has(.thc) .thc-en .er-first .thc-boxes { display: none; }
 
@@ -249,3 +249,17 @@ body:has(.thc) .thc-en .er-first .thc-boxes { display: none; }
   .en-cnt { font-size: 12px; }
 }
 @media (max-width: 760px) { .en-photo { min-height: 0; height: 200px; padding: 44px 16px 12px; } .en-photo img { max-height: 150px; } }
+
+/* In the two-per-row cards, Stood out / Trade-off / Best for become short lines (owner OK 2026-11-29): the mark, the text. */
+body:has(.thc) .thc-en .er-list .thc-boxes { display: flex; flex-direction: column; gap: 4px; }
+body:has(.thc) .thc-en .er-list .thc-box { display: block; background: none; padding: 0; border-radius: 0; font-size: 14px; line-height: 1.4; }
+body:has(.thc) .thc-en .er-list .thc-box-h { display: inline; font-size: 14px; letter-spacing: 0; text-transform: none; }
+body:has(.thc) .thc-en .er-list .thc-box-h span { display: none; }
+body:has(.thc) .thc-en .er-list .thc-box-h b { font-size: 15px; margin-right: 6px; }
+body:has(.thc) .thc-en .er-list .thc-box.best .thc-box-h b { display: none; }
+body:has(.thc) .thc-en .er-list .thc-box.best .thc-box-h::after { content: "Best for:"; font-weight: 800; margin-right: 6px; color: var(--en-ink); }
+body:has(.thc) .thc-en .er-list .thc-box.best { border-top: 1px dashed #d4d4d8; padding-top: 6px; margin-top: 2px; }
+body:has(.thc) .thc-en .er-list .thc-box-t { display: inline; font-size: 14px; font-weight: 500; }
+body:has(.thc) .thc-en .er-list .thc-box-s { display: none; }
+body:has(.thc) .thc-en .er-list .thc-tt-cover { max-height: 260px; }
+@media (max-width: 760px) { .er-list { grid-template-columns: minmax(0, 1fr); } }
