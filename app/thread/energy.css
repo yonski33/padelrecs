@@ -24,8 +24,9 @@ body:has(.thc-en) { background: #fffef7; }
 .en-tags > span.on { background: var(--en-ink); color: #fff; }
 .en-tldr { margin: 0; font-size: 21px; line-height: 1.4; max-width: 560px; }
 .en-newer { font-size: 14px; color: var(--en-txt); }
-.en-scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: auto; }
-.en-score { border: 2px solid var(--en-ink); border-radius: 18px; padding: 14px; display: flex; align-items: center; gap: 14px; background: #fff; }
+/* Stacked, full width of the middle column (owner 2026-11-29: room left once the header line went); side by side on phones. */
+.en-scores { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: auto; }
+.en-score { border: 2px solid var(--en-ink); border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; background: #fff; }
 .en-ring { position: relative; width: 86px; height: 86px; flex: none; }
 .en-ring-n { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; font-size: 26px; }
 .en-score-m { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
