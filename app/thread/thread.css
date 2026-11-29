@@ -2452,14 +2452,27 @@ body:has(.th) .th .rk5-pm:hover { background: var(--r5-chip, #EEF7D8); }
 .rk5-gb a.cd:hover .play { background: #FF0000; }
 .rk5-gist > summary { display: none; }
 .rk5-gb { margin: 0 0 14px 62px; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; display: flex; flex-direction: column; gap: 10px; }
-.rk5-gb .hd { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; }
-.rk5-gb .pts { display: flex; flex-direction: column; gap: 6px; }
-.rk5-gb .grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13.5px; }
-.rk5-gb .grp > b { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted, #625F58); min-width: 128px; }
-.rk5-gb .gp { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 10px; border: 1.5px solid var(--line); border-radius: 999px; font-weight: 600; }
-.rk5-gb .gp i { font-style: normal; font-size: 11.5px; font-weight: 800; padding: 1px 8px; border-radius: 999px; }
-.rk5-gb .gp.g1 i, .rk5-gb .gp.g2 i { background: #dcfce7; color: #166534; } .rk5-gb .gp.g3 i { background: #fef3c7; color: #854d0e; } .rk5-gb .gp.g4 i { background: #fee2e2; color: #991b1b; }
-.rk5-gb .rd { font-weight: 700; }
+body:has(.th) .th .rk5-gb .why { max-width: none; margin: 0; font-size: 15px; line-height: 1.45; }
+.rk5-gb .why b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted, #625F58); margin-bottom: 2px; }
+.rk5-gb .sec { display: flex; flex-direction: column; gap: 8px; }
+body:has(.th) .th .rk5-gb h4 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted, #625F58); font-weight: 800; }
+.rk5-gb .plays { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.rk5-gb .plays li { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+.rk5-gb .plays li:first-child { border-top: 0; padding-top: 0; }
+.rk5-gb .pl { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.rk5-gb .gr { font-size: 11.5px; font-weight: 800; padding: 1px 8px; border-radius: 999px; }
+.rk5-gb .gr.g1, .rk5-gb .gr.g2 { background: #dcfce7; color: #166534; } .rk5-gb .gr.g3 { background: #fef3c7; color: #854d0e; } .rk5-gb .gr.g4 { background: #fee2e2; color: #991b1b; }
+.rk5-gb .st { font-size: 14px; line-height: 1.45; }
+.rk5-gb mark { background: #FFF200; color: inherit; padding: 0 2px; }
+.rk5-gb .pv { grid-column: 2; display: flex; align-items: center; gap: 10px; } .rk5-gb .pv .bar3 { width: 140px; flex: none; }
+.rk5-gb .bar3 { display: flex; height: 6px; border-radius: 999px; overflow: hidden; gap: 2px; }
+.rk5-gb .bar3 i.pos { background: #5DBB63; } .rk5-gb .bar3 i.mix { background: #F2C94C; } .rk5-gb .bar3 i.neg { background: #EB7A5E; }
+.rk5-gb .pv .cap { font-size: 12px; color: var(--muted, #625F58); }
+body:has(.th) .th .rk5-gb .rdp { max-width: none; margin: 0; font-size: 14px; line-height: 1.5; }
+.rk5-gb details.more > summary { list-style: none; cursor: pointer; font-weight: 800; font-size: 14px; margin-top: 2px; }
+.rk5-gb details.more > summary::-webkit-details-marker { display: none; }
+.rk5-gb details.more .o, .rk5-gb details.more[open] .c { display: none; } .rk5-gb details.more[open] .o { display: inline; }
+.rk5-gb details.more[open] > summary { order: 2; } .rk5-gb details.more[open] { display: flex; flex-direction: column; gap: 10px; }
 .rk5-gb .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 body:has(.th) .th .rk5-gb a.cd { display: flex; gap: 10px; align-items: flex-start; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px; min-width: 0; }
 .rk5-gb .cd img, .rk5-gb .cd .ph { width: 88px; height: 50px; object-fit: cover; border-radius: 6px; flex: none; background: #2B2925; }
@@ -2474,5 +2487,5 @@ body:has(.th) .th .rk5-gb a.full { align-self: flex-start; font-weight: 800; fon
 @media (max-width: 760px) {
   body:has(.th) .th .rk5-row.has-gist { grid-template-columns: 26px 76px minmax(0,1fr) 34px; }
   .rk5-row.has-gist .rk5-pm { grid-column: 4; grid-row: 1; }
-  .rk5-gb { margin-left: 0; } .rk5-gb .cards { grid-template-columns: minmax(0, 1fr); } .rk5-gb .grp > b { min-width: 0; width: 100%; }
+  .rk5-gb { margin-left: 0; } .rk5-gb .cards { grid-template-columns: minmax(0, 1fr); } .rk5-gb .plays li { grid-template-columns: minmax(0, 1fr); } .rk5-gb .pv { grid-column: 1; }
 }

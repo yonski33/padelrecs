@@ -70,6 +70,11 @@ const SHAPE_FAQ = SKIN ? null : niche.id === "laptop"
   ? { q: "Standard, hybrid or elongated?", a: "Standard is the most forgiving and quickest at the kitchen. Hybrid is the all-rounder. Elongated adds reach and drive power, with a smaller sweet spot." }
   : { q: "Round, teardrop or diamond?", a: "Round is the most forgiving and suits defenders. Teardrop is the all-rounder. Diamond adds smash power but needs better technique." };
 export const revalidate = 21600;
+/** PickleballRecs lists in words, for the quick look's "Why it's #N …" label (app/thread/list-gist.ts). */
+const LIST_FOR: Record<string, string> = { "best-pickleball-paddles": "overall", "best-control-pickleball-paddles": "for control",
+  "best-power-pickleball-paddles": "for power", "best-spin-pickleball-paddles": "for spin", "best-pickleball-paddles-for-beginners": "for beginners",
+  "best-pickleball-paddles-for-tennis-elbow": "for tennis elbow", "best-elongated-pickleball-paddles": "among elongated paddles",
+  "best-hybrid-pickleball-paddles": "among hybrid paddles" };
 export async function generateStaticParams() { return (await threadRankings()).map(l => ({ slug: l.slug })); }
 type P = { params: Promise<{ slug: string }> };
 
@@ -284,7 +289,8 @@ async function RankingV5({ l, lists, list, rated, label, faqs, ld, picOf }: { l:
   const links = ROW_LINKS.has(niche.id) ? await rowLinks(list, { amazonFallback: true }) : undefined;
   // PickleballRecs (owner OK 2026-11-29): each row's +/− gist, from data the site already has (app/thread/list-gist.ts).
   const ctx0 = PICKLEBALL ? (await threadRows()).ctx : null;
-  const gists = PICKLEBALL ? await listGists(niche.id, list, ctx0?.data.external ?? []) : undefined;
+  const gists = PICKLEBALL ? await listGists(niche.id, l.slug, list, ctx0?.data.external ?? []) : undefined;
+  const listFor = gists ? LIST_FOR[l.slug] : undefined;
   const opinions: [string, string] = [W.opinions.replace(/s$/, ""), W.opinions];
   const said = rows.reduce((a, r) => a + r.pos + r.mix + r.neg, 0);
   // SkinRecs has ~30 lists: its pills and More rankings are the skin needs, this list's need and the product types (moreFor).
@@ -330,7 +336,7 @@ async function RankingV5({ l, lists, list, rated, label, faqs, ld, picOf }: { l:
             <div className="rk5-list-head"><h2 className="th-h2">{l.label}</h2>
               <span>{`${AUDIO || SR || PICKLEBALL || DG || SKIN || LT || CF ? plural(rows.length, W.item, W.items) : plural(rows.length, ONE, MANY)}  ·  ${plural(said, opinions[0], opinions[1])}`}</span></div>
             {skinWire ? <SkinRankRows rows={rows} ratingLabel={label} opinions={opinions} markLoved={loved} wire={skinWire} {...(links ? { links } : {})}/>
-              : <RankRows rows={rows} ratingLabel={label} opinions={opinions} markLoved={loved} {...(wire ? { wire } : {})} {...(links ? { links } : {})} {...(gists ? { gists } : {})}/>}
+              : <RankRows rows={rows} ratingLabel={label} opinions={opinions} markLoved={loved} {...(wire ? { wire } : {})} {...(links ? { links } : {})} {...(gists ? { gists } : {})} {...(listFor ? { listFor } : {})}/>}
           </section>
         </div>
         <aside className="rk5-side">

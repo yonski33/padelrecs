@@ -46,9 +46,10 @@ function useBestFit(rows: V5Row[], wire?: AudioWire[]) {
  *  "N loved" under the bar (owner 2026-11-21), the number the list goes by. */
 /** `fitId`: the best fit worked out by the site's own match (SkinRecs, live/skin-match.tsx); padel's engine when left out. */
 /** `links`: each row's See reviews and price links (app/thread/row-links.ts) on the sites that show them; none elsewhere. */
-export function RankRows({ rows, ratingLabel, opinions, markLoved = false, wire, fitId, links, gists }: { rows: V5Row[]; ratingLabel: string | null; opinions: [string, string]; markLoved?: boolean; wire?: AudioWire[]; fitId?: string | null;
+export function RankRows({ rows, ratingLabel, opinions, markLoved = false, wire, fitId, links, gists, listFor }: { rows: V5Row[]; ratingLabel: string | null; opinions: [string, string]; markLoved?: boolean; wire?: AudioWire[]; fitId?: string | null;
   links?: Record<string, Pick<RowExtra, "href" | "price">>;
-  /** PickleballRecs (owner OK 2026-11-29): a short gist per row behind a +/− toggle (app/thread/list-gist.ts). */ gists?: Record<string, Gist> }) {
+  /** PickleballRecs (owner OK 2026-11-29): a short gist per row behind a +/− toggle (app/thread/list-gist.ts). */ gists?: Record<string, Gist>;
+  /** The list in words for the gist's "Why it's #N …" label ("for beginners", "overall"). */ listFor?: string }) {
   const auto = useBestFit(rows, wire), bestId = fitId === undefined ? auto?.row.id : fitId;
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const flip = (id: string) => setOpen(s => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
@@ -78,28 +79,43 @@ export function RankRows({ rows, ratingLabel, opinions, markLoved = false, wire,
     if (!g) return row;
     // A native <details> (owner rule: the gist text is in the HTML for search engines), opened from the row's +/− button.
     return <div key={r.id} className="rk5-item">{row}
-      <details id={`gist-${r.id}`} className="rk5-gist" open={on}><summary hidden>Quick look</summary><GistBody g={g} href={x?.href ?? r.href}/></details>
+      <details id={`gist-${r.id}`} className="rk5-gist" open={on}><summary hidden>Quick look</summary><GistBody g={g} href={x?.href ?? r.href} why={`Why it's #${r.rank} ${listFor ?? "here"}`}/></details>
     </div>; })}</>;
   return gists ? <VideoProvider>{list}</VideoProvider> : list;
 }
 
 const TAKE = { pos: "Loved it", mix: "Mixed", neg: "Not for me" } as const;
-/** The gist: the headline, loved for / watch for with grade words, Reddit in words, a few review cards, the full page link. */
-function GistBody({ g, href }: { g: Gist; href: string }) {
+/** Review cards shown before the row's own "Show all N reviews". */
+const CARDS_FIRST = 6;
+/** Text with its one marker phrase in the plain yellow highlight (the product page's How it plays rows). */
+const marked = (t: string, m: string | null) => { const at = m ? t.indexOf(m) : -1;
+  return at < 0 ? t : <>{t.slice(0, at)}<mark>{m}</mark>{t.slice(at + m!.length)}</>; };
+/** The quick look v2 (owner OK 2026-11-29): why it ranks here, How it plays (grade + sentence, players' split from 20+ votes),
+ *  what Reddit says in its own written paragraphs, then every review card (6 first, the rest behind a native <details>, so all
+ *  text is in the HTML), and the full page link. No headline: the row's TL;DR is the summary. */
+function GistBody({ g, href, why }: { g: Gist; href: string; why: string }) {
   // A video card opens in the page's own player (as on the product page), not on YouTube; ctrl/cmd-click still opens a tab.
   const play = usePlay();
-  return <div className="rk5-gb">
-    {g.head && <p className="hd">{g.head}</p>}
-    {(g.likes.length > 0 || g.warns.length > 0 || g.reddit) && <div className="pts">
-      {g.likes.length > 0 && <span className="grp"><b>Loved for</b>{g.likes.map(p => <span key={p.label} className={`gp ${p.k}`}>{p.label}<i>{p.word}</i></span>)}</span>}
-      {g.warns.length > 0 && <span className="grp"><b>Watch for</b>{g.warns.map(p => <span key={p.label} className={`gp ${p.k}`}>{p.label}<i>{p.word}</i></span>)}</span>}
-      {g.reddit && <span className="grp"><b>Reddit and forums</b><span className="rd">{g.reddit}</span></span>}
-    </div>}
-    {g.cards.length > 0 && <div className="cards">{g.cards.map(c => { const clip = clipOf({ kind: c.kind, url: c.url, video: c.video, creator: c.who, noEmbed: c.noEmbed });
-      return <a key={c.id} className="cd" href={c.url} target="_blank" rel="noopener nofollow" onClick={playClick(play, clip)}>
-      {c.thumb ? <span className="im"><img src={c.thumb} alt="" loading="lazy" width={120} height={68}/>{clip && <i className="play" aria-hidden="true"/>}</span> : <span className="ph" aria-hidden="true">{c.kind === "blog" ? "Blog" : "Video"}</span>}
+  const card = (c: Gist["cards"][number]) => { const clip = clipOf({ kind: c.kind, url: c.url, video: c.video, creator: c.who, noEmbed: c.noEmbed });
+    return <a key={c.id} className="cd" href={c.url} target="_blank" rel="noopener nofollow" onClick={playClick(play, clip)}>
+      {c.thumb ? <span className="im"><img src={c.thumb} alt="" loading="lazy" width={120} height={68}/>{clip && <i className="play" aria-hidden="true"/>}</span>
+        : <span className="ph" aria-hidden="true">{c.kind === "blog" ? "Blog" : "Video"}</span>}
       <span className="tx"><span className="who"><strong>{c.who}</strong><span className={`tk ${c.stance}`}>{TAKE[c.stance]}</span></span><span className="ln">{c.line}</span></span>
-    </a>; })}</div>}
+    </a>; };
+  const first = g.cards.slice(0, CARDS_FIRST), rest = g.cards.slice(CARDS_FIRST);
+  return <div className="rk5-gb">
+    {g.why && <p className="why"><b>{why}</b>{g.why}</p>}
+    {g.plays.length > 0 && <section className="sec"><h4>How it plays</h4><ul className="plays">{g.plays.map(p => <li key={p.key}>
+      <span className="pl"><strong>{p.label}</strong><span className={`gr ${p.k}`}>{p.word}</span></span>
+      <span className="st">{marked(p.sentence, p.mark)}</span>
+      {p.lean && <span className="pv"><span className="bar3" aria-hidden="true">{p.lean.parts.map(x => x.count > 0 && <i key={x.key} className={x.tone} style={{ flex: x.count }}/>)}</span>
+        <span className="cap">{`Players: ${p.lean.text.toLowerCase()}`}</span></span>}
+    </li>)}</ul></section>}
+    {g.reddit.length > 0 && <section className="sec"><h4>What Reddit says</h4>{g.reddit.map((t, i) => <p key={i} className="rdp">{t}</p>)}</section>}
+    {g.cards.length > 0 && <section className="sec"><h4>Reviews</h4>
+      <div className="cards">{first.map(card)}</div>
+      {rest.length > 0 && <details className="more"><summary><span className="c">{`Show all ${g.cards.length} reviews`}</span><span className="o">Show fewer</span></summary>
+        <div className="cards">{rest.map(card)}</div></details>}</section>}
     <a className="full" href={th(href)}>Full page ›</a>
   </div>;
 }
