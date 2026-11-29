@@ -1189,3 +1189,10 @@ body:has(.thc) .thc a.v13-cta.shop { background: var(--acc, #F4EC6E); }
 .th-dg .v13-hbox, .th-dg .thc-take.xp { background: var(--brand-soft); }
 body:has(.thc) .th-dg .thc a.v13-cta, .th-dg .v13-av.xp, .th-dg .v13-gr .av.y, .th-dg .v13-gr .av.xp, .th-dg .v13-pv button.lead i { background: var(--brand-acc); }
 .th-dg .thc { --brand-mark: #F4EC6E; --marker: #F4EC6E; }
+/* SkinRecs on v13 (owner 2026-11-29): skin's own rose accent and warm paper instead of pickleball's yellow and cream.
+   Text highlights (the marker in the short version, rows and Reddit) keep the yellow marker on every site. */
+body:has(.th-skin .thc-v13top), body:has(.th-skin .thc-v13top) .th { background: #f6f1ec; }
+body:has(.th-skin .thc) .th-skin .thc a.v13-cta, body:has(.th-skin .thc) .th-skin .thc a.v13-cta.shop { background: var(--acc); }
+.th-skin .v13-av.xp, .th-skin .v13-gr .av.y, .th-skin .v13-gr .av.xp, .th-skin .v13-pv button.lead i { background: var(--acc); }
+.th-skin .v13-hbox, .th-skin .thc-sim-men, .th-skin .thc-take.xp { background: var(--acc-soft); }
+.th-skin .thc-take.xp { color: var(--ink); }
