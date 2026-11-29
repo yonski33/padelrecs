@@ -263,3 +263,8 @@ body:has(.thc) .thc-en .er-list .thc-box-t { display: inline; font-size: 14px; f
 body:has(.thc) .thc-en .er-list .thc-box-s { display: none; }
 body:has(.thc) .thc-en .er-list .thc-tt-cover { max-height: 260px; }
 @media (max-width: 760px) { .er-list { grid-template-columns: minmax(0, 1fr); } }
+/* TikTok cards (owner 2026-11-29: less white space beside the tile): the 9:16 tile on the left, the text beside it. */
+body:has(.thc) .thc-en .er-list .thc-card.thc-tt-c { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 14px; align-items: start; }
+body:has(.thc) .thc-en .er-list .thc-tt-c .thc-media { order: 0; padding: 0; flex: none; }
+body:has(.thc) .thc-en .er-list .thc-tt-c .thc-card-b { padding: 0; }
+body:has(.thc) .thc-en .er-list .thc-tt-c a.thc-tt-cover { width: 112px; }
