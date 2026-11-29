@@ -99,19 +99,18 @@ export function EnergyPage(p: {
     </section>}
 
     {p.rows.length > 0 && <section className="en-how">
-      <div className="en-h2"><h2>How it plays</h2><span>{withPlayers ? `Reviewers' take and ${p.person} votes, side by side` : "Reviewers' take, point by point"}</span></div>
-      <div className={`en-table${withPlayers ? "" : " np"}`}>
-        <div className="en-tr en-th" aria-hidden="true"><span>POINT</span><span>REVIEWERS</span>{withPlayers && <span>{`${p.people.toUpperCase()} VOTED`}</span>}<span>WHAT PEOPLE SAY</span><span/></div>
+      <div className="en-h2"><h2>How it plays</h2><span>{withPlayers ? `Reviewers' take, point by point. Tap + for ${p.person} votes` : "Reviewers' take, point by point"}</span></div>
+      <div className="en-table np">
+        <div className="en-tr en-th" aria-hidden="true"><span>POINT</span><span>REVIEWERS</span><span>WHAT PEOPLE SAY</span><span/></div>
         {/* Each row opens with + (owner 2026-11-29: "add the + we already have"), the same panel as the v13 short version:
             the covering reviews' blocks and split, the players' three options with counts, the disagreement in words. */}
         {p.rows.map(r => <details key={r.key} className="en-row">
           <summary className="en-tr">
             <span className="en-pt">{r.label}</span>
             <span className="en-gr-c"><span className={`en-gr ${r.grade.k}`}>{r.grade.word}</span>
-              <span className="en-gr-n">{`${r.split.pos + r.split.mix + r.split.neg} reviews`}</span></span>
-            {withPlayers && <span className="en-pl">{r.lean && <>
-              <span className="en-pbar" aria-hidden="true">{r.lean.parts.map(x => x.count > 0 && <i key={x.key} className={x.tone} style={{ flex: x.count }}/>)}</span>
-              <span className="en-pl-l">{r.lean.parts.map(x => `${x.label} ${Math.round((100 * x.count) / r.lean!.n)}%`).join(" · ")}</span></>}</span>}
+              <span className="en-gr-n">{`${r.split.pos + r.split.mix + r.split.neg} reviews`}</span>
+              {/* Players only where they disagree with the reviewers (owner 2026-11-29); the bar itself is in the + panel. */}
+              {r.apart && r.lean && <span className={`en-pl-pill ${r.lean.side}`}>{`Players: ${r.lean.text.toLowerCase()}`}</span>}</span>
             <span className="en-say">{r.line}</span>
             <span className="en-pm" aria-hidden="true"/>
           </summary>

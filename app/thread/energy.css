@@ -322,3 +322,11 @@ body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-
 /* Often compared to: the paddle photo on the card itself, no frame or lime box (owner 2026-11-29). */
 .en-cc-pic { background: none; border: 0; border-radius: 0; }
 .en-cc-pic img { max-width: 100%; max-height: 84px; }
+
+/* How it plays without the players column (owner 2026-11-29): a players pill under the grade only on a disagreement. */
+.en-pl-pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1.5px solid currentColor; white-space: nowrap; margin-top: 2px; }
+.en-pl-pill.neg { color: #991b1b; background: #fee2e2; } .en-pl-pill.mix { color: #854d0e; background: #fef3c7; } .en-pl-pill.pos { color: #166534; background: #dcfce7; }
+.en-table.np .en-tr { grid-template-columns: 170px 170px minmax(0, 1fr) 24px; }
+@media (max-width: 1100px) { .en-table.np .en-tr { grid-template-columns: 140px 150px minmax(0, 1fr) 24px; } }
+@media (max-width: 760px) { .en-table.np .en-tr { grid-template-columns: minmax(0, 1fr) auto 24px; } .en-gr-c .en-pl-pill { margin-top: 0; } }
+@media (max-width: 760px) { .en-table.np .en-gr-c { max-width: 190px; flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; } }
