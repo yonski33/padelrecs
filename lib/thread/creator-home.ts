@@ -22,7 +22,10 @@ export function contrast(other: HomePaddle, self: HomePaddle): { plus: string | 
   const up = gaps.reduce((a, g) => g[1] > a[1] ? g : a, gaps[0]!), down = gaps.reduce((a, g) => g[1] < a[1] ? g : a, gaps[0]!);
   // Plain trait words (owner 2026-11-28: no "praise" here).
   const word = (k: AttrKey) => (ATTRS.find(a => a[0] === k)?.[1] ?? k).toLowerCase();
-  const more = (k: AttrKey) => MORE[k] ?? `More ${word(k)}`, less = (k: AttrKey) => LESS[k] ?? `Less ${word(k)}`;
+  // AudioRecs (2026-11-29): its traits read as quality ("Better soundstage"), and padel's arm wording never shows there.
+  const AU = (process.env.NICHE || "padel") === "audio";
+  const more = (k: AttrKey) => AU ? (k === "comfort" ? "More comfortable" : `Better ${word(k)}`) : MORE[k] ?? `More ${word(k)}`;
+  const less = (k: AttrKey) => AU ? (k === "comfort" ? "Less comfortable" : `Weaker ${word(k)}`) : LESS[k] ?? `Less ${word(k)}`;
   return { plus: up[1] >= 0.2 ? more(up[0]) : null, minus: down[1] <= -0.2 ? less(down[0]) : null };
 }
 
