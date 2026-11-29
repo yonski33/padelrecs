@@ -42,7 +42,7 @@ export function EnergyPage(p: {
   reviews: { pos: number; mix: number; neg: number; total: number; word: string };
   price: ReactNode; built: { v: number | null; l: string }[]; howHref: string;
   headline: string | null; also: string | null;
-  rows: EnergyRow[]; fit: ReactNode; compared: EnergyCompare[]; more: EnergyMore[]; glimpse: ReactNode; xp: ReactNode;
+  rows: EnergyRow[]; fit: ReactNode; compared: EnergyCompare[]; more: EnergyMore[];
   feed: ReactNode; vote: ReactNode; discussion: ReactNode; sticky: ReactNode;
 }) {
   const v = p.votes, hero = v.total >= p.playersMin, pct = v.total ? Math.round((100 * v.pos) / v.total) : 0;
@@ -128,12 +128,9 @@ export function EnergyPage(p: {
       </div>
     </section>}
 
-    {/* A glimpse of what people said (owner 2026-11-29): Reddit beside the best video review, then a link to the full list. */}
-    {p.glimpse}
-
     {p.fit && <section className="en-fit">{p.fit}</section>}
 
-    {(p.compared.length > 0 || p.xp) && <section className={`en-cmp${p.compared.length > 0 && p.xp ? "" : " one"}`}>
+    {p.compared.length > 0 && <section className="en-cmp one">
       {p.compared.length > 0 && <div className="en-cmp-l">
         <h2>Often compared to</h2>
         <div className="en-cmp-g">{p.compared.map(c => <a key={c.key} className="en-cc" href={c.href}>
@@ -147,8 +144,6 @@ export function EnergyPage(p: {
           <span className="go">See the paddle ›</span>
         </a>)}</div>
       </div>}
-      {/* The expert lists beside the compared paddles (owner 2026-11-29). */}
-      {p.xp}
     </section>}
 
     {p.feed}

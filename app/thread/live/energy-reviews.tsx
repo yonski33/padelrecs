@@ -23,7 +23,7 @@ export function EnergyReviews({ reviews, sub, lines, reddit, experts }: { review
   /** The Reddit and forums row (starts open) and the expert lists row; null when the paddle has none. */
   reddit: ExtraRow | null; experts: ExtraRow | null }) {
   const [only, setOnly] = useState<Stance | null>(null), [src, setSrc] = useState<Src | null>(null);
-  const [all, setAll] = useState(false), [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
+  const [all, setAll] = useState(false), [openIds, setOpenIds] = useState<Set<string>>(() => new Set(["reddit"]));
   const [lit, setLit] = useState<string | null>(null);
   const toggle = (id: string) => setOpenIds(s => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   // "See the reviews ↓" (How it plays) and other #cr- links: open that reviewer's row, then scroll to it.
@@ -61,7 +61,7 @@ export function EnergyReviews({ reviews, sub, lines, reddit, experts }: { review
     </div>; };
   const chip = (on: boolean, label: string, click: () => void) => <button key={label} type="button" className="er-chip" aria-pressed={on} onClick={click}>{label}</button>;
   return <VideoProvider><section id="reviews" className="er">
-    <div className="en-h2"><h2>All the reviews</h2><span>{sub}</span></div>
+    <div className="en-h2"><h2>What people said</h2><span>{sub}</span></div>
     <div className="er-chips" role="group" aria-label="Filter reviews">
       {chip(!filtered, `All (${reviews.length})`, () => { setOnly(null); setSrc(null); })}
       {stances.map(([k, n]) => chip(only === k, `${STANCE_LABEL[k]} (${n})`, () => setOnly(only === k ? null : k)))}
