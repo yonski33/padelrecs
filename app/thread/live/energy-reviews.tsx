@@ -50,15 +50,17 @@ export function EnergyReviews({ reviews, sub, lines, reddit, experts }: { review
   const cut = all || filtered ? Infinity : Math.max(0, ROWS_FIRST - extras.length);
   const row = (id: string, av: ReactNode, name: string, subLine: string, take: string, tone: string, line: string, body: ReactNode) => {
     const on = openIds.has(id);
-    return <div key={id} id={`row-${id}`} className={`ew-row${on ? " on" : ""}${lit === id ? " lit" : ""}`}>
-      <button type="button" className="ew-sum" aria-expanded={on} onClick={() => toggle(id)}>
+    // A native <details> (owner OK 2026-11-29): the full review text is in the page HTML even while closed, so search
+    // engines read it; the open state is still driven from React.
+    return <details key={id} id={`row-${id}`} open={on} className={`ew-row${on ? " on" : ""}${lit === id ? " lit" : ""}`}>
+      <summary className="ew-sum" onClick={e => { e.preventDefault(); toggle(id); }}>
         <span className="who">{av}<span className="nm"><strong>{name}</strong><span>{subLine}</span></span></span>
         <span className={`tk ${tone}`}>{take}</span>
         <span className="ln">{line}</span>
         <span className="pm" aria-hidden="true"/>
-      </button>
-      {on && <div className="ew-body">{body}</div>}
-    </div>; };
+      </summary>
+      <div className="ew-body">{body}</div>
+    </details>; };
   const chip = (on: boolean, label: string, click: () => void) => <button key={label} type="button" className="er-chip" aria-pressed={on} onClick={click}>{label}</button>;
   return <VideoProvider><section id="reviews" className="er">
     <div className="en-h2"><h2>What people said</h2><span>{sub}</span></div>
@@ -69,7 +71,10 @@ export function EnergyReviews({ reviews, sub, lines, reddit, experts }: { review
     </div>
     <div className="ew">
       {extras.map(x => row(x.id, x.av, x.name, x.sub, x.take, x.tone, x.line, x.body))}
-      {list.slice(0, cut).map(x => row(x.id,
+      {list.map((x, i) => i >= cut ? <div key={x.id} hidden>{row(x.id,
+        x.avatar ? <img className="av" src={x.avatar} alt="" width={30} height={30} loading="lazy"/> : <span className={`av ${x.stance}`} aria-hidden="true">{ini(x.creator)}</span>,
+        x.creator, srcName(x.kind), STANCE_LABEL[x.stance as Stance], x.stance, lines[x.id] ?? x.short,
+        <Card x={x} lit={false}/>)}</div> : row(x.id,
         x.avatar ? <img className="av" src={x.avatar} alt="" width={30} height={30} loading="lazy"/> : <span className={`av ${x.stance}`} aria-hidden="true">{ini(x.creator)}</span>,
         x.creator, srcName(x.kind), STANCE_LABEL[x.stance as Stance], x.stance, lines[x.id] ?? x.short,
         <Card x={x} lit={false}/>))}
