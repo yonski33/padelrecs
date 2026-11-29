@@ -2419,7 +2419,9 @@ body:has(.th-cf) .th-cf a.th-add:hover, body:has(.th-cf) .th-cf a.th-add:focus-v
    badges and the first chip (a little deeper than the dot, so dark text keeps its contrast), --brand-soft the pale tint,
    --brand-mark the highlighter and stickers. Pickleball (and LaptopRecs on its template) sets none and keeps the yellow
    fallbacks; sim racing and tennis (th-pr with their own v3 classes) and skin keep their own looks. */
-.th.th-pr:not(.th-srv3):not(.th-tnv3) { --brand-acc: #C3EB6B; --brand-soft: #EFFADB; --brand-mark: #D4F58B; --marker: #D4F58B; --sticker: #D4F58B; }
+.th.th-pr:not(.th-srv3):not(.th-tnv3) { --brand-acc: #C3EB6B; --brand-soft: #EFFADB; --brand-mark: #FFE45C; --marker: #D4F58B; --sticker: #D4F58B; }
+/* PadelRecs highlights (owner 2026-11-29): the highlighter yellow like the other sites, not the lime accent. */
+.th.th-pr:not(.th-srv3):not(.th-tnv3) .tc-qm-tag, .th.th-pr:not(.th-srv3):not(.th-tnv3) .tch-sticker > span { background: var(--sticker); }
 .th.th-dg { --brand-acc: oklch(0.83 0.11 58); --brand-soft: oklch(0.96 0.035 60); --brand-mark: oklch(0.88 0.09 60); --marker: oklch(0.88 0.09 60); --sticker: oklch(0.86 0.1 60); }
 /* The yellow scribbles drawn inline (creators home heading and sidebar). */
 .th-pr:not(.th-srv3):not(.th-tnv3) svg[stroke="oklch(0.92 0.17 105)"], .th-dg svg[stroke="oklch(0.92 0.17 105)"] { stroke: var(--brand-acc); }
