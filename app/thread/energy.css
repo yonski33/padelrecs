@@ -317,3 +317,8 @@ body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-
 .thc-en .en a.en-cc > :not(.en-cc-pic) { grid-column: 2; }
 .en-cc-pic { grid-column: 1; grid-row: 1 / span 5; width: 64px; height: 84px; background: var(--en-soft); border: 2px solid var(--en-ink); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .en-cc-pic img { max-width: 80%; max-height: 72px; object-fit: contain; transform: rotate(-6deg); }
+/* Shop photos with a white square behind the paddle: multiply blends the white into the lime frame (owner 2026-11-29). */
+.en-photo img, .en-cc-pic img, .en-mc .pic img { mix-blend-mode: multiply; }
+/* Often compared to: the paddle photo on the card itself, no frame or lime box (owner 2026-11-29). */
+.en-cc-pic { background: none; border: 0; border-radius: 0; }
+.en-cc-pic img { max-width: 100%; max-height: 84px; }
