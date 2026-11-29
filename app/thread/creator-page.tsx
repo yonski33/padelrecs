@@ -424,8 +424,8 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
           headline={wrap?.headline ?? null} also={pointsAlso}
           rows={eRows}
           fit={<CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want to see your match" energy/>}
-          compared={[...cmpAll.filter(x => x.men > 0), ...cmpAll.filter(x => x.men === 0 && (x.plus || x.minus || x.line)), ...cmpAll.filter(x => x.men === 0 && !x.plus && !x.minus && !x.line)].slice(0, 4).map(({ x, href, men, line, plus: pl, minus: mi }) => ({ key: x.id, href: th(href), pic: x.pic ?? null, brand: (x as { brand?: string | null }).brand || null, name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), men, plus: pl, minus: mi, line }))}
-          more={simRows.filter(x => ![...cmpAll.filter(c => c.men > 0), ...cmpAll.filter(c => c.men === 0 && (c.plus || c.minus || c.line)), ...cmpAll.filter(c => c.men === 0 && !c.plus && !c.minus && !c.line)].slice(0, 4).some(c => c.x.id === x.id)).slice(0, 8).map(x => { const t = x.pos + x.mix + x.neg, p = staged[x.slug]?.price;
+          compared={compared.map(({ x, href, men, line, plus: pl, minus: mi }) => ({ key: x.id, href: th(href), pic: x.pic ?? null, brand: (x as { brand?: string | null }).brand || null, name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), men, plus: pl, minus: mi, line }))}
+          more={simRows.filter(x => !compared.some(c => c.x.id === x.id)).slice(0, 8).map(x => { const t = x.pos + x.mix + x.neg, p = staged[x.slug]?.price;
             return { key: x.id, href: th(toSim(x).href), pic: x.pic ?? null, brand: (x as { brand?: string | null }).brand || null,
               name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), line: x.line ?? (x.best ? `Best for ${x.best}.` : null),
               loved: t >= PLAYERS_MIN ? { pct: Math.round((100 * x.pos) / t), n: t } : null, price: p ? usd(p.usd) : null }; })}
@@ -433,9 +433,8 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
             sub={[plural(rs.length, "review"), rdTone ? "Reddit and forums" : null].filter(Boolean).join(" · ")}
             reddit={rdTone && (rd || reddit.length > 0) ? { sub: `Summary of ${W.person} posts`, take: rdTone.word, tone: rdTone.k, line: rd?.headline ?? rdLine ?? "",
               body: rd ? <div id="reddit-card"><RedditBox rd={rd} noHead/></div> : <div id="reddit-card"><RedditRoundup items={reddit}/></div> } : null}
-            experts={ePicks.length > 0 ? { sub: plural(picks.length, "list"), take: bb?.tone === "top" ? "Top pick" : bb && /^#\d+$/.test(bb.text) ? `${bb.text} pick` : "Picked",
-              tone: "xp", line: `${ePicks[0]!.badge} at ${ePicks[0]!.outlet}${picks.length > 1 ? `, and ${plural(picks.length - 1, "more list")}` : ""}.`,
-              body: <ExpertBox picks={ePicks} more={Math.max(0, picks.length - ePicks.length)}/> } : null}/></MentionsProvider>}
+            experts={null}/></MentionsProvider>}
+          xp={ePicks.length > 0 ? <ExpertBox picks={ePicks} more={Math.max(0, picks.length - ePicks.length)}/> : null}
           vote={voteBox}
           discussion={<section className="thc-sec2 thc-comments"><Comments page={`racket:${r.id}`} title="Discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []}/></section>}
           sticky={stick && <StickyPrice name={name} pic={pic} price={stick.price} priceWord={stick.word} cta={stick.cta}/>}/>

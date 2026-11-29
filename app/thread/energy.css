@@ -414,3 +414,9 @@ body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-
 /* Inside an opened row the row itself is the title: no second "Players on Reddit and forums" / "Expert lists" heading. */
 .thc-en .ew-body .thc-rd .thc-card-top, .thc-en .ew-body .en-xp-h { display: none; }
 .thc-en .ew-body .thc-sum mark { background: #FFF200; border-radius: 4px; padding: 0 3px; font-weight: 400; }
+
+/* Expert lists beside three compared paddles (owner 2026-11-29). */
+.en-cmp { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.en-cmp:not(.one) .en-cmp-g { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .en-cmp:not(.one) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .en-cmp:not(.one) .en-cmp-g { grid-template-columns: minmax(0, 1fr); } }
