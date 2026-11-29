@@ -179,8 +179,8 @@ body:has(.thc) .thc .thc-chap a:hover span:last-child { text-decoration: underli
 .thc-chap a > span:first-child { font-size: 10px; line-height: 18px; }
 .thc .thc-show { all: unset; cursor: pointer; align-self: center; font-size: 14px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 999px; padding: 10px 24px; }
 
-/* Summary marker (README: yellow #FFE45C, lower half) */
-.thc-sum mark { background: linear-gradient(transparent 50%, var(--brand-mark, #FFE45C) 50%, var(--brand-mark, #FFE45C) 92%, transparent 92%); color: inherit; font-weight: 600; padding: 0 2px; border-radius: 3px; }
+/* Text highlights (<mark>) use plain highlighter yellow #FFF200 on every site, not the site colour (owner 2026-11-29). */
+.thc-sum mark { background: linear-gradient(transparent 50%, #FFF200 50%, #FFF200 92%, transparent 92%); color: inherit; font-weight: 600; padding: 0 2px; border-radius: 3px; }
 .thc-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
 /* Comments and Similar paddles (the mock's sections 7 and 8): a rule above, a 32px heading. */
@@ -493,7 +493,7 @@ body:has(.thc) .thc .thc-chap a { grid-template-columns: 44px minmax(0, 1fr); fo
 /* "In more detail" reviewer wrap-up (pilot 2026-11-23): yellow marks positives, pink marks negatives. */
 .thc-wrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
 .thc-wrap p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--para); max-width: 75ch; }
-.thc-wrap mark.pos { background: #FFF1A8; color: inherit; padding: 0 2px; }
+.thc-wrap mark.pos { background: #FFF200; color: inherit; padding: 0 2px; }
 .thc-wrap mark.neg { background: #FFD9E2; color: inherit; padding: 0 2px; }
 body:has(.thc) .thc a.thc-wrap-all { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
 /* Quick match "Better for you" paddles look like links (owner 2026-11-23, as on PadelRecs): bold and underlined. */
@@ -735,7 +735,7 @@ body:has(.thc) .th-head a.thc-stick-cta { flex: none; font-size: 14.5px; font-we
 .thc-cons-t { font: 800 26px/1 'Barlow Condensed', var(--bc, sans-serif); }
 .thc-cons .thc-wrap { margin: 0; }
 .thc-cons .thc-wrap p { font-size: 15px; line-height: 1.65; max-width: 72ch; }
-.thc-cons .thc-wrap mark.pos { background: linear-gradient(transparent 55%, var(--brand-mark, #F4EC6E) 55%); font-weight: 600; padding: 0; }
+.thc-cons .thc-wrap mark.pos { background: linear-gradient(transparent 55%, #FFF200 55%); font-weight: 600; padding: 0; }
 .thc-cons .thc-wrap mark.neg { background: linear-gradient(transparent 55%, #FBD8D0 55%); font-weight: 600; padding: 0; }
 .thc-cons .thc-blocks { display: flex; flex-direction: column; gap: 12px; }
 .thc-cons .thc-block strong { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
@@ -852,7 +852,7 @@ body:has(.thc) .thc a.thc-g-row.v13-g { grid-template-columns: minmax(0, 1fr) au
   .v13-pt .pl { grid-row: 1; grid-column: 2; }
 }
 /* The mockup's one marker for every highlight in The short version. */
-.v13-prose mark, .v13-prose mark.pos, .v13-prose mark.neg { background: linear-gradient(transparent 55%, #F4EC6E 55%, #F4EC6E 92%, transparent 92%); color: inherit; padding: 0; border-radius: 0; }
+.v13-prose mark, .v13-prose mark.pos, .v13-prose mark.neg { background: linear-gradient(transparent 55%, #FFF200 55%, #FFF200 92%, transparent 92%); color: inherit; padding: 0; border-radius: 0; }
 /* At a glance with its one line per source (PM correction 2026-11-28): who · take · the line. */
 body:has(.thc) .thc a.thc-g-row.v13-g { grid-template-columns: minmax(150px, 220px) 96px minmax(0, 1fr); }
 .v13-g .kp { font-size: 15px; line-height: 1.45; font-weight: 500; min-width: 0; }
@@ -962,7 +962,7 @@ body:has(.thc) .thc a.v13-cta { text-decoration: none; text-align: center; font-
 .v13-row .lb { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); line-height: 1.5; padding-top: 3px; }
 .v13-row .lb .v13-av.rd { text-transform: none; flex: none; width: 18px; height: 18px; font-size: 8.5px; font-style: normal; letter-spacing: 0; }
 .v13-row p { margin: 0; font-size: 16.5px; line-height: 1.75; max-width: 68ch; }
-.v13-row mark, .v13-row mark.pos, .v13-row mark.neg { background: linear-gradient(transparent 55%, #F4EC6E 55%, #F4EC6E 92%, transparent 92%); color: inherit; padding: 0; border-radius: 0; font-weight: 600; }
+.v13-row mark, .v13-row mark.pos, .v13-row mark.neg { background: linear-gradient(transparent 55%, #FFF200 55%, #FFF200 92%, transparent 92%); color: inherit; padding: 0; border-radius: 0; font-weight: 600; }
 .v13-side2 { display: flex; flex-direction: column; gap: 14px; padding: 22px 20px; border-left: 1.5px solid #E7DFD5; min-width: 0; }
 .v13-side-h { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-size: 24px; font-weight: 800; line-height: 1; }
 .v13-side2 .v13-strip { display: flex; flex-direction: column; gap: 12px; }
@@ -1125,7 +1125,7 @@ body:has(.thc-v13top), body:has(.thc-v13top) .th { background: #FBF8F2; }
 /* Short version as prose (owner mock 2026-11-28). */
 .v13-prose3 { display: flex; flex-direction: column; gap: 18px; }
 .v13-prose3 p { margin: 0; font-size: 17px; line-height: 1.75; max-width: 76ch; }
-.v13-prose3 mark, .v13-prose3 mark.pos, .v13-prose3 mark.neg { background: linear-gradient(transparent 55%, #F4EC6E 55%, #F4EC6E 92%, transparent 92%); color: inherit; padding: 0; border-radius: 0; font-weight: 600; }
+.v13-prose3 mark, .v13-prose3 mark.pos, .v13-prose3 mark.neg { background: linear-gradient(transparent 55%, #FFF200 55%, #FFF200 92%, transparent 92%); color: inherit; padding: 0; border-radius: 0; font-weight: 600; }
 .v13-prose3 mark.on { font-weight: 700; }
 /* PadelRecs v13 (2026-11-28): the padel shops' box sits in the hero's white box, without its own border. */
 .v13-shopbox { padding: 0; overflow: hidden; }
@@ -1172,7 +1172,7 @@ body:has(.thc-v13top), body:has(.thc-v13top) .th { background: #FBF8F2; }
 .thc .v13-row2 a.go { grid-column: 1 / -1; font-size: 13px; font-weight: 600; color: #17171A; text-underline-offset: 3px; }
 .v13-row2.x { display: grid; grid-template-columns: 150px minmax(0, 1fr) 22px; gap: 18px; align-items: center; padding: 12px 2px; }
 .v13-rd2 { margin: 0; padding: 14px 2px 0; border-top: 1px solid #EFE8DD; font-size: 15.5px; line-height: 1.65; }
-.v13-rd2 mark { background: linear-gradient(transparent 55%, #F4EC6E 55%, #F4EC6E 92%, transparent 92%); color: inherit; padding: 0; }
+.v13-rd2 mark { background: linear-gradient(transparent 55%, #FFF200 55%, #FFF200 92%, transparent 92%); color: inherit; padding: 0; }
 .v13-rd2 mark.on { font-weight: 700; }
 @media (max-width: 640px) {
   .v13-row2 > summary, .v13-row2.x { grid-template-columns: minmax(0, 1fr) 22px; gap: 6px 12px; }
@@ -1182,4 +1182,4 @@ body:has(.thc-v13top), body:has(.thc-v13top) .th { background: #FBF8F2; }
 /* PadelRecs v13 price box (owner 2026-11-28, as on PickleballRecs): the site's own accent on the one button. */
 body:has(.thc) .thc a.v13-cta.shop { background: var(--acc, #F4EC6E); }
 .v13-buy .p .out { color: var(--muted); font-size: 14px; }
-.v13-row2 .l mark { background: linear-gradient(transparent 55%, #F4EC6E 55%, #F4EC6E 92%, transparent 92%); color: inherit; padding: 0; border-radius: 0; font-weight: 600; }
+.v13-row2 .l mark { background: linear-gradient(transparent 55%, #FFF200 55%, #FFF200 92%, transparent 92%); color: inherit; padding: 0; border-radius: 0; font-weight: 600; }
