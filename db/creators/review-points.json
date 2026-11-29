@@ -9575,7 +9575,8 @@
        "evidence": "excellent power"
       }
      ],
-     "sentence": "Split on power: some find it easy to generate for hard drives and counters, while others call it mid to low against the hardest hitters."
+     "sentence": "Power is easy to generate for hard drives and counters, though several call it mid to low against the hardest hitters.",
+     "mark": "easy to generate"
     },
     {
      "key": "spin",
@@ -14320,7 +14321,8 @@
        "evidence": "resets solid"
       }
      ],
-     "sentence": "Split on resets and dinks: many find them easy and intuitive, while others get a heavy, unpredictable pop off the ball."
+     "sentence": "Resets and dinks feel easy and intuitive for most, though a few get a heavy, unpredictable pop off the ball.",
+     "mark": "easy and intuitive"
     },
     {
      "key": "comfort",
@@ -27781,8 +27783,8 @@
        "evidence": "Higher drive speed, better sweet spot and less vibration than the 3s."
       }
      ],
-     "sentence": "Split on the sweet spot: some find it forgiving and stable, others call it small with dead spots off-center.",
-     "mark": "dead spots"
+     "sentence": "A forgiving and stable sweet spot for most, though some call it small with dead spots off-center.",
+     "mark": "forgiving and stable"
     },
     {
      "key": "resets",

@@ -233,3 +233,18 @@ body:has(.thc) .thc-en .er-first .thc-name { font-size: 18px; }
 body:has(.thc) .thc-en .er-first .thc-tag { font-size: 12px; }
 /* The first card leaves out the Stood out / Trade-off / Best for boxes (owner 2026-11-29); the unzipped cards keep them. */
 body:has(.thc) .thc-en .er-first .thc-boxes { display: none; }
+
+/* Phones (owner OK 2026-11-29): the price right under the name and tags, then the two score boxes side by side, then the
+   built-on box. The head's columns dissolve (display: contents) so their parts can be ordered. */
+@media (max-width: 760px) {
+  .en-head { display: flex; flex-direction: column; }
+  .en-main, .en-side { display: contents; }
+  .en-photo { order: 1; } .en-brand { order: 2; } .thc-en .en h1 { order: 3; } .en-tags { order: 4; } .en-tldr, .en-newer { order: 5; }
+  .en-side > :first-child { order: 6; } .en-scores { order: 7; margin-top: 0; } .en-built { order: 8; }
+  .en-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .en-score { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+  .en-ring, .en-ring svg { width: 64px; height: 64px; } .en-ring-n { font-size: 20px; }
+  .en-word { font-size: 22px; }
+  .en-cnt { font-size: 12px; }
+}
+@media (max-width: 760px) { .en-photo { min-height: 0; height: 200px; padding: 44px 16px 12px; } .en-photo img { max-height: 150px; } }

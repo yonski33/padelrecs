@@ -371,6 +371,8 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
     : reddit.length > 0 ? <div id="reddit-card" className="v13-anchor"><RedditRoundup items={reddit}/></div> : null;
 
   // The energy page pilot (owner 2026-11-29, app/thread/energy-page.tsx): the pilot paddles only, the same data laid out bolder.
+  // No header line where the black Short version bar has a headline, and the vote total only in the header and the built-on
+  // box (owner OK 2026-11-29: the same takeaway and the same 409 showed too many times).
   if (v13 && energyOn(niche.id, slug)) {
     const vgs = traitGroupsFor(niche.id);
     const eRows: EnergyRow[] = points.flatMap(p => {
@@ -412,7 +414,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
       <JsonLd data={ld}/>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" precedence="default"/>
       <div className="thc thc-v19 thc-en">
-        <EnergyPage brand={brand?.name ?? null} title={title} thick={thick} alt={name} pic={pic} tldr={tldr ? tldr.split(/(?<=[.!?])\s+(?=[A-Z])/)[0]! : null}
+        <EnergyPage brand={brand?.name ?? null} title={title} thick={thick} alt={name} pic={pic} tldr={!wrap?.headline && tldr ? tldr.split(/(?<=[.!?])\s+(?=[A-Z])/)[0]! : null}
           tags={[...(shownStyle ? [{ t: STYLE_WORD[shownStyle], on: true }] : []), ...specs.map(t => ({ t }))]}
           badge={best && bb ? (/^#\d+$/.test(bb.text) ? `${bb.text} IN AN EXPERT LIST` : `EXPERT ${bb.text.toUpperCase()}`) : null}
           newer={row?.newer ? <span className="en-newer">{"Previous model. Replaced by the "}<a href={th(row.newer.href)}>{withoutYear(row.newer.name)}</a>{"."}</span> : null}
@@ -425,7 +427,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
           compared={compared.map(({ x, href, men, line, plus: pl, minus: mi }) => ({ key: x.id, href: th(href), brand: (x as { brand?: string | null }).brand || null, name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), men, plus: pl, minus: mi, line }))}
           picks={ePicks} picksMore={Math.max(0, picks.length - ePicks.length)}
           feed={<MentionsProvider {...mxProps}><EnergyReviews reviews={v13Feed}
-            sub={[plural(rs.length, "review"), rdTone ? "Reddit and forums" : null, showVotes && votes.total ? `${votes.total.toLocaleString("en-US")} ${W.person} votes` : null].filter(Boolean).join(" · ")}
+            sub={[plural(rs.length, "review"), rdTone ? "Reddit and forums" : null].filter(Boolean).join(" · ")}
             reddit={rd ? <div id="reddit-card"><RedditBox rd={rd}/></div> : reddit.length > 0 ? <div id="reddit-card"><RedditRoundup items={reddit}/></div> : null}/></MentionsProvider>}
           vote={voteBox}
           discussion={<section className="thc-sec2 thc-comments"><Comments page={`racket:${r.id}`} title="Discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []}/></section>}
