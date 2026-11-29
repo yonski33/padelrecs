@@ -13,7 +13,7 @@ import wrapups from "../../db/creators/reviewer-wrapups.json";
 import reviewPoints from "../../db/creators/review-points.json";
 
 export type GistPoint = { label: string; word: string; k: string };
-export type GistCard = { id: string; who: string; kind: "youtube" | "blog" | "tiktok"; stance: "pos" | "mix" | "neg"; line: string; url: string; thumb: string | null };
+export type GistCard = { id: string; who: string; kind: "youtube" | "blog" | "tiktok"; stance: "pos" | "mix" | "neg"; line: string; url: string; thumb: string | null; video: string | null; noEmbed?: boolean };
 export type Gist = { head: string | null; likes: GistPoint[]; warns: GistPoint[]; reddit: string | null; cards: GistCard[] };
 
 /** Reddit posts needed before the gist says anything about Reddit (the product page's REDDIT_MIN_POSTS). */
@@ -43,7 +43,7 @@ export async function listGists(site: string, rows: { id: string; slug: string }
     const seen = new Set<string>(), cards: GistCard[] = [];
     for (const x of pick) { if (cards.length >= CARDS || seen.has(x.creator)) continue; seen.add(x.creator);
       cards.push({ id: x.id, who: x.creator, kind: x.kind, stance: x.stance, line: x.keyPoint || firstSentence(x.short), url: x.url,
-        thumb: x.kind === "youtube" ? thumbOf(x.url) : x.cover ?? null }); }
+        thumb: x.kind === "youtube" ? thumbOf(x.url) : x.cover ?? null, video: x.video ?? null, ...(x.noEmbed ? { noEmbed: true } : {}) }); }
     const head = wraps[r.slug]?.headline ?? null;
     const g: Gist = { head, likes: likes.map(({ label, word, k }) => ({ label, word, k })), warns: warns.map(({ label, word, k }) => ({ label, word, k })), reddit, cards };
     if (g.head || g.likes.length || g.warns.length || g.reddit || g.cards.length) out[r.id] = g;

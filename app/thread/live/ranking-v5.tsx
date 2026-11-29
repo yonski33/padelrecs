@@ -6,6 +6,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { th } from "../../../lib/thread/look";
 import { RowLinks } from "./row-links";
+import { VideoProvider, clipOf, playClick, usePlay } from "./video-overlay";
 import type { RowExtra } from "../../../lib/thread/creator-home";
 import type { Gist } from "../list-gist";
 import { niche } from "../../../lib/niche";
@@ -51,7 +52,7 @@ export function RankRows({ rows, ratingLabel, opinions, markLoved = false, wire,
   const auto = useBestFit(rows, wire), bestId = fitId === undefined ? auto?.row.id : fitId;
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const flip = (id: string) => setOpen(s => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  return <>{rows.map(r => { const total = r.pos + r.mix + r.neg, x = links?.[r.id], g = gists?.[r.id], on = open.has(r.id);
+  const list = <>{rows.map(r => { const total = r.pos + r.mix + r.neg, x = links?.[r.id], g = gists?.[r.id], on = open.has(r.id);
     // A div with the name as a stretched link (the whole row still opens the product), so the row's own links can sit in it.
     const row = <div key={r.id} className={`rk5-row${g ? " has-gist" : ""}`}>
       <span className="rank">{r.rank}</span>
@@ -72,18 +73,21 @@ export function RankRows({ rows, ratingLabel, opinions, markLoved = false, wire,
         {links && <RowLinks href={r.href} x={x}/>}
       </span>
       {g && <button type="button" className="rk5-pm" aria-expanded={on} aria-controls={`gist-${r.id}`} aria-label={on ? `Hide the quick look at ${r.name}` : `Quick look at ${r.name}`}
-        onClick={() => flip(r.id)}><span aria-hidden="true">{on ? "\u2212" : "+"}</span></button>}
+        onClick={() => flip(r.id)}/>}
     </div>;
     if (!g) return row;
     // A native <details> (owner rule: the gist text is in the HTML for search engines), opened from the row's +/− button.
     return <div key={r.id} className="rk5-item">{row}
       <details id={`gist-${r.id}`} className="rk5-gist" open={on}><summary hidden>Quick look</summary><GistBody g={g} href={x?.href ?? r.href}/></details>
     </div>; })}</>;
+  return gists ? <VideoProvider>{list}</VideoProvider> : list;
 }
 
 const TAKE = { pos: "Loved it", mix: "Mixed", neg: "Not for me" } as const;
 /** The gist: the headline, loved for / watch for with grade words, Reddit in words, a few review cards, the full page link. */
 function GistBody({ g, href }: { g: Gist; href: string }) {
+  // A video card opens in the page's own player (as on the product page), not on YouTube; ctrl/cmd-click still opens a tab.
+  const play = usePlay();
   return <div className="rk5-gb">
     {g.head && <p className="hd">{g.head}</p>}
     {(g.likes.length > 0 || g.warns.length > 0 || g.reddit) && <div className="pts">
@@ -91,10 +95,11 @@ function GistBody({ g, href }: { g: Gist; href: string }) {
       {g.warns.length > 0 && <span className="grp"><b>Watch for</b>{g.warns.map(p => <span key={p.label} className={`gp ${p.k}`}>{p.label}<i>{p.word}</i></span>)}</span>}
       {g.reddit && <span className="grp"><b>Reddit and forums</b><span className="rd">{g.reddit}</span></span>}
     </div>}
-    {g.cards.length > 0 && <div className="cards">{g.cards.map(c => <a key={c.id} className="cd" href={c.url} target="_blank" rel="noopener nofollow">
-      {c.thumb ? <img src={c.thumb} alt="" loading="lazy" width={120} height={68}/> : <span className="ph" aria-hidden="true">{c.kind === "blog" ? "Blog" : "Video"}</span>}
+    {g.cards.length > 0 && <div className="cards">{g.cards.map(c => { const clip = clipOf({ kind: c.kind, url: c.url, video: c.video, creator: c.who, noEmbed: c.noEmbed });
+      return <a key={c.id} className="cd" href={c.url} target="_blank" rel="noopener nofollow" onClick={playClick(play, clip)}>
+      {c.thumb ? <span className="im"><img src={c.thumb} alt="" loading="lazy" width={120} height={68}/>{clip && <i className="play" aria-hidden="true"/>}</span> : <span className="ph" aria-hidden="true">{c.kind === "blog" ? "Blog" : "Video"}</span>}
       <span className="tx"><span className="who"><strong>{c.who}</strong><span className={`tk ${c.stance}`}>{TAKE[c.stance]}</span></span><span className="ln">{c.line}</span></span>
-    </a>)}</div>}
+    </a>; })}</div>}
     <a className="full" href={th(href)}>Full page ›</a>
   </div>;
 }
