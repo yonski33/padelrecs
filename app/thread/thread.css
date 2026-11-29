@@ -2423,3 +2423,14 @@ body:has(.th-cf) .th-cf a.th-add:hover, body:has(.th-cf) .th-cf a.th-add:focus-v
 .th.th-dg { --brand-acc: oklch(0.83 0.11 58); --brand-soft: oklch(0.96 0.035 60); --brand-mark: oklch(0.88 0.09 60); --marker: oklch(0.88 0.09 60); --sticker: oklch(0.86 0.1 60); }
 /* The yellow scribbles drawn inline (creators home heading and sidebar). */
 .th-pr:not(.th-srv3):not(.th-tnv3) svg[stroke="oklch(0.92 0.17 105)"], .th-dg svg[stroke="oklch(0.92 0.17 105)"] { stroke: var(--brand-acc); }
+
+/* AudioRecs accent (owner 2026-11-29: "switch the colors of the site to the audiorecs colors ... for highlights use the
+   normal yellow"). Its logo's blue-cyan (--lime above) on buttons, badges, chips and tinted boxes in place of pickleball's
+   yellow; --brand-mark and --marker are left unset, so text highlights stay the usual yellow. */
+.th.th-audio { --brand-acc: oklch(0.84 0.11 215); --brand-soft: oklch(0.97 0.025 215); --acc: oklch(0.84 0.11 215); }
+body:has(.thc) .th-audio .thc a.v13-cta, body:has(.thc) .th-audio .thc a.v13-cta.shop { background: var(--brand-acc); }
+body:has(.th-audio):has(.thc) .th-head a.thc-stick-cta, body:has(.th-audio) .th-head a.thc-stick-cta.thc-stick-cta { background: oklch(0.84 0.11 215); }
+.th-audio .v13-hbox, .th-audio .thc-sim-men, .th-audio .thc-take.xp { background: var(--brand-soft); }
+.th-audio .thc-take.xp { color: oklch(0.38 0.08 230); }
+.th-audio :is(.v13-av.xp, .v13-gr .av.y, .v13-gr .av.xp, .v13-pv button.lead i, .thc-fit-res .thc-fit-pct.y) { background: var(--brand-acc); }
+.th-audio svg[stroke="oklch(0.92 0.17 105)"] { stroke: var(--brand-acc); }
