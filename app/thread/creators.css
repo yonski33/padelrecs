@@ -1183,3 +1183,9 @@ body:has(.thc-v13top), body:has(.thc-v13top) .th { background: #FBF8F2; }
 body:has(.thc) .thc a.v13-cta.shop { background: var(--acc, #F4EC6E); }
 .v13-buy .p .out { color: var(--muted); font-size: 14px; }
 .v13-row2 .l mark { background: linear-gradient(transparent 55%, #F4EC6E 55%, #F4EC6E 92%, transparent 92%); color: inherit; padding: 0; border-radius: 0; font-weight: 600; }
+/* DiscGolfRecs on v13 (owner 2026-11-29): the site's own orange (thread.css .th-dg --brand-acc / --brand-soft) in place of
+   pickleball's yellow on the fills: price button, short-version headline box, expert and lead avatars, the leading players'
+   bar. Text highlights stay the plain marker yellow on every site, so the product page's marks are pinned to it here. */
+.th-dg .v13-hbox, .th-dg .thc-take.xp { background: var(--brand-soft); }
+body:has(.thc) .th-dg .thc a.v13-cta, .th-dg .v13-av.xp, .th-dg .v13-gr .av.y, .th-dg .v13-gr .av.xp, .th-dg .v13-pv button.lead i { background: var(--brand-acc); }
+.th-dg .thc { --brand-mark: #F4EC6E; --marker: #F4EC6E; }
