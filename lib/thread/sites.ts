@@ -135,6 +135,14 @@ export const consensusBlocksOn = (nicheId: string) => CONSENSUS_BLOCKS[nicheId] 
 export const PADDLE_V13: Record<string, boolean> = { pickleball: true, padel: true, skin: true, audio: true, discgolf: true };
 export const PADDLE_V13_MIN = 5;
 export const paddleV13On = (nicheId: string, reviews: number) => (PADDLE_V13[nicheId] ?? false) && reviews >= PADDLE_V13_MIN;
+/** The "energy" paddle page pilot (owner 2026-11-29, app/thread/energy-page.tsx): these slugs get the bolder layout, the
+ *  rest stay on v13, so engagement can be compared at the December check. The 20 paddles with the most reviews on
+ *  2026-11-29. An empty list (or removing the site) brings v13 back everywhere. */
+export const ENERGY_PILOT: Record<string, string[]> = { pickleball: ["honolulu-j6cr", "selkirk-omni", "mark-unmarked", "luzz-cannon",
+  "vatic-pro-v-sol-pro", "honolulu-j2cr", "11six24-vapor-power-2", "luzz-pro-4-inferno", "joola-perseus-pro-iv", "luzz-cannon-xpp-m1",
+  "luzz-glider-2026-hybrid", "pickleball-apes-charm", "six-zero-coral-pro-16mm", "11six24-ultre-power-2", "vatic-pro-saga",
+  "enhance-mpp-turbo", "selkirk-slk-era-power", "six-zero-black-opal-14mm", "honolulu-j2nf", "pickleball-apes-pulse"] };
+export const energyOn = (nicheId: string, slug: string) => (ENERGY_PILOT[nicheId] ?? []).includes(slug);
 /** Sites where every live product uses the creator page design, also under CREATOR_MIN_REVIEWS reviews (PickleballRecs, owner
  *  2026-11-27 via PM: "yes same for pickaball"; PadelRecs, owner
  *  2026-11-27: "all pages on the site to have the same look"). Such a thin page shows the head, the shops and the review

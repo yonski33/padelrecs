@@ -61,7 +61,8 @@ import { siteSentiment } from "../../lib/thread/site-sentiment";
 import { W } from "../../lib/thread/words";
 import { mentions } from "../../lib/thread/mentions";
 import { padelOffers, newestCheck, type ShopOffer } from "../../lib/padel-offers";
-import { storiesSite, VOTE_SOURCE_NOTE, consensusBlocksOn, paddleV13On } from "../../lib/thread/sites";
+import { storiesSite, VOTE_SOURCE_NOTE, consensusBlocksOn, paddleV13On, energyOn } from "../../lib/thread/sites";
+import { EnergyPage, type EnergyRow, type EnergyPick } from "./energy-page";
 import compareLines from "../../db/creators/compare-lines.json";
 import reviewPoints from "../../db/creators/review-points.json";
 import { specPills } from "../../lib/thread/spec-pills";
@@ -368,6 +369,69 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   const redditCard = rd ? <div id="reddit-card" className="v13-anchor"><RedditBox rd={rd} noHead/></div>
     : reddit.length > 0 ? <div id="reddit-card" className="v13-anchor"><RedditRoundup items={reddit}/></div> : null;
 
+  // The energy page pilot (owner 2026-11-29, app/thread/energy-page.tsx): the pilot paddles only, the same data laid out bolder.
+  if (v13 && energyOn(niche.id, slug)) {
+    const vgs = traitGroupsFor(niche.id);
+    const eRows: EnergyRow[] = points.flatMap(p => {
+      const split = { pos: p.reviews.filter(x => x.stance === "pos").length, mix: p.reviews.filter(x => x.stance === "mix").length,
+        neg: p.reviews.filter(x => x.stance === "neg").length }, g = reviewerGrade(split);
+      if (!g) return [];
+      const others = points.filter(x => x.key !== p.key).map(x => POINT_WORDS[x.key]).filter((x): x is RegExp => !!x);
+      const line = p.sentence ? markAll(p.sentence, p.mark ? [p.mark] : [])
+        : pickLine(p.line, p.reviews.filter(x => g.side === "mix" || x.stance === g.side).map(x => x.evidence), others);
+      const pv = POINT_VOTES[p.key], vg = pv ? vgs.find(v => v.key === pv.key) : undefined;
+      const lean = pv && vg && pointVotes[p.key] ? playersLean(pointVotes[p.key]!, vg.options, pv.good) : null;
+      return [{ key: p.key, label: p.label, grade: g, split, line, lean, apart: lean ? disagreement(g.side, lean.side) : null }]; });
+    // The name without the brand (shown above it) and with its core thickness as the tag ("Coral Pro" + "16mm").
+    const bare = stripBrand(name, brand?.name);
+    const tm = /\s(\d{1,2}(?:\.\d+)?\s?mm)\b/i.exec(bare), core = specs.find(s => /\bmm\b/.test(s));
+    const thick = (tm?.[1] ?? core?.match(/\d{1,2}(?:\.\d+)?\s?mm/i)?.[0] ?? null)?.replace(/\s/g, "").toUpperCase() ?? null;
+    const title = tm ? bare.replace(tm[0], "").trim() : bare;
+    const rvTone = toneOf(n.pos, n.neg, rs.length);
+    const best = picks[0], bb = best ? badgeOf(best) : null;
+    const ePicks: EnergyPick[] = picks.slice(0, 4).map(p => ({ key: p.l.url + p.list, badge: badgeOf(p).text, outlet: p.l.outlet, list: p.label ?? p.l.title,
+      reason: p.reason ?? null, url: p.l.url, watch: p.l.platform === "youtube" }));
+    const price = shops.length > 0 ? <V13ShopBox offers={shops}/> : (cta || buy.length > 0) ? <section id="buy" className="en-price">
+      <span className="en-cap">LOWEST PRICE TODAY</span>
+      {low && <strong className="en-price-p">{usd(low.price)}</strong>}
+      {low && <span className="en-price-s">{`Lowest of ${plural(buy.length, "shop")}${page.prices ? ` · checked ${shortDay(page.prices.checked)}` : ""}`}</span>}
+      {cta && <a className="en-cta" href={cta.url} target="_blank" rel={cta.rel}>{`Check price at ${top ? shortShop(top.shop) : shop?.where ?? "the shop"} ›`}</a>}
+      {listed.length > 0 && <details className="en-shops"><summary>{`Show ${plural(listed.length, "other shop")} ▾`}</summary>
+        {listed.map(o => <span key={o.shop} className="row"><span className="nm" title={o.shop}>{shortShop(o.shop)}</span><strong>{usd(o.price)}</strong>
+          <a href={o.url} target="_blank" rel={relOf(o.affiliate)}>check ↗</a></span>)}
+        {amazonAsOf && <span className="en-note">{`Amazon price as of ${amazonAsOf} UTC.`}</span>}</details>}
+      {(cta?.rel.includes("sponsored") || buy.some(o => o.affiliate || o.shop === "Amazon")) && <span className="en-note">{`Affiliate link: ${niche.site.name} may earn a small commission. `}<a href={th("/affiliate-disclosure")}>Learn more</a></span>}
+    </section> : null;
+    const built = [{ v: srcN.youtube, l: srcN.youtube === 1 ? "YouTube review" : "YouTube reviews" }, { v: srcN.tiktok, l: srcN.tiktok === 1 ? "TikTok" : "TikToks" },
+      { v: srcN.blog, l: srcN.blog === 1 ? "blog review" : "blog reviews" }, { v: picks.length, l: picks.length === 1 ? "expert list" : "expert lists" },
+      { v: showVotes ? votes.total : 0, l: `${W.person} ${votes.total === 1 ? "vote" : "votes"}` }].filter(x => x.v > 0) as { v: number | null; l: string }[];
+    if (rdTone) built.splice(Math.min(3, built.length), 0, { v: null, l: "Reddit and forums" });
+    return <Shell active="rackets">
+      <JsonLd data={ld}/>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" precedence="default"/>
+      <div className="thc thc-v19 thc-en">
+        <EnergyPage brand={brand?.name ?? null} title={title} thick={thick} alt={name} pic={pic} tldr={tldr ? tldr.split(/(?<=[.!?])\s+(?=[A-Z])/)[0]! : null}
+          tags={[...(shownStyle ? [{ t: STYLE_WORD[shownStyle], on: true }] : []), ...specs.map(t => ({ t }))]}
+          badge={best && bb ? (/^#\d+$/.test(bb.text) ? `${bb.text} IN AN EXPERT LIST` : `EXPERT ${bb.text.toUpperCase()}`) : null}
+          newer={row?.newer ? <span className="en-newer">{"Previous model. Replaced by the "}<a href={th(row.newer.href)}>{withoutYear(row.newer.name)}</a>{"."}</span> : null}
+          votes={votes} playersMin={PLAYERS_MIN} person={W.person} people={W.People}
+          reviews={{ ...n, total: rs.length, word: rvTone.k === "pos" ? (n.pos === rs.length ? "All loved it" : "Mostly loved") : rvTone.k === "neg" ? "Mostly not for them" : "Mixed" }}
+          price={price} built={built} howHref={th("/how-we-make-these")}
+          headline={wrap?.headline ?? null} also={pointsAlso}
+          rows={eRows}
+          fit={<CompactFit id={r.id} title={`Is it right for me?`} sub="Pick your level and style" bar/>}
+          compared={compared.map(({ x, href, men, line, plus: pl, minus: mi }) => ({ key: x.id, href: th(href), brand: (x as { brand?: string | null }).brand || null, name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), men, plus: pl, minus: mi, line }))}
+          picks={ePicks} picksMore={Math.max(0, picks.length - ePicks.length)}
+          feed={<MentionsProvider {...mxProps}><CreatorReviews reviews={v13Feed} count={rs.length} roundup={null} title="What people said"
+            sub={[plural(rs.length, "review"), rdTone ? "Reddit and forums" : null, showVotes && votes.total ? `${votes.total.toLocaleString("en-US")} ${W.person} votes` : null].filter(Boolean).join(" · ")}
+            lead={redditCard}/></MentionsProvider>}
+          vote={voteBox}
+          discussion={<section className="thc-sec2 thc-comments"><Comments page={`racket:${r.id}`} title="Discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []}/></section>}
+          sticky={stick && <StickyPrice name={name} pic={pic} price={stick.price} priceWord={stick.word} cta={stick.cta}/>}/>
+      </div>
+    </Shell>;
+  }
+
   return <Shell active="rackets">
     <JsonLd data={ld}/>
     {/* The mock's third font (README tokens): JetBrains Mono for the small "check price ↗" links, this page only. */}
@@ -630,6 +694,8 @@ function markAll(t: string, phrases: string[]): ReactNode[] {
 /** The Reddit line's word (paddle page v13): from the posts' own takes, the same rule as the Reddit card's headline, never a number. */
 const toneOf = (pos: number, neg: number, all: number) => pos * 2 > all ? { k: "pos", word: "Mostly positive" } as const
   : neg * 2 > all ? { k: "neg", word: "Mostly negative" } as const : { k: "mix", word: "Mixed" } as const;
+/** A name without its leading brand ("Six Zero Coral Pro 16mm" → "Coral Pro 16mm"), for the energy page's brand line. */
+const stripBrand = (name: string, brand: string | null | undefined) => brand && name.toLowerCase().startsWith(`${brand.toLowerCase()} `) ? name.slice(brand.length + 1) : name;
 /** Text compared as words only (case, punctuation and quote marks ignored). */
 const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 /** A comparison line about price is left out (owner 2026-11-28: no dollar comparisons in Often compared to). */
