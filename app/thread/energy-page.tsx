@@ -11,10 +11,10 @@
 //  5. Phones: the table stacks per point (energy.css), no sideways scroll.
 //  6. One line per point in the table; the long quotes stay in What people said.
 import type { ReactNode } from "react";
-import type { Grade, Lean, Split } from "../../lib/thread/agree-grade";
+import { splitText, type Grade, type Lean, type Split } from "../../lib/thread/agree-grade";
 import "./energy.css";
 
-export type EnergyRow = { key: string; label: string; grade: Grade; split: Split; line: ReactNode; lean: Lean | null; apart: string | null };
+export type EnergyRow = { key: string; label: string; grade: Grade; split: Split; line: ReactNode; lean: Lean | null; apart: string | null; /** The first covering review in the row's lean, for "See the reviews". */ first: string | null };
 export type EnergyCompare = { key: string; href: string; brand: string | null; name: string; men: number; plus: string | null; minus: string | null; line: string | null };
 export type EnergyPick = { key: string; badge: string; outlet: string; list: string; reason: string | null; url: string; watch: boolean };
 
@@ -99,16 +99,31 @@ export function EnergyPage(p: {
     {p.rows.length > 0 && <section className="en-how">
       <div className="en-h2"><h2>How it plays</h2><span>{withPlayers ? `Reviewers' take and ${p.person} votes, side by side` : "Reviewers' take, point by point"}</span></div>
       <div className={`en-table${withPlayers ? "" : " np"}`}>
-        <div className="en-tr en-th" aria-hidden="true"><span>POINT</span><span>REVIEWERS</span>{withPlayers && <span>{`${p.people.toUpperCase()} VOTED`}</span>}<span>WHAT PEOPLE SAY</span></div>
-        {p.rows.map(r => <div key={r.key} className="en-tr">
-          <span className="en-pt">{r.label}</span>
-          <span className="en-gr-c"><span className={`en-gr ${r.grade.k}`}>{r.grade.word}</span>
-            <span className="en-gr-n">{`${r.split.pos + r.split.mix + r.split.neg} reviews`}</span></span>
-          {withPlayers && <span className="en-pl">{r.lean && <>
-            <span className="en-pbar" aria-hidden="true">{r.lean.parts.map(x => x.count > 0 && <i key={x.key} className={x.tone} style={{ flex: x.count }}/>)}</span>
-            <span className="en-pl-l">{r.lean.parts.map(x => `${x.label} ${Math.round((100 * x.count) / r.lean!.n)}%`).join(" · ")}</span></>}</span>}
-          <span className="en-say">{r.line}{r.apart && <span className="en-apart">{r.apart}</span>}</span>
-        </div>)}
+        <div className="en-tr en-th" aria-hidden="true"><span>POINT</span><span>REVIEWERS</span>{withPlayers && <span>{`${p.people.toUpperCase()} VOTED`}</span>}<span>WHAT PEOPLE SAY</span><span/></div>
+        {/* Each row opens with + (owner 2026-11-29: "add the + we already have"), the same panel as the v13 short version:
+            the covering reviews' blocks and split, the players' three options with counts, the disagreement in words. */}
+        {p.rows.map(r => <details key={r.key} className="en-row">
+          <summary className="en-tr">
+            <span className="en-pt">{r.label}</span>
+            <span className="en-gr-c"><span className={`en-gr ${r.grade.k}`}>{r.grade.word}</span>
+              <span className="en-gr-n">{`${r.split.pos + r.split.mix + r.split.neg} reviews`}</span></span>
+            {withPlayers && <span className="en-pl">{r.lean && <>
+              <span className="en-pbar" aria-hidden="true">{r.lean.parts.map(x => x.count > 0 && <i key={x.key} className={x.tone} style={{ flex: x.count }}/>)}</span>
+              <span className="en-pl-l">{r.lean.parts.map(x => `${x.label} ${Math.round((100 * x.count) / r.lean!.n)}%`).join(" · ")}</span></>}</span>}
+            <span className="en-say">{r.line}</span>
+            <span className="en-pm" aria-hidden="true"/>
+          </summary>
+          <div className="en-pan">
+            <span className="who">Reviewers</span>
+            <span className="b"><span className="blocks" aria-hidden="true">{KEYS.flatMap(k => Array.from({ length: r.split[k] }, (_, i) => <i key={`${k}${i}`} className={k}/>))}</span>
+              <span className="cap">{splitText(r.split, p.reviews.total)}</span></span>
+            {r.lean && <><span className="who">{p.people}</span>
+              <span className="b"><span className="bar3" aria-hidden="true">{r.lean.parts.map(x => x.count > 0 && <i key={x.key} className={x.tone} style={{ flex: x.count }}/>)}</span>
+                <span className="cap">{`${r.lean.text} · ${r.lean.parts.map(x => `${x.count.toLocaleString("en-US")} ${x.label.toLowerCase()}`).join(", ")}`}</span></span></>}
+            {r.apart && <span className="apart">{r.apart}</span>}
+            {r.first && <a className="go" href={`#cr-${r.first}`}>See the reviews ↓</a>}
+          </div>
+        </details>)}
       </div>
     </section>}
 

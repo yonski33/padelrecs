@@ -381,7 +381,8 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
         : pickLine(p.line, p.reviews.filter(x => g.side === "mix" || x.stance === g.side).map(x => x.evidence), others);
       const pv = POINT_VOTES[p.key], vg = pv ? vgs.find(v => v.key === pv.key) : undefined;
       const lean = pv && vg && pointVotes[p.key] ? playersLean(pointVotes[p.key]!, vg.options, pv.good) : null;
-      return [{ key: p.key, label: p.label, grade: g, split, line, lean, apart: lean ? disagreement(g.side, lean.side) : null }]; });
+      return [{ key: p.key, label: p.label, grade: g, split, line, lean, apart: lean ? disagreement(g.side, lean.side) : null,
+        first: (p.reviews.find(x => x.stance === g.side) ?? p.reviews[0])?.review_id ?? null }]; });
     // The name without the brand (shown above it) and with its core thickness as the tag ("Coral Pro" + "16mm").
     const bare = stripBrand(name, brand?.name);
     const tm = /\s(\d{1,2}(?:\.\d+)?\s?mm)\b/i.exec(bare), core = specs.find(s => /\bmm\b/.test(s));
