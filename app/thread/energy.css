@@ -1,0 +1,425 @@
+/* The energy paddle page pilot (owner 2026-11-29, handoff 10 PB-Paddle-Pop.dc.html): sizes, colours, borders and the hard
+   offset shadows copied from the mock's inline styles. Scoped to .thc-en so v13 pages are untouched. */
+body:has(.thc-en) { background: #fffef7; }
+.thc-en { --en-ink: #18181b; --en-lime: #e7f04a; --en-soft: #e9f7a3; --en-navy: #1b1f3b; --en-mut: #52525b; --en-txt: #3f3f46; --en-line: #ece6d3; color: var(--en-ink); }
+.thc-en .en { max-width: 1240px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 22px 28px 64px; display: flex; flex-direction: column; gap: 26px; }
+.thc-en .en a { color: var(--en-ink); }
+.thc-en .en a:hover { color: #4d7c0f; }
+.thc-en .en h1, .thc-en .en h2 { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; text-transform: uppercase; margin: 0; letter-spacing: 0; }
+.en-cap { font-size: 11px; font-weight: 800; letter-spacing: 0.8px; color: var(--en-mut); }
+
+/* Head: photo · main · price and built-on */
+.en-head { display: grid; grid-template-columns: 340px minmax(0, 1fr) 320px; gap: 24px; align-items: stretch; scroll-margin-top: 20px; }
+.en-photo { background: var(--en-soft); border: 3px solid var(--en-ink); border-radius: 26px; box-shadow: 6px 6px 0 var(--en-ink); position: relative;
+  display: flex; align-items: center; justify-content: center; min-height: 420px; overflow: hidden; padding: 56px 24px 24px; box-sizing: border-box; }
+.en-photo img { max-width: 100%; max-height: 360px; object-fit: contain; transform: rotate(-8deg); }
+.en-badge { position: absolute; top: 16px; left: 16px; background: var(--en-ink); color: var(--en-lime); font-family: 'Barlow Condensed', var(--bc, sans-serif);
+  font-weight: 800; font-size: 18px; letter-spacing: 1px; padding: 3px 12px; border-radius: 999px; z-index: 1; }
+.en-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.en-brand { font-size: 14px; font-weight: 800; letter-spacing: 1px; color: var(--en-mut); text-transform: uppercase; }
+.thc-en .en h1 { font-size: 76px; line-height: 0.88; overflow-wrap: anywhere; }
+.en-thick { background: var(--en-lime); border: 3px solid var(--en-ink); border-radius: 10px; padding: 0 10px; display: inline-block; transform: rotate(-2deg); }
+.en-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.en-tags > span { border: 2px solid var(--en-ink); font-weight: 700; font-size: 13px; padding: 2px 12px; border-radius: 999px; }
+.en-tags > span.on { background: var(--en-ink); color: #fff; }
+.en-tldr { margin: 0; font-size: 21px; line-height: 1.4; max-width: 560px; }
+.en-newer { font-size: 14px; color: var(--en-txt); }
+/* Stacked, full width of the middle column (owner 2026-11-29: room left once the header line went); side by side on phones. */
+.en-scores { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: auto; }
+.en-score { border: 2px solid var(--en-ink); border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; background: #fff; }
+.en-ring { position: relative; width: 86px; height: 86px; flex: none; }
+.en-ring-n { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; font-size: 26px; }
+.en-score-m { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.en-score-m > a { font-size: 12px; font-weight: 800; }
+.en-word { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; font-size: 26px; line-height: 1; }
+.en-bar, .en-pbar { height: 10px; display: flex; gap: 3px; }
+.en-bar i, .en-pbar i { display: block; height: 100%; border-radius: 5px; }
+.en-bar .pos { background: #22c55e; } .en-bar .mix { background: #facc15; } .en-bar .neg { background: #f87171; }
+.en-cnt { font-size: 13px; }
+.en-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.en-price { background: #fff; border: 3px solid var(--en-ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--en-ink); padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.en-price .en-cap { font-size: 12px; }
+.en-price-p { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; font-size: 56px; line-height: 0.9; }
+.en-price-s { font-size: 13px; color: var(--en-txt); }
+.thc-en .en a.en-cta { text-align: center; background: var(--en-lime); border: 3px solid var(--en-ink); box-shadow: 4px 4px 0 var(--en-ink); color: var(--en-ink);
+  text-decoration: none; font-weight: 800; font-size: 17px; padding: 12px; border-radius: 14px; }
+.thc-en .en a.en-cta:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 var(--en-ink); }
+.en-shops summary { font-size: 13px; font-weight: 700; cursor: pointer; list-style: none; text-decoration: underline; }
+.en-shops summary::-webkit-details-marker { display: none; }
+.en-shops .row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline; font-size: 14px; padding: 6px 0; border-bottom: 1px dashed #d4d4d8; }
+.en-shops .row .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.en-shops .row a { font-size: 12px; font-weight: 700; }
+.en-note { font-size: 11px; color: #71717a; }
+.en-built { background: var(--en-navy); color: #fff; border: 3px solid var(--en-ink); border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; transform: rotate(0.8deg); }
+.en-built-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.en-built-h strong { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; font-size: 22px; color: var(--en-lime); }
+.thc-en .en .en-built-h a { color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.en-built-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.en-built-g > span { display: flex; align-items: baseline; gap: 6px; }
+.en-built-g strong { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; font-size: 26px; line-height: 1; }
+.en-built-g strong.ic { font-size: 18px; color: #ff7a45; }
+.en-built-g span > span { font-size: 12px; color: #d4d4e8; }
+
+/* The short version bar */
+.en-short { background: var(--en-ink); color: #fff; border-radius: 22px; padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.en-short-t { background: var(--en-lime); color: var(--en-ink); font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; font-size: 20px; padding: 3px 12px; border-radius: 8px; transform: rotate(-2deg); }
+.en-short p { margin: 0; flex: 1 1 520px; font-family: 'Bricolage Grotesque', 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.15; }
+.en-also { font-size: 14px; color: #d4d4e8; flex: 1 1 100%; }
+
+/* How it plays */
+.en-how, .en-cmp-l { display: flex; flex-direction: column; gap: 14px; }
+.en-h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+.thc-en .en .en-h2 h2 { font-size: 50px; line-height: 1; }
+.en-h2 > span { font-size: 15px; color: var(--en-mut); }
+.en-table { background: #fff; border: 3px solid var(--en-ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--en-ink); overflow: hidden; }
+.en-tr { display: grid; grid-template-columns: 170px 120px 280px minmax(0, 1fr) 24px; gap: 18px; padding: 16px 22px; align-items: center; }
+.en-table.np .en-tr { grid-template-columns: 170px 120px minmax(0, 1fr) 24px; }
+.en-row { border-bottom: 1px solid var(--en-line); margin: 0; }
+.en-row:last-child { border-bottom: 0; }
+.en-row > summary { list-style: none; cursor: pointer; font-weight: 400; }
+.en-row > summary::-webkit-details-marker { display: none; }
+.en-row > summary:hover { background: #fdfdf3; }
+.en-pm { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--en-ink); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; box-sizing: border-box; justify-self: end; }
+.en-pm::before { content: "+"; } .en-row[open] .en-pm::before { content: "\2212"; }
+.en-pan { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; align-items: start; margin: 0 22px 16px 210px; padding: 12px 14px; border: 2px solid var(--en-ink); border-radius: 14px; max-width: 460px; background: #fffef7; }
+.en-pan .who { font-size: 12px; color: var(--en-mut); }
+.en-pan .b { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.en-pan .blocks { display: flex; gap: 2px; flex-wrap: wrap; }
+.en-pan .blocks i { flex: none; width: 14px; height: 8px; border-radius: 2px; }
+.en-pan .bar3 { display: flex; height: 8px; border-radius: 999px; overflow: hidden; gap: 1.5px; }
+.en-pan .blocks i.pos { background: #22c55e; } .en-pan .blocks i.mix { background: #facc15; } .en-pan .blocks i.neg { background: #f87171; }
+.en-pan .bar3 i.pos { background: #22c55e; } .en-pan .bar3 i.mix { background: #facc15; } .en-pan .bar3 i.neg { background: #f87171; }
+.en-pan .cap { font-size: 12px; line-height: 1.35; color: var(--en-txt); }
+.en-pan .apart { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: #854d0e; }
+.thc-en .en .en-pan a.go { grid-column: 1 / -1; font-size: 13px; font-weight: 800; }
+.en-th { padding: 10px 22px; background: #f7f7ef; border-bottom: 2px solid var(--en-ink); font-size: 11px; font-weight: 800; letter-spacing: 0.8px; color: var(--en-mut); }
+.en-pt { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; }
+.en-gr-c { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.en-gr { font-weight: 800; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 2px solid var(--en-ink); }
+.en-gr.g1, .en-gr.g2 { background: #dcfce7; color: #166534; }
+.en-gr.g3 { background: #fef3c7; color: #854d0e; }
+.en-gr.g4 { background: #fee2e2; color: #991b1b; }
+.en-gr-n { font-size: 11px; color: #71717a; }
+.en-pl { display: flex; flex-direction: column; gap: 5px; }
+.en-pbar { height: 12px; }
+.en-pbar i { border-radius: 4px; }
+/* Same green / yellow / red as the reviewers' blocks and the head bars (owner 2026-11-29: no navy-and-green mix). */
+.en-pbar .pos { background: #22c55e; } .en-pbar .mix { background: #facc15; } .en-pbar .neg { background: #f87171; }
+.en-pl-l { font-size: 12px; color: var(--en-txt); }
+.en-say { font-size: 15px; line-height: 1.5; }
+.thc-en .en-say mark { background: #FFF200; color: inherit; border-radius: 4px; padding: 0 3px; font-weight: 400; }
+
+/* Is it right for me? (owner 2026-11-29: the mock's design, our engine's words): chips left, a tilted white result card right. */
+.en-fit { background: var(--en-soft); border: 3px solid var(--en-ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--en-ink); padding: 20px 22px; }
+.en-fit-in { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+.en-fit-l { display: flex; flex-direction: column; gap: 12px; }
+.thc-en .en .en-fit-l h2 { font-size: 36px; line-height: 1; }
+.en-fit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.en-fit-row > b { font-weight: 800; width: 60px; }
+.thc-en button.en-chip { border: 2px solid var(--en-ink); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 40px; background: #fff; color: var(--en-ink); }
+.thc-en button.en-chip[aria-pressed="true"] { background: var(--en-ink); color: var(--en-lime); font-weight: 800; }
+.en-fit-card { background: #fff; border: 3px solid var(--en-ink); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; transform: rotate(-0.8deg); }
+.en-fit-badge { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; font-size: 26px; line-height: 1.15; padding: 2px 14px; border-radius: 10px; border: 2px solid var(--en-ink); }
+.en-fit-badge.good { background: #dcfce7; color: #166534; } .en-fit-badge.maybe { background: #fef3c7; color: #854d0e; }
+.en-fit-badge.no, .en-fit-badge.thin { background: #fee2e2; color: #991b1b; } .en-fit-badge.t { background: var(--en-lime); color: var(--en-ink); }
+.en-fit-p { font-size: 15px; line-height: 1.45; }
+.thc-en .en-fit-card .thc-fit-reset { font-size: 13px; font-weight: 700; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; color: var(--en-ink); }
+
+/* Often compared to · Expert lists */
+.en-cmp { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+.en-cmp.one { grid-template-columns: minmax(0, 1fr); }
+.thc-en .en .en-cmp-l h2 { font-size: 32px; }
+.en-cmp-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.thc-en .en a.en-cc { background: #fff; border: 2px solid var(--en-ink); border-radius: 18px; box-shadow: 3px 3px 0 var(--en-ink); padding: 14px; text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
+.en-cc-s { font-size: 12px; color: var(--en-mut); }
+.en-cc strong { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-size: 24px; line-height: 1; text-transform: uppercase; }
+.en-cc .pos { font-size: 13px; font-weight: 700; color: #166534; } .en-cc .neg { font-size: 13px; font-weight: 700; color: #991b1b; }
+.en-cc .ln { font-size: 13px; color: var(--en-txt); }
+.en-cc .go { margin-top: auto; font-size: 13px; font-weight: 800; }
+.en-xp { background: #fff; border: 2px solid var(--en-ink); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 20px; }
+.en-xp-h { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
+.en-xp-h .st { width: 24px; height: 24px; border-radius: 50%; background: #7c3aed; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+.en-xp-top { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 1.35; }
+.en-xp-top .b.w { font-size: 30px; padding: 4px 10px; }
+.en-xp-top .b { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; font-size: 48px; line-height: 1; border: 3px solid var(--en-ink); border-radius: 14px; padding: 0 10px; background: var(--en-lime); flex: none; }
+.en-xp p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--en-txt); }
+.en-xp-go { font-size: 13px; font-weight: 700; }
+.en-xp-more { list-style: none; margin: 4px 0 0; padding: 8px 0 0; border-top: 1px dashed #d4d4d8; display: flex; flex-direction: column; gap: 6px; }
+.en-xp-more li { display: flex; align-items: baseline; gap: 8px; font-size: 13px; min-width: 0; }
+.en-xp-more .b { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; font-size: 16px; border: 2px solid var(--en-ink); border-radius: 6px; padding: 0 5px; background: #fff; flex: none; }
+.en-xp-more a { font-weight: 700; flex: none; }
+.en-xp-more .l { color: var(--en-mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.en-xp-n { font-size: 12px; color: var(--en-mut); }
+
+/* What people said (owner 2026-11-29, the mock's section): chips, Reddit card beside the first review, Unzip all. */
+.er { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 20px; }
+.er-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.thc-en button.er-chip { border: 2px solid var(--en-ink); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; font-weight: 700; background: #fff; color: var(--en-ink); cursor: pointer; min-height: 32px; }
+.thc-en button.er-chip[aria-pressed="true"] { background: var(--en-ink); color: var(--en-lime); }
+.er-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.er-top.one { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+.er-rd { display: flex; min-width: 0; scroll-margin-top: 20px; }
+.er-rd > div { display: flex; width: 100%; }
+.thc-en .er-rd .thc-rd { background: #fff; border: 2px solid var(--en-ink); border-radius: 18px; box-shadow: none; margin: 0; width: 100%; }
+.thc-en .er-rd .thc-rd-h { font-family: 'Bricolage Grotesque', 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; }
+/* The first review beside Reddit: the previous design's card, narrower (owner 2026-11-29: "just a bit more shrinked"):
+   the thumbnail on top, the boxes stacked, a smaller quote. */
+.er-first { display: flex; min-width: 0; }
+.thc-en :is(.er-first, .er-list) .thc-card { margin: 0; width: 100%; background: #fff; border-radius: 18px; gap: 12px; padding: 0 0 14px; overflow: hidden; align-content: flex-start; }
+.thc-en :is(.er-first, .er-list) .thc-media { order: 0; flex: 1 1 100%; gap: 0; }
+.thc-en :is(.er-first, .er-list) a.thc-thumb { border-radius: 0; aspect-ratio: auto; height: 170px; border-bottom: 2px solid var(--en-ink); }
+.thc-en :is(.er-first, .er-list) .thc-chap { margin: 8px 14px 0; }
+.thc-en :is(.er-first, .er-list) .thc-card-b { flex: 1 1 100%; padding: 0 14px; gap: 8px; }
+.thc-en :is(.er-first, .er-list) .thc-q { font-size: 17px; }
+.thc-en :is(.er-first, .er-list) .thc-boxes { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.thc-en :is(.er-first, .er-list) .thc-box { padding: 8px 10px; }
+.thc-en :is(.er-first, .er-list) .thc-sum { font-size: 14px; line-height: 1.55; }
+.thc-en :is(.er-first, .er-list) .thc-tt-m { flex: 1 1 100%; padding: 14px 14px 0; }
+/* Unzipped reviews two per row (owner 2026-11-29), each in the first card's narrow style; one per row on phones. */
+.er-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.er-none { margin: 0; font-size: 14px; color: var(--en-mut); }
+.thc-en button.er-unzip { align-self: center; border: 3px solid var(--en-ink); box-shadow: 4px 4px 0 var(--en-ink); background: var(--en-lime); border-radius: 999px; padding: 12px 26px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; min-height: 48px; color: var(--en-ink); }
+.thc-en button.er-unzip:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 var(--en-ink); }
+
+/* Community: vote · discussion */
+.en-comm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; scroll-margin-top: 20px; }
+.en-comm > section { margin: 0; background: #fff; border: 3px solid var(--en-ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--en-ink); padding: 18px 20px; min-width: 0; }
+.thc-en .en-comm .thc-vote .th-vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.thc-en .en-comm h2 { font-size: 32px; }
+
+@media (max-width: 1100px) {
+  .en-head { grid-template-columns: 280px minmax(0, 1fr); }
+  .en-side { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .thc-en .en h1 { font-size: 60px; }
+  .en-tr { grid-template-columns: 140px 110px 220px minmax(0, 1fr) 24px; }
+  .en-table.np .en-tr { grid-template-columns: 140px 110px minmax(0, 1fr) 24px; }
+  .en-pan { margin-left: 180px; }
+}
+@media (max-width: 760px) {
+  .thc-en .en { padding: 16px 16px 48px; gap: 20px; }
+  .en-head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .en-photo { min-height: 240px; padding: 48px 16px 16px; }
+  .en-photo img { max-height: 200px; }
+  .thc-en .en h1 { font-size: 48px; }
+  .en-tldr { font-size: 18px; }
+  .en-scores, .en-side, .en-cmp, .en-cmp-g, .en-comm { grid-template-columns: minmax(0, 1fr); }
+  .en-side { display: flex; }
+  .en-built { transform: none; }
+  .en-short p { font-size: 22px; flex-basis: 100%; }
+  .thc-en .en .en-h2 h2, .thc-en .thc-reviews .thc-rv-h h2 { font-size: 38px; }
+  /* The table stacks per point (PM 2026-11-29: no sideways scroll at 375px). */
+  .en-th { display: none; }
+  .en-tr, .en-table.np .en-tr { grid-template-columns: minmax(0, 1fr) auto 24px; gap: 8px 12px; padding: 14px 16px; }
+  .en-pt { grid-column: 1; align-self: center; }
+  .en-gr-c { grid-column: 2; flex-direction: row; align-items: center; gap: 6px; }
+  .en-pm { grid-column: 3; grid-row: 1; }
+  .en-pan { margin: 0 16px 14px; max-width: none; }
+  .en-pl, .en-say { grid-column: 1 / -1; }
+  .en-fit { padding: 16px; }
+  .er-top { grid-template-columns: minmax(0, 1fr); }
+  .en-fit-in { grid-template-columns: minmax(0, 1fr); }
+  .thc-en .en .en-fit-l h2 { font-size: 30px; }
+  .en-fit-row > b { width: 100%; }
+}
+/* The Reddit card's text at the mock's size, its marks as the mock's solid highlighter boxes. */
+.thc-en .er-rd .thc-sum { font-size: 15px; line-height: 1.65; }
+.thc-en .er-rd .thc-sum mark { background: #FFF200; border-radius: 4px; padding: 0 3px; font-weight: 400; }
+/* The narrower first card, tighter (owner 2026-11-29). Reddit keeps its own height beside it. */
+.er-top { align-items: start; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-sum, body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-sum.vid { font-size: 14px; line-height: 1.55; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-box-t { font-size: 14px; line-height: 1.35; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-box-h { font-size: 11px; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-box-s { font-size: 12px; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-name { font-size: 18px; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-tag { font-size: 12px; }
+/* The first card leaves out the Stood out / Trade-off / Best for boxes (owner 2026-11-29); the unzipped cards keep them. */
+body:has(.thc) .thc-en .er-first .thc-boxes { display: none; }
+
+/* Phones (owner OK 2026-11-29): the price right under the name and tags, then the two score boxes side by side, then the
+   built-on box. The head's columns dissolve (display: contents) so their parts can be ordered. */
+@media (max-width: 760px) {
+  .en-head { display: flex; flex-direction: column; }
+  .en-main, .en-side { display: contents; }
+  .en-photo { order: 1; } .en-brand { order: 2; } .thc-en .en h1 { order: 3; } .en-tags { order: 4; } .en-tldr, .en-newer { order: 5; }
+  .en-side > :first-child { order: 6; } .en-scores { order: 7; margin-top: 0; } .en-built { order: 8; }
+  .en-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .en-score { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+  .en-ring, .en-ring svg { width: 64px; height: 64px; } .en-ring-n { font-size: 20px; }
+  .en-word { font-size: 22px; }
+  .en-cnt { font-size: 12px; }
+}
+@media (max-width: 760px) { .en-photo { min-height: 0; height: 200px; padding: 44px 16px 12px; } .en-photo img { max-height: 150px; } }
+
+/* In the two-per-row cards, Stood out / Trade-off / Best for become short lines (owner OK 2026-11-29): the mark, the text. */
+body:has(.thc) .thc-en .er-list .thc-boxes { display: flex; flex-direction: column; gap: 4px; }
+body:has(.thc) .thc-en .er-list .thc-box { display: block; background: none; padding: 0; border-radius: 0; font-size: 14px; line-height: 1.4; }
+body:has(.thc) .thc-en .er-list .thc-box-h { display: inline; font-size: 14px; letter-spacing: 0; text-transform: none; }
+body:has(.thc) .thc-en .er-list .thc-box-h span { display: none; }
+body:has(.thc) .thc-en .er-list .thc-box-h b { font-size: 15px; margin-right: 6px; }
+body:has(.thc) .thc-en .er-list .thc-box.best .thc-box-h b { display: none; }
+body:has(.thc) .thc-en .er-list .thc-box.best .thc-box-h::after { content: "Best for:"; font-weight: 800; margin-right: 6px; color: var(--en-ink); }
+body:has(.thc) .thc-en .er-list .thc-box.best { border-top: 1px dashed #d4d4d8; padding-top: 6px; margin-top: 2px; }
+body:has(.thc) .thc-en .er-list .thc-box-t { display: inline; font-size: 14px; font-weight: 500; }
+body:has(.thc) .thc-en .er-list .thc-box-s { display: none; }
+body:has(.thc) .thc-en .er-list .thc-tt-cover { max-height: 260px; }
+@media (max-width: 760px) { .er-list { grid-template-columns: minmax(0, 1fr); } }
+/* TikTok cards (owner 2026-11-29: less white space beside the tile): the 9:16 tile on the left, the text beside it. */
+body:has(.thc) .thc-en .er-list .thc-card.thc-tt-c { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 14px; align-items: start; }
+body:has(.thc) .thc-en .er-list .thc-tt-c .thc-media { order: 0; padding: 0; flex: none; }
+body:has(.thc) .thc-en .er-list .thc-tt-c .thc-card-b { padding: 0; }
+body:has(.thc) .thc-en .er-list .thc-tt-c a.thc-tt-cover { width: 112px; }
+/* Discussion: one card, not a card in a card (the comments carry their own .th-card). */
+body:has(.thc) .thc-en .en-comm > section.thc-comments { background: none; border: 0; box-shadow: none; padding: 0; }
+body:has(.thc) .thc-en .en-comm .thc-comments #comments.th-card { background: #fff; border: 3px solid var(--en-ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--en-ink); margin: 0; }
+/* The vote box stays in view beside a long discussion (desktop only). */
+@media (min-width: 761px) { .thc-en .en-comm > #vote { position: sticky; top: 84px; } }
+/* Review summaries at the Reddit card's size (owner 2026-11-29: "feels a bit small"). */
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-sum, body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-sum.vid { font-size: 15px; line-height: 1.65; }
+/* YouTube cards (owner 2026-11-29: the wide cropped thumbnail looked stretched): a real 16:9 thumbnail on the left beside the
+   name, tags and quote, like the TikTok cards; the summary, lines, chips and links run full width under them. */
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) { display: grid; grid-template-columns: 200px minmax(0, 1fr);
+  column-gap: 14px; row-gap: 8px; padding: 14px; align-items: start; align-content: start; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) > .thc-media { grid-column: 1; grid-row: 1 / span 4; padding: 0; order: 0; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) a.thc-thumb { height: auto; aspect-ratio: 16 / 9; border: 2px solid var(--en-ink); border-radius: 10px; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) .thc-chap { margin: 6px 0 0; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) > .thc-card-b { display: contents; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) > .thc-card-b > * { grid-column: 1 / -1; margin: 0; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) > .thc-card-b > :is(.thc-card-top, .thc-xp-badge, .thc-cfg, .thc-tags:not(:has(.thc-pm)), .thc-q) { grid-column: 2; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) > .thc-card-b > .thc-sum:first-of-type { margin-top: 4px; }
+@media (max-width: 760px) {
+  body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) { grid-template-columns: 132px minmax(0, 1fr); }
+}
+/* Beside the thumbnail: the name, then source and the take on one wrapping line, left aligned. */
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) .thc-card-top { flex-wrap: wrap; row-gap: 4px; column-gap: 8px; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) .thc-card-top .thc-take { margin-left: 0; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) .thc-q { font-size: 16px; }
+
+/* More paddles to look at (owner 2026-11-29): four across on desktop, two on phones. */
+.en-more { display: flex; flex-direction: column; gap: 14px; }
+.en-more-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.thc-en .en a.en-mc { background: #fff; border: 2px solid var(--en-ink); border-radius: 18px; box-shadow: 3px 3px 0 var(--en-ink); padding: 12px; text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
+.thc-en .en a.en-mc:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--en-ink); color: var(--en-ink); }
+.en-mc .pic { display: flex; align-items: center; justify-content: center; height: 170px; background: var(--en-soft); border: 2px solid var(--en-ink); border-radius: 12px; overflow: hidden; margin-bottom: 4px; }
+.en-mc .pic img { max-width: 80%; max-height: 150px; object-fit: contain; transform: rotate(-6deg); }
+.en-mc .br { font-size: 11px; font-weight: 800; letter-spacing: 0.8px; color: var(--en-mut); text-transform: uppercase; }
+.en-mc strong { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-size: 22px; line-height: 1; text-transform: uppercase; }
+.en-mc .ln { font-size: 13px; line-height: 1.4; color: var(--en-txt); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.en-mc .lv { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+.en-mc .lv .bar { flex: 1; height: 8px; border-radius: 999px; background: #f1ece0; overflow: hidden; }
+.en-mc .lv .bar i { display: block; height: 100%; background: #22c55e; border-radius: 999px; }
+.en-mc .ft { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 4px; }
+.en-mc .pr { font-size: 13px; font-weight: 700; } .en-mc .go { font-size: 13px; font-weight: 800; margin-left: auto; }
+@media (max-width: 1100px) { .en-more-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .en-more-g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .en-mc .pic { height: 130px; } .en-mc .pic img { max-height: 110px; } .en-mc strong { font-size: 19px; } }
+
+/* Often compared to: a small paddle photo on the left of each card (owner 2026-11-29). */
+.thc-en .en a.en-cc { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; row-gap: 6px; align-content: start; }
+.thc-en .en a.en-cc > :not(.en-cc-pic) { grid-column: 2; }
+.en-cc-pic { grid-column: 1; grid-row: 1 / span 5; width: 64px; height: 84px; background: var(--en-soft); border: 2px solid var(--en-ink); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.en-cc-pic img { max-width: 80%; max-height: 72px; object-fit: contain; transform: rotate(-6deg); }
+/* Shop photos with a white square behind the paddle: multiply blends the white into the lime frame (owner 2026-11-29). */
+.en-photo img, .en-cc-pic img, .en-mc .pic img { mix-blend-mode: multiply; }
+/* Often compared to: the paddle photo on the card itself, no frame or lime box (owner 2026-11-29). */
+.en-cc-pic { background: none; border: 0; border-radius: 0; }
+.en-cc-pic img { max-width: 100%; max-height: 84px; }
+
+/* How it plays without the players column (owner 2026-11-29): a players pill under the grade only on a disagreement. */
+.en-pl-pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1.5px solid currentColor; white-space: nowrap; margin-top: 2px; }
+.en-pl-pill.neg { color: #991b1b; background: #fee2e2; } .en-pl-pill.mix { color: #854d0e; background: #fef3c7; } .en-pl-pill.pos { color: #166534; background: #dcfce7; }
+.en-table.np .en-tr { grid-template-columns: 170px 170px minmax(0, 1fr) 24px; }
+@media (max-width: 1100px) { .en-table.np .en-tr { grid-template-columns: 140px 150px minmax(0, 1fr) 24px; } }
+@media (max-width: 760px) { .en-table.np .en-tr { grid-template-columns: minmax(0, 1fr) auto 24px; } .en-gr-c .en-pl-pill { margin-top: 0; } }
+@media (max-width: 760px) { .en-table.np .en-gr-c { max-width: 190px; flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; } }
+
+/* At a glance between the top row and Unzip (owner 2026-11-29). */
+.er-gl { background: #fff; border: 3px solid var(--en-ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--en-ink); overflow: hidden; }
+.er-gl-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; padding: 14px 20px; border-bottom: 2px solid var(--en-ink); background: #f7f7ef; }
+.er-gl-h strong { font-family: 'Barlow Condensed', var(--bc, sans-serif); font-weight: 800; font-size: 26px; text-transform: uppercase; line-height: 1; }
+.er-gl-h span { font-size: 13px; color: var(--en-mut); }
+.thc-en .en a.er-gl-r { display: grid; grid-template-columns: 230px 100px minmax(0, 1fr) 16px; gap: 14px; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--en-line); text-decoration: none; }
+.thc-en .en a.er-gl-r:hover { background: #fdfdf3; color: var(--en-ink); }
+.er-gl-r .who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.er-gl-r .av { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--en-ink); flex: none; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; background: var(--en-soft); }
+.er-gl-r .nm { display: flex; flex-direction: column; min-width: 0; }
+.er-gl-r .nm strong { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.er-gl-r .nm span { font-size: 12px; color: var(--en-mut); }
+.er-gl-r .tk { justify-self: start; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+.er-gl-r .tk.pos { background: #dcfce7; color: #166534; } .er-gl-r .tk.mix { background: #fef3c7; color: #854d0e; } .er-gl-r .tk.neg { background: #fee2e2; color: #991b1b; }
+.er-gl-r .ln { font-size: 15px; line-height: 1.45; }
+.er-gl-r .ar { font-size: 18px; color: var(--en-mut); }
+.thc-en button.er-gl-more { display: block; margin: 12px auto; border: 2px solid var(--en-ink); border-radius: 999px; background: #fff; padding: 8px 18px; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; color: var(--en-ink); }
+@media (max-width: 760px) {
+  .thc-en .en a.er-gl-r { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 12px 14px; }
+  .er-gl-r .ln { grid-column: 1 / -1; font-size: 14px; } .er-gl-r .ar { display: none; }
+}
+
+.er-gl-f { display: flex; justify-content: center; padding: 16px 20px 20px; }
+.er-gl-f .er-unzip { margin: 0; }
+
+/* At a glance in the top row beside Reddit (owner 2026-11-29): the compact row layout (who + take, the line under). */
+.er-top .er-gl { align-self: start; }
+.thc-en .en .er-top a.er-gl-r { grid-template-columns: minmax(0, 1fr) auto 14px; gap: 4px 10px; padding: 10px 16px; }
+.er-top .er-gl-r .ln { grid-column: 1 / -1; grid-row: 2; font-size: 14px; line-height: 1.4; }
+.er-top .er-gl-r .ar { grid-column: 3; grid-row: 1; }
+.er-top .er-gl-h { padding: 12px 16px; } .er-top .er-gl-h strong { font-size: 22px; }
+.thc-en button.er-unzip { align-self: center; }
+
+/* Every reviewer in the box, scrolling inside it (owner 2026-11-29: one way to see more on the page, the Unzip button). */
+.er-top .er-gl { display: flex; flex-direction: column; max-height: 560px; }
+.er-gl-list { overflow-y: auto; flex: 1; min-height: 0; overscroll-behavior: contain; }
+@media (max-width: 760px) { .er-top .er-gl { max-height: 460px; } }
+
+/* Reddit + expert lists on top, At a glance full width under them, its rows scrolling inside (owner 2026-11-29). */
+.er-top { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.er-top .en-xp { align-self: start; }
+
+/* Often compared to: four paddles across the full width. */
+.en-cmp.one .en-cmp-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .en-cmp.one .en-cmp-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .en-cmp.one .en-cmp-g { grid-template-columns: minmax(0, 1fr); } }
+
+/* At a glance grows in place with Show all (owner 2026-11-29: no scrolling box). */
+.er .er-gl, .er-top .er-gl { max-height: none; }
+.er-gl-list { overflow: visible; }
+
+/* What people said as one list (owner 2026-11-29): one box, a row per source, each opening in place. */
+.ew { background: #fff; border: 3px solid var(--en-ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--en-ink); overflow: hidden; }
+.ew-row { border-bottom: 1px solid var(--en-line); scroll-margin-top: 80px; }
+.ew-row:last-of-type { border-bottom: 0; }
+.ew-row.lit { background: #fffbe0; }
+.thc-en summary.ew-sum { list-style: none; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 240px 110px minmax(0, 1fr) 24px; gap: 14px; align-items: center; padding: 14px 20px; }
+.thc-en summary.ew-sum:hover { background: #fdfdf3; }
+.thc-en summary.ew-sum:focus-visible { outline: 3px solid var(--en-lime); outline-offset: -3px; }
+.ew-sum .who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ew-sum .av { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--en-ink); flex: none; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; background: var(--en-soft); box-sizing: border-box; }
+.ew-sum .av.rd { background: #ff7a45; color: #fff; } .ew-sum .av.xp { background: #7c3aed; color: #fff; font-size: 14px; }
+.ew-sum .nm { display: flex; flex-direction: column; min-width: 0; }
+.ew-sum .nm strong { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ew-sum .nm span { font-size: 12px; color: var(--en-mut); }
+.ew-sum .tk { justify-self: start; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.ew-sum .tk.pos { background: #dcfce7; color: #166534; } .ew-sum .tk.mix { background: #fef3c7; color: #854d0e; } .ew-sum .tk.neg { background: #fee2e2; color: #991b1b; }
+.ew-sum .tk.xp { background: var(--en-lime); color: var(--en-ink); border: 1.5px solid var(--en-ink); }
+.ew-sum .ln { font-size: 15px; line-height: 1.45; }
+.ew-sum .pm { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--en-ink); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; box-sizing: border-box; justify-self: end; }
+.ew-sum .pm::before { content: "+"; } .ew-row.on .ew-sum .pm::before { content: "\2212"; }
+.ew-body { padding: 0 20px 18px; }
+.thc-en .ew-body .thc-card, .thc-en .ew-body .thc-rd { margin: 0; border: 0; box-shadow: none; padding: 0; background: none; }
+.thc-en .ew-body .en-xp { border: 0; padding: 0; }
+.ew-f { display: flex; justify-content: center; padding: 16px 20px 20px; border-top: 1px solid var(--en-line); }
+@media (max-width: 760px) {
+  .thc-en summary.ew-sum { grid-template-columns: minmax(0, 1fr) auto 22px; gap: 6px 10px; padding: 12px 14px; }
+  .ew-sum .ln { grid-column: 1 / -1; grid-row: 2; font-size: 14px; }
+  .ew-body { padding: 0 14px 14px; }
+}
+/* Inside an opened row the row itself is the title: no second "Players on Reddit and forums" / "Expert lists" heading. */
+.thc-en .ew-body .thc-rd .thc-card-top, .thc-en .ew-body .en-xp-h { display: none; }
+.thc-en .ew-body .thc-sum mark { background: #FFF200; border-radius: 4px; padding: 0 3px; font-weight: 400; }
+
+/* Expert lists beside three compared paddles (owner 2026-11-29). */
+.en-cmp { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.en-cmp:not(.one) .en-cmp-g { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .en-cmp:not(.one) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .en-cmp:not(.one) .en-cmp-g { grid-template-columns: minmax(0, 1fr); } }
+
+.thc-en summary.ew-sum::-webkit-details-marker { display: none; }
+.thc-en details.ew-row { margin: 0; }
