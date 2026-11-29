@@ -430,7 +430,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
             return { key: x.id, href: th(toSim(x).href), pic: x.pic ?? null, brand: (x as { brand?: string | null }).brand || null,
               name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), line: x.line ?? (x.best ? `Best for ${x.best}.` : null),
               loved: t >= PLAYERS_MIN ? { pct: Math.round((100 * x.pos) / t), n: t } : null, price: p ? usd(p.usd) : null }; })}
-          feed={<MentionsProvider {...mxProps}><EnergyReviews reviews={v13Feed}
+          feed={<MentionsProvider {...mxProps}><EnergyReviews reviews={v13Feed} lines={Object.fromEntries(rs.map(x => [x.id, keyPoint(x)]))}
             sub={[plural(rs.length, "review"), rdTone ? "Reddit and forums" : null].filter(Boolean).join(" · ")}
             reddit={rd ? <div id="reddit-card"><RedditBox rd={rd}/></div> : reddit.length > 0 ? <div id="reddit-card"><RedditRoundup items={reddit}/></div> : null}/></MentionsProvider>}
           vote={voteBox}
