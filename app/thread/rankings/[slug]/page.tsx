@@ -35,6 +35,7 @@ import { listOrder, listPill } from "../../../../lib/thread/vote-order";
 import { oneShape } from "../../../../lib/thread/shape";
 import { expertLine } from "../../../../lib/thread/expert-lists";
 import { rowLinks } from "../../row-links";
+import { listGists } from "../../list-gist";
 /** PadelRecs (owner 2026-11-21): no "Ranked by player score…" line, the lists as one dropdown, and phone rows with the rank
  *  inline (th-hp, as on the home page). */
 const PADEL = niche.id === "padel";
@@ -281,6 +282,9 @@ async function RankingV5({ l, lists, list, rated, label, faqs, ld, picOf }: { l:
   // Each row's See reviews and price links, as the creators home rows (owner 2026-11-27, app/thread/row-links.ts): read once
   // with the page, so the quick match never fetches per row. Not in the JSON-LD.
   const links = ROW_LINKS.has(niche.id) ? await rowLinks(list, { amazonFallback: true }) : undefined;
+  // PickleballRecs (owner OK 2026-11-29): each row's +/− gist, from data the site already has (app/thread/list-gist.ts).
+  const ctx0 = PICKLEBALL ? (await threadRows()).ctx : null;
+  const gists = PICKLEBALL ? await listGists(niche.id, list, ctx0?.data.external ?? []) : undefined;
   const opinions: [string, string] = [W.opinions.replace(/s$/, ""), W.opinions];
   const said = rows.reduce((a, r) => a + r.pos + r.mix + r.neg, 0);
   // SkinRecs has ~30 lists: its pills and More rankings are the skin needs, this list's need and the product types (moreFor).
@@ -326,7 +330,7 @@ async function RankingV5({ l, lists, list, rated, label, faqs, ld, picOf }: { l:
             <div className="rk5-list-head"><h2 className="th-h2">{l.label}</h2>
               <span>{`${AUDIO || SR || PICKLEBALL || DG || SKIN || LT || CF ? plural(rows.length, W.item, W.items) : plural(rows.length, ONE, MANY)}  ·  ${plural(said, opinions[0], opinions[1])}`}</span></div>
             {skinWire ? <SkinRankRows rows={rows} ratingLabel={label} opinions={opinions} markLoved={loved} wire={skinWire} {...(links ? { links } : {})}/>
-              : <RankRows rows={rows} ratingLabel={label} opinions={opinions} markLoved={loved} {...(wire ? { wire } : {})} {...(links ? { links } : {})}/>}
+              : <RankRows rows={rows} ratingLabel={label} opinions={opinions} markLoved={loved} {...(wire ? { wire } : {})} {...(links ? { links } : {})} {...(gists ? { gists } : {})}/>}
           </section>
         </div>
         <aside className="rk5-side">
