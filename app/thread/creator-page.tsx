@@ -429,9 +429,13 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
             return { key: x.id, href: th(toSim(x).href), pic: x.pic ?? null, brand: (x as { brand?: string | null }).brand || null,
               name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), line: x.line ?? (x.best ? `Best for ${x.best}.` : null),
               loved: t >= PLAYERS_MIN ? { pct: Math.round((100 * x.pos) / t), n: t } : null, price: p ? usd(p.usd) : null }; })}
-          feed={<MentionsProvider {...mxProps}><EnergyReviews reviews={v13Feed} side={<ExpertBox picks={ePicks} more={Math.max(0, picks.length - ePicks.length)}/>} lines={Object.fromEntries(rs.map(x => [x.id, keyPoint(x)]))}
+          feed={<MentionsProvider {...mxProps}><EnergyReviews reviews={v13Feed} lines={Object.fromEntries(rs.map(x => [x.id, keyPoint(x)]))}
             sub={[plural(rs.length, "review"), rdTone ? "Reddit and forums" : null].filter(Boolean).join(" · ")}
-            reddit={rd ? <div id="reddit-card"><RedditBox rd={rd}/></div> : reddit.length > 0 ? <div id="reddit-card"><RedditRoundup items={reddit}/></div> : null}/></MentionsProvider>}
+            reddit={rdTone && (rd || reddit.length > 0) ? { sub: `Summary of ${W.person} posts`, take: rdTone.word, tone: rdTone.k, line: rd?.headline ?? rdLine ?? "",
+              body: rd ? <div id="reddit-card"><RedditBox rd={rd} noHead/></div> : <div id="reddit-card"><RedditRoundup items={reddit}/></div> } : null}
+            experts={ePicks.length > 0 ? { sub: plural(picks.length, "list"), take: bb?.tone === "top" ? "Top pick" : bb && /^#\d+$/.test(bb.text) ? `${bb.text} pick` : "Picked",
+              tone: "xp", line: `${ePicks[0]!.badge} at ${ePicks[0]!.outlet}${picks.length > 1 ? `, and ${plural(picks.length - 1, "more list")}` : ""}.`,
+              body: <ExpertBox picks={ePicks} more={Math.max(0, picks.length - ePicks.length)}/> } : null}/></MentionsProvider>}
           vote={voteBox}
           discussion={<section className="thc-sec2 thc-comments"><Comments page={`racket:${r.id}`} title="Discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []}/></section>}
           sticky={stick && <StickyPrice name={name} pic={pic} price={stick.price} priceWord={stick.word} cta={stick.cta}/>}/>
