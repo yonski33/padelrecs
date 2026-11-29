@@ -273,3 +273,23 @@ body:has(.thc) .thc-en .en-comm > section.thc-comments { background: none; borde
 body:has(.thc) .thc-en .en-comm .thc-comments #comments.th-card { background: #fff; border: 3px solid var(--en-ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--en-ink); margin: 0; }
 /* The vote box stays in view beside a long discussion (desktop only). */
 @media (min-width: 761px) { .thc-en .en-comm > #vote { position: sticky; top: 84px; } }
+/* Review summaries at the Reddit card's size (owner 2026-11-29: "feels a bit small"). */
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-sum, body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-sum.vid { font-size: 15px; line-height: 1.65; }
+/* YouTube cards (owner 2026-11-29: the wide cropped thumbnail looked stretched): a real 16:9 thumbnail on the left beside the
+   name, tags and quote, like the TikTok cards; the summary, lines, chips and links run full width under them. */
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) { display: grid; grid-template-columns: 200px minmax(0, 1fr);
+  column-gap: 14px; row-gap: 8px; padding: 14px; align-items: start; align-content: start; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) > .thc-media { grid-column: 1; grid-row: 1 / span 4; padding: 0; order: 0; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) a.thc-thumb { height: auto; aspect-ratio: 16 / 9; border: 2px solid var(--en-ink); border-radius: 10px; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) .thc-chap { margin: 6px 0 0; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) > .thc-card-b { display: contents; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) > .thc-card-b > * { grid-column: 1 / -1; margin: 0; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) > .thc-card-b > :is(.thc-card-top, .thc-xp-badge, .thc-cfg, .thc-tags:not(:has(.thc-pm)), .thc-q) { grid-column: 2; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) > .thc-card-b > .thc-sum:first-of-type { margin-top: 4px; }
+@media (max-width: 760px) {
+  body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) { grid-template-columns: 132px minmax(0, 1fr); }
+}
+/* Beside the thumbnail: the name, then source and the take on one wrapping line, left aligned. */
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) .thc-card-top { flex-wrap: wrap; row-gap: 4px; column-gap: 8px; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) .thc-card-top .thc-take { margin-left: 0; }
+body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-thumb) .thc-q { font-size: 16px; }
