@@ -352,3 +352,6 @@ body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-
   .thc-en .en a.er-gl-r { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 12px 14px; }
   .er-gl-r .ln { grid-column: 1 / -1; font-size: 14px; } .er-gl-r .ar { display: none; }
 }
+
+.er-gl-f { display: flex; justify-content: center; padding: 16px 20px 20px; }
+.er-gl-f .er-unzip { margin: 0; }

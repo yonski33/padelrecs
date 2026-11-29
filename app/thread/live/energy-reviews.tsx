@@ -13,12 +13,11 @@ type Stance = "pos" | "mix" | "neg";
 type Src = "youtube" | "blog" | "tiktok";
 
 /** At a glance rows shown before "Show all N". */
-const GLANCE_FIRST = 4;
+const GLANCE_FIRST = 5;
 const ini = (n: string) => n.replace(/^the\s+/i, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]!.toUpperCase()).join("");
 
 export function EnergyReviews({ reviews, reddit, sub, lines }: { reviews: ReviewEntry[]; reddit: ReactNode; sub: string;
   /** Each review's one-line key point, for At a glance (owner 2026-11-29). */ lines: Record<string, string> }) {
-  const [gAll, setGAll] = useState(false);
   const [only, setOnly] = useState<Stance | null>(null), [src, setSrc] = useState<Src | null>(null), [open, setOpen] = useState(false);
   const [lit, setLit] = useState<string | null>(null);
   // A "See the reviews ↓" link to a card that is still zipped opens the list, then scrolls to the card and lights it briefly.
@@ -55,19 +54,19 @@ export function EnergyReviews({ reviews, reddit, sub, lines }: { reviews: Review
     {/* At a glance (owner 2026-11-29): one line per remaining reviewer, a tap opens the reviews at that card. The first
         reviewer (shown above), Reddit and the expert lists are left out: they are already on screen. */}
     {!filtered && !open && rest.length > 0 && <div className="er-gl">
-      <div className="er-gl-h"><strong>At a glance</strong><span>One line from each reviewer. Tap to jump to the full review.</span></div>
-      {(gAll ? rest : rest.slice(0, GLANCE_FIRST)).map(x => <a key={x.id} className="er-gl-r" href={`#cr-${x.id}`}>
+      <div className="er-gl-h"><strong>At a glance</strong><span>One line from more reviewers. Tap one to jump to their review.</span></div>
+      {rest.slice(0, GLANCE_FIRST).map(x => <a key={x.id} className="er-gl-r" href={`#cr-${x.id}`}>
         <span className="who">{x.avatar ? <img className="av" src={x.avatar} alt="" width={28} height={28} loading="lazy"/> : <span className={`av ${x.stance}`} aria-hidden="true">{ini(x.creator)}</span>}
           <span className="nm"><strong>{x.creator}</strong><span>{x.kind === "youtube" ? "YouTube" : x.kind === "tiktok" ? "TikTok" : "Blog"}</span></span></span>
         <span className={`tk ${x.stance}`}>{STANCE_LABEL[x.stance as Stance]}</span>
         <span className="ln">{lines[x.id] ?? x.short}</span>
         <span className="ar" aria-hidden="true">›</span>
       </a>)}
-      {rest.length > GLANCE_FIRST && <button type="button" className="er-gl-more" onClick={() => setGAll(!gAll)}>{gAll ? "Show fewer ↑" : `Show all ${rest.length} ↓`}</button>}
+      {/* One way to see more (owner 2026-11-29: two buttons were confusing): the box ends with Unzip, which opens every review. */}
+      <div className="er-gl-f"><button type="button" className="er-unzip" aria-expanded={false} onClick={() => setOpen(true)}>{`Unzip all ${reviews.length} reviews ▾`}</button></div>
     </div>}
     {(open || filtered) && rest.length > 0 && <div className="er-list">{rest.map(x => <Card key={x.id} x={x} lit={lit === x.id}/>)}</div>}
     {filtered && rest.length === 0 && <p className="er-none">No reviews match this filter.</p>}
-    {!filtered && reviews.length > 1 && <button type="button" className="er-unzip" aria-expanded={open} onClick={() => setOpen(!open)}>
-      {open ? "Zip reviews back ▴" : `Unzip all ${reviews.length} reviews ▾`}</button>}
+    {!filtered && open && <button type="button" className="er-unzip" aria-expanded={true} onClick={() => { setOpen(false); document.getElementById("reviews")?.scrollIntoView({ block: "start" }); }}>Zip reviews back ▴</button>}
   </section></VideoProvider>;
 }
