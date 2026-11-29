@@ -6,8 +6,12 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { th } from "../../../lib/thread/look";
 import { RowLinks } from "./row-links";
+import dynamic from "next/dynamic";
 import type { RowExtra } from "../../../lib/thread/creator-home";
 import type { Gist } from "../list-gist";
+// The quick look loads as its own module (it brings the in-page video player and its CSS), so pages and tests that only
+// need the rows (skin-match.tsx) never load it; it still renders on the server, so its text is in the HTML.
+const GistBody = dynamic(() => import("./rank-gist").then(m => m.GistBody));
 import { niche } from "../../../lib/niche";
 import { usePicks, usePayload, pctsFor, complete, LEVEL_OPTS, STYLE_OPTS, BUDGETS, styleLabel } from "./picks";
 import { useAudioPicks } from "./audio-match";
@@ -45,13 +49,14 @@ function useBestFit(rows: V5Row[], wire?: AudioWire[]) {
  *  "N loved" under the bar (owner 2026-11-21), the number the list goes by. */
 /** `fitId`: the best fit worked out by the site's own match (SkinRecs, live/skin-match.tsx); padel's engine when left out. */
 /** `links`: each row's See reviews and price links (app/thread/row-links.ts) on the sites that show them; none elsewhere. */
-export function RankRows({ rows, ratingLabel, opinions, markLoved = false, wire, fitId, links, gists }: { rows: V5Row[]; ratingLabel: string | null; opinions: [string, string]; markLoved?: boolean; wire?: AudioWire[]; fitId?: string | null;
+export function RankRows({ rows, ratingLabel, opinions, markLoved = false, wire, fitId, links, gists, listFor }: { rows: V5Row[]; ratingLabel: string | null; opinions: [string, string]; markLoved?: boolean; wire?: AudioWire[]; fitId?: string | null;
   links?: Record<string, Pick<RowExtra, "href" | "price">>;
-  /** PickleballRecs (owner OK 2026-11-29): a short gist per row behind a +/− toggle (app/thread/list-gist.ts). */ gists?: Record<string, Gist> }) {
+  /** PickleballRecs (owner OK 2026-11-29): a short gist per row behind a +/− toggle (app/thread/list-gist.ts). */ gists?: Record<string, Gist>;
+  /** The list in words for the gist's "Why it's #N …" label ("for beginners", "overall"). */ listFor?: string }) {
   const auto = useBestFit(rows, wire), bestId = fitId === undefined ? auto?.row.id : fitId;
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const flip = (id: string) => setOpen(s => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  return <>{rows.map(r => { const total = r.pos + r.mix + r.neg, x = links?.[r.id], g = gists?.[r.id], on = open.has(r.id);
+  const list = <>{rows.map(r => { const total = r.pos + r.mix + r.neg, x = links?.[r.id], g = gists?.[r.id], on = open.has(r.id);
     // A div with the name as a stretched link (the whole row still opens the product), so the row's own links can sit in it.
     const row = <div key={r.id} className={`rk5-row${g ? " has-gist" : ""}`}>
       <span className="rank">{r.rank}</span>
@@ -72,31 +77,14 @@ export function RankRows({ rows, ratingLabel, opinions, markLoved = false, wire,
         {links && <RowLinks href={r.href} x={x}/>}
       </span>
       {g && <button type="button" className="rk5-pm" aria-expanded={on} aria-controls={`gist-${r.id}`} aria-label={on ? `Hide the quick look at ${r.name}` : `Quick look at ${r.name}`}
-        onClick={() => flip(r.id)}><span aria-hidden="true">{on ? "\u2212" : "+"}</span></button>}
+        onClick={() => flip(r.id)}/>}
     </div>;
     if (!g) return row;
     // A native <details> (owner rule: the gist text is in the HTML for search engines), opened from the row's +/− button.
     return <div key={r.id} className="rk5-item">{row}
-      <details id={`gist-${r.id}`} className="rk5-gist" open={on}><summary hidden>Quick look</summary><GistBody g={g} href={x?.href ?? r.href}/></details>
+      <details id={`gist-${r.id}`} className="rk5-gist" open={on}><summary hidden>Quick look</summary><GistBody g={g} href={x?.href ?? r.href} why={`Why it's #${r.rank} ${listFor ?? "here"}`}/></details>
     </div>; })}</>;
-}
-
-const TAKE = { pos: "Loved it", mix: "Mixed", neg: "Not for me" } as const;
-/** The gist: the headline, loved for / watch for with grade words, Reddit in words, a few review cards, the full page link. */
-function GistBody({ g, href }: { g: Gist; href: string }) {
-  return <div className="rk5-gb">
-    {g.head && <p className="hd">{g.head}</p>}
-    {(g.likes.length > 0 || g.warns.length > 0 || g.reddit) && <div className="pts">
-      {g.likes.length > 0 && <span className="grp"><b>Loved for</b>{g.likes.map(p => <span key={p.label} className={`gp ${p.k}`}>{p.label}<i>{p.word}</i></span>)}</span>}
-      {g.warns.length > 0 && <span className="grp"><b>Watch for</b>{g.warns.map(p => <span key={p.label} className={`gp ${p.k}`}>{p.label}<i>{p.word}</i></span>)}</span>}
-      {g.reddit && <span className="grp"><b>Reddit and forums</b><span className="rd">{g.reddit}</span></span>}
-    </div>}
-    {g.cards.length > 0 && <div className="cards">{g.cards.map(c => <a key={c.id} className="cd" href={c.url} target="_blank" rel="noopener nofollow">
-      {c.thumb ? <img src={c.thumb} alt="" loading="lazy" width={120} height={68}/> : <span className="ph" aria-hidden="true">{c.kind === "blog" ? "Blog" : "Video"}</span>}
-      <span className="tx"><span className="who"><strong>{c.who}</strong><span className={`tk ${c.stance}`}>{TAKE[c.stance]}</span></span><span className="ln">{c.line}</span></span>
-    </a>)}</div>}
-    <a className="full" href={th(href)}>Full page ›</a>
-  </div>;
+  return list;
 }
 
 /** The quick match box. On phones (owner 2026-11-25) it sits above the list (thread.css, .rk5-grid order) and starts folded:
