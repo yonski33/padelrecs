@@ -63,6 +63,7 @@ import { mentions } from "../../lib/thread/mentions";
 import { padelOffers, newestCheck, type ShopOffer } from "../../lib/padel-offers";
 import { storiesSite, VOTE_SOURCE_NOTE, consensusBlocksOn, paddleV13On, energyOn } from "../../lib/thread/sites";
 import { EnergyPage, type EnergyRow, type EnergyPick } from "./energy-page";
+import { EnergyReviews } from "./live/energy-reviews";
 import compareLines from "../../db/creators/compare-lines.json";
 import reviewPoints from "../../db/creators/review-points.json";
 import { specPills } from "../../lib/thread/spec-pills";
@@ -423,9 +424,9 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
           fit={<CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want to see your match" energy/>}
           compared={compared.map(({ x, href, men, line, plus: pl, minus: mi }) => ({ key: x.id, href: th(href), brand: (x as { brand?: string | null }).brand || null, name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), men, plus: pl, minus: mi, line }))}
           picks={ePicks} picksMore={Math.max(0, picks.length - ePicks.length)}
-          feed={<MentionsProvider {...mxProps}><CreatorReviews reviews={v13Feed} count={rs.length} roundup={null} title="What people said"
+          feed={<EnergyReviews reviews={v13Feed}
             sub={[plural(rs.length, "review"), rdTone ? "Reddit and forums" : null, showVotes && votes.total ? `${votes.total.toLocaleString("en-US")} ${W.person} votes` : null].filter(Boolean).join(" · ")}
-            lead={redditCard}/></MentionsProvider>}
+            reddit={rd ? <div id="reddit-card"><RedditBox rd={rd}/></div> : reddit.length > 0 ? <div id="reddit-card"><RedditRoundup items={reddit}/></div> : null}/>}
           vote={voteBox}
           discussion={<section className="thc-sec2 thc-comments"><Comments page={`racket:${r.id}`} title="Discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []}/></section>}
           sticky={stick && <StickyPrice name={name} pic={pic} price={stick.price} priceWord={stick.word} cta={stick.cta}/>}/>

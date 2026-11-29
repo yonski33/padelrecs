@@ -150,10 +150,10 @@ function Card({ x, lit, configs }: { x: ReviewEntry; lit: boolean; configs?: boo
 /** `configs` and `axis` (LaptopRecs): each card's "Reviewed: ..." line, and the model's config axis for the "All (n) · <group>
  *  (n)" chips, shown only when 2 or more groups have cards; the chips filter in the browser like the other pills. */
 
-export function CreatorReviews({ reviews, roundup, configs, axis, title = "Reviews", lead, sub }: { reviews: ReviewEntry[]; count: number; roundup?: ReactNode;
+export function CreatorReviews({ reviews, roundup, configs, axis, title = "Reviews", lead }: { reviews: ReviewEntry[]; count: number; roundup?: ReactNode;
   configs?: boolean; axis?: ConfigAxis | null;
   /** Paddle page v13: the heading ("One by one") and the Reddit and expert lists cards shown first, under All only. */
-  title?: string; lead?: ReactNode; /** The energy page: a grey line after the heading ("23 reviews · Reddit and forums"). */ sub?: string }) {
+  title?: string; lead?: ReactNode }) {
   const [only, setOnly] = useState<Stance | "all">("all"), [src, setSrc] = useState<Src>(null), [by, setBy] = useState<"stance" | "newest">("stance");
   const [grp, setGrp] = useState<string | null>(null);
   const groups = useMemo(() => configs ? configGroups(reviews, axis ?? null) : [], [reviews, configs, axis]);
@@ -199,7 +199,7 @@ export function CreatorReviews({ reviews, roundup, configs, axis, title = "Revie
   return <VideoProvider><section id={title === "The long version" ? "long" : "reviews"} className="thc-reviews">
     {/* Paddle page v3: the heading on the same row as the filter chips; a chip only when it has cards; Sort at the end. */}
     <div className="thc-rv-h v3">
-      <h2>{title}</h2>{sub && <span className="thc-rv-sub">{sub}</span>}
+      <h2>{title}</h2>
     <div className="thc-pills" role="group" aria-label="Filter reviews">{pills.map(([k, l, c]) =>
       <button key={k} type="button" aria-pressed={only === k && (k !== "all" || !src)} onClick={() => { setOnly(k); if (k === "all") setSrc(null); }}>
         <span style={{ color: only === k && k === "all" && !src ? "#fff" : DOT[k] }} aria-hidden="true">●</span>{`${l} (${c})`}</button>)}
