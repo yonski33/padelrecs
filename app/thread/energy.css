@@ -87,8 +87,7 @@ body:has(.thc-en) { background: #fffef7; }
 .en-pan .blocks i { flex: none; width: 14px; height: 8px; border-radius: 2px; }
 .en-pan .bar3 { display: flex; height: 8px; border-radius: 999px; overflow: hidden; gap: 1.5px; }
 .en-pan .blocks i.pos { background: #22c55e; } .en-pan .blocks i.mix { background: #facc15; } .en-pan .blocks i.neg { background: #f87171; }
-/* The players' bar keeps the row's navy-to-grey shades, so the open panel matches the bar above it. */
-.en-pan .bar3 i.pos { background: var(--en-navy); } .en-pan .bar3 i.mix { background: #71717a; } .en-pan .bar3 i.neg { background: #d4d4d8; }
+.en-pan .bar3 i.pos { background: #22c55e; } .en-pan .bar3 i.mix { background: #facc15; } .en-pan .bar3 i.neg { background: #f87171; }
 .en-pan .cap { font-size: 12px; line-height: 1.35; color: var(--en-txt); }
 .en-pan .apart { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: #854d0e; }
 .thc-en .en .en-pan a.go { grid-column: 1 / -1; font-size: 13px; font-weight: 800; }
@@ -103,7 +102,8 @@ body:has(.thc-en) { background: #fffef7; }
 .en-pl { display: flex; flex-direction: column; gap: 5px; }
 .en-pbar { height: 12px; }
 .en-pbar i { border-radius: 4px; }
-.en-pbar .pos { background: var(--en-navy); } .en-pbar .mix { background: #71717a; } .en-pbar .neg { background: #d4d4d8; }
+/* Same green / yellow / red as the reviewers' blocks and the head bars (owner 2026-11-29: no navy-and-green mix). */
+.en-pbar .pos { background: #22c55e; } .en-pbar .mix { background: #facc15; } .en-pbar .neg { background: #f87171; }
 .en-pl-l { font-size: 12px; color: var(--en-txt); }
 .en-say { font-size: 15px; line-height: 1.5; }
 .thc-en .en-say mark { background: #FFF200; color: inherit; border-radius: 4px; padding: 0 3px; font-weight: 400; }
