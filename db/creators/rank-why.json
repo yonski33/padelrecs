@@ -1,1 +1,98 @@
-{ "pickleball": {} }
+{
+ "pickleball": {
+  "best-pickleball-paddles": {
+   "vatic-pro-prism-flash": "Plush, soft touch makes dinks, resets and third shot drops feel easy, with solid spin and a forgiving face, though power is limited next to thermoform paddles.",
+   "six-zero-coral-pro-16mm": "Easy, predictable dinks, drops and resets plus rough grit that keeps its bite; the catch is power is just average for some and off-center hits feel less stable.",
+   "six-zero-double-black-diamond-control": "Standout spin with a big, even, forgiving hitting area and easy resets, though the soft game takes some care to avoid pop-ups.",
+   "vatic-pro-v-sol-pro": "Easy pop and steady control with a forgiving face and good dwell on dinks and resets; the catch is some find it harsh on the arm.",
+   "six-zero-coral-16mm": "Easy dinks, steady resets and soft touch on drops, with good spin and a forgiving face; the catch is drives and put-aways can feel a bit muted.",
+   "11six24-vapor-power-2": "Big spin from grit that holds up, easy-to-shape dinks and resets, and a plush, forgiving face; the catch is some dead spots near the top.",
+   "honolulu-j6cr": "Gritty face bites the ball for heavy topspin, with a large forgiving hitting area and easy resets, though the grit can fade after a couple of months.",
+   "six-zero-ruby": "Big spin from the textured surface, plus a forgiving face and solid pop on drives and overheads; the catch is volleys can need a harder swing and resets feel awkward.",
+   "11six24-ultre-power-2": "Easy power and lots of bite from the textured face, with a big forgiving hitting area; the catch is soft drops and resets need a lighter touch.",
+   "vatic-pro-saga": "Standout spin and easy control on resets and dinks, with a large, stable hitting area and gentle feel on the arm; the catch is power takes real swings."
+  },
+  "best-power-pickleball-paddles": {
+   "joola-perseus-pro-iv": "Big pop on serves and returns with easy topspin and a forgiving, arm-friendly feel; the catch is touch on soft dinks and drops divides players.",
+   "11six24-ultre-power-2": "Pop comes easily and the textured face grabs the ball for biting spin on drives and serves, though soft drops and resets take extra precision.",
+   "six-zero-black-opal-14mm": "Hits very hard with plenty of pop for putaways, drives and serves, plus strong spin off the raw carbon face; the catch is a small hitting area that punishes off-center shots.",
+   "11six24-vapor-power-2": "Big, forgiving hitting area with grit that grabs the ball for spin and a plush feel, though players are split on power and the top can feel dead.",
+   "honolulu-j6cr": "Plenty of pop for serves and drives, backed by a gritty face that grabs the ball for heavy topspin; the catch is power is mid-tier and grit can fade.",
+   "honolulu-j2cr": "Punchy drives, serves and put-aways backed by gritty spin that grabs the ball, though some feel the power is mid tier next to the hardest hitters.",
+   "selkirk-labs-project-boomstik-elongated": "Effortless pop on drives and serves, with a grippy surface and a forgiving face on off-center hits; the catch is the soft game, where the pop makes it tricky to keep dinks down.",
+   "crbn1-trufoam-genesis": "Reach from the elongated shape and a steady, strong swing with grippy spin on drives, though the pop sits mid-range and some find the hitting area hard to read.",
+   "vatic-pro-v-sol-pro": "Solid, controlled drives and serves with easy pop and a forgiving hitting area; the catch is it trails the harder hitters and some find it harsh on the arm.",
+   "paddletek-bantam-tko-cx": "Big pop on drives and put-aways from nearly anywhere on the face, plus crisp grit for spin; the catch is blocks and resets take time to dial in."
+  },
+  "best-control-pickleball-paddles": {
+   "vatic-pro-prism-flash": "Plush, soft touch makes dinks, resets, blocks and third shot drops feel easy, with a forgiving hitting area and good spin; the catch is power is limited for some.",
+   "six-zero-double-black-diamond-control": "Easy, forgiving dinks and resets with a big, even hitting area and standout spin; the catch is the soft game needs care to avoid pop-ups.",
+   "six-zero-coral-16mm": "Easy dinks, steady resets and soft touch on drops, with a forgiving face and good spin; the catch is drives and put-aways can feel a bit muted.",
+   "six-zero-coral-pro-16mm": "Dinks, drops and resets feel easy and predictable, backed by rough grit that keeps its bite, though power is middling and the hitting area gets less stable off center.",
+   "six-zero-ruby": "Plush touch on dinks and drops with plenty of spin and a forgiving face, though resets can feel awkward and the grit may fade over time.",
+   "11six24-pegasus-jelly-bean-2": "Soft, cushiony feel makes dinks, drops and resets come easy, with a big forgiving face and lasting spin; the catch is very little pop.",
+   "crbn2-trufoam-genesis": "Soft, stable touch on dinks, drops and resets with plenty of spin and a forgiving face; the catch is power is only middling for some.",
+   "11six24-ultre-jelly-bean-2": "Soft, dense feel that keeps dinks, drops and resets low, plus plenty of spin; the catch is modest power and a head-heavy swing in fast hand battles.",
+   "spartus-apollo": "Plush, easy dinks and resets on a very forgiving hitting area, with a grippy textured face that bites the ball; the catch is some power has to come from you.",
+   "joola-perseus-pro-v": "Soft, controllable touch on dinks, drops and resets with a big forgiving hitting area and lots of grab; the catch is power is only mid tier."
+  },
+  "best-spin-pickleball-paddles": {
+   "six-zero-coral-pro-16mm": "Very rough grit that keeps its bite for lasting spin, with easy, predictable dinks and resets; the catch is power is just average for some players.",
+   "vatic-pro-prism-flash": "Strong spin on topspin, backspin and sidespin, backed by a plush, soft touch on dinks and resets; the catch is power is limited next to thermoform paddles.",
+   "six-zero-ruby": "Textured aramid face bites the ball for big spin, with plenty of pop on drives and a forgiving hitting area, though the grit and pop can fade over time.",
+   "six-zero-double-black-diamond-control": "Standout spin off the raw carbon face, plus easy, forgiving resets and a big hitting area; the catch is soft-game touch needs care to avoid pop-ups.",
+   "11six24-ultre-power-2": "Textured face gives plenty of bite on drops, drives and serves, with easy pop and a forgiving hitting area, though soft resets at the kitchen take extra touch.",
+   "six-zero-coral-16mm": "Textured face gives good spin without feeling gritty, plus easy dinks and soft touch on drops; the catch is drives and put-aways can feel a bit muted.",
+   "11six24-vapor-power-2": "Grit that holds up and bites the ball for big spin, with a forgiving face and easy-to-shape dinks; the catch is some dead spots near the top.",
+   "joola-perseus-pro-iv": "Spin comes easily, especially on topspin serves, backed by big pop and a forgiving face, though some want more grit and touch on drops.",
+   "vatic-pro-v-sol-pro": "Plenty of spin on drives and serves, backed by easy control and a forgiving hitting area, though some find the spin only average and the feel a bit harsh on the arm.",
+   "honolulu-j6cr": "Gritty face grabs the ball for heavy topspin, with a big forgiving hitting area and easy resets, though a few find the grit fades after a couple of months."
+  },
+  "best-pickleball-paddles-for-tennis-elbow": {
+   "six-zero-coral-pro-16mm": "Easy, predictable dinks, drops and resets plus durable grit that keeps its bite; the catch is power is just average for some and off-center hits can feel less stable.",
+   "six-zero-double-black-diamond-control": "Forgiving face and easy, tidy resets and dinks keep jarring off-center hits in check, plus plenty of spin; the catch is the soft game needs care to avoid pop-ups.",
+   "six-zero-coral-16mm": "Calm, soft touch on dinks, drops and resets with a forgiving face and good spin, though drives and put-aways can feel a bit muted.",
+   "vatic-pro-prism-flash": "Plush, soft feel that makes dinks, resets and blocks easy on the arm, with a forgiving hitting area; the catch is power is limited for some.",
+   "vatic-pro-v-sol-pro": "Easy pop and controlled drives with a big forgiving hitting area and good dwell on dinks, though arm comfort is the catch, since several players felt harsh vibrations.",
+   "honolulu-j2cr": "Large, forgiving hitting area with grit that bites for spin and predictable dinks, though it feels less soft than a dedicated control paddle, which matters for sore arms.",
+   "honolulu-j6cr": "Forgiving face that soaks up pace on resets and drops, with plenty of spin and pop; the catch is the grit can fade after a couple of months.",
+   "crbn2-trufoam-genesis": "Damp, low-vibration feel with soft, stable dinks and resets that go easy on the arm.",
+   "gearbox-gx2-power-hybrid": "Big, stable, forgiving hitting area with strong pop that players love; the catch is that touch shots like drops and resets can take some practice.",
+   "spartus-spitfire-elongated": "Big spin and a roomy, forgiving face across the whole paddle, plus good pop on drives; the catch is soft resets and dinks can take extra effort."
+  },
+  "best-pickleball-paddles-for-beginners": {
+   "11six24-pegasus-jelly-bean-2": "Large, forgiving hitting area with a soft, cushiony feel that makes dinks, drops and resets easy, though power is limited.",
+   "vatic-pro-prism-flash": "Plush, soft touch makes dinks, resets and drops feel easy, with a big forgiving hitting area and good spin, though power is limited next to thermoform paddles.",
+   "pickleball-apes-pulse": "Forgiving hitting area that handles off-center hits, plus easy dinks, drops and resets with a soft, damped feel; the catch is power is hit or miss.",
+   "pickleball-apes-harmony": "Large, forgiving hitting area and easy, predictable touch on resets, blocks and drops make it friendly to learn on; the catch is it's light on power.",
+   "spartus-spitfire-widebody": "Big, stable forgiving face that handles off-center hits well, plus easy spin from a gritty surface; the catch is dinks and resets take a few games to dial in.",
+   "joola-scorpeus-3s": "Lively pop on drives plus enough touch for dinks and soft-game shots; the catch is some players found it wore down after heavy play.",
+   "crbn3-trufoam-genesis": "Easy soft game with simple dinks, predictable resets and a gentle, low-vibration feel, though the hitting area is hit or miss and it's less powerful than you might expect.",
+   "enhance-duo": "Forgiving hitting area and easy, composed dinks and resets help new players find control, plus grippy spin; the catch is power feels middling and off-center hits lose some energy."
+  },
+  "best-elongated-pickleball-paddles": {
+   "honolulu-j6cr": "Plenty of power on serves and drives plus a big, forgiving hitting area and gritty bite for heavy topspin; the catch is the grit can fade after a couple of months.",
+   "joola-perseus-pro-iv": "Big pop on serves and returns plus easy spin and a gentle feel on the arm; the catch is touch on dinks and drops divides players.",
+   "luzz-cannon": "Big, crisp power on drives and put-aways with heavy grit that bites for topspin, though it can feel harsh on the arm and takes practice at the kitchen.",
+   "joola-agassi-pro": "Hard-hitting power with plenty of spin from the textured face, plus a gentle feel on the arm; the catch is some players feel the pop fade and the hitting area is hit or miss.",
+   "11six24-hurache-x-power-2": "Grippy spin that keeps shots in play, plus enough drive and put-away power for an elongated shape; the catch is a smaller, less steady hitting area on off-center hits.",
+   "spartus-spitfire-elongated": "Gritty face that bites the ball for heavy spin, plus good drive pop and a forgiving hitting area despite the long shape; soft resets can take extra effort.",
+   "luzz-pro-4-inferno": "Easy pop and strong drives with a forgiving face that's gentle on the arm, though the gritty face can wear down and lose its bite.",
+   "enhance-mpp-turbo": "Strong power plus a big forgiving hitting area and confident touch on drops and resets; the catch is the grit can wear down fast and some faces bubble.",
+   "crbn1-trufoam-genesis": "Grabby spin with long dwell time and a soft, dampened feel on dinks and resets; the catch is that power is only middling and the hitting area splits opinion.",
+   "joola-hyperion-pro-iv": "Plenty of pop on drives and serves, with a wide, forgiving hitting area and good spin; the catch is the soft game can feel a bit firmer and less plush."
+  },
+  "best-hybrid-pickleball-paddles": {
+   "vatic-pro-prism-flash": "Plush, soft touch on dinks, resets and third shot drops, with good spin and a forgiving hitting area; the catch is power is split, with some wanting more pop.",
+   "six-zero-coral-pro-16mm": "Easy, predictable dinks and resets paired with grit that keeps its bite and gives real pop on drives; the catch is power is middling and off-center hits can feel less stable.",
+   "six-zero-double-black-diamond-control": "Easy, forgiving dinks and resets paired with standout spin and enough pop to attack, though a few find the soft game needs care to avoid pop-ups.",
+   "vatic-pro-v-sol-pro": "Easy pop on drives and serves paired with manageable dinks and resets, so touch and power blend well; the catch is some feel harsh vibrations in the arm.",
+   "six-zero-coral-16mm": "Easy dinks, steady resets and good touch on drops, plus a textured face that bites without feeling gritty; the catch is drives and put-aways can feel a bit muted.",
+   "11six24-vapor-power-2": "Gritty spin and easy-to-shape dinks and resets sit alongside a plush, forgiving hitting area; the catch is mixed power and some dead spots near the top.",
+   "six-zero-ruby": "Blends dink and drop touch with real pop on drives and overheads, plus plenty of spin from its textured face; the catch is resets can feel awkward and volleys may need a harder swing.",
+   "11six24-ultre-power-2": "Easy pop paired with a textured face that bites on drives, drops and serves, plus a forgiving hitting area; the catch is soft resets and drops can take extra precision.",
+   "vatic-pro-saga": "Easy-to-control dinks and resets paired with plenty of power on hard swings and standout spin, though some say the pop takes real effort to get.",
+   "honolulu-j2cr": "Punchy drives and putaways paired with predictable dinks and resets, plus grit that grabs the ball; the catch is it feels less soft than a true control paddle."
+  }
+ }
+}
