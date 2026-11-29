@@ -12,8 +12,6 @@ import { VideoProvider } from "./video-overlay";
 type Stance = "pos" | "mix" | "neg";
 type Src = "youtube" | "blog" | "tiktok";
 
-/** At a glance rows shown before "Show all N". */
-const GLANCE_FIRST = 5;
 const ini = (n: string) => n.replace(/^the\s+/i, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]!.toUpperCase()).join("");
 
 export function EnergyReviews({ reviews, reddit, sub, lines }: { reviews: ReviewEntry[]; reddit: ReactNode; sub: string;
@@ -37,9 +35,19 @@ export function EnergyReviews({ reviews, reddit, sub, lines }: { reviews: Review
   const srcs = (["youtube", "blog", "tiktok"] as const).map(k => [k, count(x => x.kind === k)] as const).filter(x => x[1] > 0);
   const filtered = !!(only || src);
   const list = useMemo(() => reviews.filter(x => (!only || x.stance === only) && (!src || x.kind === src)), [reviews, only, src]);
-  const first = filtered ? null : reviews[0] ?? null;
-  const rest = filtered ? list : reviews.slice(1);
+  const shown = filtered ? list : reviews;
   const chip = (on: boolean, label: string, click: () => void) => <button key={label} type="button" className="er-chip" aria-pressed={on} onClick={click}>{label}</button>;
+  // At a glance (owner 2026-11-29): the reviewers' side beside Reddit's, one line each, a tap opens the reviews at that card.
+  const glance = <div className="er-gl">
+    <div className="er-gl-h"><strong>At a glance</strong><span>{`All ${reviews.length} reviewers, one line each. Scroll, tap one to jump to it.`}</span></div>
+    <div className="er-gl-list">{reviews.map(x => <a key={x.id} className="er-gl-r" href={`#cr-${x.id}`}>
+      <span className="who">{x.avatar ? <img className="av" src={x.avatar} alt="" width={28} height={28} loading="lazy"/> : <span className={`av ${x.stance}`} aria-hidden="true">{ini(x.creator)}</span>}
+        <span className="nm"><strong>{x.creator}</strong><span>{x.kind === "youtube" ? "YouTube" : x.kind === "tiktok" ? "TikTok" : "Blog"}</span></span></span>
+      <span className={`tk ${x.stance}`}>{STANCE_LABEL[x.stance as Stance]}</span>
+      <span className="ln">{lines[x.id] ?? x.short}</span>
+      <span className="ar" aria-hidden="true">›</span>
+    </a>)}</div>
+  </div>;
   return <VideoProvider><section id="reviews" className="er">
     <div className="en-h2"><h2>What people said</h2><span>{sub}</span></div>
     <div className="er-chips" role="group" aria-label="Filter reviews">
@@ -47,26 +55,15 @@ export function EnergyReviews({ reviews, reddit, sub, lines }: { reviews: Review
       {stances.map(([k, n]) => chip(only === k, `${STANCE_LABEL[k]} (${n})`, () => setOnly(only === k ? null : k)))}
       {srcs.length > 1 && srcs.map(([k, n]) => chip(src === k, `${k === "youtube" ? "YouTube" : k === "blog" ? "Blog" : "TikTok"} (${n})`, () => setSrc(src === k ? null : k)))}
     </div>
-    {first && <div className={`er-top${reddit ? "" : " one"}`}>
+    {/* Top row (owner 2026-11-29): what players say (Reddit) beside what reviewers say (At a glance); the full cards below. */}
+    {!filtered && <div className={`er-top${reddit ? "" : " one"}`}>
       {reddit && <div className="er-rd">{reddit}</div>}
-      <div className="er-first"><Card x={first} lit={lit === first.id}/></div>
+      {glance}
     </div>}
-    {/* At a glance (owner 2026-11-29): one line per remaining reviewer, a tap opens the reviews at that card. The first
-        reviewer (shown above), Reddit and the expert lists are left out: they are already on screen. */}
-    {!filtered && !open && rest.length > 0 && <div className="er-gl">
-      <div className="er-gl-h"><strong>At a glance</strong><span>One line from more reviewers. Tap one to jump to their review.</span></div>
-      {rest.slice(0, GLANCE_FIRST).map(x => <a key={x.id} className="er-gl-r" href={`#cr-${x.id}`}>
-        <span className="who">{x.avatar ? <img className="av" src={x.avatar} alt="" width={28} height={28} loading="lazy"/> : <span className={`av ${x.stance}`} aria-hidden="true">{ini(x.creator)}</span>}
-          <span className="nm"><strong>{x.creator}</strong><span>{x.kind === "youtube" ? "YouTube" : x.kind === "tiktok" ? "TikTok" : "Blog"}</span></span></span>
-        <span className={`tk ${x.stance}`}>{STANCE_LABEL[x.stance as Stance]}</span>
-        <span className="ln">{lines[x.id] ?? x.short}</span>
-        <span className="ar" aria-hidden="true">›</span>
-      </a>)}
-      {/* One way to see more (owner 2026-11-29: two buttons were confusing): the box ends with Unzip, which opens every review. */}
-      <div className="er-gl-f"><button type="button" className="er-unzip" aria-expanded={false} onClick={() => setOpen(true)}>{`Unzip all ${reviews.length} reviews ▾`}</button></div>
-    </div>}
-    {(open || filtered) && rest.length > 0 && <div className="er-list">{rest.map(x => <Card key={x.id} x={x} lit={lit === x.id}/>)}</div>}
-    {filtered && rest.length === 0 && <p className="er-none">No reviews match this filter.</p>}
-    {!filtered && open && <button type="button" className="er-unzip" aria-expanded={true} onClick={() => { setOpen(false); document.getElementById("reviews")?.scrollIntoView({ block: "start" }); }}>Zip reviews back ▴</button>}
+    {(open || filtered) && shown.length > 0 && <div className="er-list">{shown.map(x => <Card key={x.id} x={x} lit={lit === x.id}/>)}</div>}
+    {filtered && shown.length === 0 && <p className="er-none">No reviews match this filter.</p>}
+    {/* One way to open the cards (owner 2026-11-29). */}
+    {!filtered && <button type="button" className="er-unzip" aria-expanded={open} onClick={() => { if (open) document.getElementById("reviews")?.scrollIntoView({ block: "start" }); setOpen(!open); }}>
+      {open ? "Zip reviews back ▴" : `Unzip all ${reviews.length} reviews ▾`}</button>}
   </section></VideoProvider>;
 }
