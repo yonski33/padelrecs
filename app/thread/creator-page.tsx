@@ -424,9 +424,9 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
           fit={<CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want to see your match" energy/>}
           compared={compared.map(({ x, href, men, line, plus: pl, minus: mi }) => ({ key: x.id, href: th(href), brand: (x as { brand?: string | null }).brand || null, name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), men, plus: pl, minus: mi, line }))}
           picks={ePicks} picksMore={Math.max(0, picks.length - ePicks.length)}
-          feed={<EnergyReviews reviews={v13Feed}
+          feed={<MentionsProvider {...mxProps}><EnergyReviews reviews={v13Feed}
             sub={[plural(rs.length, "review"), rdTone ? "Reddit and forums" : null, showVotes && votes.total ? `${votes.total.toLocaleString("en-US")} ${W.person} votes` : null].filter(Boolean).join(" · ")}
-            reddit={rd ? <div id="reddit-card"><RedditBox rd={rd}/></div> : reddit.length > 0 ? <div id="reddit-card"><RedditRoundup items={reddit}/></div> : null}/>}
+            reddit={rd ? <div id="reddit-card"><RedditBox rd={rd}/></div> : reddit.length > 0 ? <div id="reddit-card"><RedditRoundup items={reddit}/></div> : null}/></MentionsProvider>}
           vote={voteBox}
           discussion={<section className="thc-sec2 thc-comments"><Comments page={`racket:${r.id}`} title="Discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []}/></section>}
           sticky={stick && <StickyPrice name={name} pic={pic} price={stick.price} priceWord={stick.word} cta={stick.cta}/>}/>

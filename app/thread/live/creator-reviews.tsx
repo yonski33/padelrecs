@@ -43,7 +43,7 @@ export function Avatar({ name, kind, size, src }: { name: string; kind: CreatorR
 }
 
 /** `configs`: the site's reviews carry the config they tested (LaptopRecs), shown as a "Reviewed: ..." line. */
-function Card({ x, lit, configs }: { x: ReviewEntry; lit: boolean; configs?: boolean }) {
+export function Card({ x, lit, configs }: { x: ReviewEntry; lit: boolean; configs?: boolean }) {
   const [open, setOpen] = useState(false);
   const tt = x.kind === "tiktok", measured = measuredLine(x.measured);
   const thumb = x.kind === "youtube" ? thumbOf(x.url) : null;
