@@ -42,7 +42,7 @@ export function EnergyPage(p: {
   reviews: { pos: number; mix: number; neg: number; total: number; word: string };
   price: ReactNode; built: { v: number | null; l: string }[]; howHref: string;
   headline: string | null; also: string | null;
-  rows: EnergyRow[]; fit: ReactNode; compared: EnergyCompare[]; picks: EnergyPick[]; picksMore: number; more: EnergyMore[];
+  rows: EnergyRow[]; fit: ReactNode; compared: EnergyCompare[]; more: EnergyMore[];
   feed: ReactNode; vote: ReactNode; discussion: ReactNode; sticky: ReactNode;
 }) {
   const v = p.votes, hero = v.total >= p.playersMin, pct = v.total ? Math.round((100 * v.pos) / v.total) : 0;
@@ -130,7 +130,7 @@ export function EnergyPage(p: {
 
     {p.fit && <section className="en-fit">{p.fit}</section>}
 
-    {(p.compared.length > 0 || p.picks.length > 0) && <section className={`en-cmp${p.compared.length && p.picks.length ? "" : " one"}`}>
+    {p.compared.length > 0 && <section className="en-cmp one">
       {p.compared.length > 0 && <div className="en-cmp-l">
         <h2>Often compared to</h2>
         <div className="en-cmp-g">{p.compared.map(c => <a key={c.key} className="en-cc" href={c.href}>
@@ -143,15 +143,6 @@ export function EnergyPage(p: {
           {!c.plus && !c.minus && c.line && <span className="ln">{c.line}</span>}
           <span className="go">See the paddle ›</span>
         </a>)}</div>
-      </div>}
-      {p.picks.length > 0 && <div id="expert-lists" className="en-xp">
-        <span className="en-xp-h"><span className="st" aria-hidden="true">★</span>Expert lists</span>
-        <div className="en-xp-top"><span className={`b${p.picks[0]!.badge.length > 3 ? " w" : ""}`}>{p.picks[0]!.badge}</span><span><strong>{p.picks[0]!.outlet}</strong><br/>{p.picks[0]!.list}</span></div>
-        {p.picks[0]!.reason && <p>{p.picks[0]!.reason}</p>}
-        <a className="en-xp-go" href={p.picks[0]!.url} target="_blank" rel="nofollow noopener">{`${p.picks[0]!.watch ? "Watch" : "Read"} the list ↗`}</a>
-        {p.picks.length > 1 && <ul className="en-xp-more">{p.picks.slice(1).map(x => <li key={x.key}><span className="b">{x.badge}</span>
-          <a href={x.url} target="_blank" rel="nofollow noopener">{x.outlet}</a><span className="l">{x.list}</span></li>)}</ul>}
-        {p.picksMore > 0 && <span className="en-xp-n">{`and ${p.picksMore} more ${p.picksMore === 1 ? "list" : "lists"}`}</span>}
       </div>}
     </section>}
 
@@ -176,4 +167,18 @@ export function EnergyPage(p: {
     </section>}
     {p.sticky}
   </div>;
+}
+
+/** The expert lists box (owner 2026-11-29: beside the Reddit card in What people said). */
+export function ExpertBox({ picks, more }: { picks: EnergyPick[]; more: number }) {
+  if (!picks.length) return null;
+  return <div id="expert-lists" className="en-xp">
+        <span className="en-xp-h"><span className="st" aria-hidden="true">★</span>Expert lists</span>
+        <div className="en-xp-top"><span className={`b${picks[0]!.badge.length > 3 ? " w" : ""}`}>{picks[0]!.badge}</span><span><strong>{picks[0]!.outlet}</strong><br/>{picks[0]!.list}</span></div>
+        {picks[0]!.reason && <p>{picks[0]!.reason}</p>}
+        <a className="en-xp-go" href={picks[0]!.url} target="_blank" rel="nofollow noopener">{`${picks[0]!.watch ? "Watch" : "Read"} the list ↗`}</a>
+        {picks.length > 1 && <ul className="en-xp-more">{picks.slice(1).map(x => <li key={x.key}><span className="b">{x.badge}</span>
+          <a href={x.url} target="_blank" rel="nofollow noopener">{x.outlet}</a><span className="l">{x.list}</span></li>)}</ul>}
+        {more > 0 && <span className="en-xp-n">{`and ${more} more ${more === 1 ? "list" : "lists"}`}</span>}
+      </div>;
 }

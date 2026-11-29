@@ -14,7 +14,8 @@ type Src = "youtube" | "blog" | "tiktok";
 
 const ini = (n: string) => n.replace(/^the\s+/i, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]!.toUpperCase()).join("");
 
-export function EnergyReviews({ reviews, reddit, sub, lines }: { reviews: ReviewEntry[]; reddit: ReactNode; sub: string;
+export function EnergyReviews({ reviews, reddit, side, sub, lines }: { reviews: ReviewEntry[]; reddit: ReactNode; sub: string;
+  /** Beside the Reddit card: the expert lists box (owner 2026-11-29). */ side?: ReactNode;
   /** Each review's one-line key point, for At a glance (owner 2026-11-29). */ lines: Record<string, string> }) {
   const [only, setOnly] = useState<Stance | null>(null), [src, setSrc] = useState<Src | null>(null), [open, setOpen] = useState(false);
   const [lit, setLit] = useState<string | null>(null);
@@ -39,7 +40,7 @@ export function EnergyReviews({ reviews, reddit, sub, lines }: { reviews: Review
   const chip = (on: boolean, label: string, click: () => void) => <button key={label} type="button" className="er-chip" aria-pressed={on} onClick={click}>{label}</button>;
   // At a glance (owner 2026-11-29): the reviewers' side beside Reddit's, one line each, a tap opens the reviews at that card.
   const glance = <div className="er-gl">
-    <div className="er-gl-h"><strong>At a glance</strong><span>{`All ${reviews.length} reviewers, one line each. Scroll, tap one to jump to it.`}</span></div>
+    <div className="er-gl-h"><strong>At a glance</strong><span>{`All ${reviews.length} reviewers, one line each. Tap one to jump to their review.`}</span></div>
     <div className="er-gl-list">{reviews.map(x => <a key={x.id} className="er-gl-r" href={`#cr-${x.id}`}>
       <span className="who">{x.avatar ? <img className="av" src={x.avatar} alt="" width={28} height={28} loading="lazy"/> : <span className={`av ${x.stance}`} aria-hidden="true">{ini(x.creator)}</span>}
         <span className="nm"><strong>{x.creator}</strong><span>{x.kind === "youtube" ? "YouTube" : x.kind === "tiktok" ? "TikTok" : "Blog"}</span></span></span>
@@ -56,10 +57,12 @@ export function EnergyReviews({ reviews, reddit, sub, lines }: { reviews: Review
       {srcs.length > 1 && srcs.map(([k, n]) => chip(src === k, `${k === "youtube" ? "YouTube" : k === "blog" ? "Blog" : "TikTok"} (${n})`, () => setSrc(src === k ? null : k)))}
     </div>
     {/* Top row (owner 2026-11-29): what players say (Reddit) beside what reviewers say (At a glance); the full cards below. */}
-    {!filtered && <div className={`er-top${reddit ? "" : " one"}`}>
+    {/* Top row (owner 2026-11-29): Reddit beside the expert lists; At a glance under them, full width. */}
+    {!filtered && (reddit || side) && <div className={`er-top${reddit && side ? "" : " one"}`}>
       {reddit && <div className="er-rd">{reddit}</div>}
-      {glance}
+      {side}
     </div>}
+    {!filtered && glance}
     {(open || filtered) && shown.length > 0 && <div className="er-list">{shown.map(x => <Card key={x.id} x={x} lit={lit === x.id}/>)}</div>}
     {filtered && shown.length === 0 && <p className="er-none">No reviews match this filter.</p>}
     {/* One way to open the cards (owner 2026-11-29). */}

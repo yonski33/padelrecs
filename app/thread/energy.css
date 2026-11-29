@@ -368,3 +368,12 @@ body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-
 .er-top .er-gl { display: flex; flex-direction: column; max-height: 560px; }
 .er-gl-list { overflow-y: auto; flex: 1; min-height: 0; overscroll-behavior: contain; }
 @media (max-width: 760px) { .er-top .er-gl { max-height: 460px; } }
+
+/* Reddit + expert lists on top, At a glance full width under them, its rows scrolling inside (owner 2026-11-29). */
+.er-top { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.er-top .en-xp { align-self: start; }
+.er > .er-gl { display: flex; flex-direction: column; max-height: 520px; }
+/* Often compared to: four paddles across the full width. */
+.en-cmp.one .en-cmp-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .en-cmp.one .en-cmp-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .en-cmp.one .en-cmp-g { grid-template-columns: minmax(0, 1fr); } .er > .er-gl { max-height: 460px; } }

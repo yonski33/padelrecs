@@ -62,7 +62,7 @@ import { W } from "../../lib/thread/words";
 import { mentions } from "../../lib/thread/mentions";
 import { padelOffers, newestCheck, type ShopOffer } from "../../lib/padel-offers";
 import { storiesSite, VOTE_SOURCE_NOTE, consensusBlocksOn, paddleV13On, energyOn } from "../../lib/thread/sites";
-import { EnergyPage, type EnergyRow, type EnergyPick } from "./energy-page";
+import { EnergyPage, ExpertBox, type EnergyRow, type EnergyPick } from "./energy-page";
 import { EnergyReviews } from "./live/energy-reviews";
 import compareLines from "../../db/creators/compare-lines.json";
 import reviewPoints from "../../db/creators/review-points.json";
@@ -424,13 +424,12 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
           headline={wrap?.headline ?? null} also={pointsAlso}
           rows={eRows}
           fit={<CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want to see your match" energy/>}
-          compared={compared.map(({ x, href, men, line, plus: pl, minus: mi }) => ({ key: x.id, href: th(href), pic: x.pic ?? null, brand: (x as { brand?: string | null }).brand || null, name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), men, plus: pl, minus: mi, line }))}
-          picks={ePicks} picksMore={Math.max(0, picks.length - ePicks.length)}
-          more={simRows.filter(x => !compared.some(c => c.x.id === x.id)).slice(0, 8).map(x => { const t = x.pos + x.mix + x.neg, p = staged[x.slug]?.price;
+          compared={[...cmpAll.filter(x => x.men > 0), ...cmpAll.filter(x => x.men === 0 && (x.plus || x.minus || x.line)), ...cmpAll.filter(x => x.men === 0 && !x.plus && !x.minus && !x.line)].slice(0, 4).map(({ x, href, men, line, plus: pl, minus: mi }) => ({ key: x.id, href: th(href), pic: x.pic ?? null, brand: (x as { brand?: string | null }).brand || null, name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), men, plus: pl, minus: mi, line }))}
+          more={simRows.filter(x => ![...cmpAll.filter(c => c.men > 0), ...cmpAll.filter(c => c.men === 0 && (c.plus || c.minus || c.line)), ...cmpAll.filter(c => c.men === 0 && !c.plus && !c.minus && !c.line)].slice(0, 4).some(c => c.x.id === x.id)).slice(0, 8).map(x => { const t = x.pos + x.mix + x.neg, p = staged[x.slug]?.price;
             return { key: x.id, href: th(toSim(x).href), pic: x.pic ?? null, brand: (x as { brand?: string | null }).brand || null,
               name: stripBrand(shown(x.name, x.year), (x as { brand?: string | null }).brand), line: x.line ?? (x.best ? `Best for ${x.best}.` : null),
               loved: t >= PLAYERS_MIN ? { pct: Math.round((100 * x.pos) / t), n: t } : null, price: p ? usd(p.usd) : null }; })}
-          feed={<MentionsProvider {...mxProps}><EnergyReviews reviews={v13Feed} lines={Object.fromEntries(rs.map(x => [x.id, keyPoint(x)]))}
+          feed={<MentionsProvider {...mxProps}><EnergyReviews reviews={v13Feed} side={<ExpertBox picks={ePicks} more={Math.max(0, picks.length - ePicks.length)}/>} lines={Object.fromEntries(rs.map(x => [x.id, keyPoint(x)]))}
             sub={[plural(rs.length, "review"), rdTone ? "Reddit and forums" : null].filter(Boolean).join(" · ")}
             reddit={rd ? <div id="reddit-card"><RedditBox rd={rd}/></div> : reddit.length > 0 ? <div id="reddit-card"><RedditRoundup items={reddit}/></div> : null}/></MentionsProvider>}
           vote={voteBox}
