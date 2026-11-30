@@ -10,7 +10,7 @@ import { niche } from "../../../lib/niche";
 const PROFILE = niche.id === "skin" ? "skin type and main concern" : niche.id === "discgolf" ? "level and throw" : "level and side";
 export const metadata: Metadata = { title: "Privacy", description: `What ${niche.site.name} keeps when you post or sign in, and how to delete it.`, alternates: { canonical: "/privacy" } };
 
-const SECTIONS: { title: string; body: string[] }[] = [
+export const SECTIONS: { title: string; body: string[] }[] = [
   { title: "Posting without an account", body: [
     `A review or comment keeps the name you typed, your words, and the ${PROFILE} if you gave them.`,
     `A random device cookie, stored only as a keyed hash, lets one device have one vote per ${niche.words.one} and links your earlier posts if you sign in later. A hash of your network and browser limits floods. Your IP address is never stored as it is.`,

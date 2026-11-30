@@ -1,7 +1,7 @@
 /* The mock's own stylesheet (pickleballrecs-handoff prototypes/02-paddle-page.html), scoped to .pkp by
    scripts/pop-mock-scope.mjs. Owner 2026-11-30: copy the mock exactly. Do not hand-edit; regenerate. */
 body:has(.th) .th .pkp { line-height: normal; }
-body:has(.th) .th .pkp :where(h1, h2, h3, h4, p, a, button, input, select, textarea, details, summary, label, ul, ol, li, small, strong, b, em, q):not(:where(.pd-traits *, .pd-talk *, .pp *)) { all: revert; }
+body:has(.th) .th .pkp :where(h1, h2, h3, h4, p, a, button, input, select, textarea, details, summary, label, ul, ol, li, small, strong, b, em, q):not(:where(.pd-traits *, .pd-talk *, .pp *, .pop-live *)) { all: revert; }
 body:has(.th) .th .pkp { --ink: #18181b; --lime: #e7f04a; --lime2: #e9f7a3; --cream: #fffdf5; --navy: #1b1f3b; --muted: #52525b; --head: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; }
 body:has(.th) .th .pkp *:not(:where(.pp *)) { box-sizing: border-box; }
 body:has(.th) .th .pkp { margin: 0; background: var(--cream); color: var(--ink); font-family: Inter, system-ui, sans-serif; padding-bottom: 90px; }

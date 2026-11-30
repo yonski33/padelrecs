@@ -5,6 +5,7 @@
 //        node scripts/pop-mock-scope.mjs <handoff>/prototypes/03-all-paddles.html app/thread/pop-ap.css pka
 //        node scripts/pop-mock-scope.mjs <handoff>/prototypes/05-rankings-hub.html app/thread/pop-hb.css pkh
 //        node scripts/pop-mock-scope.mjs <handoff>/prototypes/06-creators.html app/thread/pop-cr.css pkc
+//        node scripts/pop-mock-scope.mjs <handoff>/prototypes/07-about-affiliate-contact-privacy.html app/thread/pop-in.css pki
 import postcss from "postcss";
 import { readFileSync, writeFileSync } from "node:fs";
 const [src, out, wrap = "pkm"] = process.argv.slice(2);
@@ -31,8 +32,8 @@ root.walkRules(r => { if (!r.nodes?.some(d => d.type === "decl" && d.prop === "f
   r.walkDecls("font-weight", d => d.remove()); r.append({ prop: "font-weight", value: "800" }); });
 // Before the mock's rules: put the site's global element styles (globals.css details/summary/input, .th h1-h3, line-height 1.5)
 // back to browser defaults inside the wrapper, as the mock page has them. :where() keeps it below every mock rule. The live
-// site components the owner asked for (vote boxes .pd-traits, discussion .pd-talk) and the home wall's cards (.pp, Keep exploring) keep the site styles they are built on.
+// site components the owner asked for (vote boxes .pd-traits, discussion .pd-talk) the home wall's cards (.pp, Keep exploring) and other live forms (.pop-live) keep the site styles they are built on.
 root.prepend(postcss.parse(`${P} { line-height: normal; }
-${P} :where(h1, h2, h3, h4, p, a, button, input, select, textarea, details, summary, label, ul, ol, li, small, strong, b, em, q):not(:where(.pd-traits *, .pd-talk *, .pp *)) { all: revert; }`));
+${P} :where(h1, h2, h3, h4, p, a, button, input, select, textarea, details, summary, label, ul, ol, li, small, strong, b, em, q):not(:where(.pd-traits *, .pd-talk *, .pp *, .pop-live *)) { all: revert; }`));
 writeFileSync(out, `/* The mock's own stylesheet (pickleballrecs-handoff prototypes/${src.split("/").pop()}), scoped to .${wrap} by\n   scripts/pop-mock-scope.mjs. Owner 2026-11-30: copy the mock exactly. Do not hand-edit; regenerate. */\n` + root.toString());
 console.log("rules", root.nodes.length);

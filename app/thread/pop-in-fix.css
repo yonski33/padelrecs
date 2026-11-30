@@ -1,0 +1,3 @@
+/* Pop about / affiliate / contact / privacy: hand-written fixes on top of the mock's own stylesheet (pop-in.css, generated). */
+body:has(.th) .th .pki .crumbs span { color: var(--ink); }
+body:has(.th) .th .pki .pop-live { margin-bottom: 18px; }
