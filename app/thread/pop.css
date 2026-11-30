@@ -73,7 +73,7 @@ body:has(.th) .th .pp-card.hint { animation: pp-wiggle 1.2s ease 0.6s 2; }
 body:has(.th) .th .pp-inside { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
 body:has(.th) .th .pp-card.on .pp-inside { grid-template-rows: 1fr; }
 body:has(.th) .th .pp-inside > div { overflow: hidden; min-height: 0; }
-body:has(.th) .th .pp-deep { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; padding-top: 10px; opacity: 0; transform: translateY(8px); transition: opacity .3s .2s, transform .3s .2s; }
+body:has(.th) .th .pp-deep { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; padding-top: 10px; opacity: 0; transform: translateY(8px); transition: opacity .3s .2s, transform .3s .2s; }
 body:has(.th) .th .pp-card.on .pp-deep { opacity: 1; transform: none; }
 body:has(.th) .th .pp-short { font: 800 21px/1.2 var(--font-display), "Bricolage Grotesque", var(--tx); margin: 0 0 12px; }
 body:has(.th) .th .pp-bs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
@@ -153,13 +153,12 @@ body:has(.th) .th .pp-more button { border: 3px solid var(--ink); background: va
 /* How it plays: the paddle page's vote boxes, compact (owner 2026-11-30): every answer, its count, the winner highlighted. */
 body:has(.th) .th .pp-votes { border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; }
 body:has(.th) .th .pp-votes .h { display: flex; justify-content: space-between; padding: 7px 12px; background: #fffef7; border-bottom: 2px solid var(--ink); font-size: 10.5px; font-weight: 800; letter-spacing: .6px; color: var(--muted); text-transform: uppercase; }
-body:has(.th) .th .pp-votes .g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
-body:has(.th) .th .pp-votes .vb { background: #f8f4ec; border: 1.5px solid #e4ded1; border-radius: 10px; padding: 7px 8px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-body:has(.th) .th .pp-votes .vb > b { font-size: 12.5px; font-weight: 800; margin-bottom: 1px; }
-body:has(.th) .th .pp-votes .o { position: relative; display: flex; justify-content: space-between; gap: 6px; background: #fff; border: 1px solid #e4ded1; border-radius: 7px; padding: 3px 8px; font-size: 12.5px; overflow: hidden; }
-body:has(.th) .th .pp-votes .o i { position: absolute; left: 0; top: 0; bottom: 0; background: #f5f0e6; }
-body:has(.th) .th .pp-votes .o.top i { background: #f6ef9a; }
-body:has(.th) .th .pp-votes .o .l, body:has(.th) .th .pp-votes .o .c { position: relative; }
-body:has(.th) .th .pp-votes .o.top .l { font-weight: 800; }
-body:has(.th) .th .pp-votes .o .c { font-weight: 700; }
-@media (max-width: 380px) { body:has(.th) .th .pp-votes .g { grid-template-columns: minmax(0, 1fr); } }
+body:has(.th) .th .pp-votes .vr { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 9px; border-top: 1px solid #ece6d3; font-size: 12px; }
+body:has(.th) .th .pp-votes .h + .vr { border-top: 0; }
+body:has(.th) .th .pp-votes .vr > b { font-weight: 700; white-space: nowrap; min-width: 92px; }
+body:has(.th) .th .pp-votes .os { font-size: 11.5px; }
+body:has(.th) .th .pp-votes .os { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
+body:has(.th) .th .pp-votes .o { color: var(--muted); white-space: nowrap; }
+body:has(.th) .th .pp-votes .o em { font-style: normal; font-weight: 700; color: var(--ink); }
+body:has(.th) .th .pp-votes .o.top { background: #f6ef9a; color: var(--ink); font-weight: 800; border-radius: 6px; padding: 1px 6px; }
+@media (max-width: 430px) { body:has(.th) .th .pp-votes .vr { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
