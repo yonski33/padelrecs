@@ -46,9 +46,12 @@ export function PopHome({ rows, cards, tabs, curated, added, counts }: { rows: T
   const shown = list.filter(r => byId.has(r.id)), total = shown.length;
   const faded = (id: string) => mine && !!pcts && (pcts.get(id) ?? 0) < 60;
   const anyPick = !!(picks.level || picks.style || picks.arm);
+  // "Open its card ↓" in a ranking row: open that paddle's card in the wall and scroll to it.
+  const goTo = (id: string) => { const i = shown.findIndex(r => r.id === id); if (i >= count) setCount(i + 1);
+    setOpen(o => o.includes(id) ? o : [...o, id]); setTimeout(() => document.getElementById(`card-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80); };
   const tabRow = (i: number) => { const set = i === 0 ? tabs.slice(0, 4) : tabs.slice(4, 8); if (!set.length) return null;
     const on = set.find(t => t.slug === tab);
-    return <div key={`tabs-${i}`} className="pp-tabs-wrap">
+    return <><div key={`tabs-${i}`} className="pp-tabs-wrap">
       <div className="pp-tabs-h"><h2><span aria-hidden="true">★</span>{i === 0 ? "Rankings from player votes" : "More rankings"}</h2><span>Tap a ranking to see its top 5</span><a href={th("/rankings")}>All rankings ›</a></div>
       <div className="pp-tabs">{set.map(t => { const top = byId.get(t.ids[0] ?? ""); const p = top ? pctOf(top) : null;
         return <button key={t.slug} type="button" className="pp-tab" aria-expanded={tab === t.slug} onClick={() => { buzz(); setTab(tab === t.slug ? null : t.slug); }}
@@ -56,14 +59,9 @@ export function PopHome({ rows, cards, tabs, curated, added, counts }: { rows: T
           <span className="fan" aria-hidden="true">{t.ids.slice(0, 3).map(id => { const c = byId.get(id); return c?.pic ? <img key={id} src={c.pic} alt="" loading="lazy"/> : null; })}</span>
           <span className="tx"><strong>{t.label}</strong>{top && <span>{`#1 ${top.name}${p != null ? ` · ${p}%` : ""}`}</span>}</span>
           <span className="pm" aria-hidden="true">{tab === t.slug ? "−" : "+"}</span></button>; })}</div>
-      {set.map(t => <div key={t.slug} className="pp-top5" hidden={on?.slug !== t.slug}>
-        <ol>{t.ids.slice(0, 5).map((id, k) => { const c = byId.get(id); if (!c) return null;
-          return <li key={id}><b className="rk">{`#${k + 1}`}</b>{c.pic ? <img src={c.pic} alt="" loading="lazy"/> : <span className="ph"/>}
-            <span className="nm"><span className="br">{[c.brand, c.shape].filter(Boolean).join(" · ")}</span><a href={c.href}>{c.name}</a></span>
-            <span className="vt"><Bar c={c}/><span>{`${c.pos} loved`}</span></span>
-            {c.price && <a className="pp-price" href={c.price.url} target="_blank" rel={c.price.rel}>{c.price.amount ? `${c.price.amount} · ${c.price.shop} ›` : `${c.price.shop} ›`}</a>}</li>; })}</ol>
-        <a className="pp-full" href={t.href}>{`See the full ${t.label.toLowerCase()} list ›`}</a></div>)}
-    </div>; };
+    </div>
+    {/* Every ranking card is in the HTML; only the opened one shows (the mock: it joins the wall under its tab). */}
+    {set.map(t => <RankCard key={t.slug} t={t} byId={byId} on={tab === t.slug} close={() => { buzz(); setTab(null); }} go={goTo}/>)}</>; };
   return <VideoProvider><div className="pp">
     <section className="pp-hero">
       <div><h1>Every paddle review, <span className="pp-sticker">summed up</span></h1>
@@ -90,26 +88,10 @@ export function PopHome({ rows, cards, tabs, curated, added, counts }: { rows: T
   </div></VideoProvider>;
 }
 
-function PopCardView({ c, rank, on, hidden, fade, hint, flip, before }: { c: PopCard; rank: number; on: boolean; hidden: boolean; fade: boolean; hint: boolean; flip: () => void; before: ReactNode }) {
-  const play = usePlay(), ref = useRef<HTMLElement>(null);
-  const p = pctOf(c), n = c.pos + c.mix + c.neg;
-  useEffect(() => { if (on) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [on]);
-  // The opened part stays in the page HTML while closed (owner 2026-11-30: Google must see it); `inert` keeps it out of the
-  // tab order and the screen reader until the card opens. It slides open (grid rows 0fr → 1fr), as the mock.
-  return <>{before}
-    <article ref={ref} className={`pp-card${on ? " on" : ""}${fade ? " fade" : ""}${hint ? " hint" : ""}`} hidden={hidden} style={{ ["--band" as string]: c.band }}>
-      <div className="pp-band">
-        <b className="pp-rank">{`#${rank}`}</b>
-        {c.pic ? <img src={c.pic} alt={c.name} loading={rank <= 5 ? "eager" : "lazy"}/> : <span className="pp-noimg" aria-hidden="true"/>}
-        {p != null && <Ring pct={p}/>}
-      </div>
-      <div className="pp-zip" aria-hidden="true"><i/></div>
-      <div className="pp-meta">
-        <span className="pp-brand">{c.brand}</span>
-        <h3><a href={c.href}>{c.name}</a></h3>
-        <span className="pp-tags">{c.style && <span className="dk">{c.style}</span>}{c.core && <span>{c.core}</span>}{c.shape && <span>{c.shape}</span>}</span>
-        {n > 0 && <><Bar c={c}/><span className="pp-n"><b>{`${c.pos} loved`}</b>{` · ${n} players`}</span></>}
-        <div id={`pp-${c.id}`} className="pp-inside" {...(on ? {} : { inert: true })}><div><div className="pp-deep">
+/** What an opened card holds (the mock's two columns); also inside an opened ranking row. */
+function Deep({ c, go }: { c: PopCard; go?: () => void }) {
+  const play = usePlay();
+  return <div className="pp-deep">
           <div>
             {c.line && <p className="pp-short">{c.line}</p>}
             {(c.buy || c.skip) && <div className="pp-bs">
@@ -128,11 +110,61 @@ function PopCardView({ c, rank, on, hidden, fade, hint, flip, before }: { c: Pop
                 <span className="pl2" aria-hidden="true">▶</span><span><strong>{v.who}</strong>{` · “${v.quote}”`}</span>{v.len ? <em>{clock(v.len)}</em> : null}</a>; })}
             {c.price && <div className="pp-buy">{c.price.amount && <span className="price">{c.price.amount}</span>}
               <a className="amz" href={c.price.url} target="_blank" rel={c.price.rel}>{`${c.price.shop} ›`}</a></div>}
+            {go && <button type="button" className="pp-go" onClick={go}>Open its card ↓</button>}
             <a className="pp-fullp" href={c.href}>Full paddle page, receipts included ›</a>
           </div>
-        </div></div></div>
+        </div>;
+}
+
+function PopCardView({ c, rank, on, hidden, fade, hint, flip, before }: { c: PopCard; rank: number; on: boolean; hidden: boolean; fade: boolean; hint: boolean; flip: () => void; before: ReactNode }) {
+  const ref = useRef<HTMLElement>(null);
+  const p = pctOf(c), n = c.pos + c.mix + c.neg;
+  useEffect(() => { if (on) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [on]);
+  // The opened part stays in the page HTML while closed (owner 2026-11-30: Google must see it); `inert` keeps it out of the
+  // tab order and the screen reader until the card opens. It slides open (grid rows 0fr → 1fr), as the mock.
+  return <>{before}
+    <article ref={ref} id={`card-${c.id}`} className={`pp-card${on ? " on" : ""}${fade ? " fade" : ""}${hint ? " hint" : ""}`} hidden={hidden} style={{ ["--band" as string]: c.band }}>
+      <div className="pp-band">
+        <b className="pp-rank">{`#${rank}`}</b>
+        {c.pic ? <img src={c.pic} alt={c.name} loading={rank <= 5 ? "eager" : "lazy"}/> : <span className="pp-noimg" aria-hidden="true"/>}
+        {p != null && <Ring pct={p}/>}
+      </div>
+      <div className="pp-zip" aria-hidden="true"><i/></div>
+      <div className="pp-meta">
+        <span className="pp-brand">{c.brand}</span>
+        <h3><a href={c.href}>{c.name}</a></h3>
+        <span className="pp-tags">{c.style && <span className="dk">{c.style}</span>}{c.core && <span>{c.core}</span>}{c.shape && <span>{c.shape}</span>}</span>
+        {n > 0 && <><Bar c={c}/><span className="pp-n"><b>{`${c.pos} loved`}</b>{` · ${n} players`}</span></>}
+        <div id={`pp-${c.id}`} className="pp-inside" {...(on ? {} : { inert: true })}><div><Deep c={c}/></div></div>
         {hint && <span className="pp-hint" aria-hidden="true">Tap to open ↓</span>}
         <button type="button" className="pp-pull" aria-expanded={on} aria-controls={`pp-${c.id}`} onClick={flip}>{on ? "− Close" : "+ Open"}</button>
       </div>
     </article></>;
+}
+
+/** An opened ranking (the mock's ranking card): band with the top three, title, counts, five rows that open in place. */
+function RankCard({ t, byId, on, close, go }: { t: PopTab; byId: Map<string, PopCard>; on: boolean; close: () => void; go: (id: string) => void }) {
+  const [row, setRow] = useState<number | null>(null);
+  const rows = t.ids.slice(0, 5).map(id => byId.get(id)).filter((c): c is PopCard => !!c), top = rows[0];
+  return <article className={`pp-card pp-rk${on ? " on" : ""}`} hidden={!on} style={{ ["--band" as string]: top?.band ?? "#fff" }}>
+    <div className="pp-band"><span className="pp-kick">★ Ranking</span>
+      <span className="pp-fan" aria-hidden="true">{rows.slice(0, 3).map(c => c.pic ? <img key={c.id} src={c.pic} alt="" loading="lazy"/> : null)}</span></div>
+    <div className="pp-zip" aria-hidden="true"><i/></div>
+    <div className="pp-meta">
+      <h3><a href={t.href}>{t.label}</a></h3>
+      <span className="pp-n">{`${t.n} paddles · ranked by player votes`}</span>
+      <span className="pp-proof"><span>{`Scored by ${t.votes.toLocaleString("en-US")} player votes`}</span></span>
+      <div className="pp-rrows">{rows.map((c, k) => { const o = row === k, p = pctOf(c);
+        return <div key={c.id} className={`it${o ? " on" : ""}`}>
+          <div className="rr"><span className="n">{k + 1}</span><span className="ph">{c.pic ? <img src={c.pic} alt="" loading="lazy"/> : null}</span>
+            <button type="button" className="nm" aria-expanded={o} onClick={() => setRow(o ? null : k)}><strong>{c.name}</strong><span>{`${c.brand} · ${c.pos} loved`}</span></button>
+            {p != null && <span className="sc">{`${p}%`}</span>}
+            {c.price ? <a className="pr" href={c.price.url} target="_blank" rel={c.price.rel}>{`${c.price.amount ?? "Price"} ›`}</a> : <span/>}
+            <button type="button" className="ipull" aria-expanded={o} aria-label={`${o ? "Close" : "Open"} ${c.name}`} onClick={() => setRow(o ? null : k)}>{o ? "−" : "+"}</button></div>
+          <div className="det" {...(o ? {} : { inert: true })}><div><Deep c={c} go={() => go(c.id)}/></div></div>
+        </div>; })}</div>
+      <a className="pp-fullp" href={t.href}>Open the full ranking, receipts included ›</a>
+      <button type="button" className="pp-pull" aria-expanded={on} onClick={close}>− Close</button>
+    </div>
+  </article>;
 }

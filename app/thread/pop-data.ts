@@ -30,7 +30,7 @@ export type PopCard = {
   buy: string | null; skip: string | null; plays: PopPlay[]; reddit: { text: string; mark: string | null } | null;
   videos: PopVideo[]; price: { amount: string | null; shop: string; url: string; rel: string } | null;
 };
-export type PopTab = { slug: string; href: string; label: string; ids: string[] };
+export type PopTab = { slug: string; href: string; label: string; ids: string[]; /** paddles on the full list */ n: number; /** player votes behind its paddles */ votes: number };
 
 /** A vote box shows from this many votes (fewer reads as noise on a card). */
 const VOTES_MIN = 5;

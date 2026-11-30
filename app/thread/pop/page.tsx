@@ -26,7 +26,9 @@ export default async function PopHomePage() {
   const rows = d.rows.filter(r => r.current !== false);
   const prices = await rowLinks(rows, { amazonFallback: true });
   const cards = await popCards(rows, { prices, external: ctx.data.external });
-  const tabs: PopTab[] = lists.filter(x => !x.kids && x.ids.length >= 3).slice(0, 8).map(x => ({ slug: x.slug, href: x.href, label: x.label, ids: x.ids.slice(0, 5) }));
+  const byId = new Map(rows.map(r => [r.id, r]));
+  const tabs: PopTab[] = lists.filter(x => !x.kids && x.ids.length >= 3).slice(0, 8).map(x => ({ slug: x.slug, href: x.href, label: x.label, ids: x.ids.slice(0, 5),
+    n: x.ids.length, votes: x.ids.reduce((s, id) => { const r = byId.get(id); return s + (r ? r.pos + r.mix + r.neg : 0); }, 0) }));
   const votes = rows.reduce((s, r) => s + r.pos + r.mix + r.neg, 0);
   const counts = [home ? `${home.total.toLocaleString("en-US")} reviews summed up` : null, `${votes.toLocaleString("en-US")} player votes`].filter((x): x is string => !!x);
   return <Shell>
