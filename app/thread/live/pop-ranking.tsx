@@ -111,7 +111,7 @@ function RowVid({ v }: { v: PopCard["videos"][number] }) {
 }
 
 /** "Keep exploring": the home wall's cards and open motion (zipper, FLIP, own column), no tabs or match. */
-function KeepExploring({ cards }: { cards: PopCard[] }) {
+export function KeepExploring({ cards, title = "Keep exploring", sub = "More paddles players are weighing." }: { cards: PopCard[]; title?: string; sub?: string }) {
   const wall = useRef<HTMLDivElement>(null), before = useRef<Map<string, DOMRect> | null>(null);
   const [open, setOpen] = useState<string[]>([]), [cols, setCols] = useState<Record<string, number>>({});
   useLayoutEffect(() => { if (before.current) { flipFrom(wall.current, before.current); before.current = null; } });
@@ -125,7 +125,7 @@ function KeepExploring({ cards }: { cards: PopCard[] }) {
     buzz(opening ? OPEN_BUZZ : CLOSE_BUZZ);
     const go = () => { before.current = rectsOf(wall.current); if (opening) setCols(m => ({ ...m, [id]: col })); setOpen(o => opening ? [...o, id] : o.filter(x => x !== id)); };
     if (opening) unzip(el, go); else go(); };
-  return <section className="pp-keep"><div className="pp-tabs-h"><h2>Keep exploring</h2><span>More paddles players are weighing.</span></div>
+  return <section className="pp-keep"><div className="pp-tabs-h"><h2>{title}</h2><span>{sub}</span></div>
     <div className="pp-wall" ref={wall}>{cards.map((c, i) => { const on = open.includes(c.id);
       return <PopCardView key={c.id} c={c} rank={i + 1} showRank={false} on={on} col={on ? cols[c.id] : undefined} hidden={false} fade={false} hint={false} flip={() => flip(c.id)} before={null}/>; })}</div>
   </section>;
