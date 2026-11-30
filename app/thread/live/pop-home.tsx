@@ -15,18 +15,9 @@ import { th } from "../../../lib/thread/look";
 const FIRST = 20, MORE = 20, TABS_AT = [10, 15];
 const LEVEL = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" } as const;
 const STYLE = { control: "Control", balance: "Balance", power: "Power", spin: "Spin" } as const;
-const TAKE = { pos: "Loved it", mix: "Mixed", neg: "Not for me" } as const;
-const SRC = { youtube: "YouTube", tiktok: "TikTok", blog: "Blog" } as const;
 const HINT_KEY = "pb-pop-hint";
 const pctOf = (c: { pos: number; mix: number; neg: number }) => { const n = c.pos + c.mix + c.neg; return n ? Math.round(c.pos / n * 100) : null; };
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
-function marked(t: string, marks: string[]): ReactNode {
-  const out: ReactNode[] = []; let rest = t, k = 0;
-  for (;;) { let at = -1, hit = "";
-    for (const m of marks) { const i = m ? rest.indexOf(m) : -1; if (i >= 0 && (at < 0 || i < at)) { at = i; hit = m; } }
-    if (at < 0) { out.push(rest); return <>{out}</>; }
-    out.push(rest.slice(0, at), <mark key={k++}>{hit}</mark>); rest = rest.slice(at + hit.length); }
-}
 const buzz = () => { try { navigator.vibrate?.(8); } catch { /* not supported */ } };
 
 /** The loved % ring on each card's band. */
@@ -70,7 +61,7 @@ export function PopHome({ rows, cards, tabs, curated, added, counts }: { rows: T
           return <li key={id}><b className="rk">{`#${k + 1}`}</b>{c.pic ? <img src={c.pic} alt="" loading="lazy"/> : <span className="ph"/>}
             <span className="nm"><span className="br">{[c.brand, c.shape].filter(Boolean).join(" · ")}</span><a href={c.href}>{c.name}</a></span>
             <span className="vt"><Bar c={c}/><span>{`${c.pos} loved`}</span></span>
-            {c.price && <a className="pp-price" href={c.price.url} target="_blank" rel={c.price.rel}>{c.price.label}</a>}</li>; })}</ol>
+            {c.price && <a className="pp-price" href={c.price.url} target="_blank" rel={c.price.rel}>{c.price.amount ? `${c.price.amount} · ${c.price.shop} ›` : `${c.price.shop} ›`}</a>}</li>; })}</ol>
         <a className="pp-full" href={t.href}>{`See the full ${t.label.toLowerCase()} list ›`}</a></div>)}
     </div>; };
   return <VideoProvider><div className="pp">
@@ -103,48 +94,45 @@ function PopCardView({ c, rank, on, hidden, fade, hint, flip, before }: { c: Pop
   const play = usePlay(), ref = useRef<HTMLElement>(null);
   const p = pctOf(c), n = c.pos + c.mix + c.neg;
   useEffect(() => { if (on) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [on]);
+  // The opened part stays in the page HTML while closed (owner 2026-11-30: Google must see it); `inert` keeps it out of the
+  // tab order and the screen reader until the card opens. It slides open (grid rows 0fr → 1fr), as the mock.
   return <>{before}
     <article ref={ref} className={`pp-card${on ? " on" : ""}${fade ? " fade" : ""}${hint ? " hint" : ""}`} hidden={hidden} style={{ ["--band" as string]: c.band }}>
-      <div className="pp-face">
-        <div className="pp-band">
-          <b className="pp-rank">{`#${rank}`}</b>
-          {c.pic ? <img src={c.pic} alt={c.name} loading={rank <= 5 ? "eager" : "lazy"}/> : <span className="pp-noimg" aria-hidden="true"/>}
-          {p != null && <Ring pct={p}/>}
-        </div>
-        <div className="pp-zip" aria-hidden="true"><i/></div>
-        <div className="pp-meta">
-          <span className="pp-brand">{c.brand}</span>
-          <h3><a href={c.href}>{c.name}</a></h3>
-          <span className="pp-tags">{c.style && <span className="dk">{c.style}</span>}{c.core && <span>{c.core}</span>}{c.shape && <span>{c.shape}</span>}</span>
-          {n > 0 && <><Bar c={c}/><span className="pp-n"><b>{`${c.pos} loved`}</b>{` · ${n} players`}</span></>}
-          {hint && <span className="pp-hint" aria-hidden="true">Tap to open ↓</span>}
-          <button type="button" className="pp-open" aria-expanded={on} aria-controls={`pp-${c.id}`} onClick={flip}>{on ? "− Close" : "+ Open"}</button>
-        </div>
+      <div className="pp-band">
+        <b className="pp-rank">{`#${rank}`}</b>
+        {c.pic ? <img src={c.pic} alt={c.name} loading={rank <= 5 ? "eager" : "lazy"}/> : <span className="pp-noimg" aria-hidden="true"/>}
+        {p != null && <Ring pct={p}/>}
       </div>
-      <details id={`pp-${c.id}`} className="pp-body" open={on}><summary hidden>{`More about ${c.name}`}</summary><div className="pp-in">
-        {c.line && <p className="pp-line">{c.line}</p>}
-        {(c.buy.length > 0 || c.skip.length > 0) && <div className="pp-bs">
-          {c.buy.length > 0 && <div className="buy"><b>✓ Buy it if you want</b><p>{c.buy.join(" · ")}</p></div>}
-          {c.skip.length > 0 && <div className="skip"><b>✕ Skip it if</b><p>{c.skip.join(" · ")}</p></div>}
-        </div>}
-        {c.plays.length > 0 && <section className="pp-plays"><h4>How it plays <span>what players voted</span></h4>
-          <ul>{c.plays.map(x => <li key={x.key}><span className="k">{x.label}</span>
-            <span className="b" role="img" aria-label={x.parts.map(y => `${y.count} ${y.label.toLowerCase()}`).join(", ")}>{x.parts.map(y => y.count > 0 && <i key={y.label} className={y.tone} style={{ flex: y.count }}/>)}</span>
-            <span className="v">{`${x.top} ${x.pct}%`}</span></li>)}</ul></section>}
-        {c.reddit && <section className="pp-rd"><span className="src"><span className="ic" aria-hidden="true">r/</span>Players on Reddit &amp; forums</span>
-          <p className="hd">{c.reddit.head}</p><p>{marked(c.reddit.text, c.reddit.marks)}</p></section>}
-        {c.videos.length > 0 && <section className="pp-vids"><h4>What reviewers said</h4>
-          <div className="row">{c.videos.map(v => { const clip = clipOf({ kind: v.kind, url: v.url, video: v.video, creator: v.who, noEmbed: v.noEmbed });
-            return <a key={v.id} className="vc" href={v.url} target="_blank" rel="noopener nofollow" onClick={playClick(play, clip)}>
-              <span className="im">{v.thumb ? <img src={v.thumb} alt="" loading="lazy"/> : <span className="ph">{SRC[v.kind]}</span>}
-                {clip && <i className="play" aria-hidden="true"/>}{v.len ? <span className="len">{clock(v.len)}</span> : null}</span>
-              <span className="who"><strong>{v.who}</strong><span className={`tk ${v.stance}`}>{TAKE[v.stance]}</span></span>
-              {v.quote && <span className="q">{`“${v.quote}”`}</span>}</a>; })}</div></section>}
-        <div className="pp-act">
-          {c.price && <a className="pp-price big" href={c.price.url} target="_blank" rel={c.price.rel}>{c.price.label}</a>}
-          {c.ranked.length > 0 && <span className="pp-ranked"><b>Ranked in</b>{c.ranked.map(x => <a key={x.href} href={x.href}>{`#${x.rank} ${x.label}`}</a>)}</span>}
-        </div>
-        <a className="pp-full" href={c.href}>Full paddle page, receipts included ›</a>
-      </div></details>
+      <div className="pp-zip" aria-hidden="true"><i/></div>
+      <div className="pp-meta">
+        <span className="pp-brand">{c.brand}</span>
+        <h3><a href={c.href}>{c.name}</a></h3>
+        <span className="pp-tags">{c.style && <span className="dk">{c.style}</span>}{c.core && <span>{c.core}</span>}{c.shape && <span>{c.shape}</span>}</span>
+        {n > 0 && <><Bar c={c}/><span className="pp-n"><b>{`${c.pos} loved`}</b>{` · ${n} players`}</span></>}
+        <div id={`pp-${c.id}`} className="pp-inside" {...(on ? {} : { inert: true })}><div><div className="pp-deep">
+          <div>
+            {c.line && <p className="pp-short">{c.line}</p>}
+            {(c.buy || c.skip) && <div className="pp-bs">
+              {c.buy && <div className="g"><b>✓ Buy it if</b>{c.buy}</div>}
+              {c.skip && <div className="r"><b>✕ Skip it if</b>{c.skip}</div>}
+            </div>}
+            {c.plays.length > 0 && <div className="pp-plays"><div className="h"><span>How it plays</span><span>% of players who…</span></div>
+              {c.plays.map(x => <div key={x.key} className="pl" title={`${x.pct}% of players ${x.who}`}><span>{x.label}</span>
+                <span className="bar" role="img" aria-label={`${x.pct}% of players ${x.who}`}><i style={{ width: `${x.pct}%` }}/></span><em>{`${x.pct}%`}</em></div>)}</div>}
+          </div>
+          <div>
+            {c.reddit && <div className="pp-rd"><b>r/ Reddit &amp; forums</b>{c.reddit.mark ? (() => { const i = c.reddit.text.indexOf(c.reddit.mark);
+              return <>{c.reddit.text.slice(0, i)}<mark>{c.reddit.mark}</mark>{c.reddit.text.slice(i + c.reddit.mark.length)}</>; })() : c.reddit.text}</div>}
+            {c.videos.map(v => { const clip = clipOf({ kind: v.kind, url: v.url, video: v.video, creator: v.who, noEmbed: v.noEmbed });
+              return <a key={v.id} className="pp-vid" href={v.url} target="_blank" rel="noopener nofollow" onClick={playClick(play, clip)}>
+                <span className="pl2" aria-hidden="true">▶</span><span><strong>{v.who}</strong>{` · “${v.quote}”`}</span>{v.len ? <em>{clock(v.len)}</em> : null}</a>; })}
+            {c.price && <div className="pp-buy">{c.price.amount && <span className="price">{c.price.amount}</span>}
+              <a className="amz" href={c.price.url} target="_blank" rel={c.price.rel}>{`${c.price.shop} ›`}</a></div>}
+            <a className="pp-fullp" href={c.href}>Full paddle page, receipts included ›</a>
+          </div>
+        </div></div></div>
+        {hint && <span className="pp-hint" aria-hidden="true">Tap to open ↓</span>}
+        <button type="button" className="pp-pull" aria-expanded={on} aria-controls={`pp-${c.id}`} onClick={flip}>{on ? "− Close" : "+ Open"}</button>
+      </div>
     </article></>;
 }
