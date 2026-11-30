@@ -1,86 +1,113 @@
 "use client";
-// PickleballRecs "pop" ranking page (owner handoff 2026-11-30, prototypes/04-ranking-page.html): tabs for every ranking; left
-// rail "More rankings" (each opens its top 3); the ranking card (sticker title, counts, "+ Open all", rows that open in place,
-// About this ranking and the questions); right rail Quick match (the live matching: "✓ Fits you" on rows, "Best fits for you")
-// and "Missing a paddle?"; "Keep exploring" below, the home wall's cards with the same open motion. All text is in the HTML.
+// PickleballRecs "pop" ranking page: the mock itself (pickleballrecs-handoff prototypes/04-ranking-page.html), its markup and
+// class names copied from its render code (centerHTML, rowHTML, leftHTML, rightHTML) and its own stylesheet (pop-rk.css,
+// scoped to .pkm), filled with live data. Owner 2026-11-30: "copy the mockup". Kept from the owner's earlier rulings: real
+// photos in place of the drawn paddles, no Reddit counts, Quick match uses the live matching; Compare waits for its own
+// phase, so the mock's Compare buttons are left out. "Keep exploring" uses the home wall's approved cards (pop.css).
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ThreadRow } from "../ui";
 import type { PopCard } from "../pop-data";
 import { useRacketList } from "./padel-list";
-import { LEVEL_OPTS, STYLE_OPTS } from "./picks";
-import { VideoProvider } from "./video-overlay";
-import { Bar, Deep, PopCardView, pctOf, buzz, reduced, rectsOf, flipFrom, unzip, OPEN_BUZZ, CLOSE_BUZZ } from "./pop-home";
+import { VideoProvider, clipOf, playClick, usePlay } from "./video-overlay";
+import { th } from "../../../lib/thread/look";
+import { PopCardView, buzz, reduced, rectsOf, flipFrom, unzip, OPEN_BUZZ, CLOSE_BUZZ } from "./pop-home";
 
-export type PopRow = { c: PopCard; pill: string | null };
-export type PopList = { slug: string; label: string; href: string; top: { name: string; pic: string | null; href: string }[] };
-const LEVEL = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" } as const;
-const STYLE = { control: "Control", balance: "Balance", power: "Power", spin: "Spin" } as const;
+export type PopRow = { c: PopCard; n: number | null };
+export type PopList = { slug: string; label: string; href: string; top: { name: string; pic: string | null; href: string; pct: number | null }[] };
+const LEVELS = [["beginner", "Beginner"], ["intermediate", "Intermediate"], ["advanced", "Advanced"]] as const;
+const WANTS = [["control", "Control"], ["balance", "Balance"], ["power", "Power"], ["spin", "Spin"]] as const;
+/** The mock's grade chip colours (RC). */
+const RC: Record<string, [string, string]> = { Great: ["#dcfce7", "#166534"], Good: ["#ecfccb", "#3f6212"], Mixed: ["#fef3c7", "#854d0e"], Weak: ["#fee2e2", "#991b1b"] };
+/** The mock's More rankings colours (OTHER). */
+const RAIL = ["#e9f7a3", "#dcfce7", "#d9f99d", "#e0f2fe", "#fde68a", "#fce7f3", "#ede9fe", "#fef3c7"];
+const ROT = [-18, 0, 18];
 
-/** The mock's sticker title: the list's last word in the lime sticker ("Best for [power]"). */
-function Title({ label }: { label: string }) {
-  const w = label.split(" "), last = w.pop();
-  return <h1>{w.join(" ")} <span className="pp-sticker">{last}</span></h1>;
+/** The mock's h1: "Best paddles for <span>power</span>". */
+function H1({ label }: { label: string }) {
+  const m = /^best for (.+)$/i.exec(label), e = /^best (.+?) paddles$/i.exec(label), o = /^best (.+)$/i.exec(label);
+  if (m) return <h1>Best paddles for <span>{m[1]}</span></h1>;
+  if (e) return <h1>Best <span>{e[1]}</span> paddles</h1>;
+  return <h1>Best <span>{o?.[1] ?? label}</span></h1>;
 }
 
 export function PopRanking({ cur, lists, rows, list, keep, faqs, about }: {
-  cur: { slug: string; label: string; blurb: string; n: number; votes: number };
+  cur: { slug: string; label: string; blurb: string; n: number; votes: number; by: string; picked: string | null; first: string | null };
   lists: PopList[]; rows: PopRow[]; list: ThreadRow[]; keep: PopCard[]; faqs: { q: string; a: string }[]; about: string }) {
-  // The live matching (the same picks and scores as the current ranking page); it tags rows, never reorders them.
+  // Quick match: the live matching (the current ranking page's picks and scores); the top 3 fits get the mock's tag.
   const l = useRacketList({ rows: list, curated: [], added: {} }), { picks, setPicks, pcts, mine } = l;
-  const fits = (id: string) => mine && !!pcts && (pcts.get(id) ?? 0) >= 70;
-  const best = mine && pcts ? [...rows].sort((a, b) => (pcts.get(b.c.id) ?? 0) - (pcts.get(a.c.id) ?? 0)).slice(0, 3) : [];
-  const [openRows, setOpenRows] = useState<Set<string>>(() => new Set()), [side, setSide] = useState<string | null>(null);
-  const flipRow = (id: string) => { const on = openRows.has(id); buzz(on ? CLOSE_BUZZ : OPEN_BUZZ); setOpenRows(s => { const n = new Set(s); if (on) n.delete(id); else n.add(id); return n; }); };
-  const all = rows.length > 0 && openRows.size === rows.length;
-  const jump = (id: string) => { setOpenRows(s => new Set(s).add(id)); setTimeout(() => document.getElementById(`row-${id}`)?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" }), 60); };
-  return <VideoProvider><div className="pp pp-rpage">
-    <nav className="pp-crumbs" aria-label="Breadcrumb"><a href="/rankings?view=pop">Rankings</a> › <span>{cur.label}</span></nav>
-    <nav className="pp-rtabs" aria-label="Rankings"><b>Rankings</b>
-      {lists.map(x => <a key={x.slug} href={`${x.href}?view=pop`} aria-current={x.slug === cur.slug ? "page" : undefined}>{x.label}</a>)}
-      <a className="all" href="/rankings?view=pop">All rankings ›</a></nav>
-    <div className="pp-rgrid">
-      <aside className="pp-rail l"><h2>More rankings <span>top 3 each</span></h2>
-        {lists.filter(x => x.slug !== cur.slug).map(x => { const on = side === x.slug;
-          return <div key={x.slug} className={`pp-mr${on ? " on" : ""}`}>
-            <button type="button" className="hd" aria-expanded={on} onClick={() => { buzz(on ? CLOSE_BUZZ : OPEN_BUZZ); setSide(on ? null : x.slug); }}>
-              <span className="fan" aria-hidden="true">{x.top.slice(0, 3).map(t => t.pic ? <img key={t.name} src={t.pic} alt="" loading="lazy"/> : null)}</span>
-              <span className="tx"><strong>{x.label}</strong>{x.top[0] && <span>{`#1 ${x.top[0].name}`}</span>}</span><span className="pm" aria-hidden="true">{on ? "−" : "+"}</span></button>
-            <div className="det" {...(on ? {} : { inert: true })}><div><ol>{x.top.map(t => <li key={t.name}><a href={t.href}>{t.name}</a></li>)}</ol>
-              <a className="go" href={`${x.href}?view=pop`}>See the full list ›</a></div></div>
-          </div>; })}
-      </aside>
-      <section className="pp-card pp-rmain on">
-        <div className="pp-rhead"><span className="pp-kick">★ Ranking</span><Title label={cur.label}/><p>{cur.blurb}</p>
-          <span className="pp-proof"><span>{`${cur.n} paddles`}</span><span>{`${cur.votes.toLocaleString("en-US")} player opinions`}</span><span>Ranked by player votes</span></span></div>
-        <div className="pp-hintrow"><span><i aria-hidden="true">+</i>Tap any paddle to see the receipts: votes, what players like and warn about, and the reviews.</span>
-          <button type="button" className="pp-openall" onClick={() => { buzz(all ? CLOSE_BUZZ : OPEN_BUZZ); setOpenRows(all ? new Set() : new Set(rows.map(r => r.c.id))); }}>{all ? "− Close all" : "+ Open all"}</button></div>
-        <div className="pp-rrows big">{rows.map(({ c, pill }, k) => { const o = openRows.has(c.id);
-          return <div key={c.id} id={`row-${c.id}`} className={`it${o ? " on" : ""}`}>
-            <div className="rr"><span className="n">{k + 1}</span><span className="ph">{c.pic ? <img src={c.pic} alt="" loading={k < 5 ? "eager" : "lazy"}/> : null}</span>
-              <button type="button" className="nm" aria-expanded={o} onClick={() => flipRow(c.id)}>
-                <span className="br">{[c.brand, c.shape].filter(Boolean).join(" · ")}{fits(c.id) && <em className="fit">✓ Fits you</em>}</span><strong>{c.name}</strong></button>
-              <span className="vt"><Bar c={c}/><span>{pill ?? `${c.pos} loved`}</span></span>
-              {c.price ? <a className="pp-price" href={c.price.url} target="_blank" rel={c.price.rel}>{c.price.amount ? `from ${c.price.amount} ›` : `${c.price.shop} ›`}</a> : <span/>}
-              <button type="button" className="ipull" aria-expanded={o} aria-label={`${o ? "Close" : "Open"} ${c.name}`} onClick={() => flipRow(c.id)}>{o ? "−" : "+"}</button></div>
-            <div className="det" {...(o ? {} : { inert: true })}><div><Deep c={c}/></div></div>
+  const fit = mine && pcts ? rows.map((r, k) => [k, pcts.get(r.c.id) ?? 0] as const).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]) : [];
+  const [open, setOpen] = useState<Set<number>>(() => new Set()), [ork, setOrk] = useState<Set<number>>(() => new Set());
+  const flipRow = (k: number) => { const on = !open.has(k); buzz(on ? [5, 22, 5, 22, 10] : [5, 16, 8]);
+    setOpen(s => { const n = new Set(s); if (on) n.add(k); else n.delete(k); return n; }); };
+  const allOpen = rows.length > 0 && open.size >= rows.length;
+  const jump = (k: number) => { setOpen(s => new Set(s).add(k)); setTimeout(() => document.getElementById(`rr-${k}`)?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" }), 60); };
+  const [sg, setSg] = useState("");
+  const others = lists.filter(x => x.slug !== cur.slug);
+  return <VideoProvider><div className="pkm">
+    <nav className="crumbs" aria-label="Breadcrumb"><a href={th("/rankings")}>Rankings</a> › <span>{cur.label}</span></nav>
+    <div className="sibs"><span className="lab2">RANKINGS</span>
+      {lists.map(x => <a key={x.slug} className="sib" href={`${x.href}?view=pop`} aria-current={x.slug === cur.slug ? "page" : undefined}>{x.label}</a>)}
+      <a href={th("/rankings")} className="sib allr">All rankings ›</a></div>
+    <div id="grid"><div className="lp">
+      <aside className="rail left" aria-labelledby="zn"><h3 id="zn">More rankings <small>top 3 each</small></h3><div className="stack">
+        {others.map((o, k) => { const on = ork.has(k), top = o.top[0];
+          return <div key={o.slug} className={`ork${on ? " on" : ""}`}>
+            <button type="button" className="orh" aria-expanded={on} style={{ background: RAIL[k % RAIL.length] }}
+              onClick={() => { buzz(on ? CLOSE_BUZZ : OPEN_BUZZ); setOrk(s => { const n = new Set(s); if (on) n.delete(k); else n.add(k); return n; }); }}>
+              <span className="ofan">{o.top.map((t, j) => <span key={t.name} style={{ transform: `rotate(${ROT[j]}deg)` }}>{t.pic ? <img src={t.pic} alt="" loading="lazy" width={16} height={40}/> : null}</span>)}</span>
+              <span><strong>{o.label}</strong>{top && <small>{`#1 ${top.name}`}</small>}</span><span className="ipl2" aria-hidden="true">{on ? "−" : "+"}</span></button>
+            <div className="ord"><div>{o.top.map((t, j) => <a key={t.name} href={t.href}><span>{j + 1}</span>{t.name}{t.pct != null && <em>{`${t.pct}%`}</em>}</a>)}
+              <a href={`${o.href}?view=pop`} className="full">Open the full ranking ›</a></div></div></div>; })}
+      </div></aside>
+      <div id="center"><article className="rhero">
+        <div className="rband"><span className="rkick">★ RANKING</span><H1 label={cur.label}/><p className="tl">{cur.blurb}</p>
+          <div className="rstat"><span><b>{cur.n}</b> paddles</span><span><b>{cur.votes.toLocaleString("en-US")}</b> player opinions</span><span>{cur.by}</span></div></div>
+        <div className="rnote"><span className="tabi" aria-hidden="true">+</span>Tap any paddle to see the receipts: ratings, what people like and warn about, and expert lists.
+          <button type="button" className="openall" onClick={() => { buzz(allOpen ? [5, 16, 8] : [5, 22, 5, 22, 10]); setOpen(allOpen ? new Set() : new Set(rows.map((_, k) => k))); }}>{allOpen ? "− Close all" : "+ Open all"}</button></div>
+        <div className="rlist">{rows.map(({ c, n }, k) => { const on = open.has(k), isFit = fit.includes(k);
+          return <div key={c.id} id={`rr-${k}`} className={`rr${on ? " on" : ""}${isFit ? " fit" : ""}`}>
+            <div className="rrh"><button type="button" className="rrm" aria-expanded={on} onClick={() => flipRow(k)}>
+              <span className="rn">{k + 1}</span><span className="rart" style={{ background: c.band }}>{c.pic ? <img src={c.pic} alt="" loading={k < 5 ? "eager" : "lazy"} width={40} height={44}/> : null}</span>
+              <span className="rnm"><small>{[c.brand.toUpperCase(), c.shape].filter(Boolean).join(" · ")}{k === 0 && cur.first ? <> · <b className="mp1">{cur.first}</b></> : null}{isFit && <span className="fitb">✓ Fits you</span>}</small><strong>{c.name}</strong></span>
+              <span className="rvt"><span className="vb3"><i style={{ flex: c.pos, background: "#22c55e" }}/><i style={{ flex: c.mix, background: "#facc15" }}/><i style={{ flex: c.neg, background: "#f87171" }}/></span>
+                <small>{cur.picked && n != null ? <><b>{n}</b>{` ${cur.picked}`}</> : <><b>{c.pos}</b> loved it</>}</small></span></button>
+              {c.price ? <a className="rpr" href={c.price.url} target="_blank" rel={c.price.rel}>{c.price.amount ? `from ${c.price.amount} ›` : "Check price ›"}</a> : <span/>}
+              <button type="button" className="ipl2" aria-expanded={on} aria-label={`${on ? "Close" : "Open"} ${c.name}`} onClick={() => flipRow(k)}>{on ? "−" : "+"}</button></div>
+            <div className="rrd" {...(on ? {} : { inert: true })}><div><div className="rin2">
+              {c.line && <p className="rsum">{c.line}</p>}
+              {c.grades.length > 0 && <div className="rate">{c.grades.map(g => <span key={g.label} style={{ background: RC[g.word]?.[0], color: RC[g.word]?.[1] }}><small>{g.label}</small>{g.word}</span>)}</div>}
+              {(c.like.length > 0 || c.warn.length > 0) && <div className="bs2"><div className="g"><b>✓ PEOPLE LIKE</b>{c.like.join(" · ")}</div><div className="r"><b>✕ PEOPLE WARN</b>{c.warn.join(" · ")}</div></div>}
+              {/* Owner 2026-11-30: two YouTube reviews here instead of the expert lists; they play in the page. */}
+              {c.videos.length > 0 && <div className="exl"><b>From YouTube</b>{c.videos.slice(0, 2).map(v => <RowVid key={v.id} v={v}/>)}</div>}
+              <div className="rfoot"><span className="med">{`▶ ${c.counts.videos} video${c.counts.videos === 1 ? "" : "s"} · ✎ ${c.counts.blogs} blog${c.counts.blogs === 1 ? "" : "s"}`}</span>
+                {c.price && <a className="amz" href={c.price.url} target="_blank" rel={c.price.rel}>{c.price.amount ? `Check price · from ${c.price.amount} ›` : "Check price ›"}</a>}
+                <a href={th(c.href)} className="fullp2">Full paddle page ›</a></div>
+            </div></div></div>
           </div>; })}</div>
-        <div className="pp-about">
-          <div><h2>About this ranking</h2><p>{about}</p><a href="/how-rankings-work">How rankings work ›</a></div>
-          <div><h2>Questions players ask</h2>{faqs.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
-        </div>
-      </section>
-      <aside className="pp-rail r">
-        <section className="pp-box"><h2>Quick match</h2><p>Pick what fits you and the best fits get a tag.</p>
-          <b className="lab">Your level</b><span className="chips">{LEVEL_OPTS.map(v => <button key={v} type="button" className="pp-chip" aria-pressed={picks.level === v} onClick={() => setPicks({ level: picks.level === v ? null : v })}>{LEVEL[v]}</button>)}</span>
-          <b className="lab">What matters most?</b><span className="chips">{STYLE_OPTS.map(v => <button key={v} type="button" className="pp-chip" aria-pressed={picks.style === v} onClick={() => setPicks({ style: picks.style === v ? null : v })}>{STYLE[v]}</button>)}</span>
-          <label className="arm"><input type="checkbox" checked={picks.arm} onChange={() => setPicks({ arm: !picks.arm })}/> Arm comfort matters</label>
-          {best.length > 0 && <div className="best"><b className="lab">Best fits for you</b><ol>{best.map(r => <li key={r.c.id}><button type="button" onClick={() => jump(r.c.id)}>{r.c.name}</button></li>)}</ol></div>}
-        </section>
-        <section className="pp-box"><h2>Missing a paddle?</h2><p>Tell us which one and it gets looked at.</p><a className="pp-price" href="/contact">Suggest a paddle ›</a></section>
+        <div className="rabout"><div><b>About this ranking</b><p>{about}</p><a href={th("/how-rankings-work")}>How rankings work ›</a></div>
+          <div><b>Questions players ask</b>{faqs.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div>
+      </article></div>
+      <aside className="rail right">
+        <div className="rbox qmb"><b className="h">Quick match</b><p>Pick what fits you and the best fits for your game get flagged.</p>
+          <b className="qh">Your level</b><div className="qm">{LEVELS.map(([v, t]) => <button key={v} type="button" className="chip" aria-pressed={picks.level === v} onClick={() => setPicks({ level: picks.level === v ? null : v })}>{t}</button>)}</div>
+          <b className="qh">What matters most?</b><div className="qm">{WANTS.map(([v, t]) => <button key={v} type="button" className="chip" aria-pressed={picks.style === v} onClick={() => setPicks({ style: picks.style === v ? null : v })}>{t}</button>)}</div>
+          <label className="qarm"><input type="checkbox" checked={picks.arm} onChange={() => setPicks({ arm: !picks.arm })}/> Arm comfort matters</label>
+          {fit.length > 0 && <div className="qmr"><b>Best fits for you</b>{fit.map((k, j) => <a key={k} href={`#rr-${k}`} onClick={e => { e.preventDefault(); jump(k); }}><span>{j + 1}</span><strong>{rows[k]!.c.name}</strong><em>{`#${k + 1} here`}</em></a>)}
+            <button type="button" className="qreset" onClick={() => setPicks({ level: null, style: null, arm: false })}>Reset</button></div>}</div>
+        <div className="rbox"><b className="h">Missing a paddle?</b><p>Suggest one and it gets a look at its reviews.</p>
+          <form className="sg" action={th("/contact")} method="get"><input name="paddle" value={sg} onChange={e => setSg(e.target.value)} placeholder="Paddle name" aria-label="Paddle name"/><button type="submit">Send</button></form></div>
       </aside>
-    </div>
-    {keep.length > 0 && <KeepExploring cards={keep}/>}
+    </div></div>
+    {keep.length > 0 && <div className="pp pp-keepw"><KeepExploring cards={keep}/></div>}
   </div></VideoProvider>;
+}
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+/** One quoted review row (the mock's .vid), opening the in-page player. */
+function RowVid({ v }: { v: PopCard["videos"][number] }) {
+  const play = usePlay(), clip = clipOf({ kind: v.kind, url: v.url, video: v.video, creator: v.who, noEmbed: v.noEmbed });
+  return <a className="vid" href={v.url} target="_blank" rel="noopener nofollow" onClick={playClick(play, clip)}><span className="pl2">▶</span>
+    <span><strong>{v.who}</strong>{` · “${v.quote}”`}</span>{v.len ? <em>{clock(v.len)}</em> : null}</a>;
 }
 
 /** "Keep exploring": the home wall's cards and open motion (zipper, FLIP, own column), no tabs or match. */

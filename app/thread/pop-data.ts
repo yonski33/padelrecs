@@ -11,6 +11,11 @@
 import { creatorPagesAll } from "../../lib/thread/creator-data";
 import { reviewLists } from "../../lib/thread/creators";
 import { creatorVoteGroups } from "../../lib/thread/creator-votes";
+import { reviewerGrade, COVER_MIN } from "../../lib/thread/agree-grade";
+import { expertPicks } from "../../lib/thread/expert-lists";
+import { affiliateTag, amazonSearchLink } from "../../lib/amazon";
+import { niche } from "../../lib/niche";
+import reviewPoints from "../../db/creators/review-points.json";
 import { withoutYear } from "../../lib/brand-name";
 import { oneShape } from "../../lib/thread/shape";
 import { traitCounts, traitGroup } from "./data";
@@ -29,6 +34,11 @@ export type PopCard = {
   pic: string | null; band: string; pos: number; mix: number; neg: number; line: string | null;
   buy: string | null; skip: string | null; plays: PopPlay[]; reddit: { text: string; mark: string | null } | null;
   videos: PopVideo[]; price: { amount: string | null; shop: string; url: string; rel: string } | null;
+  /** The ranking row's opened part (prototypes/04-ranking-page.html): each reviewed point's grade word (agree-grade.ts,
+   *  COVER_MIN covering reviews), People like / People warn (the Reddit tags, else the graded points), the expert lists
+   *  (outlet and its pick) and how many videos and blogs were read. */
+  grades: { label: string; word: string; k: string }[]; like: string[]; warn: string[];
+  experts: { outlet: string; pick: string; url: string }[]; counts: { videos: number; blogs: number };
 };
 export type PopTab = { slug: string; href: string; label: string; ids: string[]; /** paddles on the full list */ n: number; /** player votes behind its paddles */ votes: number };
 
@@ -43,7 +53,8 @@ const head = (t: string) => (t.split(/:\s/)[0] ?? t).trim();
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 type Fit = { strengths?: { t: string }[]; catches?: { t: string }[] };
-type Roundup = { headline: string; short?: { text: string; mark?: string } };
+type Roundup = { headline: string; short?: { text: string; mark?: string }; tags?: { tone: "pos" | "neg"; text: string }[] };
+type Point = { label: string; reviews: { review_id: string; stance: "pos" | "mix" | "neg" }[] };
 
 export async function popCards(rows: ThreadRow[], opts: { prices: Record<string, { price: { label: string; url: string; rel: string } | null }>;
   external: { racketId: string; sourcePlatform: string }[] }): Promise<PopCard[]> {
@@ -53,6 +64,9 @@ export async function popCards(rows: ThreadRow[], opts: { prices: Record<string,
   const rds = (roundups as unknown as Record<string, Record<string, Roundup>>)[site] ?? {};
   const wraps = (wrapups as unknown as Record<string, Record<string, { headline?: string }>>)[site] ?? {};
   const groups = creatorVoteGroups(site);
+  const pts = (reviewPoints as unknown as Record<string, Record<string, { points: Point[] }>>)[site] ?? {};
+  // No stored price: an Amazon search for the name with the site's tag (owner 2026-11-30: every row keeps a Check price button).
+  const tag = niche.amazon ? affiliateTag() : "";
   const reddit = new Map<string, number>();
   for (const e of opts.external) if (e.sourcePlatform === "Reddit") reddit.set(e.racketId, (reddit.get(e.racketId) ?? 0) + 1);
   return rows.map(r => {
@@ -67,7 +81,15 @@ export async function popCards(rows: ThreadRow[], opts: { prices: Record<string,
     const page = pages?.get(r.slug), reviews = page ? reviewLists(page).counted : [];
     const videos: PopVideo[] = reviews.filter(x => x.kind !== "blog" && x.quote).slice(0, VIDEOS).map(x => ({ id: x.id, who: x.creator, kind: x.kind as "youtube" | "tiktok",
       url: x.url, video: x.video ?? null, ...(x.noEmbed ? { noEmbed: true } : {}), len: x.len, quote: x.quote! }));
-    const pr = opts.prices[r.id]?.price ?? null, amount = pr ? /\$[\d,.]+/.exec(pr.label)?.[0] ?? null : null;
+    const ids = new Set(reviews.map(x => x.id));
+    const graded = (pts[r.slug]?.points ?? []).flatMap(q => { const rv = q.reviews.filter(x => ids.has(x.review_id)), split = { pos: 0, mix: 0, neg: 0 };
+      for (const x of rv) split[x.stance]++; const g = reviewerGrade(split);
+      return g && rv.length >= COVER_MIN ? [{ label: q.label.split(" and ")[0]!, word: g.word, k: g.k, side: g.side }] : []; });
+    const like = rd?.tags?.length ? rd.tags.filter(x => x.tone === "pos").map(x => x.text) : graded.filter(x => x.side === "pos").map(x => x.label);
+    const warn = rd?.tags?.length ? rd.tags.filter(x => x.tone === "neg").map(x => x.text) : graded.filter(x => x.side !== "pos").map(x => `${x.label} is ${x.word.toLowerCase()}`);
+    const experts = expertPicks(site, r.slug).slice(0, 3).map(x => ({ outlet: x.l.outlet, pick: x.label?.trim() || `#${x.position} on its list`, url: x.l.url }));
+    const counts = { videos: reviews.filter(x => x.kind !== "blog").length, blogs: reviews.filter(x => x.kind === "blog").length };
+    const pr = opts.prices[r.id]?.price ?? (tag ? { label: "", url: amazonSearchLink(withoutYear(r.name), tag, niche.amazon!.marketplace), rel: "sponsored nofollow noopener" } : null), amount = pr ? /\$[\d,.]+/.exec(pr.label)?.[0] ?? null : null;
     const shop = pr ? /amazon\./i.test(pr.url) ? "Amazon" : (() => { try { return new URL(pr.url).hostname.replace(/^www\./, "").split(".")[0]!; } catch { return "Shop"; } })() : "";
     const core = /(\d{1,2}(?:\.\d)?)\s?mm\b/i.exec(r.name)?.[1];
     // The name under the brand line, without the brand ("Selkirk Labs Project …" under "Selkirk" loses "Labs" too).
@@ -76,6 +98,7 @@ export async function popCards(rows: ThreadRow[], opts: { prices: Record<string,
       pic: r.pic, band: bandOf(r.slug), pos: r.pos, mix: r.mix, neg: r.neg, line: r.line ?? wraps[r.slug]?.headline ?? null,
       buy: fit?.strengths?.[0] ? head(fit.strengths[0].t) : null, skip: fit?.catches?.[0] ? head(fit.catches[0].t) : null,
       plays, reddit: rtext ? { text: rtext, mark: rd?.short?.mark && rtext.includes(rd.short.mark) ? rd.short.mark : null } : null,
-      videos, price: pr ? { amount, shop: shop === "Amazon" ? "Amazon" : "Check price", url: pr.url, rel: pr.rel } : null };
+      videos, price: pr ? { amount, shop: shop === "Amazon" && amount ? "Amazon" : "Check price", url: pr.url, rel: pr.rel } : null,
+      grades: graded.map(({ label, word, k }) => ({ label, word, k })), like: like.slice(0, 3), warn: warn.slice(0, 3), experts, counts };
   });
 }
