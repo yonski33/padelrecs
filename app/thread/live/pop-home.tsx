@@ -16,16 +16,16 @@ const FIRST = 20, MORE = 20, TABS_AT = [10, 15];
 const LEVEL = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" } as const;
 const STYLE = { control: "Control", balance: "Balance", power: "Power", spin: "Spin" } as const;
 const HINT_KEY = "pb-pop-hint";
-const pctOf = (c: { pos: number; mix: number; neg: number }) => { const n = c.pos + c.mix + c.neg; return n ? Math.round(c.pos / n * 100) : null; };
+export const pctOf = (c: { pos: number; mix: number; neg: number }) => { const n = c.pos + c.mix + c.neg; return n ? Math.round(c.pos / n * 100) : null; };
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
-const buzz = (p: number | number[] = 8) => { try { navigator.vibrate?.(p); } catch { /* not supported */ } };
+export const buzz = (p: number | number[] = 8) => { try { navigator.vibrate?.(p); } catch { /* not supported */ } };
 /** The mock's open feel (prototypes/01-home.html toggle/flip/setZip), ported as is: the zipper slider runs across first,
  *  then the card opens and every card glides from where it was to where it lands (FLIP), so nothing jumps. */
-const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const EASE = "cubic-bezier(.2,.8,.2,1)";
-function rectsOf(wall: HTMLElement | null) { const m = new Map<string, DOMRect>();
+export function rectsOf(wall: HTMLElement | null) { const m = new Map<string, DOMRect>();
   wall?.querySelectorAll<HTMLElement>("[data-pid]").forEach(el => m.set(el.dataset.pid!, el.getBoundingClientRect())); return m; }
-function flipFrom(wall: HTMLElement | null, before: Map<string, DOMRect>) {
+export function flipFrom(wall: HTMLElement | null, before: Map<string, DOMRect>) {
   if (!wall || reduced()) return;
   wall.querySelectorAll<HTMLElement>("[data-pid]").forEach(el => { if (el.hidden) return; const a = before.get(el.dataset.pid!), c = el.getBoundingClientRect();
     if (!a || !a.width) { el.animate([{ opacity: 0, transform: "translateY(-12px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: EASE }); return; }
@@ -33,14 +33,14 @@ function flipFrom(wall: HTMLElement | null, before: Map<string, DOMRect>) {
     el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: 420, easing: EASE }); });
 }
 /** Run the zipper across `el`'s strip (360ms), then call `go` at 320ms (the mock's timing). */
-function unzip(el: HTMLElement | null, go: () => void) {
+export function unzip(el: HTMLElement | null, go: () => void) {
   const z = el?.querySelector<HTMLElement>(".pp-zip"), sl = z?.querySelector<HTMLElement>(".sl"), gap = z?.querySelector<HTMLElement>(".gap");
   if (!z || !sl || !gap || reduced()) return go();
   const w = z.clientWidth, o = { duration: 360, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" as const };
   sl.animate([{ transform: "none" }, { transform: `translateX(${w - 18}px)` }], o); gap.animate([{ width: "0" }, { width: "100%" }], o);
   setTimeout(() => { sl.getAnimations().forEach(a => a.cancel()); gap.getAnimations().forEach(a => a.cancel()); go(); }, 320);
 }
-const OPEN_BUZZ = [5, 22, 5, 22, 5, 22, 5, 22, 10], CLOSE_BUZZ = [5, 16, 5, 16, 8];
+export const OPEN_BUZZ = [5, 22, 5, 22, 5, 22, 5, 22, 10], CLOSE_BUZZ = [5, 16, 5, 16, 8];
 
 /** The loved % ring on each card's band. */
 function Ring({ pct }: { pct: number }) {
@@ -51,7 +51,7 @@ function Ring({ pct }: { pct: number }) {
     <b>{pct}%</b></span>;
 }
 /** The thin loved / mixed / not bar. */
-const Bar = ({ c }: { c: { pos: number; mix: number; neg: number } }) => <span className="pp-bar" role="img"
+export const Bar = ({ c }: { c: { pos: number; mix: number; neg: number } }) => <span className="pp-bar" role="img"
   aria-label={`${c.pos} loved, ${c.mix} mixed, ${c.neg} not for me`}><i className="pos" style={{ flex: c.pos }}/><i className="mix" style={{ flex: c.mix }}/><i className="neg" style={{ flex: c.neg }}/></span>;
 
 export function PopHome({ rows, cards, tabs, curated, added, counts }: { rows: ThreadRow[]; cards: PopCard[]; tabs: PopTab[]; curated: string[]; added: Record<string, string>;
@@ -128,7 +128,7 @@ export function PopHome({ rows, cards, tabs, curated, added, counts }: { rows: T
 }
 
 /** What an opened card holds (the mock's two columns); also inside an opened ranking row. */
-function Deep({ c, go }: { c: PopCard; go?: () => void }) {
+export function Deep({ c, go }: { c: PopCard; go?: () => void }) {
   const play = usePlay();
   return <div className="pp-deep">
           <div>
@@ -155,7 +155,7 @@ function Deep({ c, go }: { c: PopCard; go?: () => void }) {
         </div>;
 }
 
-function PopCardView({ c, rank, on, col, hidden, fade, hint, flip, before }: { c: PopCard; rank: number; on: boolean; col?: number; hidden: boolean; fade: boolean; hint: boolean; flip: () => void; before: ReactNode }) {
+export function PopCardView({ c, rank, on, col, hidden, fade, hint, flip, before }: { c: PopCard; rank: number; on: boolean; col?: number; hidden: boolean; fade: boolean; hint: boolean; flip: () => void; before: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const p = pctOf(c), n = c.pos + c.mix + c.neg;
   // The opened part stays in the page HTML while closed (owner 2026-11-30: Google must see it); `inert` keeps it out of the

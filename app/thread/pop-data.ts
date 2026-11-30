@@ -70,7 +70,8 @@ export async function popCards(rows: ThreadRow[], opts: { prices: Record<string,
     const pr = opts.prices[r.id]?.price ?? null, amount = pr ? /\$[\d,.]+/.exec(pr.label)?.[0] ?? null : null;
     const shop = pr ? /amazon\./i.test(pr.url) ? "Amazon" : (() => { try { return new URL(pr.url).hostname.replace(/^www\./, "").split(".")[0]!; } catch { return "Shop"; } })() : "";
     const core = /(\d{1,2}(?:\.\d)?)\s?mm\b/i.exec(r.name)?.[1];
-    const nm = withoutYear(r.name), bare = r.brand && nm.toLowerCase().startsWith(`${r.brand.toLowerCase()} `) ? nm.slice(r.brand.length + 1) : nm;
+    // The name under the brand line, without the brand ("Selkirk Labs Project …" under "Selkirk" loses "Labs" too).
+    const nm = withoutYear(r.name), cut = r.brand && nm.toLowerCase().startsWith(`${r.brand.toLowerCase()} `) ? nm.slice(r.brand.length + 1) : nm, bare = /^labs\s/i.test(cut) ? cut.slice(5) : cut;
     return { id: r.id, slug: r.slug, href: r.href, name: bare, brand: r.brand, shape: oneShape(r.shape), core: core ? `${core}mm` : null, style,
       pic: r.pic, band: bandOf(r.slug), pos: r.pos, mix: r.mix, neg: r.neg, line: r.line ?? wraps[r.slug]?.headline ?? null,
       buy: fit?.strengths?.[0] ? head(fit.strengths[0].t) : null, skip: fit?.catches?.[0] ? head(fit.catches[0].t) : null,
