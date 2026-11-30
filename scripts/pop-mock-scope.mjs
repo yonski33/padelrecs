@@ -1,6 +1,7 @@
 // Scope the mock's <style> to .pkm (the ranking page wrapper): drop the mock's own header/footer rules (the site has its own),
 // map :root/body/main onto the wrapper, prefix every other selector so the site's global .th rules don't win.
-import postcss from "../wt9/node_modules/postcss/lib/postcss.js";
+// Usage: node scripts/pop-mock-scope.mjs <handoff>/prototypes/04-ranking-page.html app/thread/pop-rk.css
+import postcss from "postcss";
 import { readFileSync, writeFileSync } from "node:fs";
 const [src, out] = process.argv.slice(2);
 const html = readFileSync(src, "utf8"), css = html.slice(html.indexOf("<style>") + 7, html.indexOf("</style>"));
