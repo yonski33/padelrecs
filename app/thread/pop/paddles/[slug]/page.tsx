@@ -12,6 +12,9 @@ import { popCards } from "../../../pop-data";
 import { popPaddle } from "../../../pop-paddle-data";
 import { PopPaddleView } from "../../../live/pop-paddle";
 import { generateMetadata as threadMetadata } from "../../../rackets/[slug]/page";
+import { creatorVoteGroups } from "../../../../../lib/thread/creator-votes";
+import { traitSeed } from "../../../../../lib/thread/trait-seed";
+import { W } from "../../../../../lib/thread/words";
 import "../../../pop.css";
 import "../../../pop-pd.css";
 import "../../../pop-pd-fix.css";
@@ -35,6 +38,6 @@ export default async function PopPaddlePage({ params }: P) {
   const byId = new Map(cards.map(c => [c.id, c])), me = byId.get(r.id); if (!me) notFound();
   const data = await popPaddle(r, me, { all: current, lists, cards: byId, external: ctx.data.external });
   return <Shell>
-    <PopPaddleView d={data} keep={keepRows.flatMap(x => { const c = byId.get(x.id); return c ? [c] : []; })}/>
+    <PopPaddleView com={{ seed: traitSeed(niche.id, r.id), groups: creatorVoteGroups(niche.id), title: W.traitsTitle, nicknames: niche.form.quickVote?.nicknames ?? [] }} d={data} keep={keepRows.flatMap(x => { const c = byId.get(x.id); return c ? [c] : []; })}/>
   </Shell>;
 }

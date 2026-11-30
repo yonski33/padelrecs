@@ -8,3 +8,11 @@ body:has(.th) .th .pkp .rail.left .stack { overflow: visible; height: auto; } bo
 body:has(.th) .th .pkp .rvr > * { min-width: 0; }
 body:has(.th) .th .pkp .rvr q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body:has(.th) .th .pkp .rv.on .rvr q { white-space: normal; }
+/* Community (owner 2026-11-30): stacked, full width: the vote and the vote boxes first, then the discussion. */
+body:has(.th) .th .pkp .pd-comm { display: flex; flex-direction: column; gap: 22px; }
+body:has(.th) .th .pkp .pd-votes { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+body:has(.th) .th .pkp .pd-traits, body:has(.th) .th .pkp .pd-talk { min-width: 0; }
+body:has(.th) .th .pkp .pd-traits button, body:has(.th) .th .pkp .pd-talk button { box-shadow: none; }
+body:has(.th) .th .pkp .pd-traits .th-card { margin: 0; }
+/* The mock sets every button to color: inherit, which hides the selected sort ("Newest") in the discussion. */
+body:has(.th) .th .pkp .pd-talk button[aria-pressed="true"] { color: #fff; }

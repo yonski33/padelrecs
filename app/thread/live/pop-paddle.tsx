@@ -9,6 +9,10 @@ import type { PopPaddle, PdVote } from "../pop-paddle-data";
 import { VideoProvider, clipOf, playClick, usePlay } from "./video-overlay";
 import { sendVote, loadProfile } from "../../quick-vote";
 import { th } from "../../../lib/thread/look";
+import { TraitVotes } from "./trait-votes";
+import { Comments } from "./comments";
+import type { TraitSeed } from "../../../lib/thread/trait-seed";
+import type { TraitGroup } from "../../../lib/thread/traits";
 import { PopCardView, buzz, reduced, rectsOf, flipFrom, unzip, OPEN_BUZZ, CLOSE_BUZZ } from "./pop-home";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -36,7 +40,8 @@ function marked(t: string, marks: string[]): ReactNode {
 const pctOf = (c: { pos: number; mix: number; neg: number }) => { const n = c.pos + c.mix + c.neg; return n ? Math.round(c.pos / n * 100) : 0; };
 const voteText = (v: PdVote) => { const t = v.reduce((s, x) => s + x.count, 0); return t ? `${v[0]!.label} ${Math.round(100 * v[0]!.count / t)}%` : "No vote yet"; };
 
-export function PopPaddlePage({ d, keep }: { d: PopPaddle; keep: PopCard[] }) {
+export type PdCommunity = { seed: TraitSeed | null; groups: TraitGroup[]; title: string; nicknames: string[] };
+export function PopPaddlePage({ d, keep, com }: { d: PopPaddle; keep: PopCard[]; com: PdCommunity }) {
   const c = d.c, tot = c.pos + c.mix + c.neg;
   const [rev, setRev] = useState<Set<number>>(() => new Set()), [rk, setRk] = useState<Set<number>>(() => new Set()), [allRev, setAllRev] = useState(false);
   const flipSet = (set: (f: (s: Set<number>) => Set<number>) => void, k: number, on: boolean) => { buzz(on ? [6, 20, 6, 20, 9] : [5, 16, 8]);
@@ -92,7 +97,7 @@ export function PopPaddlePage({ d, keep }: { d: PopPaddle; keep: PopCard[] }) {
               <div className="rvd" {...(on ? {} : { inert: true })}><div><div className="in">{r.plus && <span><b style={{ color: "#166534" }}>+ Stood out:</b> {r.plus}</span>}{r.minus && <span><b style={{ color: "#991b1b" }}>− Trade-off:</b> {r.minus}</span>}
                 <a href={r.url} target="_blank" rel="noopener nofollow" onClick={playClick(play, clip)}>{r.kind === "blog" ? "Read ↗" : `Watch${r.len ? ` · ${clock(r.len)}` : ""} ↗`}</a></div></div></div></div>; })}
           {d.reviews.length > FIRST_REVIEWS && <button type="button" className="pull" style={{ marginTop: 10 }} onClick={() => setAllRev(a => !a)}>{allRev ? "− Show fewer" : `+ Show all ${d.reviews.length} reviews`}</button>}</div>
-        <Community id={c.id} counts={{ positive: c.pos, mixed: c.mix, negative: c.neg }} href={th(c.href)}/>
+        <Community id={c.id} counts={{ positive: c.pos, mixed: c.mix, negative: c.neg }} com={com}/>
       </article></div>
       <aside className="rail right">
         {(c.price || d.shops.length > 0) && <div className="buyc"><span className="brand">LOWEST PRICE TODAY</span>{(d.shops[0]?.price ?? c.price?.amount) && <span className="pr">{d.shops[0]?.price ?? c.price?.amount}</span>}
@@ -111,29 +116,25 @@ export function PopPaddlePage({ d, keep }: { d: PopPaddle; keep: PopCard[] }) {
   </div>;
 }
 
-/** The mock's Community box: the live vote (the same /api/thread-poll and quick vote as the current page) and the latest two
- *  comments, with a link to the discussion. */
-function Community({ id, counts, href }: { id: string; counts: { positive: number; mixed: number; negative: number }; href: string }) {
+/** Community (owner 2026-11-30, from the mock's box and the previous design's section): left, the live vote and under it the
+ *  "how does it play" vote boxes (the same TraitVotes as the current page); right, the full discussion (the same Comments). */
+function Community({ id, counts, com }: { id: string; counts: { positive: number; mixed: number; negative: number }; com: PdCommunity }) {
   type K = "positive" | "mixed" | "negative";
   const [votes, setVotes] = useState<Record<K, number> | null>(null), [mine, setMine] = useState<K | null>(null);
-  const [cms, setCms] = useState<{ id: string; name: string; body: string; at: string }[]>([]), [nComments, setN] = useState(0);
   const load = () => fetch(`/api/thread-poll?racket=${encodeURIComponent(id)}`, { cache: "no-store" }).then(r => r.ok ? r.json() : null)
     .then((b: { votes?: Record<K, number>; mine?: number | null } | null) => { if (!b?.votes) return; setVotes(b.votes); setMine(b.mine ? (b.mine >= 4 ? "positive" : b.mine === 3 ? "mixed" : "negative") : null); }).catch(() => {});
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { load();
-    fetch(`/api/comments?page=${encodeURIComponent(`racket:${id}`)}`).then(r => r.ok ? r.json() : null).then((b: { comments?: { id: string; parentId: string | null; alias: string; body: string; at: string }[] } | null) => {
-      const list = (b?.comments ?? []).filter(x => !x.parentId).sort((a, b2) => b2.at.localeCompare(a.at)); setN(b?.comments?.length ?? 0);
-      setCms(list.slice(0, 2).map(x => ({ id: x.id, name: x.alias || "Player", body: x.body, at: x.at }))); }).catch(() => {}); }, [id]);
+  useEffect(() => { load(); }, [id]);
   const RATING: Record<K, number> = { positive: 5, mixed: 3, negative: 1 };
   const pick = async (k: K) => { const was = mine; setMine(mine === k ? null : k); buzz([6, 20, 9]);
     try { if (mine === k) await fetch(`/api/racket-votes?racket=${encodeURIComponent(id)}`, { method: "DELETE" }); else await sendVote(id, RATING[k], loadProfile()); await load(); } catch { setMine(was); } };
   const n = (k: K) => counts[k] + (votes?.[k] ?? 0), total = n("positive") + n("mixed") + n("negative");
   const row: [K, string, string][] = [["positive", "Loved it", "#bbf7d0"], ["mixed", "Mixed", "#fef08a"], ["negative", "Not for me", "#fecaca"]];
-  return <div className="sec"><h2>Community <small>{`${total} votes${nComments ? ` · ${nComments} comments` : ""}`}</small></h2><div className="comm">
-    <div className="vote">{row.map(([k, label, bg]) => { const w = total ? Math.round(100 * n(k) / total) : 0;
+  return <div className="sec" id="discussion"><h2>Community <small>{`${total} votes`}</small></h2><div className="comm pd-comm">
+    <div className="pd-votes"><div className="vote">{row.map(([k, label, bg]) => { const w = total ? Math.round(100 * n(k) / total) : 0;
       return <button key={k} type="button" aria-pressed={mine === k} onClick={() => pick(k)}><i style={{ width: `${w}%`, background: bg }}/><span>{label}</span><span>{`${w}% · ${n(k)}`}</span></button>; })}</div>
-    <div>{cms.map(x => <div key={x.id} className="cm"><b>{x.name}</b><small style={{ color: "#71717a" }}>{` ${day(x.at)}`}</small><br/>{x.body}</div>)}
-      <a href={`${href}#discussion`} style={{ fontSize: 13, fontWeight: 800 }}>Join the discussion ›</a></div></div></div>;
+      {com.groups.length > 0 && <div className="pd-traits"><TraitVotes id={id} seed={com.seed} groups={com.groups} title={com.title} tieNone/></div>}</div>
+    <div className="pd-talk"><Comments page={`racket:${id}`} title="Discussion" avatars nicknames={com.nicknames}/></div></div></div>;
 }
 
 /** "Keep exploring": the home wall's cards and open motion. */
@@ -155,4 +156,4 @@ function KeepExploring({ cards }: { cards: PopCard[] }) {
   </section>;
 }
 
-export function PopPaddleView(p: { d: PopPaddle; keep: PopCard[] }) { return <VideoProvider><PopPaddlePage {...p}/></VideoProvider>; }
+export function PopPaddleView(p: { d: PopPaddle; keep: PopCard[]; com: PdCommunity }) { return <VideoProvider><PopPaddlePage {...p}/></VideoProvider>; }
