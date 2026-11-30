@@ -104,14 +104,17 @@ export function PopAll({ items, total, votes }: { items: ApItem[]; total: number
   </div></VideoProvider>;
 }
 
-/** "How it plays" for a paddle: each vote box as the mock's bar row. The bar is the whole split, most voted answer first (dark),
- *  the rest lighter, so a winner with 35% of four answers still reads as the biggest piece (owner 2026-12-01). */
+/** "How it plays", as the mock: "% of players who…" per trait, from the vote boxes (the share giving that answer).
+ *  Owner 2026-12-01: copy the mock's bars; which numbers to show is decided later. */
+const MOCK_BARS: [string, string, string][] = [["Spin", "spin", "Lots"], ["Power", "plays_like", "Power"], ["Control", "plays_like", "Control"],
+  ["Sweet spot", "sweet_spot", "Big"], ["Arm comfort", "arm", "Very"]];
 function Bars({ c }: { c: PopCard }) {
-  return <div className="cbars"><b>HOW IT PLAYS <small>what players voted</small></b>
-    {c.plays.slice(0, 5).map(p => <div key={p.key} className="pl"><span>{p.title}</span>
-      <span className="bar split" role="img" aria-label={p.opts.map(o => `${o.label} ${o.count}`).join(", ")}>
-        {p.opts.filter(o => o.count > 0).map((o, i) => <i key={o.label} className={`s${Math.min(i, 3)}`} style={{ flex: o.count }} title={`${o.label}: ${o.count} votes`}/>)}</span>
-      <em>{p.opts[0]!.label}</em></div>)}</div>;
+  const rows = MOCK_BARS.flatMap(([label, key, ans]) => { const p = c.plays.find(x => x.key === key); if (!p) return [];
+    const t = p.opts.reduce((s, o) => s + o.count, 0), n = p.opts.find(o => o.label === ans)?.count ?? 0;
+    return t ? [{ label, pct: Math.round(100 * n / t) }] : []; });
+  if (!rows.length) return null;
+  return <div className="cbars"><b>HOW IT PLAYS <small>% of players who…</small></b>
+    {rows.map(r => <div key={r.label} className="pl"><span>{r.label}</span><span className="bar"><i style={{ width: `${r.pct}%` }}/></span><em>{r.pct}%</em></div>)}</div>;
 }
 function Vids({ c }: { c: PopCard }) {
   const play = usePlay();
