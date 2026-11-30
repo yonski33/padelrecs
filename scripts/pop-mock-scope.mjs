@@ -3,6 +3,7 @@
 // Usage: node scripts/pop-mock-scope.mjs <handoff>/prototypes/04-ranking-page.html app/thread/pop-rk.css pkm
 //        node scripts/pop-mock-scope.mjs <handoff>/prototypes/02-paddle-page.html app/thread/pop-pd.css pkp
 //        node scripts/pop-mock-scope.mjs <handoff>/prototypes/03-all-paddles.html app/thread/pop-ap.css pka
+//        node scripts/pop-mock-scope.mjs <handoff>/prototypes/05-rankings-hub.html app/thread/pop-hb.css pkh
 import postcss from "postcss";
 import { readFileSync, writeFileSync } from "node:fs";
 const [src, out, wrap = "pkm"] = process.argv.slice(2);
