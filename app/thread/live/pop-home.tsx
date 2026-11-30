@@ -116,9 +116,10 @@ function PopCardView({ c, rank, on, hidden, fade, hint, flip, before }: { c: Pop
               {c.buy && <div className="g"><b>✓ Buy it if</b>{c.buy}</div>}
               {c.skip && <div className="r"><b>✕ Skip it if</b>{c.skip}</div>}
             </div>}
-            {c.plays.length > 0 && <div className="pp-plays"><div className="h"><span>How it plays</span><span>% of players who…</span></div>
-              {c.plays.map(x => <div key={x.key} className="pl" title={`${x.pct}% of players ${x.who}`}><span>{x.label}</span>
-                <span className="bar" role="img" aria-label={`${x.pct}% of players ${x.who}`}><i style={{ width: `${x.pct}%` }}/></span><em>{`${x.pct}%`}</em></div>)}</div>}
+            {c.plays.length > 0 && <div className="pp-votes"><div className="h"><span>How it plays</span><span>Player votes</span></div>
+              <div className="g">{c.plays.map(x => { const n = x.opts.reduce((s, o) => s + o.count, 0);
+                return <div key={x.key} className="vb"><b>{x.title}</b>{x.opts.map((o, k) => <span key={o.label} className={`o${k === 0 ? " top" : ""}`}>
+                  <i style={{ width: `${n ? Math.round(o.count / n * 100) : 0}%` }} aria-hidden="true"/><span className="l">{o.label}</span><span className="c">{o.count}</span></span>)}</div>; })}</div></div>}
           </div>
           <div>
             {c.reddit && <div className="pp-rd"><b>r/ Reddit &amp; forums</b>{c.reddit.mark ? (() => { const i = c.reddit.text.indexOf(c.reddit.mark);
