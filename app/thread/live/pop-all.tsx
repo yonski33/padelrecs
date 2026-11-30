@@ -104,11 +104,14 @@ export function PopAll({ items, total, votes }: { items: ApItem[]; total: number
   </div></VideoProvider>;
 }
 
-/** "How it plays" for a paddle: each vote box as the mock's bar row, the bar showing how the votes split, the top answer. */
+/** "How it plays" for a paddle: each vote box as the mock's bar row. The bar is the whole split, most voted answer first (dark),
+ *  the rest lighter, so a winner with 35% of four answers still reads as the biggest piece (owner 2026-12-01). */
 function Bars({ c }: { c: PopCard }) {
   return <div className="cbars"><b>HOW IT PLAYS <small>what players voted</small></b>
-    {c.plays.slice(0, 5).map(p => { const t = p.opts.reduce((s, o) => s + o.count, 0), w = t ? Math.round(100 * p.opts[0]!.count / t) : 0;
-      return <div key={p.key} className="pl"><span>{p.title}</span><span className="bar"><i style={{ width: `${w}%` }}/></span><em>{p.opts[0]!.label}</em></div>; })}</div>;
+    {c.plays.slice(0, 5).map(p => <div key={p.key} className="pl"><span>{p.title}</span>
+      <span className="bar split" role="img" aria-label={p.opts.map(o => `${o.label} ${o.count}`).join(", ")}>
+        {p.opts.filter(o => o.count > 0).map((o, i) => <i key={o.label} className={`s${Math.min(i, 3)}`} style={{ flex: o.count }} title={`${o.label}: ${o.count} votes`}/>)}</span>
+      <em>{p.opts[0]!.label}</em></div>)}</div>;
 }
 function Vids({ c }: { c: PopCard }) {
   const play = usePlay();

@@ -18,5 +18,12 @@ body:has(.th) .th .pka .rnm strong { white-space: normal; overflow-wrap: anywher
   body:has(.th) .th .pka .rrh.catr { gap: 6px; }
 }
 /* How it plays: the last column holds the top answer word (owner 2026-11-30), not the mock's short %, so it sizes to it. */
-body:has(.th) .th .pka .cbars .pl, body:has(.th) .th .pka .tdin .pl { grid-template-columns: 92px minmax(40px, 1fr) auto; }
+body:has(.th) .th .pka .cbars .pl, body:has(.th) .th .pka .tdin .pl { grid-template-columns: 92px minmax(40px, 1fr) 86px; }
 body:has(.th) .th .pka .cbars .pl em { white-space: nowrap; }
+/* How it plays bars: the whole vote split, top answer dark, the others lighter (owner 2026-12-01). */
+body:has(.th) .th .pka .pl .bar.split { display: flex; gap: 2px; background: none; align-self: center; margin: 0; }
+body:has(.th) .th .pka .pl .bar.split i { width: auto; min-width: 3px; border-radius: 3px; }
+body:has(.th) .th .pka .pl .bar.split i.s0 { background: var(--navy); }
+body:has(.th) .th .pka .pl .bar.split i.s1 { background: #a1a1aa; }
+body:has(.th) .th .pka .pl .bar.split i.s2 { background: #d4d4d8; }
+body:has(.th) .th .pka .pl .bar.split i.s3 { background: #e4e4e7; }
