@@ -1,0 +1,10 @@
+/* Fixes for the copied paddle-page mock stylesheet (pop-pd.css): real photos where the mock drew SVG paddles. Keep short. */
+body:has(.th) .th .pkp .hband { position: relative; }
+body:has(.th) .th .pkp .bigart img { width: auto; height: auto; max-height: 210px; max-width: 130px; object-fit: contain; mix-blend-mode: multiply; }
+body:has(.th) .th .pkp .p.mp .band .art img { width: auto; height: auto; max-height: 56px; max-width: 30px; object-fit: contain; mix-blend-mode: multiply; display: block; }
+body:has(.th) .th .pkp .sib .dot img { width: auto; height: auto; max-height: 20px; max-width: 12px; object-fit: contain; mix-blend-mode: multiply; display: block; }
+body:has(.th) .th .pkp .rail.left .stack { overflow: visible; height: auto; } body:has(.th) .th .pkp .rail.left .stack > * { flex: none; }
+/* Real review quotes are longer than the mock's: one line, cut with an ellipsis, so they never run under the +. */
+body:has(.th) .th .pkp .rvr > * { min-width: 0; }
+body:has(.th) .th .pkp .rvr q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body:has(.th) .th .pkp .rv.on .rvr q { white-space: normal; }

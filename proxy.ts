@@ -86,6 +86,8 @@ export function threadView(request:NextRequest) {
  if(to==="/thread"&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname="/thread/pop";
  const popRank=/^\/thread\/rankings\/([a-z0-9-]+)$/.exec(to);
  if(popRank&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname=`/thread/pop/rankings/${popRank[1]}`;
+ const popPad=/^\/thread\/rackets\/([a-z0-9-]+)$/.exec(to);
+ if(popPad&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname=`/thread/pop/paddles/${popPad[1]}`;
  const product=/^\/thread\/rackets\/([a-z0-9-]+)$/.exec(to);
  if(product&&request.nextUrl.searchParams.get("view")===CREATOR_VIEW&&creatorPageFor(niche.id,product[1]!))url.pathname=`/thread/creators/${product[1]}`;
  return NextResponse.rewrite(url);

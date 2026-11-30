@@ -1,11 +1,12 @@
 // Scope the mock's <style> to .pkm (the ranking page wrapper): drop the mock's own header/footer rules (the site has its own),
 // map :root/body/main onto the wrapper, prefix every other selector so the site's global .th rules don't win.
-// Usage: node scripts/pop-mock-scope.mjs <handoff>/prototypes/04-ranking-page.html app/thread/pop-rk.css
+// Usage: node scripts/pop-mock-scope.mjs <handoff>/prototypes/04-ranking-page.html app/thread/pop-rk.css pkm
+//        node scripts/pop-mock-scope.mjs <handoff>/prototypes/02-paddle-page.html app/thread/pop-pd.css pkp
 import postcss from "postcss";
 import { readFileSync, writeFileSync } from "node:fs";
-const [src, out] = process.argv.slice(2);
+const [src, out, wrap = "pkm"] = process.argv.slice(2);
 const html = readFileSync(src, "utf8"), css = html.slice(html.indexOf("<style>") + 7, html.indexOf("</style>"));
-const P = "body:has(.th) .th .pkm";
+const P = `body:has(.th) .th .${wrap}`;
 const DROP = /^(header|\.logo|nav\.main|\.search|\.addrev|\.zfoot|\.zf-|\.pbfoot|footer)/;
 const root = postcss.parse(css);
 root.walkRules(r => {
@@ -17,5 +18,5 @@ root.walkRules(r => {
     return [`${P} ${s}`]; });
   if (!sels.length) r.remove(); else r.selectors = sels;
 });
-writeFileSync(out, `/* The mock's own stylesheet (pickleballrecs-handoff prototypes/04-ranking-page.html), scoped to .pkm by\n   scratchpad mockcss/scope.mjs. Owner 2026-11-30: copy the mock exactly. Do not hand-edit; regenerate. */\n` + root.toString());
+writeFileSync(out, `/* The mock's own stylesheet (pickleballrecs-handoff prototypes/${src.split("/").pop()}), scoped to .${wrap} by\n   scripts/pop-mock-scope.mjs. Owner 2026-11-30: copy the mock exactly. Do not hand-edit; regenerate. */\n` + root.toString());
 console.log("rules", root.nodes.length);
