@@ -99,6 +99,10 @@ export const CREATOR_PAGE_SLUGS: Record<string, string[]> = { pickleball: ["11si
   // PadelRecs: the 20 most-researched rackets (preview only: CREATOR_PAGE stays off for padel).
   padel: ["bullpadel-vertex-05-2026", "nox-at10-genius-18k-2026", "wilson-endure-pro-v1-2026", "bullpadel-vertex-05-geo-2026", "nox-at10-genius-12k-alum-xtrem-2026", "bullpadel-neuron-02-edge-2026", "siux-electra-pro-st5-2026", "adidas-metalbone-3-5-2026", "head-coello-pro-2026", "bullpadel-xplo-2026", "bullpadel-neuron-02-2026", "adidas-metalbone-hrd-plus-3-5-2026", "wilson-defy-pro-v1-2025", "babolat-viper-soft-juan-lebron-3-0-2026", "babolat-viper-juan-lebron-3-0-2026", "nox-ea10-ventus-hybrid-12k-2026", "wilson-endure-v1-2026", "head-coello-motion-2026", "bullpadel-hack-04-2025", "wilson-bela-pro-v3-2025"] };
 export const CREATOR_VIEW = "creators";
+/** The PickleballRecs "pop" redesign preview (owner handoff 2026-11-30): ?view=pop on the home (and, as they are built, the
+ *  other pages) serves app/thread/pop/…. Pickleball only. */
+export const POP_VIEW = "pop";
+export const POP_SITES = ["pickleball"];
 export const creatorPageFor = (nicheId: string, slug: string) => CREATOR_PAGE_SITES.includes(nicheId)
   && (CREATOR_PAGE_SLUGS[nicheId] ?? []).includes(slug);
 
