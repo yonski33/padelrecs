@@ -218,3 +218,5 @@ body:has(.th) .th .pp-tab { min-height: 86px; }
 body:has(.th) .th .pp-card.pp-rk.on { grid-row: span 2; }
 body:has(.th) .th .pp-rrows button.nm { display: block; width: 100%; text-align: left; justify-self: stretch; }
 body:has(.th) .th .pp-rrows button.nm strong, body:has(.th) .th .pp-rrows button.nm span { display: block; text-align: left; }
+/* The summary's gap above Buy/Skip (owner 2026-11-30): beats the reset on .pp p. */
+body:has(.th) .th .pp p.pp-short { margin: 0 0 16px; }
