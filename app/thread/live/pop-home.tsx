@@ -42,14 +42,6 @@ export function unzip(el: HTMLElement | null, go: () => void) {
 }
 export const OPEN_BUZZ = [5, 22, 5, 22, 5, 22, 5, 22, 10], CLOSE_BUZZ = [5, 16, 5, 16, 8];
 
-/** The loved % ring on each card's band. */
-function Ring({ pct }: { pct: number }) {
-  const c = 2 * Math.PI * 15;
-  return <span className="pp-ring" aria-label={`${pct}% loved`}><svg viewBox="0 0 36 36" width="40" height="40" aria-hidden="true">
-    <circle cx="18" cy="18" r="15" fill="#fff" stroke="#e5e7eb" strokeWidth="4"/>
-    <circle cx="18" cy="18" r="15" fill="none" stroke="#22c55e" strokeWidth="4" strokeDasharray={`${c * pct / 100} ${c}`} transform="rotate(-90 18 18)" strokeLinecap="round"/></svg>
-    <b>{pct}%</b></span>;
-}
 /** The thin loved / mixed / not bar. */
 export const Bar = ({ c }: { c: { pos: number; mix: number; neg: number } }) => <span className="pp-bar" role="img"
   aria-label={`${c.pos} loved, ${c.mix} mixed, ${c.neg} not for me`}><i className="pos" style={{ flex: c.pos }}/><i className="mix" style={{ flex: c.mix }}/><i className="neg" style={{ flex: c.neg }}/></span>;
@@ -155,7 +147,8 @@ export function Deep({ c, go }: { c: PopCard; go?: () => void }) {
         </div>;
 }
 
-export function PopCardView({ c, rank, on, col, hidden, fade, hint, flip, before }: { c: PopCard; rank: number; on: boolean; col?: number; hidden: boolean; fade: boolean; hint: boolean; flip: () => void; before: ReactNode }) {
+/** showRank=false: no "#n" on the band (Keep exploring, owner 2026-12-01). No loved % ring on any card (owner 2026-12-01). */
+export function PopCardView({ c, rank, showRank = true, on, col, hidden, fade, hint, flip, before }: { c: PopCard; rank: number; showRank?: boolean; on: boolean; col?: number; hidden: boolean; fade: boolean; hint: boolean; flip: () => void; before: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const p = pctOf(c), n = c.pos + c.mix + c.neg;
   // The opened part stays in the page HTML while closed (owner 2026-11-30: Google must see it); `inert` keeps it out of the
@@ -163,9 +156,8 @@ export function PopCardView({ c, rank, on, col, hidden, fade, hint, flip, before
   return <>{before}
     <article ref={ref} id={`card-${c.id}`} data-pid={c.id} className={`pp-card${on ? " on" : ""}${fade ? " fade" : ""}${hint ? " hint" : ""}`} hidden={hidden} style={{ ["--band" as string]: c.band, ...(col ? { ["--col" as string]: String(col) } : {}) }}>
       <div className="pp-band">
-        <b className="pp-rank">{`#${rank}`}</b>
+        {showRank && <b className="pp-rank">{`#${rank}`}</b>}
         {c.pic ? <img src={c.pic} alt={c.name} loading={rank <= 5 ? "eager" : "lazy"}/> : <span className="pp-noimg" aria-hidden="true"/>}
-        {p != null && <Ring pct={p}/>}
       </div>
       <div className="pp-zip" aria-hidden="true"><span className="gap"/><span className="sl"/></div>
       <div className="pp-meta">

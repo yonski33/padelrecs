@@ -21,11 +21,6 @@ const tot = (x: ApItem) => x.c.pos + x.c.mix + x.c.neg;
 const pct = (x: ApItem) => { const n = tot(x); return n ? Math.round(100 * x.c.pos / n) : 0; };
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 
-function Ring({ v }: { v: number }) {
-  const d = (213.6 * v / 100).toFixed(1);
-  return <span className="ring"><svg viewBox="0 0 100 100" width="54" height="54" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#18181b" strokeWidth="4"/>
-    <circle cx="50" cy="50" r="34" fill="none" stroke="#f1ece0" strokeWidth="12"/><circle cx="50" cy="50" r="34" fill="none" stroke="#22c55e" strokeWidth="12" strokeDasharray={`${d} 213.6`} transform="rotate(-90 50 50)"/></svg><b>{`${v}%`}</b></span>;
-}
 const Vb3 = ({ c }: { c: PopCard }) => <span className="vb3"><i style={{ flex: c.pos, background: "#22c55e" }}/><i style={{ flex: c.mix, background: "#facc15" }}/><i style={{ flex: c.neg, background: "#f87171" }}/></span>;
 
 export function PopAll({ items, total, votes }: { items: ApItem[]; total: number; votes: number }) {
@@ -145,7 +140,7 @@ function Tile({ x, on, hidden, flip }: { x: ApItem; on: boolean; hidden: boolean
   const c = x.c;
   return <div className={`tile${on ? " open" : ""}`} data-tid={c.id} hidden={hidden}><div className="tmain">
     <a href={`${th(c.href)}?view=pop`} className="tart" style={{ background: c.band }}>{(x.badge || x.isNew) && <span className={`cbd${x.isNew ? " new" : ""}`}>{x.isNew ? "New" : x.badge}</span>}
-      <span style={{ transform: "rotate(-12deg)" }}>{c.pic ? <img src={c.pic} alt={c.name} loading="lazy" width={40} height={70}/> : null}</span><Ring v={pct(x)}/></a>
+      <span style={{ transform: "rotate(-12deg)" }}>{c.pic ? <img src={c.pic} alt={c.name} loading="lazy" width={40} height={70}/> : null}</span></a>
     <small>{[c.brand.toUpperCase(), c.shape].filter(Boolean).join(" · ")}</small><strong>{c.name}</strong><Vb3 c={c}/><span className="tmeta">{`${tot(x)} opinions`}</span>
     <div className="tact"><Price c={c}/></div></div>
     <div className="tdet" {...(on ? {} : { inert: true })}><div><div className="tdin">{c.line && <p className="csum">{c.line}</p>}

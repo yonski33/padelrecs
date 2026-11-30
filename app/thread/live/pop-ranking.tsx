@@ -127,6 +127,6 @@ function KeepExploring({ cards }: { cards: PopCard[] }) {
     if (opening) unzip(el, go); else go(); };
   return <section className="pp-keep"><div className="pp-tabs-h"><h2>Keep exploring</h2><span>More paddles players are weighing.</span></div>
     <div className="pp-wall" ref={wall}>{cards.map((c, i) => { const on = open.includes(c.id);
-      return <PopCardView key={c.id} c={c} rank={i + 1} on={on} col={on ? cols[c.id] : undefined} hidden={false} fade={false} hint={false} flip={() => flip(c.id)} before={null}/>; })}</div>
+      return <PopCardView key={c.id} c={c} rank={i + 1} showRank={false} on={on} col={on ? cols[c.id] : undefined} hidden={false} fade={false} hint={false} flip={() => flip(c.id)} before={null}/>; })}</div>
   </section>;
 }

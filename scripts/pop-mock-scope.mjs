@@ -10,6 +10,8 @@ const html = readFileSync(src, "utf8"), css = html.slice(html.indexOf("<style>")
 const P = `body:has(.th) .th .${wrap}`;
 const DROP = /^(header|\.logo|nav\.main|\.search|\.addrev|\.zfoot|\.zf-|\.pbfoot|footer)/;
 const root = postcss.parse(css);
+/** Append :not(:where(.pp *)) (no specificity) to a selector's last element, before any pseudo-element. */
+const notPP = s => { const i = s.indexOf("::"); return i < 0 ? `${s}:not(:where(.pp *))` : `${s.slice(0, i)}:not(:where(.pp *))${s.slice(i)}`; };
 root.walkRules(r => {
   if (r.parent?.type === "atrule" && /keyframes/.test(r.parent.name)) return;
   const sels = r.selectors.flatMap(s => { s = s.trim();
@@ -18,7 +20,8 @@ root.walkRules(r => {
     if (/^(body|main) /.test(s)) return [`${P} ${s.replace(/^(body|main) /, "")}`];
     // body.fopen / body.cmode (the mock's page-level state classes) move onto the wrapper: .pka.fopen …
     if (/^body\./.test(s)) return [`${P}${s.slice(4)}`];
-    return [`${P} ${s}`]; });
+    // Not inside the home wall's cards (.pp, Keep exploring): they bring their own approved styles (pop.css).
+    return [`${P} ${notPP(s)}`]; });
   if (!sels.length) r.remove(); else r.selectors = sels;
 });
 // The mock loads Barlow Condensed in 800 only, so every Barlow line in it renders 800; the site also has 700, so say 800.
@@ -26,8 +29,8 @@ root.walkRules(r => { if (!r.nodes?.some(d => d.type === "decl" && d.prop === "f
   r.walkDecls("font-weight", d => d.remove()); r.append({ prop: "font-weight", value: "800" }); });
 // Before the mock's rules: put the site's global element styles (globals.css details/summary/input, .th h1-h3, line-height 1.5)
 // back to browser defaults inside the wrapper, as the mock page has them. :where() keeps it below every mock rule. The live
-// site components the owner asked for (vote boxes .pd-traits, discussion .pd-talk) keep the site styles they are built on.
+// site components the owner asked for (vote boxes .pd-traits, discussion .pd-talk) and the home wall's cards (.pp, Keep exploring) keep the site styles they are built on.
 root.prepend(postcss.parse(`${P} { line-height: normal; }
-${P} :where(h1, h2, h3, h4, p, a, button, input, select, textarea, details, summary, label, ul, ol, li, small, strong, b, em, q):not(:where(.pd-traits *, .pd-talk *)) { all: revert; }`));
+${P} :where(h1, h2, h3, h4, p, a, button, input, select, textarea, details, summary, label, ul, ol, li, small, strong, b, em, q):not(:where(.pd-traits *, .pd-talk *, .pp *)) { all: revert; }`));
 writeFileSync(out, `/* The mock's own stylesheet (pickleballrecs-handoff prototypes/${src.split("/").pop()}), scoped to .${wrap} by\n   scripts/pop-mock-scope.mjs. Owner 2026-11-30: copy the mock exactly. Do not hand-edit; regenerate. */\n` + root.toString());
 console.log("rules", root.nodes.length);

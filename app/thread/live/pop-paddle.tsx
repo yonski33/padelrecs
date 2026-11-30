@@ -62,7 +62,7 @@ export function PopPaddlePage({ d, keep, com }: { d: PopPaddle; keep: PopCard[];
         {d.similar.map(s => { const o = mini.has(s.c.id), m = s.c;
           return <article key={m.id} data-mini={m.id} className={`p mp${o ? " open" : ""}`}>
             <div className="band" style={{ background: m.band }}><span className="art" style={{ transform: "rotate(-10deg)" }}>{m.pic ? <img src={m.pic} alt="" loading="lazy" width={30} height={60}/> : null}</span>
-              <div><span className="brand2">{m.brand.toUpperCase()}</span><h4>{m.name}</h4></div><Ring v={pctOf(m)}/></div>
+              <div><span className="brand2">{m.brand.toUpperCase()}</span><h4>{m.name}</h4></div></div>
             <div className="zip" aria-hidden="true"><span className="gap"/><span className="sl"/></div>
             <div className="body">{s.plus && <span className="vs">{`vs ${c.name}: `}<span className="g">{s.plus}</span></span>}
               <div className="inside" {...(o ? {} : { inert: true })}><div className="mpin">{s.minus && <span className="vs"><span className="r">{s.minus}</span></span>}
@@ -152,7 +152,7 @@ function KeepExploring({ cards }: { cards: PopCard[] }) {
     if (opening && !reduced()) unzip(el, go); else go(); };
   return <section className="pp-keep"><div className="pp-tabs-h"><h2>Keep exploring</h2><span>Paddles people opened after this one.</span></div>
     <div className="pp-wall" ref={wall}>{cards.map((c, i) => { const on = open.includes(c.id);
-      return <PopCardView key={c.id} c={c} rank={i + 1} on={on} col={on ? cols[c.id] : undefined} hidden={false} fade={false} hint={false} flip={() => flip(c.id)} before={null}/>; })}</div>
+      return <PopCardView key={c.id} c={c} rank={i + 1} showRank={false} on={on} col={on ? cols[c.id] : undefined} hidden={false} fade={false} hint={false} flip={() => flip(c.id)} before={null}/>; })}</div>
   </section>;
 }
 
