@@ -2,6 +2,7 @@
 // map :root/body/main onto the wrapper, prefix every other selector so the site's global .th rules don't win.
 // Usage: node scripts/pop-mock-scope.mjs <handoff>/prototypes/04-ranking-page.html app/thread/pop-rk.css pkm
 //        node scripts/pop-mock-scope.mjs <handoff>/prototypes/02-paddle-page.html app/thread/pop-pd.css pkp
+//        node scripts/pop-mock-scope.mjs <handoff>/prototypes/03-all-paddles.html app/thread/pop-ap.css pka
 import postcss from "postcss";
 import { readFileSync, writeFileSync } from "node:fs";
 const [src, out, wrap = "pkm"] = process.argv.slice(2);
@@ -15,6 +16,8 @@ root.walkRules(r => {
     if (DROP.test(s)) return [];
     if (s === ":root" || s === "body" || s === "main" || s === "html") return [P];
     if (/^(body|main) /.test(s)) return [`${P} ${s.replace(/^(body|main) /, "")}`];
+    // body.fopen / body.cmode (the mock's page-level state classes) move onto the wrapper: .pka.fopen …
+    if (/^body\./.test(s)) return [`${P}${s.slice(4)}`];
     return [`${P} ${s}`]; });
   if (!sels.length) r.remove(); else r.selectors = sels;
 });

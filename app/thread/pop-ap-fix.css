@@ -1,0 +1,15 @@
+/* Fixes for the copied All paddles mock stylesheet (pop-ap.css): real photos where the mock drew SVG paddles. Keep short. */
+body:has(.th) .th .pka .rart { flex: none; }
+body:has(.th) .th .pka .rart img { width: auto; height: auto; max-width: 30px; max-height: 42px; object-fit: contain; mix-blend-mode: multiply; transform: rotate(-12deg); }
+body:has(.th) .th .pka .tart img { width: auto; height: auto; max-height: 92px; max-width: 60px; object-fit: contain; mix-blend-mode: multiply; display: block; }
+body:has(.th) .th .pka .tile.open .tart img { max-height: 130px; max-width: 80px; }
+body:has(.th) .th .pka .rrh > *, body:has(.th) .th .pka .rrm > * { min-width: 0; }
+body:has(.th) .th .pka [hidden] { display: none !important; }
+/* The mock hides Pick and the photo heading, so "Paddle" sat over the photo: it spans photo + name, the rest line up. */
+body:has(.th) .th .pka:not(.cmode) .chd > span:nth-child(3) { grid-column: span 2; }
+/* Phone: the name line and its badge clip instead of running under the price. */
+body:has(.th) .th .pka .rnm { min-width: 0; overflow: hidden; }
+body:has(.th) .th .pka .rnm small, body:has(.th) .th .pka .rnm strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* How it plays: the last column holds the top answer word (owner 2026-11-30), not the mock's short %, so it sizes to it. */
+body:has(.th) .th .pka .cbars .pl, body:has(.th) .th .pka .tdin .pl { grid-template-columns: 92px minmax(40px, 1fr) auto; }
+body:has(.th) .th .pka .cbars .pl em { white-space: nowrap; }
