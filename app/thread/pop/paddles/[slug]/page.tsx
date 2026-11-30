@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { niche } from "../../../../../lib/niche";
 import { Shell } from "../../../shell";
+import { PopFonts } from "../../../pop-fonts";
 import { threadRows } from "../../../data";
 import { padelListData } from "../../../padel-list-data";
 import { threadRankings } from "../../../rankings-data";
@@ -37,7 +38,7 @@ export default async function PopPaddlePage({ params }: P) {
   const cards = await popCards(current.some(x => x.id === r.id) ? current : [r, ...current], { prices, external: ctx.data.external });
   const byId = new Map(cards.map(c => [c.id, c])), me = byId.get(r.id); if (!me) notFound();
   const data = await popPaddle(r, me, { all: current, lists, cards: byId, external: ctx.data.external });
-  return <Shell>
+  return <Shell><PopFonts/>
     <PopPaddleView com={{ seed: traitSeed(niche.id, r.id), groups: creatorVoteGroups(niche.id), title: W.traitsTitle, nicknames: niche.form.quickVote?.nicknames ?? [] }} d={data} keep={keepRows.flatMap(x => { const c = byId.get(x.id); return c ? [c] : []; })}/>
   </Shell>;
 }

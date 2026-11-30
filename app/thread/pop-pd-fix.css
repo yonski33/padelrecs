@@ -16,3 +16,5 @@ body:has(.th) .th .pkp .pd-traits button, body:has(.th) .th .pkp .pd-talk button
 body:has(.th) .th .pkp .pd-traits .th-card { margin: 0; }
 /* The mock sets every button to color: inherit, which hides the selected sort ("Newest") in the discussion. */
 body:has(.th) .th .pkp .pd-talk button[aria-pressed="true"] { color: #fff; }
+/* The live vote boxes and discussion keep the site's line height (the mock's line-height: normal is for its own parts). */
+body:has(.th) .th .pkp :is(.pd-traits, .pd-talk) { line-height: 1.5; }

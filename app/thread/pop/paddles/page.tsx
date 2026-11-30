@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { niche } from "../../../../lib/niche";
 import { Shell } from "../../shell";
+import { PopFonts } from "../../pop-fonts";
 import { threadRows, traitCounts, traitGroup } from "../../data";
 import { padelListData } from "../../padel-list-data";
 import { rowLinks } from "../../row-links";
@@ -19,7 +20,6 @@ import "../../pop-ap-fix.css";
 export const revalidate = 21600;
 // The live catalogue's title, description and canonical: the preview never competes with it.
 export const generateMetadata = (): Promise<Metadata> => threadCatalogMetadata();
-const POP_FONTS = "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Bricolage+Grotesque:wght@800&family=Inter:wght@400;500;600;700;800&display=swap";
 const STYLE: Record<string, string> = { control: "Control", all_round: "Balance", power: "Power" };
 
 export default async function PopAllPage() {
@@ -43,6 +43,5 @@ export default async function PopAllPage() {
     return [{ c, levels: r.levels.map(l => l[0]!.toUpperCase() + l.slice(1)), wants, badge, isNew: r.year > new Date().getFullYear(), current: r.current !== false,
       priceN: priceN && !Number.isNaN(priceN) ? priceN : null, pick: pick.get(r.id) ?? 1e6, added }]; });
   const current = items.filter(x => x.current), votes = current.reduce((s, x) => s + x.c.pos + x.c.mix + x.c.neg, 0);
-  return <Shell>{/* The mock's own fonts (its <link>): the site does not load Inter 500/800. */}
-    <link rel="stylesheet" href={POP_FONTS} precedence="default"/><PopAll items={items} total={current.length} votes={votes}/></Shell>;
+  return <Shell><PopFonts/><PopAll items={items} total={current.length} votes={votes}/></Shell>;
 }

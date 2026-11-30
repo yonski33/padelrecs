@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { niche } from "../../../../../lib/niche";
 import { Shell } from "../../../shell";
+import { PopFonts } from "../../../pop-fonts";
 import { threadRows, traitCounts, traitGroup } from "../../../data";
 import { padelListData } from "../../../padel-list-data";
 import { threadRankings } from "../../../rankings-data";
@@ -52,7 +53,7 @@ export default async function PopRankingPage({ params }: P) {
   ];
   const votes = list.reduce((s, r) => s + r.pos + r.mix + r.neg, 0);
   void all;
-  return <Shell>
+  return <Shell><PopFonts/>
     <PopRanking cur={{ slug: l.slug, label: l.label, blurb: l.blurb, n: l.ids.length, votes, picked, first: picked ? "Most picked" : null,
       by: picked ? `Ranked by how many players ${picked}` : vo?.order === "loved" ? "Ranked by how many players loved it" : "Ranked by player votes" }} lists={others} rows={rows} list={list}
       keep={keepRows.flatMap(r => { const c = cardOf.get(r.id); return c ? [c] : []; })} faqs={faqs}

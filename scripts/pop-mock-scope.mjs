@@ -25,8 +25,9 @@ root.walkRules(r => {
 root.walkRules(r => { if (!r.nodes?.some(d => d.type === "decl" && d.prop === "font-family" && /--head|Barlow Condensed/.test(d.value))) return;
   r.walkDecls("font-weight", d => d.remove()); r.append({ prop: "font-weight", value: "800" }); });
 // Before the mock's rules: put the site's global element styles (globals.css details/summary/input, .th h1-h3, line-height 1.5)
-// back to browser defaults inside the wrapper, as the mock page has them. :where() keeps it below every mock rule.
+// back to browser defaults inside the wrapper, as the mock page has them. :where() keeps it below every mock rule. The live
+// site components the owner asked for (vote boxes .pd-traits, discussion .pd-talk) keep the site styles they are built on.
 root.prepend(postcss.parse(`${P} { line-height: normal; }
-${P} :where(h1, h2, h3, h4, p, a, button, input, select, textarea, details, summary, label, ul, ol, li, small, strong, b, em, q) { all: revert; }`));
+${P} :where(h1, h2, h3, h4, p, a, button, input, select, textarea, details, summary, label, ul, ol, li, small, strong, b, em, q):not(:where(.pd-traits *, .pd-talk *)) { all: revert; }`));
 writeFileSync(out, `/* The mock's own stylesheet (pickleballrecs-handoff prototypes/${src.split("/").pop()}), scoped to .${wrap} by\n   scripts/pop-mock-scope.mjs. Owner 2026-11-30: copy the mock exactly. Do not hand-edit; regenerate. */\n` + root.toString());
 console.log("rules", root.nodes.length);
