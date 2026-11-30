@@ -17,3 +17,6 @@ body:has(.th) .th .pka .rnm strong { white-space: normal; overflow-wrap: anywher
   body:has(.th) .th .pka .rrh.catr .rpr { font-size: 12px; padding: 5px 7px; }
   body:has(.th) .th .pka .rrh.catr { gap: 6px; }
 }
+/* Owner 2026-12-01: no visible scrollbar on the filter sidebar (it still scrolls). */
+body:has(.th) .th .pka .fside { scrollbar-width: none; }
+body:has(.th) .th .pka .fside::-webkit-scrollbar { display: none; }
