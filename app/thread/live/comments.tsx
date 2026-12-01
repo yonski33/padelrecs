@@ -19,6 +19,9 @@ const ACCOUNTS = accountSite(niche.id);
 export type C = { id: string; parentId: string | null; alias: string; body: string; at: string; score: number; mine: number; member?: boolean; level?: string | null; side?: string | null;
   /** PadelRecs community feed (drizzle/0035): a saved Question or Tip, or an admin's "none" (no flair, 0038); absent for
    *  plain posts and older rows. */ type?: "question" | "tip" | "none" };
+/** A written player review shown in the Discussion with a Review flair (owner 2026-12-02); read-only (no votes or replies). */
+export type ReviewItem = { id: string; alias: string; body: string; at: string; take: "pos" | "mix" | "neg"; level?: string | null };
+const TAKE_WORD = { pos: "Loved it", mix: "Mixed", neg: "Not for me" } as const;
 const HELD = "Thanks! Your comment will show once a person has checked it.";
 
 
@@ -110,8 +113,12 @@ export function useComments(page: string) {
 }
 
 /** `avatars` (the PickleballRecs paddle page, Hybrid v19 mockup): an initials circle before each poster's name. */
-export function Comments({ page, title = "Comments", prompt = "Join the conversation", placeholder = "Join the conversation", nicknames = [], avatars = false }: { page: string; title?: string; prompt?: string; placeholder?: string; nicknames?: string[]; avatars?: boolean }) {
+export function Comments({ page, title = "Comments", prompt = "Join the conversation", placeholder = "Join the conversation", nicknames = [], avatars = false, reviews = [] }: { page: string; title?: string; prompt?: string; placeholder?: string; nicknames?: string[]; avatars?: boolean; reviews?: ReviewItem[] }) {
   const { list, open, setOpen, reply, setReply, sort, setSort, nick, setNick, note, setNote, err, admin, editing, setEditing, draft, draftName, editErr, setEditErr, own, me, post, vote, tops, replies, open_ } = useComments(page);
+  // Comments and written reviews in one list: newest first, or (Top) comments by votes with the reviews after them.
+  type Row = { r: ReviewItem; at: string } | { c: C; at: string };
+  const rows: Row[] = [...tops.map(c => ({ c, at: c.at })), ...reviews.map(r => ({ r, at: r.at }))];
+  if (sort === "new") rows.sort((a, b) => b.at.localeCompare(a.at));
   const Votes = ({ c }: { c: C }) => <span>
     <button type="button" className="arrow up" aria-label="Upvote" aria-pressed={c.mine === 1} onClick={() => vote(c, 1)}>▲</button>
     <span className="n">{c.score}</span>
@@ -138,7 +145,10 @@ export function Comments({ page, title = "Comments", prompt = "Join the conversa
     {note && <p className="th-ok" role="status">{note}</p>}
     {err && <span className="th-err" role="alert">{err}</span>}
     <div style={{ display: "flex", flexDirection: "column" }}>
-      {tops.map(c => <div key={c.id} className="th-cm">
+      {rows.map(row => { if ("r" in row) { const r = row.r; return <div key={`rv-${r.id}`} className="th-cm">
+        <div className="th-cm-head">{avatars && <Av name={commenterName(r.alias)}/>}<strong>{commenterName(r.alias)}</strong><span className="th-pill lime">Review</span><span className={`th-pill ${r.take}`}>{TAKE_WORD[r.take]}</span>{r.level && <span>{`· ${r.level}`}</span>}<span>{`· ${ago(r.at)}`}</span></div>
+        <p>{r.body}</p></div>; }
+        const c = row.c; return <div key={c.id} className="th-cm">
         <div className="th-cm-head">{avatars && <Av name={commenterName(c.alias)}/>}<strong>{commenterName(c.alias)}</strong>{c.member && <MemberMark/>}{c.member && profileLine(c.level, c.side) && <span>{`· ${profileLine(c.level, c.side)}`}</span>}<span>{`· ${ago(c.at)}`}</span><Rename c={c}/></div>
         {textOf(c)}
         <div className="th-cm-act"><Votes c={c}/><button type="button" className="reply" onClick={() => setReply(reply === c.id ? null : c.id)}>{reply === c.id ? "Cancel" : "Reply"}</button><Own c={c}/></div>
@@ -151,8 +161,8 @@ export function Comments({ page, title = "Comments", prompt = "Join the conversa
           {reply === r.id && <Box me={me} nick={nick} setNick={setNick} nicknames={nicknames} placeholder={`Reply to ${commenterName(r.alias)}`} cta="Reply"
             mention={mentionOf(commenterName(r.alias))} onPost={t => post(t, c.id)} onCancel={() => setReply(null)}/>}
         </div>)}</div>}
-      </div>)}
-      {list && tops.length === 0 && !open && <p className="th-note" style={{ padding: "6px 0" }}>No comments yet. Start the conversation.</p>}
+      </div>; })}
+      {list && rows.length === 0 && !open && <p className="th-note" style={{ padding: "6px 0" }}>No comments yet. Start the conversation.</p>}
     </div>
   </section>;
 }
