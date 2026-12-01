@@ -16,9 +16,12 @@ import { generateMetadata as threadMetadata } from "../../../rackets/[slug]/page
 import { creatorVoteGroups } from "../../../../../lib/thread/creator-votes";
 import { traitSeed } from "../../../../../lib/thread/trait-seed";
 import { W } from "../../../../../lib/thread/words";
+import { forumThreads } from "../../../forum-data";
+import { ago, STANCE_WORD } from "../../../../../lib/thread/forum";
 import "../../../pop.css";
 import "../../../pop-pd.css";
 import "../../../pop-pd-fix.css";
+import "../../../pop-pdf.css";
 
 export const revalidate = 21600;
 type P = { params: Promise<{ slug: string }> };
@@ -38,7 +41,11 @@ export default async function PopPaddlePage({ params }: P) {
   const cards = await popCards(current.some(x => x.id === r.id) ? current : [r, ...current], { prices, external: ctx.data.external });
   const byId = new Map(cards.map(c => [c.id, c])), me = byId.get(r.id); if (!me) notFound();
   const data = await popPaddle(r, me, { all: current, lists, cards: byId, external: ctx.data.external });
+  // "From the community": this paddle's forum threads (its own posts, its reviews, member posts that tag it), newest first.
+  const { threads } = await forumThreads(), now = Date.now(), card = data.c;
+  const forum = { short: card.name, voters: card.pos + card.mix + card.neg,
+    rows: threads.filter(t => t.rackets.includes(r.id)).map(t => ({ slug: t.slug, kind: t.kind, title: t.title, who: t.who, ago: ago(t.lastAt, now), replies: t.replies.length, stance: t.stance ? STANCE_WORD[t.stance] : null })) };
   return <Shell><PopFonts/>
-    <PopPaddleView com={{ seed: traitSeed(niche.id, r.id), groups: creatorVoteGroups(niche.id), title: W.traitsTitle, nicknames: niche.form.quickVote?.nicknames ?? [] }} d={data} keep={keepRows.flatMap(x => { const c = byId.get(x.id); return c ? [c] : []; })}/>
+    <PopPaddleView com={{ seed: traitSeed(niche.id, r.id), groups: creatorVoteGroups(niche.id), title: W.traitsTitle, nicknames: niche.form.quickVote?.nicknames ?? [], forum }} d={data} keep={keepRows.flatMap(x => { const c = byId.get(x.id); return c ? [c] : []; })}/>
   </Shell>;
 }

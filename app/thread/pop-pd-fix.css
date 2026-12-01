@@ -18,3 +18,6 @@ body:has(.th) .th .pkp .pd-traits .th-card { margin: 0; }
 body:has(.th) .th .pkp .pd-talk button[aria-pressed="true"] { color: #fff; }
 /* The live vote boxes and discussion keep the site's line height (the mock's line-height: normal is for its own parts). */
 body:has(.th) .th .pkp :is(.pd-traits, .pd-talk) { line-height: 1.5; }
+/* "From the community": the guest name field and the status line (the mock has neither: it assumes a member). */
+body:has(.th) .th .pkp .fask .fname { display: block; margin: 8px 0 0; width: 100%; max-width: 260px; border: 2px solid #e4e4e7; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; background: #fff; }
+body:has(.th) .th .pkp .fsec .fmsg { margin: 8px 0 0; font-size: 13px; font-weight: 700; }

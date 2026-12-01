@@ -3,11 +3,11 @@
 // bar2/tabs2, tl2/tr2, pg2, rcol cards) and its own stylesheet (pop-fh.css, scoped to .pkf), filled with the forum threads
 // (forum-data.ts). Filters, tabs, search and pages are client-side; every thread row is in the HTML. Only types that have
 // posts get a chip. Real counts only.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { KIND, type ForumKind } from "../../../lib/thread/forum";
 import { th } from "../../../lib/thread/look";
 
-export type HubRow = { slug: string; kind: ForumKind; title: string; who: string; ago: string; solved: boolean; rackets: { name: string; href: string }[];
+export type HubRow = { slug: string; kind: ForumKind; title: string; who: string; ago: string; rackets: { name: string; href: string }[];
   replies: number; lastWho: string; lastAgo: string; lastAt: string; week: number };
 export type HubPaddle = { name: string; href: string; pic: string | null; band: string };
 const PAGE = 20;
@@ -18,6 +18,8 @@ const Cav = ({ n, size }: { n: string; size: number }) => <span className="cav" 
 
 export function ForumHub({ rows, paddles }: { rows: HubRow[]; paddles: HubPaddle[] }) {
   const [fl, setFl] = useState<ForumKind | "">(""), [tab, setTab] = useState<"latest" | "un" | "top">("latest"), [q, setQ] = useState(""), [page, setPage] = useState(1);
+  // "See all <paddle> threads" from a paddle page arrives with ?q=<paddle>.
+  useEffect(() => { const w = new URLSearchParams(location.search).get("q"); if (w) setQ(w); }, []);
   const un = rows.filter(r => r.kind === "question" && r.replies === 0).length;
   const kinds = (Object.keys(KIND) as ForumKind[]).filter(k => rows.some(r => r.kind === k));
   const shown = useMemo(() => { const w = q.trim().toLowerCase();
@@ -41,7 +43,7 @@ export function ForumHub({ rows, paddles }: { rows: HubRow[]; paddles: HubPaddle
         <Cav n={r.who} size={36}/>
         <span className="tt2"><a className="ttl" href={pop(`/forum/${r.slug}`)}>{r.title}</a>
           <small><span className="ty" style={{ background: KIND[r.kind].bg, color: KIND[r.kind].fg }}>{KIND[r.kind].label}</span>
-            {r.solved && <span className="solved">✓ Solved</span>}<span>{`${r.who} · ${r.ago}`}</span>
+            <span>{`${r.who} · ${r.ago}`}</span>
             {r.rackets.length > 0 && <span className="tp2s">Paddles: {r.rackets.map((p, k) => <span key={p.href}>{k > 0 && ", "}<a className="plink" href={pop(p.href)}>{p.name}</a></span>)}</span>}</small></span>
         <a className="st2" href={pop(`/forum/${r.slug}`)}><b>{r.replies}</b>{r.replies === 1 ? "reply" : "replies"}</a>
         <span className="lr"><Cav n={r.lastWho} size={22}/><small>{r.lastAgo}</small></span>

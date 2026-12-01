@@ -11,6 +11,7 @@ import { sendVote, loadProfile } from "../../quick-vote";
 import { th } from "../../../lib/thread/look";
 import { TraitVotes } from "./trait-votes";
 import { Comments } from "./comments";
+import { ForumBlock, type BlockRow } from "./forum-block";
 import type { TraitSeed } from "../../../lib/thread/trait-seed";
 import type { TraitGroup } from "../../../lib/thread/traits";
 import { PopCardView, buzz, reduced, rectsOf, flipFrom, unzip, OPEN_BUZZ, CLOSE_BUZZ } from "./pop-home";
@@ -40,7 +41,8 @@ function marked(t: string, marks: string[]): ReactNode {
 const pctOf = (c: { pos: number; mix: number; neg: number }) => { const n = c.pos + c.mix + c.neg; return n ? Math.round(c.pos / n * 100) : 0; };
 const voteText = (v: PdVote) => { const t = v.reduce((s, x) => s + x.count, 0); return t ? `${v[0]!.label} ${Math.round(100 * v[0]!.count / t)}%` : "No vote yet"; };
 
-export type PdCommunity = { seed: TraitSeed | null; groups: TraitGroup[]; title: string; nicknames: string[] };
+/** forum: the community block's threads (PickleballRecs community, 2026-12-01); with it the block replaces the Discussion box. */
+export type PdCommunity = { seed: TraitSeed | null; groups: TraitGroup[]; title: string; nicknames: string[]; forum?: { short: string; voters: number; rows: BlockRow[] } };
 export function PopPaddlePage({ d, keep, com }: { d: PopPaddle; keep: PopCard[]; com: PdCommunity }) {
   const c = d.c, tot = c.pos + c.mix + c.neg;
   const [rev, setRev] = useState<Set<number>>(() => new Set()), [rk, setRk] = useState<Set<number>>(() => new Set()), [allRev, setAllRev] = useState(false);
@@ -98,6 +100,7 @@ export function PopPaddlePage({ d, keep, com }: { d: PopPaddle; keep: PopCard[];
                 <a href={r.url} target="_blank" rel="noopener nofollow" onClick={playClick(play, clip)}>{r.kind === "blog" ? "Read ↗" : `Watch${r.len ? ` · ${clock(r.len)}` : ""} ↗`}</a></div></div></div></div>; })}
           {d.reviews.length > FIRST_REVIEWS && <button type="button" className="pull" style={{ marginTop: 10 }} onClick={() => setAllRev(a => !a)}>{allRev ? "− Show fewer" : `+ Show all ${d.reviews.length} reviews`}</button>}</div>
         <Community id={c.id} counts={{ positive: c.pos, mixed: c.mix, negative: c.neg }} com={com}/>
+        {com.forum && <ForumBlock racketId={c.id} short={com.forum.short} voters={com.forum.voters} rows={com.forum.rows}/>}
       </article></div>
       <aside className="rail right">
         {(c.price || d.shops.length > 0) && <div className="buyc"><span className="brand">LOWEST PRICE TODAY</span>{(d.shops[0]?.price ?? c.price?.amount) && <span className="pr">{d.shops[0]?.price ?? c.price?.amount}</span>}
@@ -134,7 +137,7 @@ function Community({ id, counts, com }: { id: string; counts: { positive: number
     <div className="pd-votes"><div className="vote">{row.map(([k, label, bg]) => { const w = total ? Math.round(100 * n(k) / total) : 0;
       return <button key={k} type="button" aria-pressed={mine === k} onClick={() => pick(k)}><i style={{ width: `${w}%`, background: bg }}/><span>{label}</span><span>{`${w}% · ${n(k)}`}</span></button>; })}</div>
       {com.groups.length > 0 && <div className="pd-traits"><TraitVotes id={id} seed={com.seed} groups={com.groups} title={com.title} tieNone/></div>}</div>
-    <div className="pd-talk"><Comments page={`racket:${id}`} title="Discussion" avatars nicknames={com.nicknames}/></div></div></div>;
+    {!com.forum && <div className="pd-talk"><Comments page={`racket:${id}`} title="Discussion" avatars nicknames={com.nicknames}/></div>}</div></div>;
 }
 
 /** "Keep exploring": the home wall's cards and open motion. */
