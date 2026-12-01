@@ -8,7 +8,7 @@ import { KIND, type ForumKind } from "../../../lib/thread/forum";
 import { th } from "../../../lib/thread/look";
 import { useAccount } from "./use-account";
 
-export type BlockRow = { slug: string; kind: ForumKind; title: string; who: string; ago: string; replies: number; stance: string | null };
+export type BlockRow = { slug: string; kind: ForumKind; title: string; who: string; ago: string; replies: number; stance: string | null; pinned?: boolean };
 const CAV = ["#bbf7d0", "#ede9fe", "#ccfbf1", "#ffe4c7", "#fef3c7", "#dbeafe", "#e0f2fe", "#fce7f3"];
 const cavOf = (n: string) => CAV[[...n].reduce((s, c) => s + c.charCodeAt(0), 0) % CAV.length]!;
 const pop = (h: string) => `${th(h)}?view=pop`;
@@ -21,7 +21,7 @@ export function ForumBlock({ racketId, short, voters, rows }: { racketId: string
   useEffect(() => { fetch(`/api/comments?page=${encodeURIComponent(page)}&token=1`, { cache: "no-store" }).then(r => r.ok ? r.json() : null)
     .then((b: { token?: string } | null) => { token.current = b?.token ?? ""; }).catch(() => {}); }, [page]);
   const all = [...mine, ...rows], shown = all.filter(r => tab === "all" || (tab === "q" ? r.kind === "question" : r.kind === "review"));
-  const faces = [...new Set(all.map(r => r.who))].slice(0, 5);
+  const faces = [...new Set(all.filter(r => !r.pinned).map(r => r.who))].slice(0, 5);
   const ask = async () => { const text = q.trim(); if (busy || text.length < 8) { setMsg(text ? "Add a few more words." : ""); return; }
     if (!me && !name.trim()) { setMsg("Add your name so players know who's asking."); return; }
     setBusy(true); setMsg("");
@@ -40,12 +40,12 @@ export function ForumBlock({ racketId, short, voters, rows }: { racketId: string
       {!me && q.trim().length > 0 && <input className="fname" value={name} onChange={e => setName(e.target.value)} placeholder="Your name" aria-label="Your name" maxLength={40}/>}
       {msg && <p className="fmsg" role="status">{msg}</p>}
     </div>
-    {all.length > 0 && <div className="ftabs">{([["all", "All"], ["q", "Questions"], ["r", "Reviews"]] as const).map(([k, l]) =>
+    {all.length > 0 && <div className="ftabs">{([["all", "All"], ["q", "Questions"], ["r", "Player reviews"]] as const).map(([k, l]) =>
       <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>}
     <div className="flist">{shown.slice(0, SHOW).map((r, i) => { const inner = <><Cav n={r.who} size={34}/>
       <span className="ftt"><strong className="ftl">{r.title}</strong><small><span className="fty" style={{ background: KIND[r.kind].bg, color: KIND[r.kind].fg }}>{KIND[r.kind].label}</span>
-        {r.stance && <span className="fvd">{r.stance[0]!.toUpperCase() + r.stance.slice(1)}</span>}{`${r.who} · ${r.ago}`}</small></span>
-      <span className="frn"><b>{r.replies}</b>{r.replies === 1 ? "reply" : "replies"}</span><span className="far" aria-hidden="true">›</span></>;
+        {r.stance && <span className="fvd">{r.stance[0]!.toUpperCase() + r.stance.slice(1)}</span>}{r.pinned ? `📌 Pinned · latest ${r.ago}` : `${r.who} · ${r.ago}`}</small></span>
+      <span className="frn"><b>{r.replies}</b>{r.pinned ? (r.replies === 1 ? "review" : "reviews") : r.replies === 1 ? "reply" : "replies"}</span><span className="far" aria-hidden="true">›</span></>;
       return r.slug ? <a key={r.slug} className="frow" href={pop(`/forum/${r.slug}`)}>{inner}</a> : <div key={`new-${i}`} className="frow">{inner}</div>; })}
       {!shown.length && all.length > 0 && <p className="fmsg">Nothing here yet.</p>}</div>
     {all.length > 0 && <a className="fall" href={`${pop("/forum")}&q=${encodeURIComponent(short)}`}>{`See all ${all.length} ${short} ${all.length === 1 ? "thread" : "threads"} in the community ›`}</a>}

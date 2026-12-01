@@ -15,3 +15,6 @@ body:has(.th) .th .pkt .compose .fpadl input { border: 2px solid #e4e4e7; border
 body:has(.th) .th .pkt .compose .fpadl .tagp { cursor: pointer; }
 body:has(.th) .th .pkt .compose .fhits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 body:has(.th) .th .pkt .compose .fhits button { border: 1.5px solid #18181b; border-radius: 999px; background: #fff; padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+/* A paddle's reviews thread: each review's take beside the name (green / amber / red, as the site's take pills). */
+body:has(.th) .th .pkt .rstance { margin-left: 6px; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 8px; }
+body:has(.th) .th .pkt .rstance.g { background: #dcfce7; color: #166534; } body:has(.th) .th .pkt .rstance.m { background: #fef3c7; color: #854d0e; } body:has(.th) .th .pkt .rstance.r { background: #fee2e2; color: #991b1b; }

@@ -9,8 +9,9 @@ import { th } from "../../../lib/thread/look";
 import { useAccount, signInHref } from "./use-account";
 
 export type TView = { page: string; parentId: string | null; kind: ForumKind; title: string; body: string; who: string; level: string | null; ago: string;
+  /** A paddle's pinned reviews thread (owner 2026-12-01): its posts are the written reviews, each with its take. */ pinned?: boolean; addReview?: string | null;
   stance: string | null; rackets: { name: string; href: string; pic: string | null; band: string; line: string }[];
-  replies: { id: string; who: string; level: string | null; ago: string; body: string }[]; similar: { slug: string; title: string; replies: number }[] };
+  replies: { id: string; who: string; level: string | null; ago: string; body: string; stance?: string | null }[]; similar: { slug: string; title: string; replies: number }[] };
 const CAV = ["#ccfbf1", "#fce7f3", "#fde68a", "#e0f2fe", "#ede9fe", "#dcfce7", "#ffedd5", "#fee2e2"];
 const cavOf = (n: string) => CAV[[...n].reduce((s, c) => s + c.charCodeAt(0), 0) % CAV.length]!;
 const pop = (h: string) => `${th(h)}?view=pop`;
@@ -37,15 +38,16 @@ export function ForumThreadView({ d }: { d: TView }) {
     <div id="ccenter">
       <nav className="crumb"><a href={pop("/forum")}>Community</a> › {KIND[d.kind].label}</nav>
       <article className="q"><div className="qfl"><span className="ty" style={{ background: KIND[d.kind].bg, color: KIND[d.kind].fg }}>{KIND[d.kind].label}</span>
-        {d.stance && <span className="tagp">{d.stance}</span>}</div>
+        {d.pinned && <span className="tagp">📌 Pinned</span>}{d.stance && <span className="tagp">{d.stance}</span>}</div>
         <h1>{d.title}</h1>
-        <div className="ph"><Cav n={d.who}/><div className="pw"><b>{d.who}</b>{d.level && <span className="lvl">{d.level}</span>}<small>{`${d.kind === "question" ? "Asked" : "Posted"} ${d.ago}`}</small></div></div>
+        {!d.pinned && <div className="ph"><Cav n={d.who}/><div className="pw"><b>{d.who}</b>{d.level && <span className="lvl">{d.level}</span>}<small>{`${d.kind === "question" ? "Asked" : "Posted"} ${d.ago}`}</small></div></div>}
         {paras(d.body).map((p, i) => <p key={i}>{p}</p>)}
+        {d.addReview && <p><a className="cpost" href={d.addReview} style={{ display: "inline-block", textDecoration: "none" }}>+ Add your review</a></p>}
         {d.rackets.length > 0 && <div className="mentions">Paddles mentioned: {d.rackets.map((p, k) => <span key={p.href}>{k > 0 && ", "}<a className="plk" href={pop(p.href)}>{p.name}</a></span>)}</div>}
       </article>
-      <div className="rh"><h2>{`${all.length} ${all.length === 1 ? "reply" : "replies"}`}</h2>{all.length > 1 && <span>Oldest first</span>}</div>
+      <div className="rh"><h2>{d.pinned ? `${all.length} ${all.length === 1 ? "post" : "posts"}` : `${all.length} ${all.length === 1 ? "reply" : "replies"}`}</h2>{all.length > 1 && <span>Oldest first</span>}</div>
       {all.length > 0 && <div className="posts">{all.map((r, i) => <article key={r.id} className="post" id={`a${i + 1}`}>
-        <div className="ph"><Cav n={r.who}/><div className="pw"><b>{r.who}</b>{r.level && <span className="lvl">{r.level}</span>}</div><span className="tm">{`${r.ago} · #${i + 1}`}</span></div>
+        <div className="ph"><Cav n={r.who}/><div className="pw"><b>{r.who}</b>{r.level && <span className="lvl">{r.level}</span>}{r.stance && <span className={`rstance ${r.stance === "loved it" ? "g" : r.stance === "mixed" ? "m" : "r"}`}>{r.stance[0]!.toUpperCase() + r.stance.slice(1)}</span>}</div><span className="tm">{`${r.ago} · #${i + 1}`}</span></div>
         {paras(r.body).map((p, k) => <p key={k}>{p}</p>)}
         <div className="pa"><button type="button" onClick={() => quote(r.who)}>Quote</button><button type="button" onClick={() => share(`a${i + 1}`)}>Share</button>
           <a href={pop("/contact")}>Report</a></div></article>)}</div>}

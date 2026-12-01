@@ -43,7 +43,7 @@ export default async function PopHomePage() {
   const name = (id: string | undefined) => { const r = id ? byId.get(id) : undefined; return r ? withoutYear(r.name) : null; };
   const talk = new Map<string, number>(); for (const t of threads) for (const id of t.rackets) talk.set(id, (talk.get(id) ?? 0) + 1 + t.replies.length + 3 * t.replies.filter(r => r.at >= weekAgo).length);
   const calm: CalmData = { threads: threads.length, week: threads.filter(t => t.at >= weekAgo).length + threads.reduce((s, t) => s + t.replies.filter(r => r.at >= weekAgo).length, 0), votes,
-    trending: [...threads].sort((a, b) => heat(b) - heat(a) || b.lastAt.localeCompare(a.lastAt)).slice(0, 10)
+    trending: threads.filter(t => !t.pinned).sort((a, b) => heat(b) - heat(a) || b.lastAt.localeCompare(a.lastAt)).slice(0, 10)
       .map(t => ({ slug: t.slug, kind: t.kind, title: t.title, who: t.who, topic: name(t.rackets[0]), ago: ago(t.lastAt, now), replies: t.replies.length })),
     discussed: [...talk].sort((a, b) => b[1] - a[1]).map(([id]) => id) };
   return <Shell>

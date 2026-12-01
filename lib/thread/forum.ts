@@ -4,7 +4,7 @@
 export type ForumKind = "question" | "tip" | "review" | "bag" | "deal" | "discussion";
 /** The mock's type labels and pill colours (prototypes: .ty spans). */
 export const KIND: Record<ForumKind, { label: string; bg: string; fg: string; chip: string }> = {
-  question: { label: "Question", bg: "#e0f2fe", fg: "#075985", chip: "Questions" }, review: { label: "Review", bg: "#dcfce7", fg: "#166534", chip: "Reviews" },
+  question: { label: "Question", bg: "#e0f2fe", fg: "#075985", chip: "Questions" }, review: { label: "Paddle reviews", bg: "#dcfce7", fg: "#166534", chip: "Paddle reviews" },
   tip: { label: "Tip", bg: "#fef3c7", fg: "#92400e", chip: "Tips" }, bag: { label: "Show your bag", bg: "#ede9fe", fg: "#5b21b6", chip: "Bags" },
   deal: { label: "Deal", bg: "#fee2e2", fg: "#991b1b", chip: "Deals" }, discussion: { label: "Discussion", bg: "#f4f4f5", fg: "#3f3f46", chip: "Discussion" } };
 export const STANCE_WORD = { pos: "loved it", mix: "mixed", neg: "not for me" } as const;

@@ -10,8 +10,8 @@ import { nameProblem } from "../lib/thread/display-name";
 
 type Database = ReturnType<typeof getDb>;
 export const COMMENTS_PER_HOUR = 20;
-/** "review:<id>" (PickleballRecs community, 2026-12-01): replies to a written review shown as a forum thread. */
-export const PAGE_KEY = /^(racket|ranking|guide|story|review):[A-Za-z0-9_-]{1,100}$/;
+/** "reviews:<racketId>" (PickleballRecs community, 2026-12-01): replies in a paddle's pinned reviews thread. */
+export const PAGE_KEY = /^(racket|ranking|guide|story|reviews):[A-Za-z0-9_-]{1,100}$/;
 /** No tags (owner 2026-11-19): the is_question column stays in the table, unused (always false). */
 export type ThreadComment = { id: string; parentId: string | null; alias: string; body: string; at: string; score: number; mine: number };
 
