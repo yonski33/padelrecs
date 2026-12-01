@@ -10,7 +10,7 @@ import { VideoProvider, clipOf, playClick, usePlay } from "./video-overlay";
 import { sendVote, loadProfile } from "../../quick-vote";
 import { th } from "../../../lib/thread/look";
 import { TraitVotes } from "./trait-votes";
-import { Comments } from "./comments";
+import { Comments, type ReviewItem } from "./comments";
 import { ForumBlock, type BlockRow, type BlockNote } from "./forum-block";
 import type { TraitSeed } from "../../../lib/thread/trait-seed";
 import type { TraitGroup } from "../../../lib/thread/traits";
@@ -42,7 +42,7 @@ const pctOf = (c: { pos: number; mix: number; neg: number }) => { const n = c.po
 const voteText = (v: PdVote) => { const t = v.reduce((s, x) => s + x.count, 0); return t ? `${v[0]!.label} ${Math.round(100 * v[0]!.count / t)}%` : "No vote yet"; };
 
 /** forum: the community block's threads (PickleballRecs community, 2026-12-01); with it the block replaces the Discussion box. */
-export type PdCommunity = { seed: TraitSeed | null; groups: TraitGroup[]; title: string; nicknames: string[]; forum?: { short: string; voters: number; rows: BlockRow[]; notes?: BlockNote[] } };
+export type PdCommunity = { seed: TraitSeed | null; groups: TraitGroup[]; title: string; nicknames: string[]; /** written player reviews, in the Discussion with a Review flair */ reviews?: ReviewItem[]; forum?: { short: string; voters: number; rows: BlockRow[]; notes?: BlockNote[] } };
 export function PopPaddlePage({ d, keep, com }: { d: PopPaddle; keep: PopCard[]; com: PdCommunity }) {
   const c = d.c, tot = c.pos + c.mix + c.neg;
   const [rev, setRev] = useState<Set<number>>(() => new Set()), [rk, setRk] = useState<Set<number>>(() => new Set()), [allRev, setAllRev] = useState(false);
@@ -137,7 +137,7 @@ function Community({ id, counts, com }: { id: string; counts: { positive: number
     <div className="pd-votes"><div className="vote">{row.map(([k, label, bg]) => { const w = total ? Math.round(100 * n(k) / total) : 0;
       return <button key={k} type="button" aria-pressed={mine === k} onClick={() => pick(k)}><i style={{ width: `${w}%`, background: bg }}/><span>{label}</span><span>{`${w}% · ${n(k)}`}</span></button>; })}</div>
       {com.groups.length > 0 && <div className="pd-traits"><TraitVotes id={id} seed={com.seed} groups={com.groups} title={com.title} tieNone/></div>}</div>
-    {!com.forum && <div className="pd-talk"><Comments page={`racket:${id}`} title="Discussion" avatars nicknames={com.nicknames}/></div>}</div></div>;
+    {!com.forum && <div className="pd-talk"><Comments page={`racket:${id}`} title="Discussion" avatars nicknames={com.nicknames} reviews={com.reviews ?? []}/></div>}</div></div>;
 }
 
 /** "Keep exploring": the home wall's cards and open motion. */
