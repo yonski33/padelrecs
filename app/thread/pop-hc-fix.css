@@ -1,0 +1,4 @@
+/* Calm home: hand-written fixes on top of the mock's own stylesheet (pop-hc.css, generated; do not edit that one). */
+/* The home wall's cards and ranking tiles sit in their own .pp boxes (pop.css) between the mock's sections. */
+body:has(.th) .th .ppc > .pp { margin: 0 0 18px; }
+body:has(.th) .th .ppc .askrow .post { display: inline-flex; align-items: center; text-decoration: none; }

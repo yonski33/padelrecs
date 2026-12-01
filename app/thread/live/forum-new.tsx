@@ -11,6 +11,8 @@ const pop = (h: string) => `${th(h)}?view=pop`;
 export function ForumNew({ paddles }: { paddles: { id: string; name: string }[] }) {
   const me = useAccountState(), token = useRef(""), [kind, setKind] = useState<ForumKind>("question"), [title, setTitle] = useState(""), [body, setBody] = useState("");
   const [tags, setTags] = useState<string[]>([]), [q, setQ] = useState(""), [msg, setMsg] = useState(""), [busy, setBusy] = useState(false);
+  // From the home's "Ask a question…" box: ?t=<text> starts the title.
+  useEffect(() => { const t = new URLSearchParams(location.search).get("t"); if (t) setTitle(t.slice(0, FORUM_TITLE.max)); }, []);
   useEffect(() => { fetch("/api/forum?token=1", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then((b: { token?: string } | null) => { token.current = b?.token ?? ""; }).catch(() => {}); }, []);
   const hits = useMemo(() => { const w = q.trim().toLowerCase(); return w.length < 2 ? [] : paddles.filter(p => p.name.toLowerCase().includes(w) && !tags.includes(p.id)).slice(0, 6); }, [q, paddles, tags]);
   const name = (id: string) => paddles.find(p => p.id === id)?.name ?? id;

@@ -10,7 +10,8 @@ import { postTypes, racketComments } from "../../db/comments";
 import { liveForumPosts } from "../../db/forum-posts";
 import { memberMap } from "../../lib/thread/member-marks";
 import { flairFor } from "../../lib/thread/feed";
-import { forumTitle, forumSlug, reviewTitle, type ForumKind } from "../../lib/thread/forum";
+import { forumTitle, forumSlug, type ForumKind } from "../../lib/thread/forum";
+import { withoutYear } from "../../lib/brand-name";
 import { niche } from "../../lib/niche";
 import { threadRows } from "./data";
 /** Written titles for the imported posts (owner 2026-12-01: "give meaningful titles"), keyed by post id; a post without one
@@ -18,9 +19,10 @@ import { threadRows } from "./data";
 import writtenTitles from "../../db/forum-titles.json";
 const TITLES = writtenTitles as Record<string, string>;
 
-export type ForumRacket = { id: string; name: string; href: string; pic: string | null; pct: number | null };
-export type ForumReply = { id: string; who: string; level: string | null; at: string; body: string; score: number; parentId: string | null };
-export type ForumThread = { id: string; slug: string; source: "comment" | "review" | "story"; kind: ForumKind; title: string; body: string; who: string; level: string | null;
+export type ForumRacket = { id: string; name: string; href: string; pic: string | null; pct: number | null; pos: number; mix: number; neg: number };
+/** stance: a written review's take (its stars), on the posts of a paddle's reviews thread. */
+export type ForumReply = { id: string; who: string; level: string | null; at: string; body: string; score: number; parentId: string | null; stance?: "pos" | "mix" | "neg" };
+export type ForumThread = { id: string; slug: string; source: "comment" | "reviews" | "story"; /** a paddle's pinned reviews thread */ pinned?: boolean; kind: ForumKind; title: string; body: string; who: string; level: string | null;
   at: string; rackets: string[]; stance: "pos" | "mix" | "neg" | null; replies: ForumReply[]; lastAt: string; lastWho: string; score: number };
 
 const LEVEL = (l: string | null | undefined) => (l && /^[0-9.]+$/.test(l) ? l : null);
@@ -29,10 +31,10 @@ export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; ra
   const empty = { threads: [] as ForumThread[], rackets: new Map<string, ForumRacket>() };
   if (!process.env.DATABASE_URL || niche.id !== "pickleball") return empty;
   try {
-    const db = await database(), [{ all }, list, onReviews, posts, onPosts] = await Promise.all([threadRows(), racketComments(db), racketComments(db, 500, "review:%"),
+    const db = await database(), [{ all }, list, onReviews, posts, onPosts] = await Promise.all([threadRows(), racketComments(db), racketComments(db, 500, "reviews:%"),
       liveForumPosts(db), racketComments(db, 1000, "story:%")]);
     const rackets = new Map<string, ForumRacket>(all.map(r => { const n = r.pos + r.mix + r.neg;
-      return [r.id, { id: r.id, name: r.name, href: r.href, pic: r.pic, pct: n ? Math.round(100 * r.pos / n) : null }]; }));
+      return [r.id, { id: r.id, name: r.name, href: r.href, pic: r.pic, pct: n ? Math.round(100 * r.pos / n) : null, pos: r.pos, mix: r.mix, neg: r.neg }]; }));
     const tops = list.filter(c => !c.parentId && rackets.has(c.page.slice(7)));
     const types = await postTypes(db, tops.map(c => c.id));
     const members = await memberMap(db, "comment", [...list, ...onReviews, ...onPosts].map(c => c.id));
@@ -41,22 +43,25 @@ export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; ra
     for (const c of list) if (c.parentId) kids.set(c.parentId, [...(kids.get(c.parentId) ?? []), reply(c)]);
     // A forum post's replies: the comments on its "story:<slug>" page.
     for (const c of onPosts) { const k = c.page; kids.set(k, [...(kids.get(k) ?? []), reply(c)]); }
-    // A review thread's replies: the comments on its "review:<id>" page (each a top-level comment there).
-    for (const c of onReviews) { const k = `review:${c.page.slice(7)}`; kids.set(k, [...(kids.get(k) ?? []), reply(c)]); }
+    // A paddle's reviews thread: replies to it are comments on its "reviews:<racketId>" page.
+    for (const c of onReviews) kids.set(c.page, [...(kids.get(c.page) ?? []), reply(c)]);
     const threads: ForumThread[] = tops.map(c => { const f = flairFor(types.get(c.id) ?? null, c.body), kind: ForumKind = f === "question" ? "question" : f === "tip" ? "tip" : "discussion";
       const rs = [...(kids.get(c.id) ?? [])].sort((a, b) => a.at.localeCompare(b.at)), last = rs[rs.length - 1];
       const title = TITLES[c.id] ?? forumTitle(c.body);
       return { id: c.id, slug: forumSlug(title, c.id), source: "comment", kind, title, body: c.body, who: c.alias, level: LEVEL(members.get(c.id)?.level), at: c.at,
         rackets: [c.page.slice(7)], stance: null, replies: rs, lastAt: last?.at ?? c.at, lastWho: last?.who ?? c.alias, score: c.score }; });
-    // Written reviews: their own first sentence as the title (owner 2026-12-01: "<Paddle> review: loved it" repeated on a paddle's
-    // page), the take from the review's own stars shown as its tag; the pattern only when a review has no usable sentence.
+    // Paddle reviews (owner 2026-12-01): one pinned thread per paddle that has written reviews; each review is a post in it with
+    // its take (from its stars), together with the replies to the thread, oldest first. Reviews are never threads of their own.
     const rows = await db.select({ id: reviews.id, racket_id: reviews.racketId, rating: reviews.rating, review_text: reviews.reviewText, alias: reviews.alias, player_level: reviews.playerLevel,
-      created_at: reviews.createdAt }).from(reviews).where(and(eq(reviews.status, "approved"), sql`length(coalesce(${reviews.reviewText}, '')) >= 40`)).orderBy(desc(reviews.createdAt)).limit(500);
-    for (const r of rows) { const p = rackets.get(r.racket_id); if (!p) continue;
-      const stance = r.rating >= 4 ? "pos" as const : r.rating === 3 ? "mix" as const : "neg" as const, body = r.review_text ?? "", title = TITLES[r.id] ?? (forumTitle(body) || reviewTitle(p.name, stance));
-      const rs = [...(kids.get(`review:${r.id}`) ?? [])].sort((a, b) => a.at.localeCompare(b.at)), last = rs[rs.length - 1];
-      threads.push({ id: r.id, slug: forumSlug(title, r.id), source: "review", kind: "review", title, body, who: r.alias ?? "A player", level: LEVEL(r.player_level), at: r.created_at,
-        rackets: [r.racket_id], stance, replies: rs, lastAt: last?.at ?? r.created_at, lastWho: last?.who ?? r.alias ?? "A player", score: 0 }); }
+      created_at: reviews.createdAt }).from(reviews).where(and(eq(reviews.status, "approved"), sql`length(coalesce(${reviews.reviewText}, '')) >= 40`)).orderBy(desc(reviews.createdAt)).limit(2000);
+    const byRacket = new Map<string, ForumReply[]>();
+    for (const r of rows) { if (!rackets.has(r.racket_id)) continue;
+      byRacket.set(r.racket_id, [...(byRacket.get(r.racket_id) ?? []), { id: r.id, who: r.alias ?? "A player", level: LEVEL(r.player_level), at: r.created_at, body: r.review_text ?? "", score: 0,
+        parentId: null, stance: r.rating >= 4 ? "pos" : r.rating === 3 ? "mix" : "neg" }]); }
+    for (const [rid, rv] of byRacket) { const p = rackets.get(rid)!, posts2 = [...rv, ...(kids.get(`reviews:${rid}`) ?? [])].sort((a, b) => a.at.localeCompare(b.at)), last = posts2[posts2.length - 1]!;
+      const slug = `${p.href.split("/").pop()}-player-reviews`;
+      threads.push({ id: `reviews-${rid}`, slug, source: "reviews", pinned: true, kind: "review", title: `${withoutYear(p.name)}: player reviews`, body: "", who: "PickleballRecs", level: null,
+        at: rv[rv.length - 1]!.at, rackets: [rid], stance: null, replies: posts2, lastAt: last.at, lastWho: last.who, score: 0 }); }
     // New forum posts (member stories with a type, drizzle/0042): the member's own title and words.
     for (const p of posts) { const rs = [...(kids.get(`story:${p.slug}`) ?? [])].sort((a, b) => a.at.localeCompare(b.at)), last = rs[rs.length - 1];
       threads.push({ id: p.id, slug: p.slug, source: "story", kind: p.kind, title: p.title, body: p.body, who: p.who, level: LEVEL(p.level), at: p.at,

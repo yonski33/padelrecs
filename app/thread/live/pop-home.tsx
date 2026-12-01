@@ -8,9 +8,10 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import type { ThreadRow } from "../ui";
 import type { PopCard, PopTab } from "../pop-data";
 import { useRacketList } from "./padel-list";
-import { LEVEL_OPTS, STYLE_OPTS } from "./picks";
+import { LEVEL_OPTS, STYLE_OPTS, type Picks } from "./picks";
 import { VideoProvider, clipOf, playClick, usePlay } from "./video-overlay";
 import { th } from "../../../lib/thread/look";
+import { KIND, type ForumKind } from "../../../lib/thread/forum";
 
 const FIRST = 20, MORE = 20, TABS_AT = [10, 15];
 const LEVEL = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" } as const;
@@ -46,7 +47,10 @@ export const OPEN_BUZZ = [5, 22, 5, 22, 5, 22, 5, 22, 10], CLOSE_BUZZ = [5, 16, 
 export const Bar = ({ c }: { c: { pos: number; mix: number; neg: number } }) => <span className="pp-bar" role="img"
   aria-label={`${c.pos} loved, ${c.mix} mixed, ${c.neg} not for me`}><i className="pos" style={{ flex: c.pos }}/><i className="mix" style={{ flex: c.mix }}/><i className="neg" style={{ flex: c.neg }}/></span>;
 
-export function PopHome({ rows, cards, tabs, curated, added, counts }: { rows: ThreadRow[]; cards: PopCard[]; tabs: PopTab[]; curated: string[]; added: Record<string, string>;
+/** The calm home (owner mock home-calm.html, 2026-12-01): the community version of the home. Real numbers only. */
+export type CalmTrend = { slug: string; kind: ForumKind; title: string; who: string; topic: string | null; ago: string; replies: number };
+export type CalmData = { threads: number; week: number; votes: number; trending: CalmTrend[]; discussed: string[] };
+export function PopHome({ rows, cards, tabs, curated, added, counts, calm }: { rows: ThreadRow[]; cards: PopCard[]; tabs: PopTab[]; curated: string[]; added: Record<string, string>; calm?: CalmData;
   /** "2,231 reviews summed up", "3,416 player votes". */ counts: string[] }) {
   const l = useRacketList({ rows, curated, added, home: true }), { list, picks, setPicks, mine, pcts } = l;
   const byId = new Map(cards.map(c => [c.id, c]));
@@ -58,7 +62,7 @@ export function PopHome({ rows, cards, tabs, curated, added, counts }: { rows: T
   // Where each opened card starts: its own column, pulled left only as far as it needs to fit three wide, so it opens
   // where it was tapped instead of jumping to the row's left edge (owner 2026-11-30).
   const [cols, setCols] = useState<Record<string, number>>({});
-  const startCol = (el: HTMLElement | null) => { const w = wall.current; if (!el || !w) return 1;
+  const startCol = (el: HTMLElement | null) => { const w = el?.closest<HTMLElement>(".pp-wall") ?? wall.current; if (!el || !w) return 1;
     const n = getComputedStyle(w).gridTemplateColumns.split(" ").length, span = Math.min(3, n);
     const cw = w.clientWidth / n, at = Math.floor((el.getBoundingClientRect().left - w.getBoundingClientRect().left + cw / 2) / cw) + 1;
     return n < 3 ? 1 : Math.max(1, Math.min(at, n - span + 1)); };
@@ -93,6 +97,8 @@ export function PopHome({ rows, cards, tabs, curated, added, counts }: { rows: T
     </div>
     {/* Every ranking card is in the HTML; only the opened one shows (the mock: it joins the wall under its tab). */}
     {set.map((t, ti) => <RankCard key={t.slug} t={t} col={Math.min(ti, 2) + 1} byId={byId} on={tab === t.slug} close={() => flipTab(t.slug)} go={goTo}/>)}</>; };
+  if (calm) return <CalmHome calm={calm} cards={cards} byId={byId} shown={shown.map(r => r.id)} mine={mine} picks={picks} setPicks={setPicks} anyPick={anyPick}
+    open={open} cols={cols} flip={flip} tabRow={tabRow} wall={wall} total={total}/>;
   return <VideoProvider><div className="pp">
     <section className="pp-hero">
       <div><h1>Every paddle review, <span className="pp-sticker">summed up</span></h1>
@@ -198,4 +204,54 @@ function RankCard({ t, col, byId, on, close, go }: { t: PopTab; col: number; byI
       <button type="button" className="pp-pull" aria-expanded={on} onClick={close}>− Close</button>
     </div>
   </article>;
+}
+
+const TCAV = ["#ffe4c7", "#e0f2fe", "#fef3c7", "#fce7f3", "#bbf7d0", "#ede9fe", "#ccfbf1", "#fde68a"];
+const tcav = (n: string) => TCAV[[...n].reduce((a, ch) => a + ch.charCodeAt(0), 0) % TCAV.length]!;
+const popUrl = (h: string) => `${th(h)}?view=pop`;
+/** The calm home's page: the mock's sections (top, finder, gsec headers, comm2, allp; pop-hc.css, scoped to .ppc) around the
+ *  home wall's approved cards and ranking tiles (pop.css, each in its own .pp box so the two stylesheets never meet). */
+function CalmHome({ calm, cards, byId, shown, mine, picks, setPicks, anyPick, open, cols, flip, tabRow, wall, total }: {
+  calm: CalmData; cards: PopCard[]; byId: Map<string, PopCard>; shown: string[]; mine: boolean;
+  picks: Picks; setPicks: (p: Partial<Picks>) => void; anyPick: boolean;
+  open: string[]; cols: Record<string, number>; flip: (id: string) => void; tabRow: (i: number) => ReactNode; wall: React.RefObject<HTMLDivElement | null>; total: number }) {
+  const [ask, setAsk] = useState("");
+  // Top voted: most loved first; with a pick, the top 3 by the match (the live Quick match logic).
+  const top = anyPick && mine ? shown.slice(0, 3) : [...cards].sort((a, b) => b.pos - a.pos).slice(0, 5).map(c => c.id);
+  const talk = calm.discussed.filter(id => byId.has(id) && !top.includes(id)).slice(0, 5);
+  const card = (id: string, i: number) => { const c = byId.get(id)!, on = open.includes(id);
+    return <PopCardView key={id} c={c} rank={i + 1} showRank={!anyPick} on={on} col={on ? cols[id] : undefined} hidden={false} fade={false} hint={false} flip={() => flip(id)} before={null}/>; };
+  const pickWords = [picks.level ? LEVEL[picks.level] : null, picks.style ? STYLE[picks.style] : null, picks.arm ? "Arm comfort" : null].filter(Boolean).join(" + ");
+  return <VideoProvider><div className="ppc" ref={wall}>
+    <div className="top"><h1>The pickleball paddle <span>community</span></h1>
+      <p>Players sharing what they actually play. Every ranking here comes from player votes, plus YouTube and Reddit reviews.</p>
+      <div className="counts"><a className="cnt" href={popUrl("/forum")}><b>{calm.threads}</b>{" community threads · join ›"}</a>
+        {calm.week > 0 && <span><b>{calm.week}</b>{` new ${calm.week === 1 ? "post" : "posts"} this week`}</span>}<span><b>{calm.votes.toLocaleString("en-US")}</b> player votes</span></div></div>
+    <section className="finder" id="finder" aria-label="Find my paddle"><div className="fq"><span className="tag">FIND MY PADDLE</span>
+      <span className="grp"><strong>I’m</strong>{LEVEL_OPTS.map(v => <button key={v} type="button" className="chip" aria-pressed={picks.level === v} onClick={() => setPicks({ level: picks.level === v ? null : v })}>{LEVEL[v]}</button>)}</span>
+      <span className="sep"/>
+      <span className="grp"><strong>I want</strong>{STYLE_OPTS.map(v => <button key={v} type="button" className="chip" aria-pressed={picks.style === v} onClick={() => setPicks({ style: picks.style === v ? null : v })}>{STYLE[v]}</button>)}
+        <button type="button" className="chip" aria-pressed={picks.arm} onClick={() => setPicks({ arm: !picks.arm })}>Arm comfort</button></span>
+      <span className="fhint">{anyPick ? <button type="button" className="chip" onClick={() => setPicks({ level: null, style: null, arm: false })}>Reset</button> : "Pick one or both to see the top 3"}</span></div></section>
+    <div className="gsec"><h2>{anyPick ? `★ Top 3 for ${pickWords}` : "★ Top voted by the community"}</h2>
+      <span>{anyPick ? "by your match, from player votes" : `Most loved across ${calm.votes.toLocaleString("en-US")} player votes`}</span><a href={popUrl("/rankings/best-pickleball-paddles")}>Full ranking ›</a></div>
+    <div className="pp"><div className="pp-wall">{top.map(card)}</div></div>
+    <section className="comm2" id="comm" aria-label="Community"><div className="ch2"><h2>💬 From the community</h2>
+      <span className="live"><i/>{`${calm.threads} threads${calm.week ? ` · ${calm.week} new this week` : ""}`}</span></div>
+      <div className="askrow"><input value={ask} onChange={e => setAsk(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && ask.trim()) location.href = `${popUrl("/forum/new")}&t=${encodeURIComponent(ask.trim())}`; }}
+        placeholder="Ask a question, share a tip or review your paddle…" aria-label="Your question"/>
+        <a className="post" href={`${popUrl("/forum/new")}${ask.trim() ? `&t=${encodeURIComponent(ask.trim())}` : ""}`}>Post</a></div>
+      <h3 className="trh">🔥 Trending this week</h3>
+      <div className="tlist">{calm.trending.map(t => <a key={t.slug} className="tl" href={popUrl(`/forum/${t.slug}`)}>
+        <span className="cav" style={{ width: 32, height: 32, background: tcav(t.who), fontSize: 13 }}>{(t.who.trim()[0] ?? "?").toUpperCase()}</span>
+        <span className="tlt"><strong>{t.title}</strong><small><span className="ty" style={{ background: KIND[t.kind].bg, color: KIND[t.kind].fg }}>{KIND[t.kind].label}</span>
+          {[t.who, t.topic, t.ago].filter(Boolean).join(" · ")}</small></span>
+        <span className="trn"><b>{t.replies}</b>{t.replies === 1 ? "reply" : "replies"}</span></a>)}</div>
+      <a className="go2" href={popUrl("/forum")}>Go to the community ›</a></section>
+    <div className="pp"><div className="pp-wall">{tabRow(0)}{tabRow(1)}</div></div>
+    {talk.length > 0 && <><div className="gsec"><h2>💬 Most discussed this week</h2><span>The paddles players are talking about in the community right now</span>
+      <a href={popUrl("/forum")}>Go to the community ›</a></div>
+      <div className="pp"><div className="pp-wall">{talk.map(card)}</div></div></>}
+    <a className="allp" href={popUrl("/paddles")}>{`See all ${total} paddles, with filters ›`}</a>
+  </div></VideoProvider>;
 }

@@ -44,7 +44,8 @@ export default async function PopPaddlePage({ params }: P) {
   // "From the community": this paddle's forum threads (its own posts, its reviews, member posts that tag it), newest first.
   const { threads } = await forumThreads(), now = Date.now(), card = data.c;
   const forum = { short: card.name, voters: card.pos + card.mix + card.neg,
-    rows: threads.filter(t => t.rackets.includes(r.id)).map(t => ({ slug: t.slug, kind: t.kind, title: t.title, who: t.who, ago: ago(t.lastAt, now), replies: t.replies.length, stance: t.stance ? STANCE_WORD[t.stance] : null })) };
+    rows: threads.filter(t => t.rackets.includes(r.id)).sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned))
+      .map(t => ({ slug: t.slug, kind: t.kind, title: t.title, who: t.who, ago: ago(t.lastAt, now), replies: t.replies.length, stance: t.stance ? STANCE_WORD[t.stance] : null, pinned: !!t.pinned })) };
   return <Shell><PopFonts/>
     <PopPaddleView com={{ seed: traitSeed(niche.id, r.id), groups: creatorVoteGroups(niche.id), title: W.traitsTitle, nicknames: niche.form.quickVote?.nicknames ?? [], forum }} d={data} keep={keepRows.flatMap(x => { const c = byId.get(x.id); return c ? [c] : []; })}/>
   </Shell>;
