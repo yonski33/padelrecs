@@ -1,0 +1,433 @@
+/* The mock's own stylesheet (pickleballrecs-handoff prototypes/04-ranking-page.html), scoped to .pkm by
+   scripts/pop-mock-scope.mjs. Owner 2026-11-30: copy the mock exactly. Do not hand-edit; regenerate. */
+body:has(.th) .th .pkm { line-height: normal; }
+body:has(.th) .th .pkm :where(h1, h2, h3, h4, p, a, button, input, select, textarea, details, summary, label, ul, ol, li, small, strong, b, em, q):not(:where(.pd-traits *, .pd-talk *, .pp *, .pop-live *)) { all: revert; }
+body:has(.th) .th .pkm { --ink: #18181b; --lime: #e7f04a; --lime2: #e9f7a3; --cream: #fffdf5; --navy: #1b1f3b; --muted: #52525b; --head: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; }
+body:has(.th) .th .pkm *:not(:where(.pp *)) { box-sizing: border-box; }
+body:has(.th) .th .pkm { margin: 0; background: var(--cream); color: var(--ink); font-family: Inter, system-ui, sans-serif; padding-bottom: 90px; }
+body:has(.th) .th .pkm button:not(:where(.pp *)) { font: inherit; color: inherit; }
+body:has(.th) .th .pkm a:not(:where(.pp *)) { color: inherit; }
+body:has(.th) .th .pkm :focus-visible:not(:where(.pp *)) { outline: 3px solid #2563eb; outline-offset: 2px; }
+body:has(.th) .th .pkm { max-width: 1380px; margin: 0 auto; padding: 22px 24px 0; }
+body:has(.th) .th .pkm .top:not(:where(.pp *)) { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 24px; margin-bottom: 14px; }
+body:has(.th) .th .pkm h1:not(:where(.pp *)) { margin: 0; font-family: var(--head); font-size: clamp(42px, 6vw, 66px); line-height: .88; text-transform: uppercase; font-weight: 800; }
+body:has(.th) .th .pkm h1 span:not(:where(.pp *)) { display: inline-block; background: var(--lime); border: 3px solid var(--ink); border-radius: 12px; padding: 0 10px; transform: rotate(-1.5deg); box-shadow: 3px 3px 0 var(--ink); }
+body:has(.th) .th .pkm .top p:not(:where(.pp *)) { margin: 0; font-size: 15px; color: #3f3f46; max-width: 440px; line-height: 1.45; }
+body:has(.th) .th .pkm .counts:not(:where(.pp *)) { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+body:has(.th) .th .pkm .counts span:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 13px; background: #fff; }
+body:has(.th) .th .pkm .match:not(:where(.pp *)) { background: var(--lime2); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 4px 4px 0 var(--ink); padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 18px; }
+body:has(.th) .th .pkm .match .tag:not(:where(.pp *)) { font-family: var(--head); font-size: 22px; background: var(--ink); color: var(--lime); padding: 1px 10px; border-radius: 9px; transform: rotate(-2deg); font-weight: 800; }
+body:has(.th) .th .pkm .match .grp:not(:where(.pp *)) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+body:has(.th) .th .pkm .match strong:not(:where(.pp *)) { margin-right: 2px; }
+body:has(.th) .th .pkm .chip:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 999px; padding: 5px 13px; font-size: 14px; font-weight: 600; background: #fff; cursor: pointer; min-height: 38px; box-shadow: 2px 2px 0 var(--ink); }
+body:has(.th) .th .pkm .chip[aria-pressed="true"]:not(:where(.pp *)) { background: var(--ink); color: var(--lime); box-shadow: none; font-weight: 800; }
+body:has(.th) .th .pkm .match .sep:not(:where(.pp *)) { width: 2px; height: 28px; background: var(--ink); opacity: .2; }
+body:has(.th) .th .pkm .match .info:not(:where(.pp *)) { margin-left: auto; font-size: 13px; font-weight: 700; }
+body:has(.th) .th .pkm .grid:not(:where(.pp *)) { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; grid-auto-flow: dense; align-items: start; }
+body:has(.th) .th .pkm .p:not(:where(.pp *)) { background: #fff; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 3px 3px 0 var(--ink); display: flex; flex-direction: column; transition: opacity .25s; will-change: transform; }
+body:has(.th) .th .pkm .p.dim:not(:where(.pp *)) { opacity: .35; }
+body:has(.th) .th .pkm .p.open:not(:where(.pp *)) { grid-column: span 3; grid-row: span 2; border-width: 3px; box-shadow: 7px 7px 0 var(--ink); }
+@media (max-width: 1000px) { body:has(.th) .th .pkm .p.open:not(:where(.pp *)) { grid-column: span 2; } }
+@media (max-width: 560px) { body:has(.th) .th .pkm .p.open:not(:where(.pp *)) { grid-column: 1 / -1; } }
+body:has(.th) .th .pkm .band:not(:where(.pp *)) { position: relative; height: 170px; display: flex; align-items: center; justify-content: center; }
+body:has(.th) .th .pkm .p.open .band:not(:where(.pp *)) { height: 150px; }
+body:has(.th) .th .pkm .band .art:not(:where(.pp *)) { display: flex; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+body:has(.th) .th .pkm .p:hover .band .art:not(:where(.pp *)) { transform: rotate(0) scale(1.06) !important; }
+body:has(.th) .th .pkm .rank:not(:where(.pp *)) { position: absolute; top: 8px; left: 8px; font-family: var(--head); font-size: 22px; background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 0 8px; font-weight: 800; }
+body:has(.th) .th .pkm .match-badge:not(:where(.pp *)) { position: absolute; top: 10px; right: 8px; background: var(--ink); color: var(--lime); font-size: 10px; font-weight: 800; letter-spacing: .5px; padding: 3px 8px; border-radius: 999px; }
+body:has(.th) .th .pkm .ring:not(:where(.pp *)) { position: absolute; bottom: 8px; right: 8px; width: 54px; height: 54px; }
+body:has(.th) .th .pkm .ring b:not(:where(.pp *)) { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 17px; font-weight: 800; }
+body:has(.th) .th .pkm .zip:not(:where(.pp *)) { position: relative; height: 10px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); background-image: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 11px); background-size: 11px 4px; background-repeat: repeat-x; background-position: 0 1px; }
+body:has(.th) .th .pkm .zip .gap:not(:where(.pp *)) { position: absolute; left: 0; top: 50%; height: 6px; width: 0; background: var(--ink); transform: translateY(-50%); }
+body:has(.th) .th .pkm .zip .sl:not(:where(.pp *)) { position: absolute; top: 50%; left: 0; width: 18px; height: 22px; margin-top: -11px; border: 2.5px solid var(--ink); border-radius: 5px 5px 9px 9px; background: var(--lime); z-index: 2; }
+body:has(.th) .th .pkm .body:not(:where(.pp *)) { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+body:has(.th) .th .pkm .brand:not(:where(.pp *)) { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--muted); }
+body:has(.th) .th .pkm .body h2:not(:where(.pp *)) { margin: 0; font-family: var(--head); font-size: 24px; line-height: .95; text-transform: uppercase; font-weight: 800; }
+body:has(.th) .th .pkm .p.open .body h2:not(:where(.pp *)) { font-size: 34px; }
+body:has(.th) .th .pkm .tags:not(:where(.pp *)) { display: flex; flex-wrap: wrap; gap: 4px; }
+body:has(.th) .th .pkm .tags span:not(:where(.pp *)) { font-size: 11px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 8px; }
+body:has(.th) .th .pkm .tags span:first-child:not(:where(.pp *)) { background: var(--ink); color: #fff; }
+body:has(.th) .th .pkm .votes:not(:where(.pp *)) { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+body:has(.th) .th .pkm .vbar:not(:where(.pp *)) { height: 7px; display: flex; gap: 2px; } body:has(.th) .th .pkm .vbar span:not(:where(.pp *)) { border-radius: 3px; display: block; }
+body:has(.th) .th .pkm .inside:not(:where(.pp *)) { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+body:has(.th) .th .pkm .p.open .inside:not(:where(.pp *)) { grid-template-rows: 1fr; }
+body:has(.th) .th .pkm .inside > div:not(:where(.pp *)) { overflow: hidden; }
+body:has(.th) .th .pkm .deep:not(:where(.pp *)) { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; padding-top: 8px; opacity: 0; transform: translateY(8px); transition: opacity .3s .2s, transform .3s .2s; }
+body:has(.th) .th .pkm .p.open .deep:not(:where(.pp *)) { opacity: 1; transform: none; }
+@media (max-width: 760px) { body:has(.th) .th .pkm .deep:not(:where(.pp *)) { grid-template-columns: 1fr; } }
+body:has(.th) .th .pkm .short:not(:where(.pp *)) { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px; line-height: 1.2; margin: 0 0 10px; }
+body:has(.th) .th .pkm .bs:not(:where(.pp *)) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+body:has(.th) .th .pkm .bs div:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 12px; padding: 8px 10px; font-size: 13px; line-height: 1.4; background: #fff; }
+body:has(.th) .th .pkm .bs div:first-child:not(:where(.pp *)) { border-top: 7px solid #22c55e; } body:has(.th) .th .pkm .bs div:last-child:not(:where(.pp *)) { border-top: 7px solid #f87171; }
+body:has(.th) .th .pkm .bs b:not(:where(.pp *)) { display: block; font-family: var(--head); font-size: 16px; font-weight: 800; } body:has(.th) .th .pkm .bs div:first-child b:not(:where(.pp *)) { color: #166534; } body:has(.th) .th .pkm .bs div:last-child b:not(:where(.pp *)) { color: #991b1b; }
+body:has(.th) .th .pkm .plays:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; }
+body:has(.th) .th .pkm .plays .h:not(:where(.pp *)) { display: flex; justify-content: space-between; padding: 6px 10px; background: #fffef7; border-bottom: 2px solid var(--ink); font-size: 10px; font-weight: 800; letter-spacing: .6px; color: var(--muted); }
+body:has(.th) .th .pkm .pl:not(:where(.pp *)) { display: grid; grid-template-columns: 96px 1fr 44px; gap: 10px; align-items: center; padding: 6px 10px; border-top: 1px solid #ece6d3; font-size: 13px; }
+body:has(.th) .th .pkm .pl:first-of-type:not(:where(.pp *)) { border-top: 0; }
+body:has(.th) .th .pkm .pl .bar:not(:where(.pp *)) { height: 9px; border-radius: 5px; background: #e4e4e7; overflow: hidden; } body:has(.th) .th .pkm .pl .bar i:not(:where(.pp *)) { display: block; height: 100%; background: var(--navy); border-radius: 5px; }
+body:has(.th) .th .pkm .pl em:not(:where(.pp *)) { font-style: normal; font-weight: 700; text-align: right; font-size: 12px; }
+body:has(.th) .th .pkm .rd:not(:where(.pp *)) { background: #fff4e5; border: 2px solid var(--ink); border-radius: 12px; padding: 9px 11px; font-size: 13px; line-height: 1.5; margin-bottom: 8px; }
+body:has(.th) .th .pkm .rd b:not(:where(.pp *)) { display: block; font-size: 11px; margin-bottom: 2px; } body:has(.th) .th .pkm .rd mark:not(:where(.pp *)) { background: var(--lime); padding: 0 2px; border-radius: 3px; }
+body:has(.th) .th .pkm .vid:not(:where(.pp *)) { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--ink); border-radius: 10px; padding: 6px 9px; font-size: 12px; text-decoration: none; margin-bottom: 6px; }
+body:has(.th) .th .pkm .vid .pl2:not(:where(.pp *)) { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #dc2626; color: #fff; font-size: 9px; display: inline-flex; align-items: center; justify-content: center; }
+body:has(.th) .th .pkm .vid em:not(:where(.pp *)) { font-style: normal; color: var(--muted); margin-left: auto; }
+body:has(.th) .th .pkm .buy:not(:where(.pp *)) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+body:has(.th) .th .pkm .buy .price:not(:where(.pp *)) { font-family: var(--head); font-size: 32px; line-height: 1; font-weight: 800; }
+body:has(.th) .th .pkm .amz:not(:where(.pp *)) { background: var(--lime); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 12px; padding: 8px 14px; font-weight: 800; font-size: 15px; text-decoration: none; }
+body:has(.th) .th .pkm .cmpbtn:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 12px; background: #fff; padding: 8px 12px; font-weight: 800; font-size: 14px; cursor: pointer; min-height: 42px; }
+body:has(.th) .th .pkm .cmpbtn[aria-pressed="true"]:not(:where(.pp *)) { background: var(--ink); color: var(--lime); }
+body:has(.th) .th .pkm .fullp:not(:where(.pp *)) { font-size: 13px; font-weight: 800; margin-top: 6px; display: inline-block; }
+body:has(.th) .th .pkm .pull:not(:where(.pp *)) { margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--ink); border-radius: 12px; padding: 8px; font-weight: 800; font-size: 14px; cursor: pointer; min-height: 42px; background: var(--lime); }
+body:has(.th) .th .pkm .pull .o:not(:where(.pp *)) { width: 9px; height: 9px; border-radius: 50%; border: 2px solid currentColor; }
+body:has(.th) .th .pkm .p.open .pull:not(:where(.pp *)) { background: var(--ink); color: var(--lime); }
+/* ranking list pouches (ZipRecs style) */
+body:has(.th) .th .pkm .p.rk.open:not(:where(.pp *)) { grid-column: span 2; grid-row: span 2; }
+body:has(.th) .th .pkm .p.rk .band:not(:where(.pp *)) { height: 170px; }
+body:has(.th) .th .pkm .p.rk.open .band:not(:where(.pp *)) { height: 120px; }
+body:has(.th) .th .pkm .fan:not(:where(.pp *)) { position: relative; width: 150px; height: 130px; }
+body:has(.th) .th .pkm .fan span:not(:where(.pp *)) { position: absolute; left: 50%; top: 4px; margin-left: -28px; transform-origin: 50% 95%; }
+body:has(.th) .th .pkm .kick:not(:where(.pp *)) { position: absolute; top: 8px; left: 8px; font-size: 10px; font-weight: 800; letter-spacing: .8px; background: var(--ink); color: var(--lime); border-radius: 999px; padding: 3px 9px; }
+body:has(.th) .th .pkm .topst:not(:where(.pp *)) { position: absolute; bottom: 10px; right: 10px; display: flex; align-items: center; gap: 5px; background: var(--ink); color: #fff; border-radius: 999px; padding: 3px 10px 3px 4px; font-size: 11px; font-weight: 700; max-width: calc(100% - 20px); }
+body:has(.th) .th .pkm .topst span:last-child:not(:where(.pp *)) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body:has(.th) .th .pkm .p.open .topst:not(:where(.pp *)) { display: none; }
+body:has(.th) .th .pkm .sc:not(:where(.pp *)) { flex: none; font-family: var(--head); font-size: 15px; line-height: 1.2; padding: 0 6px; border-radius: 7px; border: 2px solid var(--ink); color: var(--ink); background: #bbf7d0; font-weight: 800; }
+body:has(.th) .th .pkm .it:not(:where(.pp *)) { border-top: 1px dashed #e4e4e7; }
+body:has(.th) .th .pkm .rrow2:not(:where(.pp *)) { display: grid; grid-template-columns: 20px 40px minmax(0, 1fr) 46px auto auto 32px; gap: 9px; align-items: center; padding: 7px 0; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+body:has(.th) .th .pkm .p.open .rrow2:not(:where(.pp *)) { opacity: 1; transform: none; }
+body:has(.th) .th .pkm .it.on .rrow2:not(:where(.pp *)) { background: #fffef7; }
+body:has(.th) .th .pkm .rrow2 .n:not(:where(.pp *)) { font-family: var(--head); font-size: 20px; font-weight: 800; }
+body:has(.th) .th .pkm .rrow2 .ph:not(:where(.pp *)) { width: 40px; height: 40px; border: 1.5px solid #d4d4d8; border-radius: 10px; background: radial-gradient(circle at 50% 40%, #fff 0 45%, #eef0f3 100%); display: flex; align-items: center; justify-content: center; position: relative; }
+body:has(.th) .th .pkm .rrow2 .ph:not(:where(.pp *))::after { content: "PHOTO"; position: absolute; top: 1px; right: 2px; font-size: 5px; font-weight: 800; color: #a1a1aa; }
+body:has(.th) .th .pkm .rrow2 .nm:not(:where(.pp *)) { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+body:has(.th) .th .pkm .rrow2 .nm strong:not(:where(.pp *)) { display: block; font-size: 14px; } body:has(.th) .th .pkm .rrow2 .nm span:not(:where(.pp *)) { font-size: 12px; color: var(--muted); }
+body:has(.th) .th .pkm .rrow2 .nm:hover strong:not(:where(.pp *)) { text-decoration: underline; }
+body:has(.th) .th .pkm .mcmp:not(:where(.pp *)) { border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; padding: 3px 9px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; min-height: 30px; }
+body:has(.th) .th .pkm .mcmp[aria-pressed="true"]:not(:where(.pp *)) { background: var(--ink); color: var(--lime); }
+body:has(.th) .th .pkm .rrow2 a:not(:where(.pp *)) { font-size: 12px; font-weight: 800; white-space: nowrap; }
+body:has(.th) .th .pkm .ipull:not(:where(.pp *)) { width: 30px; height: 36px; border: 2px solid var(--ink); border-radius: 7px 7px 12px 12px; background: var(--lime); cursor: pointer; font-family: var(--head); font-size: 19px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; }
+body:has(.th) .th .pkm .ipull:not(:where(.pp *))::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; margin-bottom: 1px; }
+body:has(.th) .th .pkm .it.on .ipull:not(:where(.pp *)) { background: var(--ink); color: var(--lime); } body:has(.th) .th .pkm .it.on .ipull:not(:where(.pp *))::before { border-color: var(--lime); background: var(--ink); }
+body:has(.th) .th .pkm .det:not(:where(.pp *)) { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+body:has(.th) .th .pkm .it.on .det:not(:where(.pp *)) { grid-template-rows: 1fr; } body:has(.th) .th .pkm .det > div:not(:where(.pp *)) { overflow: hidden; }
+body:has(.th) .th .pkm .mcard:not(:where(.pp *)) { margin: 6px 0 10px 29px; border: 2px solid var(--ink); border-radius: 14px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; font-size: 13px; }
+body:has(.th) .th .pkm .mcard .v:not(:where(.pp *)) { grid-column: 1 / -1; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; line-height: 1.25; }
+body:has(.th) .th .pkm .mcard .b:not(:where(.pp *)) { line-height: 1.4; } body:has(.th) .th .pkm .mcard .b b:not(:where(.pp *)) { font-family: var(--head); font-size: 15px; display: block; font-weight: 800; }
+body:has(.th) .th .pkm .mcard .b.g b:not(:where(.pp *)) { color: #166534; } body:has(.th) .th .pkm .mcard .b.r b:not(:where(.pp *)) { color: #991b1b; }
+body:has(.th) .th .pkm .mcard .pl:not(:where(.pp *)) { grid-template-columns: 80px 1fr 38px; padding: 3px 0; border: 0; }
+body:has(.th) .th .pkm .mcard .foot:not(:where(.pp *)) { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-top: 1.5px dashed #e4e4e7; padding-top: 8px; }
+body:has(.th) .th .pkm .mcard .foot button:not(:where(.pp *)) { border: 0; background: none; font-weight: 800; text-decoration: underline; cursor: pointer; padding: 0; font-size: 13px; }
+/* compare tray */
+body:has(.th) .th .pkm .tray:not(:where(.pp *)) { position: fixed; left: 50%; bottom: 14px; transform: translate(-50%, 140%); transition: transform .35s cubic-bezier(.2,.85,.25,1); background: var(--ink); color: #fff; border-radius: 20px; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 10px; z-index: 30; box-shadow: 4px 4px 0 var(--lime); max-width: calc(100% - 24px); }
+body:has(.th) .th .pkm .tray.on:not(:where(.pp *)) { transform: translate(-50%, 0); }
+body:has(.th) .th .pkm .tray .t:not(:where(.pp *)) { font-family: var(--head); font-size: 20px; color: var(--lime); white-space: nowrap; font-weight: 800; }
+body:has(.th) .th .pkm .tray .sel:not(:where(.pp *)) { display: flex; gap: 6px; overflow-x: auto; }
+body:has(.th) .th .pkm .tray .s:not(:where(.pp *)) { flex: none; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--ink); border-radius: 999px; padding: 3px 4px 3px 10px; font-size: 13px; font-weight: 700; }
+body:has(.th) .th .pkm .tray .s button:not(:where(.pp *)) { width: 24px; height: 24px; border-radius: 50%; border: 0; background: #e4e4e7; cursor: pointer; }
+body:has(.th) .th .pkm .tray .slot:not(:where(.pp *)) { flex: none; border: 2px dashed #6b7280; border-radius: 999px; padding: 4px 12px; font-size: 12px; color: #a1a1aa; }
+body:has(.th) .th .pkm .tray .go:not(:where(.pp *)) { flex: none; background: var(--lime); color: var(--ink); border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 800; cursor: pointer; min-height: 40px; }
+body:has(.th) .th .pkm .tray .go:disabled:not(:where(.pp *)) { opacity: .4; cursor: default; }
+body:has(.th) .th .pkm .modal:not(:where(.pp *)) { position: fixed; inset: 0; background: rgba(24,24,27,.5); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 40; opacity: 0; pointer-events: none; transition: opacity .25s; }
+body:has(.th) .th .pkm .modal.on:not(:where(.pp *)) { opacity: 1; pointer-events: auto; }
+body:has(.th) .th .pkm .mbox:not(:where(.pp *)) { background: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--lime); max-width: 920px; width: 100%; max-height: 90vh; overflow: auto; transform: translateY(20px) scale(.98); transition: transform .3s; }
+body:has(.th) .th .pkm .modal.on .mbox:not(:where(.pp *)) { transform: none; }
+body:has(.th) .th .pkm .mhead:not(:where(.pp *)) { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 3px solid var(--ink); background: var(--lime2); }
+body:has(.th) .th .pkm .mhead h2:not(:where(.pp *)) { margin: 0; font-family: var(--head); font-size: 34px; text-transform: uppercase; font-weight: 800; }
+body:has(.th) .th .pkm .mhead button:not(:where(.pp *)) { margin-left: auto; width: 40px; height: 40px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-size: 18px; cursor: pointer; }
+body:has(.th) .th .pkm table:not(:where(.pp *)) { width: 100%; border-collapse: collapse; font-size: 14px; }
+body:has(.th) .th .pkm th:not(:where(.pp *)), body:has(.th) .th .pkm td:not(:where(.pp *)) { padding: 10px 12px; border-bottom: 1px solid #ece6d3; text-align: left; vertical-align: middle; }
+body:has(.th) .th .pkm thead th:not(:where(.pp *)) { font-family: var(--head); font-size: 22px; text-transform: uppercase; line-height: 1; font-weight: 800; }
+body:has(.th) .th .pkm thead th .art2:not(:where(.pp *)) { display: block; margin-bottom: 6px; }
+body:has(.th) .th .pkm tbody th:not(:where(.pp *)) { font-size: 12px; font-weight: 800; letter-spacing: .5px; color: var(--muted); width: 150px; }
+body:has(.th) .th .pkm td .bar:not(:where(.pp *)) { height: 9px; border-radius: 5px; background: #e4e4e7; overflow: hidden; margin-top: 4px; max-width: 160px; } body:has(.th) .th .pkm td .bar i:not(:where(.pp *)) { display: block; height: 100%; background: var(--navy); }
+body:has(.th) .th .pkm td.win:not(:where(.pp *)) { background: #f7fbc8; }
+body:has(.th) .th .pkm .toast:not(:where(.pp *)) { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -80px); background: var(--ink); color: #fff; border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 600; transition: transform .3s; z-index: 50; }
+body:has(.th) .th .pkm .toast.on:not(:where(.pp *)) { transform: translate(-50%, 0); } body:has(.th) .th .pkm .toast b:not(:where(.pp *)) { color: var(--lime); }
+
+body:has(.th) .th .pkm .shelf:not(:where(.pp *)) { grid-column: 1 / -1; background: var(--navy); border-radius: 24px; padding: 16px 16px 18px; color: #fff; display: flex; flex-direction: column; gap: 12px; }
+body:has(.th) .th .pkm .shelf .sh:not(:where(.pp *)) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+body:has(.th) .th .pkm .shelf .sh h2:not(:where(.pp *)) { margin: 0; font-family: var(--head); font-size: 32px; text-transform: uppercase; color: var(--lime); line-height: 1; font-weight: 800; }
+body:has(.th) .th .pkm .shelf .sh span:not(:where(.pp *)) { font-size: 13px; color: #d4d4e8; }
+body:has(.th) .th .pkm .shelf .sh a:not(:where(.pp *)) { margin-left: auto; font-size: 13px; font-weight: 800; color: var(--lime); }
+body:has(.th) .th .pkm .tabs:not(:where(.pp *)) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { body:has(.th) .th .pkm .tabs:not(:where(.pp *)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+body:has(.th) .th .pkm .tab:not(:where(.pp *)) { position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr) 34px; gap: 10px; align-items: center; text-align: left; border: 2px solid var(--ink); border-radius: 16px; padding: 8px 10px 8px 6px; cursor: pointer; color: var(--ink); box-shadow: 3px 3px 0 #000; min-height: 86px; transition: transform .15s; }
+body:has(.th) .th .pkm .tab:hover:not(:where(.pp *)) { transform: translateY(-2px); }
+body:has(.th) .th .pkm .tab[aria-expanded="true"]:not(:where(.pp *)) { box-shadow: 0 0 0 3px var(--lime), 3px 3px 0 #000; }
+body:has(.th) .th .pkm .tab .fan2:not(:where(.pp *)) { position: relative; width: 74px; height: 70px; }
+body:has(.th) .th .pkm .tab .fan2 span:not(:where(.pp *)) { position: absolute; left: 50%; top: 2px; margin-left: -16px; transform-origin: 50% 95%; }
+body:has(.th) .th .pkm .tab strong:not(:where(.pp *)) { display: block; font-family: var(--head); font-size: 20px; line-height: .95; text-transform: uppercase; font-weight: 800; }
+body:has(.th) .th .pkm .tab small:not(:where(.pp *)) { display: block; font-size: 11px; color: #3f3f46; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body:has(.th) .th .pkm .tab .tp:not(:where(.pp *)) { width: 32px; height: 40px; border: 2px solid var(--ink); border-radius: 7px 7px 13px 13px; background: var(--lime); display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--head); font-size: 20px; font-weight: 800; }
+body:has(.th) .th .pkm .tab .tp:not(:where(.pp *))::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; margin-bottom: 1px; }
+body:has(.th) .th .pkm .tab[aria-expanded="true"] .tp:not(:where(.pp *)) { background: var(--ink); color: var(--lime); }
+body:has(.th) .th .pkm .tab[aria-expanded="true"] .tp:not(:where(.pp *))::before { border-color: var(--lime); background: var(--ink); }
+body:has(.th) .th .pkm .panelwrap:not(:where(.pp *)) { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+body:has(.th) .th .pkm .panelwrap.on:not(:where(.pp *)) { grid-template-rows: 1fr; }
+body:has(.th) .th .pkm .panelwrap > div:not(:where(.pp *)) { overflow: hidden; }
+body:has(.th) .th .pkm .p.panel:not(:where(.pp *)) { box-shadow: none; border-width: 2px; color: var(--ink); }
+body:has(.th) .th .pkm .p.panel .pzip:not(:where(.pp *)) { position: relative; height: 10px; background-image: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 11px); background-size: 11px 4px; background-repeat: repeat-x; background-position: 0 3px; }
+body:has(.th) .th .pkm .p.panel .pzip i:not(:where(.pp *)) { position: absolute; left: 0; top: 2px; height: 6px; width: 0; background: var(--ink); border-radius: 3px; transition: width .4s cubic-bezier(.5,0,.3,1) .05s; }
+body:has(.th) .th .pkm .panelwrap.on .pzip i:not(:where(.pp *)) { width: 100%; }
+body:has(.th) .th .pkm .p.panel .ptop:not(:where(.pp *)) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 12px 14px 4px; }
+body:has(.th) .th .pkm .p.panel .ptop h3:not(:where(.pp *)) { margin: 0; font-family: var(--head); font-size: 30px; text-transform: uppercase; line-height: 1; font-weight: 800; }
+body:has(.th) .th .pkm .p.panel .ptop span:not(:where(.pp *)) { font-size: 13px; color: var(--muted); }
+body:has(.th) .th .pkm .p.panel .ptop button:not(:where(.pp *)) { margin-left: auto; border: 2px solid var(--ink); border-radius: 10px; background: var(--ink); color: var(--lime); font-weight: 800; padding: 6px 12px; cursor: pointer; min-height: 38px; }
+body:has(.th) .th .pkm .p.panel .cols:not(:where(.pp *)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; padding: 0 14px 12px; align-items: start; }
+@media (max-width: 900px) { body:has(.th) .th .pkm .p.panel .cols:not(:where(.pp *)) { grid-template-columns: 1fr; } }
+
+body:has(.th) .th .pkm .drop:not(:where(.pp *)) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding-top: 4px; }
+@media (max-width: 900px) { body:has(.th) .th .pkm .drop:not(:where(.pp *)) { grid-template-columns: 1fr; } body:has(.th) .th .pkm .drop .p:not(:where(.pp *)) { grid-column: 1 / -1 !important; } }
+body:has(.th) .th .pkm .p.inshelf:not(:where(.pp *)) { box-shadow: 6px 6px 0 var(--lime); color: var(--ink); }
+body:has(.th) .th .pkm .p.inshelf .band:not(:where(.pp *)) { height: 120px; }
+body:has(.th) .th .pkm .p.inshelf:not(:where(.pp *)) { align-self: start; }
+body:has(.th) .th .pkm .p.inshelf .rrow2:not(:where(.pp *)) { opacity: 1; transform: none; }
+body:has(.th) .th .pkm .proof2:not(:where(.pp *)) { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 4px; font-size: 12px; }
+body:has(.th) .th .pkm .proof2 span:not(:where(.pp *)) { border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 9px; background: #fffdf5; }
+
+body:has(.th) .th .pkm .mcard .v .src:not(:where(.pp *)) { display: block; font-family: Inter, sans-serif; font-weight: 600; font-size: 11px; color: var(--muted); margin-top: 4px; }
+body:has(.th) .th .pkm .mcard .lc:not(:where(.pp *)) { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+body:has(.th) .th .pkm .mcard .rc:not(:where(.pp *)) { min-width: 0; }
+body:has(.th) .th .pkm .bs2:not(:where(.pp *)) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+body:has(.th) .th .pkm .bs2 .b:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 10px; padding: 6px 8px; } body:has(.th) .th .pkm .bs2 .b.g:not(:where(.pp *)) { border-top: 6px solid #22c55e; } body:has(.th) .th .pkm .bs2 .b.r:not(:where(.pp *)) { border-top: 6px solid #f87171; }
+body:has(.th) .th .pkm .plays.mini .h:not(:where(.pp *)) { padding: 4px 8px; } body:has(.th) .th .pkm .plays.mini .pl:not(:where(.pp *)) { grid-template-columns: 78px 1fr 36px; padding: 4px 8px; border-top: 1px solid #ece6d3; font-size: 12px; }
+body:has(.th) .th .pkm .mcard .rd:not(:where(.pp *)) { font-size: 12px; } body:has(.th) .th .pkm .mcard .vid:not(:where(.pp *)) { font-size: 11px; }
+@media (max-width: 1100px) { body:has(.th) .th .pkm .mcard:not(:where(.pp *)) { grid-template-columns: 1fr; } }
+
+/* shelf blends into the page */
+body:has(.th) .th .pkm .shelf:not(:where(.pp *)) { background: transparent; padding: 8px 0 4px; color: var(--ink); border-radius: 0; }
+body:has(.th) .th .pkm .shelf .sh h2:not(:where(.pp *)) { color: var(--ink); font-size: 34px; }
+body:has(.th) .th .pkm .shelf .sh h2:not(:where(.pp *))::first-letter { color: var(--ink); }
+body:has(.th) .th .pkm .shelf .sh span:not(:where(.pp *)) { color: var(--muted); }
+body:has(.th) .th .pkm .shelf .sh a:not(:where(.pp *)) { color: var(--ink); }
+body:has(.th) .th .pkm .tab:not(:where(.pp *)) { box-shadow: 3px 3px 0 var(--ink); }
+body:has(.th) .th .pkm .tab[aria-expanded="true"]:not(:where(.pp *)) { box-shadow: 5px 5px 0 var(--ink); transform: translateY(-2px); border-width: 3px; }
+body:has(.th) .th .pkm .p.inshelf:not(:where(.pp *)) { box-shadow: 7px 7px 0 var(--ink); }
+body:has(.th) .th .pkm .tab[aria-expanded="true"]:not(:where(.pp *))::after { content: ""; position: absolute; left: 50%; bottom: -14px; margin-left: -9px; border: 9px solid transparent; border-top-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { body:has(.th) .th .pkm *:not(:where(.pp *)), body:has(.th) .th .pkm *:not(:where(.pp *))::before, body:has(.th) .th .pkm *:not(:where(.pp *))::after { transition: none !important; animation: none !important; } }
+body:has(.th) .th .pkm .crumbs:not(:where(.pp *)) { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; margin-bottom: 10px; } body:has(.th) .th .pkm .crumbs a:not(:where(.pp *)) { color: var(--muted); }
+body:has(.th) .th .pkm .sibs:not(:where(.pp *)) { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 14px; }
+body:has(.th) .th .pkm .sibs .lab2:not(:where(.pp *)) { flex: none; font-size: 12px; font-weight: 800; letter-spacing: .6px; align-self: center; margin-right: 4px; }
+body:has(.th) .th .pkm .sib:not(:where(.pp *)) { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 12px 3px 4px; background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 38px; box-shadow: 2px 2px 0 var(--ink); }
+body:has(.th) .th .pkm .sib .dot:not(:where(.pp *)) { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
+body:has(.th) .th .pkm .sib[aria-current="page"]:not(:where(.pp *)) { background: var(--ink); color: var(--lime); box-shadow: none; }
+body:has(.th) .th .pkm .lp:not(:where(.pp *)) { display: grid; grid-template-columns: 250px minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+@media (max-width: 1180px) { body:has(.th) .th .pkm .lp:not(:where(.pp *)) { grid-template-columns: minmax(0, 1fr) 290px; } body:has(.th) .th .pkm .rail.left:not(:where(.pp *)) { grid-column: 1 / -1; order: 3; } }
+@media (max-width: 820px) { body:has(.th) .th .pkm .lp:not(:where(.pp *)) { grid-template-columns: 1fr; } }
+body:has(.th) .th .pkm .rail:not(:where(.pp *)) { display: flex; flex-direction: column; gap: 12px; }
+body:has(.th) .th .pkm .rail.right:not(:where(.pp *)) { position: sticky; top: 14px; }
+body:has(.th) .th .pkm .rail h3:not(:where(.pp *)) { margin: 4px 0 0; font-family: var(--head); font-size: 24px; text-transform: uppercase; line-height: 1; display: flex; align-items: baseline; gap: 8px; font-weight: 800; }
+body:has(.th) .th .pkm .rail h3 small:not(:where(.pp *)) { font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: none; }
+body:has(.th) .th .pkm .rail.left .stack:not(:where(.pp *)) { display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 1180px) { body:has(.th) .th .pkm .rail.left .stack:not(:where(.pp *)) { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); } }
+/* mini paddle pouch */
+body:has(.th) .th .pkm .p.mp .band:not(:where(.pp *)) { height: auto; padding: 10px; justify-content: flex-start; gap: 10px; }
+body:has(.th) .th .pkm .p.mp.open:not(:where(.pp *)) { grid-column: auto; grid-row: auto; box-shadow: 5px 5px 0 var(--ink); }
+body:has(.th) .th .pkm .p.mp .band .art:not(:where(.pp *)) { flex: none; }
+body:has(.th) .th .pkm .p.mp h4:not(:where(.pp *)) { margin: 0; font-family: var(--head); font-size: 20px; line-height: .95; text-transform: uppercase; font-weight: 800; }
+body:has(.th) .th .pkm .p.mp .brand2:not(:where(.pp *)) { font-size: 10px; font-weight: 800; letter-spacing: .8px; color: #3f3f46; display: block; }
+body:has(.th) .th .pkm .p.mp .ring:not(:where(.pp *)) { position: relative; bottom: auto; right: auto; width: 46px; height: 46px; margin-left: auto; flex: none; }
+body:has(.th) .th .pkm .p.mp .ring svg:not(:where(.pp *)) { width: 46px; height: 46px; } body:has(.th) .th .pkm .p.mp .ring b:not(:where(.pp *)) { font-size: 14px; }
+body:has(.th) .th .pkm .p.mp .body:not(:where(.pp *)) { padding: 8px 10px 10px; }
+body:has(.th) .th .pkm .vs:not(:where(.pp *)) { font-size: 13px; font-weight: 700; }
+body:has(.th) .th .pkm .vs .g:not(:where(.pp *)) { color: #166534; } body:has(.th) .th .pkm .vs .r:not(:where(.pp *)) { color: #991b1b; }
+body:has(.th) .th .pkm .p.mp .pl:not(:where(.pp *)) { grid-template-columns: 70px 1fr 34px; padding: 3px 0; border: 0; font-size: 12px; }
+body:has(.th) .th .pkm .mpact:not(:where(.pp *)) { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+body:has(.th) .th .pkm .mpact .mcmp:not(:where(.pp *)) { min-height: 32px; } body:has(.th) .th .pkm .mpact a:not(:where(.pp *)) { font-size: 12px; font-weight: 800; align-self: center; }
+body:has(.th) .th .pkm .p.mp .pull:not(:where(.pp *)) { min-height: 36px; font-size: 13px; padding: 6px; }
+body:has(.th) .th .pkm .mpin:not(:where(.pp *)) { padding-top: 4px; opacity: 0; transition: opacity .3s .15s; } body:has(.th) .th .pkm .p.open .mpin:not(:where(.pp *)) { opacity: 1; }
+/* main paddle */
+body:has(.th) .th .pkm .hero:not(:where(.pp *)) { background: #fff; border: 3px solid var(--ink); border-radius: 24px; box-shadow: 7px 7px 0 var(--ink); overflow: hidden; }
+body:has(.th) .th .pkm .hband:not(:where(.pp *)) { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px 22px; background: #ffd6e7; border-bottom: 3px solid var(--ink); position: relative; }
+body:has(.th) .th .pkm .hband .bigart:not(:where(.pp *)) { height: 220px; display: flex; align-items: center; justify-content: center; transform: rotate(-10deg); }
+body:has(.th) .th .pkm .hband .rankt:not(:where(.pp *)) { position: absolute; top: 14px; left: 14px; background: var(--ink); color: var(--lime); font-family: var(--head); font-size: 16px; padding: 2px 10px; border-radius: 999px; font-weight: 800; }
+body:has(.th) .th .pkm .hband h1:not(:where(.pp *)) { margin: 4px 0 8px; font-family: var(--head); font-size: 64px; line-height: .88; text-transform: uppercase; font-weight: 800; }
+body:has(.th) .th .pkm .hband h1 span:not(:where(.pp *)) { display: inline-block; background: var(--lime); border: 3px solid var(--ink); border-radius: 10px; padding: 0 8px; transform: rotate(-3deg); box-shadow: 3px 3px 0 var(--ink); }
+body:has(.th) .th .pkm .rings:not(:where(.pp *)) { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+body:has(.th) .th .pkm .rcard:not(:where(.pp *)) { display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 8px 12px 8px 8px; }
+body:has(.th) .th .pkm .rcard .ring:not(:where(.pp *)) { position: relative; bottom: auto; right: auto; width: 62px; height: 62px; } body:has(.th) .th .pkm .rcard .ring svg:not(:where(.pp *)) { width: 62px; height: 62px; } body:has(.th) .th .pkm .rcard .ring b:not(:where(.pp *)) { font-size: 16px; }
+body:has(.th) .th .pkm .rcard small:not(:where(.pp *)) { display: block; font-size: 10px; font-weight: 800; letter-spacing: .7px; color: var(--muted); }
+body:has(.th) .th .pkm .rcard strong:not(:where(.pp *)) { font-size: 14px; }
+body:has(.th) .th .pkm .bline:not(:where(.pp *)) { display: flex; gap: 12px; align-items: center; padding: 14px 22px; background: var(--ink); color: #fff; }
+body:has(.th) .th .pkm .bline b:not(:where(.pp *)) { flex: none; font-family: var(--head); font-size: 16px; background: var(--lime); color: var(--ink); border-radius: 7px; padding: 2px 10px; transform: rotate(-2deg); font-weight: 800; }
+body:has(.th) .th .pkm .bline span:not(:where(.pp *)) { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px; line-height: 1.25; }
+body:has(.th) .th .pkm .sec:not(:where(.pp *)) { padding: 18px 22px; border-top: 2px dashed #e4e4e7; }
+body:has(.th) .th .pkm .sec:first-of-type:not(:where(.pp *)) { border-top: 0; }
+body:has(.th) .th .pkm .sec h2:not(:where(.pp *)) { margin: 0 0 10px; font-family: var(--head); font-size: 34px; line-height: 1; text-transform: uppercase; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-weight: 800; }
+body:has(.th) .th .pkm .sec h2 small:not(:where(.pp *)) { font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: none; }
+body:has(.th) .th .pkm .bs3:not(:where(.pp *)) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+body:has(.th) .th .pkm .bs3 div:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px; font-size: 14px; line-height: 1.55; }
+body:has(.th) .th .pkm .bs3 div:first-child:not(:where(.pp *)) { border-top: 8px solid #22c55e; } body:has(.th) .th .pkm .bs3 div:last-child:not(:where(.pp *)) { border-top: 8px solid #f87171; }
+body:has(.th) .th .pkm .bs3 b:not(:where(.pp *)) { display: block; font-family: var(--head); font-size: 20px; font-weight: 800; } body:has(.th) .th .pkm .bs3 div:first-child b:not(:where(.pp *)) { color: #166534; } body:has(.th) .th .pkm .bs3 div:last-child b:not(:where(.pp *)) { color: #991b1b; }
+body:has(.th) .th .pkm .hip:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; }
+body:has(.th) .th .pkm .hrow:not(:where(.pp *)) { display: grid; grid-template-columns: 120px 96px 170px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 14px; border-top: 1px solid #ece6d3; font-size: 14px; }
+body:has(.th) .th .pkm .hrow:first-child:not(:where(.pp *)) { border-top: 0; background: #fffef7; font-size: 10px; font-weight: 800; letter-spacing: .6px; color: var(--muted); padding: 7px 14px; }
+body:has(.th) .th .pkm .hrow strong:not(:where(.pp *)) { font-family: var(--head); font-size: 20px; text-transform: uppercase; font-weight: 800; }
+body:has(.th) .th .pkm .pill:not(:where(.pp *)) { justify-self: start; font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px; border: 1.5px solid var(--ink); }
+body:has(.th) .th .pkm .pv:not(:where(.pp *)) { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+body:has(.th) .th .pkm .pv .barx:not(:where(.pp *)) { height: 8px; display: flex; gap: 2px; } body:has(.th) .th .pkm .pv .barx span:not(:where(.pp *)) { border-radius: 3px; display: block; }
+body:has(.th) .th .pkm .hrow q:not(:where(.pp *)) { font-size: 13px; color: #27272a; } body:has(.th) .th .pkm .hrow q mark:not(:where(.pp *)) { background: var(--lime); padding: 0 2px; border-radius: 3px; }
+body:has(.th) .th .pkm .forum:not(:where(.pp *)) { background: #fff4e5; border: 2px solid var(--ink); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+body:has(.th) .th .pkm .forum b.h:not(:where(.pp *)) { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; margin: 4px 0 6px; }
+body:has(.th) .th .pkm .forum p:not(:where(.pp *)) { margin: 0; font-size: 14px; line-height: 1.6; } body:has(.th) .th .pkm .forum mark:not(:where(.pp *)) { background: var(--lime); padding: 0 3px; border-radius: 3px; }
+body:has(.th) .th .pkm .rv:not(:where(.pp *)) { border-top: 1px dashed #e4e4e7; }
+body:has(.th) .th .pkm .rvr:not(:where(.pp *)) { width: 100%; display: grid; grid-template-columns: 30px 190px minmax(0, 1fr) 34px; gap: 12px; align-items: center; padding: 10px 0; border: 0; background: none; text-align: left; cursor: pointer; min-height: 54px; }
+body:has(.th) .th .pkm .rvr .ic:not(:where(.pp *)) { width: 28px; height: 28px; border-radius: 7px; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+body:has(.th) .th .pkm .rvr strong:not(:where(.pp *)) { display: block; font-size: 14px; } body:has(.th) .th .pkm .rvr small:not(:where(.pp *)) { font-size: 12px; color: var(--muted); }
+body:has(.th) .th .pkm .rvr q:not(:where(.pp *)) { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; }
+body:has(.th) .th .pkm .rvr .ipl:not(:where(.pp *)) { width: 30px; height: 36px; border: 2px solid var(--ink); border-radius: 7px 7px 12px 12px; background: var(--lime); display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 19px; font-weight: 800; }
+body:has(.th) .th .pkm .rv.on .rvr:not(:where(.pp *)) { background: #fffef7; } body:has(.th) .th .pkm .rv.on .ipl:not(:where(.pp *)) { background: var(--ink); color: var(--lime); }
+body:has(.th) .th .pkm .rvd:not(:where(.pp *)) { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; } body:has(.th) .th .pkm .rv.on .rvd:not(:where(.pp *)) { grid-template-rows: 1fr; } body:has(.th) .th .pkm .rvd > div:not(:where(.pp *)) { overflow: hidden; }
+body:has(.th) .th .pkm .rvd .in:not(:where(.pp *)) { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px 16px; padding: 0 0 12px 42px; font-size: 14px; align-items: center; }
+body:has(.th) .th .pkm .rvd .in a:not(:where(.pp *)) { font-weight: 800; font-size: 13px; }
+body:has(.th) .th .pkm .comm:not(:where(.pp *)) { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; }
+body:has(.th) .th .pkm .vote button:not(:where(.pp *)) { width: 100%; position: relative; overflow: hidden; display: flex; justify-content: space-between; border: 2px solid var(--ink); border-radius: 12px; background: #fff; padding: 9px 12px; margin-bottom: 8px; cursor: pointer; font-weight: 700; min-height: 44px; }
+body:has(.th) .th .pkm .vote button i:not(:where(.pp *)) { position: absolute; left: 0; top: 0; bottom: 0; } body:has(.th) .th .pkm .vote button span:not(:where(.pp *)) { position: relative; }
+body:has(.th) .th .pkm .cm:not(:where(.pp *)) { border-top: 1px dashed #d4d4d8; padding: 8px 0; font-size: 14px; line-height: 1.5; } body:has(.th) .th .pkm .cm b:not(:where(.pp *)) { margin-right: 6px; }
+/* right rail */
+body:has(.th) .th .pkm .buyc:not(:where(.pp *)) { background: #fff; border: 3px solid var(--ink); border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+body:has(.th) .th .pkm .buyc .pr:not(:where(.pp *)) { font-family: var(--head); font-size: 52px; line-height: .9; font-weight: 800; }
+body:has(.th) .th .pkm .buyc .amz:not(:where(.pp *)) { text-align: center; font-size: 17px; padding: 11px; }
+body:has(.th) .th .pkm .buyc .cmpbtn:not(:where(.pp *)) { width: 100%; }
+body:has(.th) .th .pkm .buyc small:not(:where(.pp *)) { font-size: 11px; color: #71717a; }
+body:has(.th) .th .pkm .shops a:not(:where(.pp *)) { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-top: 1px dashed #e4e4e7; text-decoration: none; } body:has(.th) .th .pkm .shops a b:not(:where(.pp *)) { font-weight: 800; }
+body:has(.th) .th .pkm .rkb:not(:where(.pp *)) { background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); overflow: hidden; }
+body:has(.th) .th .pkm .rkt:not(:where(.pp *)) { width: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr) 30px; gap: 10px; align-items: center; padding: 8px 10px; border: 0; cursor: pointer; text-align: left; min-height: 56px; }
+body:has(.th) .th .pkm .rkt .pos:not(:where(.pp *)) { font-family: var(--head); font-size: 26px; background: #fff; border: 2px solid var(--ink); border-radius: 10px; text-align: center; line-height: 1.3; font-weight: 800; }
+body:has(.th) .th .pkm .rkt strong:not(:where(.pp *)) { display: block; font-family: var(--head); font-size: 18px; text-transform: uppercase; line-height: 1; font-weight: 800; } body:has(.th) .th .pkm .rkt small:not(:where(.pp *)) { font-size: 11px; color: #3f3f46; }
+body:has(.th) .th .pkm .rkt .tp2:not(:where(.pp *)) { width: 28px; height: 34px; border: 2px solid var(--ink); border-radius: 7px 7px 11px 11px; background: var(--lime); display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 18px; font-weight: 800; }
+body:has(.th) .th .pkm .rkb.on .tp2:not(:where(.pp *)) { background: var(--ink); color: var(--lime); }
+body:has(.th) .th .pkm .rkd:not(:where(.pp *)) { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s; } body:has(.th) .th .pkm .rkb.on .rkd:not(:where(.pp *)) { grid-template-rows: 1fr; } body:has(.th) .th .pkm .rkd > div:not(:where(.pp *)) { overflow: hidden; }
+body:has(.th) .th .pkm .rkl:not(:where(.pp *)) { padding: 2px 10px 10px; }
+body:has(.th) .th .pkm .rkl a:not(:where(.pp *)) { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px; padding: 6px 0; border-top: 1px dashed #e4e4e7; font-size: 13px; text-decoration: none; }
+body:has(.th) .th .pkm .rkl a.me:not(:where(.pp *)) { background: #f7fbc8; font-weight: 800; border-radius: 6px; padding-left: 4px; }
+body:has(.th) .th .pkm .rkl a span:first-child:not(:where(.pp *)) { font-family: var(--head); font-size: 16px; font-weight: 800; } body:has(.th) .th .pkm .rkl em:not(:where(.pp *)) { font-style: normal; font-weight: 800; color: #166534; }
+body:has(.th) .th .pkm .morew:not(:where(.pp *)) { margin-top: 34px; }
+body:has(.th) .th .pkm .morew .head:not(:where(.pp *)) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 14px; }
+body:has(.th) .th .pkm .morew .head h2:not(:where(.pp *)) { margin: 0; font-family: var(--head); font-size: 44px; line-height: .9; text-transform: uppercase; font-weight: 800; }
+body:has(.th) .th .pkm .morew .head p:not(:where(.pp *)) { margin: 0; font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) { body:has(.th) .th .pkm .hband:not(:where(.pp *)) { grid-template-columns: 1fr; } body:has(.th) .th .pkm .hband h1:not(:where(.pp *)) { font-size: 46px; } body:has(.th) .th .pkm .bs3:not(:where(.pp *)), body:has(.th) .th .pkm .comm:not(:where(.pp *)) { grid-template-columns: 1fr; } body:has(.th) .th .pkm .hrow:not(:where(.pp *)) { grid-template-columns: 1fr 1fr; } body:has(.th) .th .pkm .rvr:not(:where(.pp *)) { grid-template-columns: 30px 1fr 34px; } body:has(.th) .th .pkm .rvr q:not(:where(.pp *)) { grid-column: 2; } body:has(.th) .th .pkm .rvd .in:not(:where(.pp *)) { grid-template-columns: 1fr; padding-left: 0; } }
+body:has(.th) .th .pkm .pull .o:not(:where(.pp *)), body:has(.th) .th .pkm .pull .ring:not(:where(.pp *)) { display: none !important; }
+body:has(.th) .th .pkm .wiggle:not(:where(.pp *)) { animation: wig 1.1s ease 3; }
+@keyframes wig { 0%, 100% { transform: none; } 15% { transform: rotate(-3deg) scale(1.03); } 30% { transform: rotate(3deg) scale(1.03); } 45% { transform: rotate(-2deg); } 60% { transform: rotate(1deg); } }
+body:has(.th) .th .pkm .hint:not(:where(.pp *)) { position: absolute; left: 50%; bottom: calc(100% + 9px); transform: translateX(-50%); background: #18181b; color: #fff; font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; white-space: nowrap; pointer-events: none; z-index: 5; animation: hin .3s ease; }
+body:has(.th) .th .pkm .hint:not(:where(.pp *))::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: #18181b; }
+@keyframes hin { from { opacity: 0; transform: translate(-50%, 6px); } }
+body:has(.th) .th .pkm .vpm:not(:where(.pp *)) { position: fixed; inset: 0; z-index: 80; background: rgba(24,24,27,.6); display: flex; align-items: center; justify-content: center; padding: 18px; opacity: 0; pointer-events: none; transition: opacity .25s; }
+body:has(.th) .th .pkm .vpm.on:not(:where(.pp *)) { opacity: 1; pointer-events: auto; }
+body:has(.th) .th .pkm .vpbox:not(:where(.pp *)) { width: min(920px, 100%); max-height: 92vh; overflow: auto; background: #fff; border: 3px solid #18181b; border-radius: 22px; box-shadow: 8px 8px 0 #18181b; transform: translateY(16px) scale(.98); transition: transform .3s cubic-bezier(.2,.85,.25,1); }
+body:has(.th) .th .pkm .vpm.on .vpbox:not(:where(.pp *)) { transform: none; }
+body:has(.th) .th .pkm .vph:not(:where(.pp *)) { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 3px solid #18181b; }
+body:has(.th) .th .pkm .vph .yt:not(:where(.pp *)) { width: 30px; height: 22px; border-radius: 6px; background: #dc2626; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; flex: none; }
+body:has(.th) .th .pkm .vph b:not(:where(.pp *)) { font-size: 16px; } body:has(.th) .th .pkm .vph small:not(:where(.pp *)) { display: block; font-size: 12px; color: #52525b; }
+body:has(.th) .th .pkm .vph .x:not(:where(.pp *)) { margin-left: auto; width: 40px; height: 40px; border: 2px solid #18181b; border-radius: 12px; background: #fff; font-size: 20px; cursor: pointer; flex: none; }
+body:has(.th) .th .pkm .vpp:not(:where(.pp *)) { position: relative; aspect-ratio: 16 / 9; background: radial-gradient(circle at 50% 45%, #3f3f46, #09090b); display: flex; align-items: center; justify-content: center; color: #fff; }
+body:has(.th) .th .pkm .vpp .play:not(:where(.pp *)) { width: 76px; height: 54px; border-radius: 16px; background: #dc2626; border: 0; color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+body:has(.th) .th .pkm .vpp .cap:not(:where(.pp *)) { position: absolute; left: 14px; bottom: 12px; right: 14px; display: flex; justify-content: space-between; font-size: 12px; color: #d4d4d8; }
+body:has(.th) .th .pkm .vpp .bar:not(:where(.pp *)) { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,.2); } body:has(.th) .th .pkm .vpp .bar i:not(:where(.pp *)) { display: block; height: 100%; width: 0; background: #dc2626; }
+body:has(.th) .th .pkm .vpp.playing .play:not(:where(.pp *)) { display: none; } body:has(.th) .th .pkm .vpp.playing .bar i:not(:where(.pp *)) { transition: width 12s linear; width: 60%; }
+body:has(.th) .th .pkm .vpp .note:not(:where(.pp *)) { position: absolute; top: 12px; left: 14px; font-size: 11px; color: #a1a1aa; }
+body:has(.th) .th .pkm .vpb:not(:where(.pp *)) { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; padding: 14px 16px 16px; }
+@media (max-width: 680px) { body:has(.th) .th .pkm .vpb:not(:where(.pp *)) { grid-template-columns: 1fr; } }
+body:has(.th) .th .pkm .vpb .lab:not(:where(.pp *)) { font-size: 10px; font-weight: 800; letter-spacing: .8px; color: #52525b; }
+body:has(.th) .th .pkm .vpb q:not(:where(.pp *)) { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px; line-height: 1.25; margin: 4px 0 8px; }
+body:has(.th) .th .pkm .vpb .chips:not(:where(.pp *)) { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+body:has(.th) .th .pkm .vpb .ts:not(:where(.pp *)) { border: 2px solid #18181b; border-radius: 999px; background: #fff; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; min-height: 32px; }
+body:has(.th) .th .pkm .vpb .ts b:not(:where(.pp *)) { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; background: #18181b; color: #fff27a; border-radius: 5px; padding: 0 5px; margin-right: 5px; font-weight: 800; }
+body:has(.th) .th .pkm .vpb .ext:not(:where(.pp *)) { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: #52525b; }
+body:has(.th) .th .pkm .vsum:not(:where(.pp *)) { margin: 4px 0 10px; font-size: 14px; line-height: 1.55; }
+body:has(.th) .th .pkm .vgb:not(:where(.pp *)) { display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.4; }
+body:has(.th) .th .pkm .vgb span:not(:where(.pp *)) { border-left: 4px solid #e4e4e7; padding-left: 8px; } body:has(.th) .th .pkm .vgb b:not(:where(.pp *)) { display: block; font-size: 11px; letter-spacing: .4px; text-transform: uppercase; }
+body:has(.th) .th .pkm .vgb b.g:not(:where(.pp *)) { color: #166534; } body:has(.th) .th .pkm .vgb b.r:not(:where(.pp *)) { color: #991b1b; } body:has(.th) .th .pkm .vgb span:first-child:not(:where(.pp *)) { border-color: #22c55e; } body:has(.th) .th .pkm .vgb span:nth-child(2):not(:where(.pp *)) { border-color: #f87171; }
+body:has(.th) .th .pkm .tray .clr:not(:where(.pp *)) { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 2px solid #52525b; background: transparent; color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
+body:has(.th) .th .pkm .tray .clr:hover:not(:where(.pp *)) { border-color: #fff; }
+body:has(.th) .th .pkm .tray.min.on:not(:where(.pp *)) { left: auto; right: 16px; transform: none; padding: 6px 6px 6px 14px; gap: 8px; }
+body:has(.th) .th .pkm .tray .mini:not(:where(.pp *)) { background: none; border: 0; color: var(--lime); font-weight: 800; font-size: 14px; cursor: pointer; padding: 0; white-space: nowrap; }
+body:has(.th) .th .pkm .tray button.slot:not(:where(.pp *)) { background: transparent; color: #e4e4e7; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; }
+body:has(.th) .th .pkm .tray button.slot:hover:not(:where(.pp *)) { border-color: var(--lime); color: var(--lime); }
+body:has(.th) .th .pkm .cpick:not(:where(.pp *)) { position: fixed; left: 50%; bottom: 86px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .25s; width: min(440px, calc(100vw - 24px)); max-height: min(460px, 70vh); display: flex; flex-direction: column; background: #fff; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); z-index: 60; overflow: hidden; }
+body:has(.th) .th .pkm .cpick.on:not(:where(.pp *)) { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+body:has(.th) .th .pkm .cph:not(:where(.pp *)) { display: flex; align-items: center; padding: 10px 12px; background: var(--lime2); border-bottom: 2px solid var(--ink); }
+body:has(.th) .th .pkm .cph b:not(:where(.pp *)) { font-family: var(--head); font-size: 22px; text-transform: uppercase; font-weight: 800; }
+body:has(.th) .th .pkm .cph button:not(:where(.pp *)) { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; font-size: 16px; cursor: pointer; }
+body:has(.th) .th .pkm .cpick input:not(:where(.pp *)) { margin: 10px 12px 4px; border: 2px solid var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; }
+body:has(.th) .th .pkm .cpls:not(:where(.pp *)) { overflow-y: auto; padding: 4px 8px 10px; }
+body:has(.th) .th .pkm .cpl:not(:where(.pp *)) { font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); padding: 8px 6px 4px; }
+body:has(.th) .th .pkm .cpr:not(:where(.pp *)) { width: 100%; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left; border: 0; border-radius: 12px; background: none; padding: 6px; cursor: pointer; font: inherit; color: var(--ink); }
+body:has(.th) .th .pkm .cpr:hover:not(:where(.pp *)) { background: #f4f4f5; }
+body:has(.th) .th .pkm .cpr .ph:not(:where(.pp *)) { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 10px; background: #fff; }
+body:has(.th) .th .pkm .cpr strong:not(:where(.pp *)) { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } body:has(.th) .th .pkm .cpr small:not(:where(.pp *)) { font-size: 12px; color: var(--muted); }
+body:has(.th) .th .pkm .cpr .why:not(:where(.pp *)) { font-style: normal; color: #166534; font-weight: 700; }
+body:has(.th) .th .pkm .cpr b:not(:where(.pp *)) { font-size: 12px; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 10px; background: var(--lime); }
+body:has(.th) .th .pkm .det .foot .mcmp:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); padding: 5px 12px; font-weight: 800; font-size: 13px; text-decoration: none; opacity: 1; }
+body:has(.th) .th .pkm .det .foot .mcmp[aria-pressed="true"]:not(:where(.pp *)) { background: var(--ink); color: var(--lime); }
+@media (max-width: 900px) { }
+body:has(.th) .th .pkm .tray.on:not(:where(.pp *)), body:has(.th) .th .pkm .tray:not(:where(.pp *)) { z-index: 40; }
+body:has(.th) .th .pkm .lp:not(:where(.pp *)) { grid-template-columns: 250px minmax(0, 1fr) 270px; }
+body:has(.th) .th .pkm .rhero:not(:where(.pp *)) { border: 3px solid var(--ink); border-radius: 22px; background: #fff; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; }
+body:has(.th) .th .pkm .rband:not(:where(.pp *)) { background: var(--lime2); padding: 18px 22px 16px; border-bottom: 3px solid var(--ink); }
+body:has(.th) .th .pkm .rband .rkick:not(:where(.pp *)) { display: inline-block; background: var(--ink); color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: .6px; border-radius: 999px; padding: 3px 10px; }
+body:has(.th) .th .pkm .rband h1:not(:where(.pp *)) { font-family: var(--head); font-size: 52px; line-height: .95; text-transform: uppercase; margin: 8px 0 4px; font-weight: 800; }
+body:has(.th) .th .pkm .rband h1 span:not(:where(.pp *)) { background: var(--lime); border: 3px solid var(--ink); border-radius: 10px; padding: 0 8px; display: inline-block; transform: rotate(-2deg); box-shadow: 3px 3px 0 var(--ink); }
+body:has(.th) .th .pkm .rband .tl:not(:where(.pp *)) { margin: 6px 0 10px; font-size: 16px; font-weight: 600; }
+body:has(.th) .th .pkm .rstat:not(:where(.pp *)) { display: flex; flex-wrap: wrap; gap: 6px; } body:has(.th) .th .pkm .rstat span:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 999px; background: #fff; padding: 3px 10px; font-size: 12px; }
+body:has(.th) .th .pkm .rnote:not(:where(.pp *)) { display: flex; align-items: center; gap: 8px; padding: 10px 18px; font-size: 13px; border-bottom: 1px dashed #d4d4d8; }
+body:has(.th) .th .pkm .rnote .tabi:not(:where(.pp *)) { width: 22px; height: 22px; border: 2px solid var(--ink); border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; background: var(--lime); flex: none; }
+body:has(.th) .th .pkm .openall:not(:where(.pp *)) { margin-left: auto; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 800; font-size: 12px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
+body:has(.th) .th .pkm .rlist:not(:where(.pp *)) { padding: 0 14px; }
+body:has(.th) .th .pkm .rr:not(:where(.pp *)) { border-bottom: 1px dashed #e4e4e7; }
+body:has(.th) .th .pkm .rrh:not(:where(.pp *)) { display: grid; grid-template-columns: minmax(0, 1fr) 118px 30px; gap: 10px; align-items: center; padding-right: 4px; }
+body:has(.th) .th .pkm .rrm:not(:where(.pp *)) { width: 100%; display: grid; grid-template-columns: 26px 52px minmax(0, 1fr) 84px 140px; gap: 12px; align-items: center; text-align: left; background: none; border: 0; padding: 12px 4px; cursor: pointer; font: inherit; color: var(--ink); }
+body:has(.th) .th .pkm .rr.on .rrh:not(:where(.pp *)) { background: #fdfdf2; }
+body:has(.th) .th .pkm .rn:not(:where(.pp *)) { font-family: var(--head); font-size: 30px; font-weight: 800; }
+body:has(.th) .th .pkm .rart:not(:where(.pp *)) { width: 52px; height: 52px; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+body:has(.th) .th .pkm .rart svg:not(:where(.pp *)) { transform: rotate(-12deg); }
+body:has(.th) .th .pkm .rnm small:not(:where(.pp *)) { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .5px; color: var(--muted); }
+body:has(.th) .th .pkm .rnm strong:not(:where(.pp *)) { display: block; font-family: var(--head); font-size: 22px; text-transform: uppercase; line-height: 1; margin: 2px 0; font-weight: 800; }
+body:has(.th) .th .pkm .rnm em:not(:where(.pp *)) { display: block; font-style: normal; font-size: 12.5px; color: #3f3f46; }
+body:has(.th) .th .pkm .mp1:not(:where(.pp *)) { background: var(--ink); color: var(--lime); border-radius: 4px; padding: 0 5px; }
+body:has(.th) .th .pkm .rpk:not(:where(.pp *)) { font-size: 11px; color: var(--muted); line-height: 1.2; } body:has(.th) .th .pkm .rpk b:not(:where(.pp *)) { display: block; font-family: var(--head); font-size: 26px; color: var(--ink); font-weight: 800; }
+body:has(.th) .th .pkm .vb3:not(:where(.pp *)) { display: flex; gap: 2px; height: 8px; border-radius: 99px; overflow: hidden; } body:has(.th) .th .pkm .rvt small:not(:where(.pp *)) { display: block; font-size: 11px; color: var(--muted); margin-top: 4px; }
+body:has(.th) .th .pkm .rpr:not(:where(.pp *)) { font-weight: 800; font-size: 13px; text-align: center; color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 8px; background: #fff; text-decoration: none; white-space: nowrap; box-shadow: 2px 2px 0 var(--ink); }
+body:has(.th) .th .pkm .rpr:hover:not(:where(.pp *)) { background: var(--lime); }
+body:has(.th) .th .pkm .ipl2:not(:where(.pp *)) { cursor: pointer; font: inherit; font-weight: 800; color: var(--ink); padding: 0; }
+body:has(.th) .th .pkm .ipl2:not(:where(.pp *)) { width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; background: var(--lime); }
+body:has(.th) .th .pkm .rr.on .ipl2:not(:where(.pp *)), body:has(.th) .th .pkm .ork.on .ipl2:not(:where(.pp *)) { background: var(--ink); color: var(--lime); }
+body:has(.th) .th .pkm .rrd:not(:where(.pp *)) { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; } body:has(.th) .th .pkm .rr.on .rrd:not(:where(.pp *)) { grid-template-rows: 1fr; } body:has(.th) .th .pkm .rrd > div:not(:where(.pp *)) { overflow: hidden; }
+body:has(.th) .th .pkm .rin2:not(:where(.pp *)) { padding: 4px 4px 16px 90px; display: grid; gap: 10px; }
+body:has(.th) .th .pkm .rate:not(:where(.pp *)) { display: flex; flex-wrap: wrap; gap: 6px; } body:has(.th) .th .pkm .rate span:not(:where(.pp *)) { border: 1.5px solid currentColor; border-radius: 10px; padding: 4px 10px; font-weight: 800; font-size: 13px; } body:has(.th) .th .pkm .rate small:not(:where(.pp *)) { display: block; font-size: 10px; font-weight: 700; opacity: .8; text-transform: uppercase; letter-spacing: .4px; }
+body:has(.th) .th .pkm .bs2:not(:where(.pp *)) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } body:has(.th) .th .pkm .bs2 > div:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 12px; padding: 8px 10px; font-size: 13px; } body:has(.th) .th .pkm .bs2 b:not(:where(.pp *)) { display: block; font-size: 11px; letter-spacing: .5px; } body:has(.th) .th .pkm .bs2 .g b:not(:where(.pp *)) { color: #166534; } body:has(.th) .th .pkm .bs2 .r b:not(:where(.pp *)) { color: #991b1b; }
+body:has(.th) .th .pkm .exl b:not(:where(.pp *)) { display: block; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 6px; } body:has(.th) .th .pkm .exl .vid:not(:where(.pp *)) { margin-bottom: 4px; }
+body:has(.th) .th .pkm .rfoot:not(:where(.pp *)) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } body:has(.th) .th .pkm .rfoot .med:not(:where(.pp *)) { font-size: 12px; color: var(--muted); margin-right: auto; } body:has(.th) .th .pkm .rfoot .med b:not(:where(.pp *)) { color: #92400e; }
+body:has(.th) .th .pkm .rfoot .amz:not(:where(.pp *)) { font-size: 13px; padding: 6px 12px; } body:has(.th) .th .pkm .rfoot .mcmp:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 999px; background: #fff; padding: 5px 12px; font-weight: 800; font-size: 13px; cursor: pointer; } body:has(.th) .th .pkm .rfoot .mcmp[aria-pressed="true"]:not(:where(.pp *)) { background: var(--ink); color: var(--lime); }
+body:has(.th) .th .pkm .fullp2:not(:where(.pp *)) { font-size: 13px; font-weight: 800; }
+body:has(.th) .th .pkm .rabout:not(:where(.pp *)) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 18px; background: #fafaf5; border-top: 3px solid var(--ink); font-size: 13px; }
+body:has(.th) .th .pkm .rabout b:not(:where(.pp *)) { font-family: var(--head); font-size: 20px; text-transform: uppercase; font-weight: 800; } body:has(.th) .th .pkm .rabout p:not(:where(.pp *)) { margin: 4px 0; color: #3f3f46; }
+body:has(.th) .th .pkm .rabout details:not(:where(.pp *)) { border-top: 1px dashed #d4d4d8; padding: 6px 0; } body:has(.th) .th .pkm .rabout summary:not(:where(.pp *)) { cursor: pointer; font-weight: 700; }
+body:has(.th) .th .pkm .ork:not(:where(.pp *)) { border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); background: #fff; overflow: hidden; margin-bottom: 10px; }
+body:has(.th) .th .pkm .orh:not(:where(.pp *)) { width: 100%; display: grid; grid-template-columns: 46px minmax(0, 1fr) 30px; gap: 8px; align-items: center; border: 0; padding: 8px; cursor: pointer; text-align: left; font: inherit; color: var(--ink); }
+body:has(.th) .th .pkm .ofan:not(:where(.pp *)) { position: relative; height: 44px; } body:has(.th) .th .pkm .ofan span:not(:where(.pp *)) { position: absolute; left: 14px; top: 0; transform-origin: 50% 95%; }
+body:has(.th) .th .pkm .orh strong:not(:where(.pp *)) { display: block; font-family: var(--head); font-size: 18px; text-transform: uppercase; line-height: 1; font-weight: 800; } body:has(.th) .th .pkm .orh small:not(:where(.pp *)) { font-size: 11px; color: #3f3f46; }
+body:has(.th) .th .pkm .ord:not(:where(.pp *)) { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; } body:has(.th) .th .pkm .ork.on .ord:not(:where(.pp *)) { grid-template-rows: 1fr; } body:has(.th) .th .pkm .ord > div:not(:where(.pp *)) { overflow: hidden; }
+body:has(.th) .th .pkm .ord a:not(:where(.pp *)) { display: flex; gap: 8px; padding: 6px 10px; font-size: 13px; border-top: 1px dashed #e4e4e7; text-decoration: none; color: var(--ink); } body:has(.th) .th .pkm .ord a span:not(:where(.pp *)) { font-weight: 800; width: 12px; } body:has(.th) .th .pkm .ord a em:not(:where(.pp *)) { margin-left: auto; font-style: normal; font-weight: 800; } body:has(.th) .th .pkm .ord a.full:not(:where(.pp *)) { font-weight: 800; text-decoration: underline; }
+body:has(.th) .th .pkm .rbox:not(:where(.pp *)) { border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 3px 3px 0 var(--ink); padding: 12px; margin-bottom: 12px; font-size: 13px; }
+body:has(.th) .th .pkm .rbox .h:not(:where(.pp *)) { font-family: var(--head); font-size: 20px; text-transform: uppercase; font-weight: 800; } body:has(.th) .th .pkm .rbox p:not(:where(.pp *)) { margin: 4px 0 8px; color: #3f3f46; } body:has(.th) .th .pkm .rbox .amz:not(:where(.pp *)) { display: block; width: 100%; text-align: center; cursor: pointer; }
+body:has(.th) .th .pkm .qh:not(:where(.pp *)) { display: block; font-family: var(--head); font-size: 17px; margin: 10px 0 6px; font-weight: 800; }
+body:has(.th) .th .pkm .qarm:not(:where(.pp *)) { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 700; cursor: pointer; } body:has(.th) .th .pkm .qarm input:not(:where(.pp *)) { width: 18px; height: 18px; accent-color: #18181b; }
+body:has(.th) .th .pkm .qmr b:not(:where(.pp *)) { display: block; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 4px; } body:has(.th) .th .pkm .qmr a:not(:where(.pp *)) { display: grid; grid-template-columns: 16px 1fr auto; gap: 6px; padding: 5px 0; border-top: 1px dashed #c4c4b4; color: var(--ink); text-decoration: none; font-size: 13px; } body:has(.th) .th .pkm .qmr a span:not(:where(.pp *)) { font-weight: 800; } body:has(.th) .th .pkm .qmr a em:not(:where(.pp *)) { font-style: normal; color: var(--muted); font-size: 11px; } body:has(.th) .th .pkm .qmr a:hover strong:not(:where(.pp *)) { text-decoration: underline; }
+body:has(.th) .th .pkm .qreset:not(:where(.pp *)) { margin-top: 6px; border: 0; background: none; text-decoration: underline; font-weight: 700; font-size: 12px; cursor: pointer; padding: 0; }
+body:has(.th) .th .pkm .rr.fit .rrh:not(:where(.pp *)) { background: #f7fbd9; } body:has(.th) .th .pkm .fitb:not(:where(.pp *)) { margin-left: 6px; background: #166534; color: #fff; border-radius: 4px; padding: 0 5px; }
+body:has(.th) .th .pkm .qm:not(:where(.pp *)) { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } body:has(.th) .th .pkm .qm small:not(:where(.pp *)) { width: 100%; font-weight: 800; font-size: 10px; letter-spacing: .5px; } body:has(.th) .th .pkm .qm .chip:not(:where(.pp *)) { font-size: 12px; padding: 4px 10px; } body:has(.th) .th .pkm .qmr:not(:where(.pp *)) { background: var(--lime2); border-radius: 10px; padding: 8px; margin-top: 8px !important; }
+body:has(.th) .th .pkm .sg:not(:where(.pp *)) { display: flex; gap: 6px; } body:has(.th) .th .pkm .sg input:not(:where(.pp *)) { flex: 1; min-width: 0; border: 2px solid var(--ink); border-radius: 999px; padding: 6px 10px; font: inherit; font-size: 13px; } body:has(.th) .th .pkm .sg button:not(:where(.pp *)) { border: 2px solid var(--ink); border-radius: 999px; background: var(--lime); font-weight: 800; padding: 6px 12px; cursor: pointer; }
+body:has(.th) .th .pkm .sib.allr:not(:where(.pp *)) { text-decoration: underline; font-weight: 800; }
+@media (max-width: 1100px) { body:has(.th) .th .pkm .rrm:not(:where(.pp *)) { grid-template-columns: 26px 46px minmax(0, 1fr); } body:has(.th) .th .pkm .rrh:not(:where(.pp *)) { grid-template-columns: minmax(0, 1fr) auto 30px; } body:has(.th) .th .pkm .rpk:not(:where(.pp *)), body:has(.th) .th .pkm .rvt:not(:where(.pp *)) { display: none; } body:has(.th) .th .pkm .rin2:not(:where(.pp *)) { padding-left: 4px; } body:has(.th) .th .pkm .lp:not(:where(.pp *)) { grid-template-columns: 1fr; } }
+
+/* compact rows like ZipRecs list */
+body:has(.th) .th .pkm .rrm:not(:where(.pp *)) { grid-template-columns: 30px 48px minmax(0, 1fr) 200px !important; gap: 12px; padding: 10px 4px !important; }
+body:has(.th) .th .pkm .rart:not(:where(.pp *)) { width: 48px; height: 48px; } body:has(.th) .th .pkm .rn:not(:where(.pp *)) { font-size: 28px; }
+body:has(.th) .th .pkm .rnm small:not(:where(.pp *)) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } body:has(.th) .th .pkm .rnm strong:not(:where(.pp *)) { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body:has(.th) .th .pkm .rvt small:not(:where(.pp *)) { font-size: 11.5px; } body:has(.th) .th .pkm .rvt small b:not(:where(.pp *)) { font-family: var(--head); font-size: 15px; color: var(--ink); font-weight: 800; }
+body:has(.th) .th .pkm .rsum:not(:where(.pp *)) { margin: 0; font-size: 14.5px; font-weight: 500; }
+body:has(.th) .th .pkm .rin2:not(:where(.pp *)) { padding-left: 94px; }
+@media (max-width: 1200px) { body:has(.th) .th .pkm .rrm:not(:where(.pp *)) { grid-template-columns: 26px 44px minmax(0, 1fr) 150px !important; } body:has(.th) .th .pkm .rin2:not(:where(.pp *)) { padding-left: 4px; } }
+@media (max-width: 800px) { body:has(.th) .th .pkm .rrm:not(:where(.pp *)) { grid-template-columns: 26px 44px minmax(0, 1fr) !important; } body:has(.th) .th .pkm .rvt:not(:where(.pp *)) { display: none; } }
+

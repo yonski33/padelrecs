@@ -10,7 +10,8 @@ import { nameProblem } from "../lib/thread/display-name";
 
 type Database = ReturnType<typeof getDb>;
 export const COMMENTS_PER_HOUR = 20;
-export const PAGE_KEY = /^(racket|ranking|guide|story):[A-Za-z0-9_-]{1,100}$/;
+/** "review:<id>" (PickleballRecs community, 2026-12-01): replies to a written review shown as a forum thread. */
+export const PAGE_KEY = /^(racket|ranking|guide|story|review):[A-Za-z0-9_-]{1,100}$/;
 /** No tags (owner 2026-11-19): the is_question column stays in the table, unused (always false). */
 export type ThreadComment = { id: string; parentId: string | null; alias: string; body: string; at: string; score: number; mine: number };
 
@@ -37,8 +38,8 @@ export async function listComments(db: Pick<Database, "select">, page: string, v
 /** Every shown comment on the racket pages, newest first, with its ▲▼ total: the home's "Latest questions" and /questions
  *  (owner 2026-11-21). Read only; replies show only under a shown parent, as on the page. */
 export type SiteComment = { id: string; page: string; parentId: string | null; alias: string; body: string; at: string; score: number };
-export async function racketComments(db: Pick<Database, "select">, limit = 2000): Promise<SiteComment[]> {
-  const rows = await db.select().from(comments).where(and(ilike(comments.page, "racket:%"), eq(comments.status, "approved"))).orderBy(desc(comments.createdAt)).limit(limit);
+export async function racketComments(db: Pick<Database, "select">, limit = 2000, prefix = "racket:%"): Promise<SiteComment[]> {
+  const rows = await db.select().from(comments).where(and(ilike(comments.page, prefix), eq(comments.status, "approved"))).orderBy(desc(comments.createdAt)).limit(limit);
   if (!rows.length) return [];
   const sums = await db.select({ id: commentVotes.commentId, s: sql<number>`coalesce(sum(${commentVotes.value}), 0)` }).from(commentVotes)
     .where(inArray(commentVotes.commentId, rows.map(r => r.id))).groupBy(commentVotes.commentId);

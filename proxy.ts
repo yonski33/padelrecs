@@ -11,7 +11,7 @@ import { viewKey, readViewKey, viewQuery, CATALOG_VIEW, RANKING_VIEW, RACKET_VIE
 import { catalogPath } from "./lib/niche";
 import { specGroups } from "./lib/guide";
 import { threadPath, threadSite, THREAD_LOOK, THREAD_DEFAULT, CLASSIC_LOOK } from "./lib/thread/look";
-import { creatorPageFor, CREATOR_VIEW, CREATOR_PAGE_SITES, creatorPageOn, creatorPlainSite } from "./lib/thread/sites";
+import { creatorPageFor, CREATOR_VIEW, CREATOR_PAGE_SITES, creatorPageOn, creatorPlainSite, POP_VIEW, POP_SITES } from "./lib/thread/sites";
 import laptopCreatorPages from "./db/creators/laptop-pages.json";
 // The catalogue's cached views also hold the niche's spec filters (its guide config: padel balance and face).
 const CATALOG_Q = [...CATALOG_VIEW, ...specGroups(niche.guide).map(g => g.key)];
@@ -82,6 +82,20 @@ export function threadView(request:NextRequest) {
  // served by its own cached page (app/thread/creators/[slug]); every other address routes as before.
  // The same switch on the home: ?view=creators shows the creators home (app/thread/creators-home).
  if(to==="/thread"&&request.nextUrl.searchParams.get("view")===CREATOR_VIEW&&CREATOR_PAGE_SITES.includes(niche.id))url.pathname="/thread/creators-home";
+ // The "pop" redesign preview (PickleballRecs, owner handoff 2026-11-30): ?view=pop on the home serves app/thread/pop.
+ if(to==="/thread"&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname="/thread/pop";
+ const popRank=/^\/thread\/rankings\/([a-z0-9-]+)$/.exec(to);
+ if(popRank&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname=`/thread/pop/rankings/${popRank[1]}`;
+ if(to==="/thread/rackets"&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname="/thread/pop/paddles";
+ if(to==="/thread/rankings"&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname="/thread/pop/rankings";
+ const popInfo=/^\/thread\/(about|affiliate|contact|privacy)$/.exec(to);
+ if(popInfo&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname=`/thread/pop/info/${popInfo[1]}`;
+ const popForum=/^\/thread\/forum(\/[a-z0-9-]+)?$/.exec(to);
+ if(popForum&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname=`/thread/pop/forum${popForum[1] ?? ""}`;
+ const popWho=/^\/thread\/reviewers(\/[a-z0-9-]+)?$/.exec(to);
+ if(popWho&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname=`/thread/pop/reviewers${popWho[1] ?? ""}`;
+ const popPad=/^\/thread\/rackets\/([a-z0-9-]+)$/.exec(to);
+ if(popPad&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname=`/thread/pop/paddles/${popPad[1]}`;
  const product=/^\/thread\/rackets\/([a-z0-9-]+)$/.exec(to);
  if(product&&request.nextUrl.searchParams.get("view")===CREATOR_VIEW&&creatorPageFor(niche.id,product[1]!))url.pathname=`/thread/creators/${product[1]}`;
  return NextResponse.rewrite(url);

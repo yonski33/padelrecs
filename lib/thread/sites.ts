@@ -40,6 +40,9 @@ export const EASIER_PICKS_SITES = ["padel"];
 export const easierPicksSite = (nicheId: string) => EASIER_PICKS_SITES.includes(nicheId);
 export const fitCoreSite = (nicheId: string) => FIT_CORE_SITES.includes(nicheId);
 export const accountSite = (nicheId: string) => ACCOUNT_SITES.includes(nicheId);
+/** The community forum (owner mocks 2026-12-01): PickleballRecs first, in the pop preview. Posting needs drizzle/0042. */
+export const FORUM_SITES = ["pickleball"];
+export const forumSite = (nicheId: string) => FORUM_SITES.includes(nicheId);
 /** Each Thread site's quick match, as its home shows it: "engine" = level · style · arm (app/thread/live/lists.tsx MatchBox,
  *  with the site's own styles and arm words), "skin" = skin type · goal · sensitive (live/skin-match.tsx). A site not listed
  *  has none, so its ranking pages show no "See how you match" card (owner report 2026-11-21: SkinRecs showed padel's). */
@@ -99,6 +102,10 @@ export const CREATOR_PAGE_SLUGS: Record<string, string[]> = { pickleball: ["11si
   // PadelRecs: the 20 most-researched rackets (preview only: CREATOR_PAGE stays off for padel).
   padel: ["bullpadel-vertex-05-2026", "nox-at10-genius-18k-2026", "wilson-endure-pro-v1-2026", "bullpadel-vertex-05-geo-2026", "nox-at10-genius-12k-alum-xtrem-2026", "bullpadel-neuron-02-edge-2026", "siux-electra-pro-st5-2026", "adidas-metalbone-3-5-2026", "head-coello-pro-2026", "bullpadel-xplo-2026", "bullpadel-neuron-02-2026", "adidas-metalbone-hrd-plus-3-5-2026", "wilson-defy-pro-v1-2025", "babolat-viper-soft-juan-lebron-3-0-2026", "babolat-viper-juan-lebron-3-0-2026", "nox-ea10-ventus-hybrid-12k-2026", "wilson-endure-v1-2026", "head-coello-motion-2026", "bullpadel-hack-04-2025", "wilson-bela-pro-v3-2025"] };
 export const CREATOR_VIEW = "creators";
+/** The PickleballRecs "pop" redesign preview (owner handoff 2026-11-30): ?view=pop on the home (and, as they are built, the
+ *  other pages) serves app/thread/pop/…. Pickleball only. */
+export const POP_VIEW = "pop";
+export const POP_SITES = ["pickleball"];
 export const creatorPageFor = (nicheId: string, slug: string) => CREATOR_PAGE_SITES.includes(nicheId)
   && (CREATOR_PAGE_SLUGS[nicheId] ?? []).includes(slug);
 

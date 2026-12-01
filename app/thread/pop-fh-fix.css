@@ -1,0 +1,4 @@
+/* Community hub: hand-written fixes on top of the mock's own stylesheet (pop-fh.css, generated; do not edit that one). */
+body:has(.th) .th .pkf [hidden] { display: none !important; }
+/* Real paddle photos where the mock draws paddles. */
+body:has(.th) .th .pkf .pp2 .pt img { width: auto; height: 22px; object-fit: contain; display: block; margin: 0 auto; }

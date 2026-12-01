@@ -1,0 +1,17 @@
+/* Community thread: hand-written fixes on top of the mock's own stylesheet (pop-ft.css, generated; do not edit that one). */
+/* Real paddle photos where the mock draws paddles. */
+body:has(.th) .th .pkt .mp .pt img { width: auto; height: 26px; object-fit: contain; display: block; margin: 0 auto; }
+/* The guest name field (the mock has none: it assumes a signed-in member), styled like its textarea. */
+body:has(.th) .th .pkt .compose .cname { display: block; width: 100%; max-width: 280px; margin: 0 0 8px; border: 2px solid #e4e4e7; border-radius: 12px; padding: 9px 12px; font: inherit; font-size: 14px; }
+body:has(.th) .th .pkt .cmsg { margin: 8px 0 0; font-size: 13px; font-weight: 700; }
+body:has(.th) .th .pkt .pa a { font-size: 13px; font-weight: 700; color: var(--muted, #52525b); text-decoration: none; padding: 4px 6px; }
+/* The new-post form (no mock of its own): the type pills as buttons, a title field and the paddle picker, in the compose box's style. */
+body:has(.th) .th .pkt .compose .qfl { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+body:has(.th) .th .pkt .compose .kindb { border: 0; cursor: pointer; font: inherit; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+body:has(.th) .th .pkt .compose .ftitle { display: block; width: 100%; margin: 0 0 8px; border: 2px solid #e4e4e7; border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 16px; font-weight: 700; }
+body:has(.th) .th .pkt .compose .fpad { margin: 10px 0 0; font-size: 13px; }
+body:has(.th) .th .pkt .compose .fpadl { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
+body:has(.th) .th .pkt .compose .fpadl input { border: 2px solid #e4e4e7; border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13px; }
+body:has(.th) .th .pkt .compose .fpadl .tagp { cursor: pointer; }
+body:has(.th) .th .pkt .compose .fhits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+body:has(.th) .th .pkt .compose .fhits button { border: 1.5px solid #18181b; border-radius: 999px; background: #fff; padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }

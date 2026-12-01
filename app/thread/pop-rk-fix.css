@@ -1,0 +1,20 @@
+/* Fixes for the copied mock stylesheet (pop-rk.css) inside the live site: where the site's own rules or real photos (the
+   mock drew SVG paddles) change the result. Keep this short; pop-rk.css itself stays a straight copy. */
+body:has(.th) .th .pkm .rail.left .stack { overflow: visible; height: auto; }
+body:has(.th) .th .pkm .rail.left .stack > .ork { flex: none; }
+/* Real photos in the mock's 48px tiles: contained, tilted like the mock's drawing. */
+body:has(.th) .th .pkm .rart { flex: none; }
+body:has(.th) .th .pkm .rart img { width: auto; height: auto; max-width: 30px; max-height: 42px; object-fit: contain; mix-blend-mode: multiply; transform: rotate(-12deg); }
+body:has(.th) .th .pkm .ofan img { width: auto; height: auto; max-height: 40px; max-width: 18px; object-fit: contain; mix-blend-mode: multiply; display: block; }
+/* Grid items keep their columns: the row button and the vote column may shrink, so price and + stay inside the card. */
+body:has(.th) .th .pkm .rrh > *, body:has(.th) .th .pkm .rrm > * { min-width: 0; }
+body:has(.th) .th .pkm .ipl2 { flex: none; }
+/* Phones: the mock's later "compact rows" rule (!important) beats its own 1100px layout and squeezes the name to one letter.
+   Keep rank, photo, name and +; the price is in the opened row's footer. */
+@media (max-width: 700px) {
+  body:has(.th) .th .pkm .rrm { grid-template-columns: 24px 44px minmax(0, 1fr) !important; gap: 10px; }
+  body:has(.th) .th .pkm .rvt, body:has(.th) .th .pkm .rrh > .rpr { display: none; }
+  body:has(.th) .th .pkm .rrh { grid-template-columns: minmax(0, 1fr) 30px; }
+  body:has(.th) .th .pkm .rnm strong { white-space: normal; }
+  body:has(.th) .th .pkm .rin2 { padding-left: 4px !important; }
+}

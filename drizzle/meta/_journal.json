@@ -274,6 +274,13 @@
       "when": 1794892300000,
       "tag": "0041_creator_review_config",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1794892500000,
+      "tag": "0042_forum_posts",
+      "breakpoints": true
     }
   ]
 }
