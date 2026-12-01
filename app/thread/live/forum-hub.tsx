@@ -48,7 +48,7 @@ export function ForumHub({ rows, paddles }: { rows: HubRow[]; paddles: HubPaddle
             {r.rackets.length > 0 && <span className="tp2s">Paddles: {r.rackets.map((p, k) => <span key={p.href}>{k > 0 && ", "}<a className="plink" href={pop(p.href)}>{p.name}</a></span>)}</span>}</small></span>
         <a className="st2" href={pop(`/forum/${r.slug}`)}><b>{r.replies}</b>{r.pinned ? (r.replies === 1 ? "post" : "posts") : r.replies === 1 ? "reply" : "replies"}</a>
         <span className="lr"><Cav n={r.lastWho} size={22}/><small>{r.lastAgo}</small></span>
-      </div>) : <p className="empty2" style={{ padding: 18 }}>{tab === "un" ? "Every question has an answer. Nice." : "No posts match that yet."}</p>}</div>
+      </div>) : <p className="empty2" style={{ padding: 18 }}>{tab === "un" ? "Every question has an answer. Nice." : rows.length ? "No posts match that yet." : "No posts yet. Start the first one with + New post."}</p>}</div>
       {pages > 1 && <nav className="pg2" aria-label="Pages">{Array.from({ length: pages }, (_, k) => k + 1).filter(n => n <= 3 || n === pages || Math.abs(n - cur) <= 1).map((n, k, a) =>
         <span key={n} style={{ display: "contents" }}>{k > 0 && n - a[k - 1]! > 1 && <span>…</span>}{n === cur ? <span aria-current="page">{n}</span> : <a href={`#p${n}`} onClick={e => { e.preventDefault(); go(n); }}>{n}</a>}</span>)}
         {cur < pages && <a href={`#p${cur + 1}`} onClick={e => { e.preventDefault(); go(cur + 1); }}>Next ›</a>}</nav>}
