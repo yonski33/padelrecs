@@ -1,0 +1,7 @@
+/* Community thread: hand-written fixes on top of the mock's own stylesheet (pop-ft.css, generated; do not edit that one). */
+/* Real paddle photos where the mock draws paddles. */
+body:has(.th) .th .pkt .mp .pt img { width: auto; height: 26px; object-fit: contain; display: block; margin: 0 auto; }
+/* The guest name field (the mock has none: it assumes a signed-in member), styled like its textarea. */
+body:has(.th) .th .pkt .compose .cname { display: block; width: 100%; max-width: 280px; margin: 0 0 8px; border: 2px solid #e4e4e7; border-radius: 12px; padding: 9px 12px; font: inherit; font-size: 14px; }
+body:has(.th) .th .pkt .cmsg { margin: 8px 0 0; font-size: 13px; font-weight: 700; }
+body:has(.th) .th .pkt .pa a { font-size: 13px; font-weight: 700; color: var(--muted, #52525b); text-decoration: none; padding: 4px 6px; }

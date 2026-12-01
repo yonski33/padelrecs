@@ -7,7 +7,7 @@ import { niche } from "../../../../../lib/niche";
 import { Shell } from "../../../shell";
 import { PopFonts } from "../../../pop-fonts";
 import { infoCopy } from "../../../info";
-import { SECTIONS as PRIVACY } from "../../../privacy/page";
+import { PRIVACY_SECTIONS as PRIVACY } from "../../../privacy-copy";
 import { ContactForm } from "../../../live/contact";
 import { PopInfo, type InfoData, type InfoKey } from "../../../live/pop-info";
 import { amazonLinksOn } from "../../../../../lib/amazon-offer";

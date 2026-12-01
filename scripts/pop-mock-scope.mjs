@@ -6,6 +6,8 @@
 //        node scripts/pop-mock-scope.mjs <handoff>/prototypes/05-rankings-hub.html app/thread/pop-hb.css pkh
 //        node scripts/pop-mock-scope.mjs <handoff>/prototypes/06-creators.html app/thread/pop-cr.css pkc
 //        node scripts/pop-mock-scope.mjs <handoff>/prototypes/07-about-affiliate-contact-privacy.html app/thread/pop-in.css pki
+//        node scripts/pop-mock-scope.mjs <community mocks>/Community hub _forum.html app/thread/pop-fh.css pkf
+//        node scripts/pop-mock-scope.mjs <community mocks>/Question thread page.html app/thread/pop-ft.css pkt
 import postcss from "postcss";
 import { readFileSync, writeFileSync } from "node:fs";
 const [src, out, wrap = "pkm"] = process.argv.slice(2);

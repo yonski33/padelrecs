@@ -163,6 +163,12 @@ export function threadPath(pathname: string, catalog = catalogPath, nicheId = ni
     const who = /^\/creators\/([a-z0-9-]{1,80})$/.exec(p);
     if (who) return `/thread/reviewers/${who[1]}`;
   }
+  // PickleballRecs community (owner mocks 2026-12-01): the forum, served only in the pop preview for now (proxy.ts).
+  if (nicheId === "pickleball") {
+    if (p === "/forum") return "/thread/forum";
+    const thread = /^\/forum\/([a-z0-9-]{1,100})$/.exec(p);
+    if (thread) return `/thread/forum/${thread[1]}`;
+  }
   if (p === "/brands") return "/thread/brands";
   const brand = /^\/brands\/([a-z0-9-]+)$/.exec(p);
   if (brand) return `/thread/brands/${brand[1]}`;
