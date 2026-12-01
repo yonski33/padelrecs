@@ -27,8 +27,8 @@ export type ForumThread = { id: string; slug: string; source: "comment" | "revie
 
 const LEVEL = (l: string | null | undefined) => (l && /^[0-9.]+$/.test(l) ? l : null);
 
-export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; rackets: Map<string, ForumRacket> }> => {
-  const empty = { threads: [] as ForumThread[], rackets: new Map<string, ForumRacket>() };
+export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; notes: ForumThread[]; rackets: Map<string, ForumRacket> }> => {
+  const empty = { threads: [] as ForumThread[], notes: [] as ForumThread[], rackets: new Map<string, ForumRacket>() };
   if (!process.env.DATABASE_URL || niche.id !== "pickleball") return empty;
   try {
     const db = await database(), [{ all }, list, onReviews, posts, onPosts] = await Promise.all([threadRows(), racketComments(db), racketComments(db, 500, "reviews:%"),
@@ -50,6 +50,11 @@ export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; ra
       const title = TITLES[c.id] ?? forumTitle(c.body);
       return { id: c.id, slug: forumSlug(title, c.id), source: "comment", kind, title, body: c.body, who: c.alias, level: LEVEL(members.get(c.id)?.level), at: c.at,
         rackets: [c.page.slice(7)], stance: null, replies: rs, lastAt: last?.at ?? c.at, lastWho: last?.who ?? c.alias, score: c.score }; });
+    // Owner 2026-12-02: a paddle-page comment is a forum thread only when it is a question or someone replied to it; a one-off
+    // remark with no replies stays on its paddle page (as a thread of its own it read as filler).
+    // notes: those remarks, shown as plain player notes in the paddle page's community block.
+    const notes: ForumThread[] = [];
+    for (let i = threads.length - 1; i >= 0; i--) if (threads[i]!.kind !== "question" && threads[i]!.replies.length === 0) notes.push(...threads.splice(i, 1));
     // Paddle reviews (owner 2026-12-01): one pinned thread per paddle that has written reviews; each review is a post in it with
     // its take (from its stars), together with the replies to the thread, oldest first. Reviews are never threads of their own.
     const rows = await db.select({ id: reviews.id, racket_id: reviews.racketId, rating: reviews.rating, review_text: reviews.reviewText, alias: reviews.alias, player_level: reviews.playerLevel,
@@ -67,7 +72,8 @@ export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; ra
       threads.push({ id: p.id, slug: p.slug, source: "story", kind: p.kind, title: p.title, body: p.body, who: p.who, level: LEVEL(p.level), at: p.at,
         rackets: p.rackets.filter(id => rackets.has(id)), stance: null, replies: rs, lastAt: last?.at ?? p.at, lastWho: last?.who ?? p.who, score: 0 }); }
     threads.sort((a, b) => b.lastAt.localeCompare(a.lastAt));
-    return { threads, rackets };
+    notes.sort((a, b) => b.at.localeCompare(a.at));
+    return { threads, notes, rackets };
   } catch (error) { console.error("[forum] read failed", error); return empty; }
 });
 

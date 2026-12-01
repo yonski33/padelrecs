@@ -9,13 +9,15 @@ import { th } from "../../../lib/thread/look";
 import { useAccount } from "./use-account";
 
 export type BlockRow = { slug: string; kind: ForumKind; title: string; who: string; ago: string; replies: number; stance: string | null; pinned?: boolean; pic?: string | null };
+/** A one-off paddle-page remark with no replies (owner 2026-12-02): shown here as a note, not a forum thread. */
+export type BlockNote = { id: string; who: string; ago: string; body: string };
 const CAV = ["#bbf7d0", "#ede9fe", "#ccfbf1", "#ffe4c7", "#fef3c7", "#dbeafe", "#e0f2fe", "#fce7f3"];
 const cavOf = (n: string) => CAV[[...n].reduce((s, c) => s + c.charCodeAt(0), 0) % CAV.length]!;
 const pop = (h: string) => `${th(h)}?view=pop`;
 const Cav = ({ n, size }: { n: string; size: number }) => <span className="fcav" style={{ width: size, height: size, background: cavOf(n), fontSize: Math.round(size * .42) }}>{(n.trim()[0] ?? "?").toUpperCase()}</span>;
 const SHOW = 6;
 
-export function ForumBlock({ racketId, short, voters, rows }: { racketId: string; short: string; voters: number; rows: BlockRow[] }) {
+export function ForumBlock({ racketId, short, voters, rows, notes = [] }: { racketId: string; short: string; voters: number; rows: BlockRow[]; notes?: BlockNote[] }) {
   const me = useAccount(), token = useRef(""), [tab, setTab] = useState<"all" | "q" | "r">("all"), [q, setQ] = useState(""), [name, setName] = useState("");
   const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [mine, setMine] = useState<BlockRow[]>([]), page = `racket:${racketId}`;
   useEffect(() => { fetch(`/api/comments?page=${encodeURIComponent(page)}&token=1`, { cache: "no-store" }).then(r => r.ok ? r.json() : null)
@@ -48,6 +50,8 @@ export function ForumBlock({ racketId, short, voters, rows }: { racketId: string
       <span className="frn"><b>{r.replies}</b>{r.pinned ? (r.replies === 1 ? "review" : "reviews") : r.replies === 1 ? "reply" : "replies"}</span><span className="far" aria-hidden="true">›</span></>;
       return r.slug ? <a key={r.slug} className="frow" href={pop(`/forum/${r.slug}`)}>{inner}</a> : <div key={`new-${i}`} className="frow">{inner}</div>; })}
       {!shown.length && all.length > 0 && <p className="fmsg">Nothing here yet.</p>}</div>
+    {notes.length > 0 && <div className="fnotes"><b className="fnh">Player notes</b>{notes.map(n => <div key={n.id} className="fnote"><Cav n={n.who} size={26}/>
+      <span><small><b>{n.who}</b>{` · ${n.ago}`}</small><span>{n.body}</span></span></div>)}</div>}
     {all.length > 0 && <a className="fall" href={`${pop("/forum")}&q=${encodeURIComponent(short)}`}>{`See all ${all.length} ${short} ${all.length === 1 ? "thread" : "threads"} in the community ›`}</a>}
   </div>;
 }
