@@ -2,3 +2,7 @@
 /* The home wall's cards and ranking tiles sit in their own .pp boxes (pop.css) between the mock's sections. */
 body:has(.th) .th .ppc > .pp { margin: 0 0 18px; }
 body:has(.th) .th .ppc .askrow .post { display: inline-flex; align-items: center; text-decoration: none; }
+/* Full width like the mock (owner 2026-12-02 "broken in half"): the site's old .finder max-width (760px) and the wall's own
+   1240px box (pop.css) left an empty strip on the right; here every section spans the mock's main column. */
+body:has(.th) .th .ppc > .finder { max-width: none; }
+body:has(.th) .th .ppc > .pp { max-width: none; padding-left: 0; padding-right: 0; }
