@@ -13,6 +13,10 @@ import { flairFor } from "../../lib/thread/feed";
 import { forumTitle, forumSlug, reviewTitle, type ForumKind } from "../../lib/thread/forum";
 import { niche } from "../../lib/niche";
 import { threadRows } from "./data";
+/** Written titles for the imported posts (owner 2026-12-01: "give meaningful titles"), keyed by post id; a post without one
+ *  keeps its first-sentence title. One in-house Sonnet pass from the posts' own words (no new claims). */
+import writtenTitles from "../../db/forum-titles.json";
+const TITLES = writtenTitles as Record<string, string>;
 
 export type ForumRacket = { id: string; name: string; href: string; pic: string | null; pct: number | null };
 export type ForumReply = { id: string; who: string; level: string | null; at: string; body: string; score: number; parentId: string | null };
@@ -41,7 +45,7 @@ export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; ra
     for (const c of onReviews) { const k = `review:${c.page.slice(7)}`; kids.set(k, [...(kids.get(k) ?? []), reply(c)]); }
     const threads: ForumThread[] = tops.map(c => { const f = flairFor(types.get(c.id) ?? null, c.body), kind: ForumKind = f === "question" ? "question" : f === "tip" ? "tip" : "discussion";
       const rs = [...(kids.get(c.id) ?? [])].sort((a, b) => a.at.localeCompare(b.at)), last = rs[rs.length - 1];
-      const title = forumTitle(c.body);
+      const title = TITLES[c.id] ?? forumTitle(c.body);
       return { id: c.id, slug: forumSlug(title, c.id), source: "comment", kind, title, body: c.body, who: c.alias, level: LEVEL(members.get(c.id)?.level), at: c.at,
         rackets: [c.page.slice(7)], stance: null, replies: rs, lastAt: last?.at ?? c.at, lastWho: last?.who ?? c.alias, score: c.score }; });
     // Written reviews: their own first sentence as the title (owner 2026-12-01: "<Paddle> review: loved it" repeated on a paddle's
@@ -49,7 +53,7 @@ export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; ra
     const rows = await db.select({ id: reviews.id, racket_id: reviews.racketId, rating: reviews.rating, review_text: reviews.reviewText, alias: reviews.alias, player_level: reviews.playerLevel,
       created_at: reviews.createdAt }).from(reviews).where(and(eq(reviews.status, "approved"), sql`length(coalesce(${reviews.reviewText}, '')) >= 40`)).orderBy(desc(reviews.createdAt)).limit(500);
     for (const r of rows) { const p = rackets.get(r.racket_id); if (!p) continue;
-      const stance = r.rating >= 4 ? "pos" as const : r.rating === 3 ? "mix" as const : "neg" as const, body = r.review_text ?? "", title = forumTitle(body) || reviewTitle(p.name, stance);
+      const stance = r.rating >= 4 ? "pos" as const : r.rating === 3 ? "mix" as const : "neg" as const, body = r.review_text ?? "", title = TITLES[r.id] ?? (forumTitle(body) || reviewTitle(p.name, stance));
       const rs = [...(kids.get(`review:${r.id}`) ?? [])].sort((a, b) => a.at.localeCompare(b.at)), last = rs[rs.length - 1];
       threads.push({ id: r.id, slug: forumSlug(title, r.id), source: "review", kind: "review", title, body, who: r.alias ?? "A player", level: LEVEL(r.player_level), at: r.created_at,
         rackets: [r.racket_id], stance, replies: rs, lastAt: last?.at ?? r.created_at, lastWho: last?.who ?? r.alias ?? "A player", score: 0 }); }
