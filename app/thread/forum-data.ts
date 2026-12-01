@@ -7,6 +7,7 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import { reviews } from "../../db/schema";
 import { database } from "../../db/data";
 import { postTypes, racketComments } from "../../db/comments";
+import { liveForumPosts } from "../../db/forum-posts";
 import { memberMap } from "../../lib/thread/member-marks";
 import { flairFor } from "../../lib/thread/feed";
 import { forumTitle, forumSlug, reviewTitle, type ForumKind } from "../../lib/thread/forum";
@@ -15,7 +16,7 @@ import { threadRows } from "./data";
 
 export type ForumRacket = { id: string; name: string; href: string; pic: string | null; pct: number | null };
 export type ForumReply = { id: string; who: string; level: string | null; at: string; body: string; score: number; parentId: string | null };
-export type ForumThread = { id: string; slug: string; source: "comment" | "review"; kind: ForumKind; title: string; body: string; who: string; level: string | null;
+export type ForumThread = { id: string; slug: string; source: "comment" | "review" | "story"; kind: ForumKind; title: string; body: string; who: string; level: string | null;
   at: string; rackets: string[]; stance: "pos" | "mix" | "neg" | null; replies: ForumReply[]; lastAt: string; lastWho: string; score: number };
 
 const LEVEL = (l: string | null | undefined) => (l && /^[0-9.]+$/.test(l) ? l : null);
@@ -24,15 +25,18 @@ export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; ra
   const empty = { threads: [] as ForumThread[], rackets: new Map<string, ForumRacket>() };
   if (!process.env.DATABASE_URL || niche.id !== "pickleball") return empty;
   try {
-    const db = await database(), [{ all }, list, onReviews] = await Promise.all([threadRows(), racketComments(db), racketComments(db, 500, "review:%")]);
+    const db = await database(), [{ all }, list, onReviews, posts, onPosts] = await Promise.all([threadRows(), racketComments(db), racketComments(db, 500, "review:%"),
+      liveForumPosts(db), racketComments(db, 1000, "story:%")]);
     const rackets = new Map<string, ForumRacket>(all.map(r => { const n = r.pos + r.mix + r.neg;
       return [r.id, { id: r.id, name: r.name, href: r.href, pic: r.pic, pct: n ? Math.round(100 * r.pos / n) : null }]; }));
     const tops = list.filter(c => !c.parentId && rackets.has(c.page.slice(7)));
     const types = await postTypes(db, tops.map(c => c.id));
-    const members = await memberMap(db, "comment", [...list, ...onReviews].map(c => c.id));
+    const members = await memberMap(db, "comment", [...list, ...onReviews, ...onPosts].map(c => c.id));
     const reply = (c: (typeof list)[number]): ForumReply => ({ id: c.id, who: c.alias, level: LEVEL(members.get(c.id)?.level), at: c.at, body: c.body, score: c.score, parentId: c.parentId });
     const kids = new Map<string, ForumReply[]>();
     for (const c of list) if (c.parentId) kids.set(c.parentId, [...(kids.get(c.parentId) ?? []), reply(c)]);
+    // A forum post's replies: the comments on its "story:<slug>" page.
+    for (const c of onPosts) { const k = c.page; kids.set(k, [...(kids.get(k) ?? []), reply(c)]); }
     // A review thread's replies: the comments on its "review:<id>" page (each a top-level comment there).
     for (const c of onReviews) { const k = `review:${c.page.slice(7)}`; kids.set(k, [...(kids.get(k) ?? []), reply(c)]); }
     const threads: ForumThread[] = tops.map(c => { const f = flairFor(types.get(c.id) ?? null, c.body), kind: ForumKind = f === "question" ? "question" : f === "tip" ? "tip" : "discussion";
@@ -48,6 +52,10 @@ export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; ra
       const rs = [...(kids.get(`review:${r.id}`) ?? [])].sort((a, b) => a.at.localeCompare(b.at)), last = rs[rs.length - 1];
       threads.push({ id: r.id, slug: forumSlug(title, r.id), source: "review", kind: "review", title, body, who: r.alias ?? "A player", level: LEVEL(r.player_level), at: r.created_at,
         rackets: [r.racket_id], stance, replies: rs, lastAt: last?.at ?? r.created_at, lastWho: last?.who ?? r.alias ?? "A player", score: 0 }); }
+    // New forum posts (member stories with a type, drizzle/0042): the member's own title and words.
+    for (const p of posts) { const rs = [...(kids.get(`story:${p.slug}`) ?? [])].sort((a, b) => a.at.localeCompare(b.at)), last = rs[rs.length - 1];
+      threads.push({ id: p.id, slug: p.slug, source: "story", kind: p.kind, title: p.title, body: p.body, who: p.who, level: LEVEL(p.level), at: p.at,
+        rackets: p.rackets.filter(id => rackets.has(id)), stance: null, replies: rs, lastAt: last?.at ?? p.at, lastWho: last?.who ?? p.who, score: 0 }); }
     threads.sort((a, b) => b.lastAt.localeCompare(a.lastAt));
     return { threads, rackets };
   } catch (error) { console.error("[forum] read failed", error); return empty; }

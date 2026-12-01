@@ -34,3 +34,21 @@ export function ago(at: string, now = Date.now()): string {
   if (m < 60) return `${m}m ago`; const h = Math.round(m / 60); if (h < 24) return `${h}h ago`; const d = Math.round(h / 24); if (d < 7) return `${d}d ago`;
   return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
+
+/** A new forum post's limits (shorter than a member story's: a question is a line or two). */
+export const FORUM_TITLE = { min: 8, max: 120 } as const;
+export const FORUM_BODY = { min: 20, max: 6000 } as const;
+export const FORUM_PADDLES_MAX = 3;
+/** The types a member picks when posting (the mock's chips). */
+export const POST_KINDS: ForumKind[] = ["question", "tip", "review", "bag", "deal", "discussion"];
+/** What's wrong with a new post, in the words shown under the form; null when it can be saved. */
+export function forumPostProblem(p: { title: string; body: string; rackets?: string[] }, shopLink: (t: string) => boolean): string | null {
+  const title = p.title.trim(), body = p.body.trim();
+  if (title.length < FORUM_TITLE.min) return `Give it a title of ${FORUM_TITLE.min} characters or more.`;
+  if (title.length > FORUM_TITLE.max) return `Keep the title under ${FORUM_TITLE.max} characters.`;
+  if (body.length < FORUM_BODY.min) return `Add a little more detail (${FORUM_BODY.min} characters at least).`;
+  if (body.length > FORUM_BODY.max) return `Keep it under ${FORUM_BODY.max.toLocaleString("en-US")} characters.`;
+  if (shopLink(title) || shopLink(body)) return "Shop and affiliate links aren't allowed in posts.";
+  if ((p.rackets?.length ?? 0) > FORUM_PADDLES_MAX) return `Tag ${FORUM_PADDLES_MAX} paddles at most.`;
+  return null;
+}

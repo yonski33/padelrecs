@@ -28,7 +28,7 @@ export default async function ForumThreadPage({ params }: P) {
     .map(o => ({ slug: o.slug, title: o.title, replies: o.replies.length }));
   // An imported post's title is its own first sentence: the body then starts after it, so the words don't show twice.
   const t0 = t.body.trim().replace(/^@\S+\s+/, ""), lead = t.title.replace(/…$/, ""), rest = !t.title.endsWith("…") && t0.toLowerCase().startsWith(lead.toLowerCase()) ? t0.slice(lead.length).replace(/^[.!?]?\s*/, "") : "";
-  const d: TView = { page: t.source === "review" ? `review:${t.id}` : `racket:${t.rackets[0]}`, parentId: t.source === "review" ? null : t.id, kind: t.kind, title: t.title, body: t.source === "comment" && rest ? rest : t.body,
+  const d: TView = { page: t.source === "review" ? `review:${t.id}` : t.source === "story" ? `story:${t.slug}` : `racket:${t.rackets[0]}`, parentId: t.source === "comment" ? t.id : null, kind: t.kind, title: t.title, body: t.source === "comment" && rest ? rest : t.body,
     who: t.who, level: t.level, ago: ago(t.at, now), stance: t.stance ? STANCE_WORD[t.stance] : null,
     rackets: t.rackets.flatMap((id, i) => { const p = rackets.get(id); return p ? [{ name: p.name, href: p.href, pic: p.pic, band: BANDS[i % BANDS.length]!, line: p.pct != null ? `${p.pct}% of players love it` : "Player votes coming in" }] : []; }),
     replies: t.replies.map(r => ({ id: r.id, who: r.who, level: r.level, ago: ago(r.at, now), body: r.body })), similar };

@@ -40,6 +40,9 @@ export const EASIER_PICKS_SITES = ["padel"];
 export const easierPicksSite = (nicheId: string) => EASIER_PICKS_SITES.includes(nicheId);
 export const fitCoreSite = (nicheId: string) => FIT_CORE_SITES.includes(nicheId);
 export const accountSite = (nicheId: string) => ACCOUNT_SITES.includes(nicheId);
+/** The community forum (owner mocks 2026-12-01): PickleballRecs first, in the pop preview. Posting needs drizzle/0042. */
+export const FORUM_SITES = ["pickleball"];
+export const forumSite = (nicheId: string) => FORUM_SITES.includes(nicheId);
 /** Each Thread site's quick match, as its home shows it: "engine" = level · style · arm (app/thread/live/lists.tsx MatchBox,
  *  with the site's own styles and arm words), "skin" = skin type · goal · sensitive (live/skin-match.tsx). A site not listed
  *  has none, so its ranking pages show no "See how you match" card (owner report 2026-11-21: SkinRecs showed padel's). */
