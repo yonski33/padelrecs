@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { th, GUIDE_PATHS, THREAD_DEFAULT } from "../../../lib/thread/look";
 import { RacketSearch } from "../../racket-search";
 import { niche, catalogPath } from "../../../lib/niche";
-import { accountSite, reviewerPagesOn } from "../../../lib/thread/sites";
+import { accountSite, reviewerPagesOn, forumSite } from "../../../lib/thread/sites";
 import { useAccountState, signInHref } from "./use-account";
 
 /** The member zone's way in (PadelRecs accounts): "Sign in" for guests, the member's name when signed in, to /account. Read in
@@ -22,9 +22,11 @@ function AccountLink({ className }: { className?: string }) {
 
 /** The site's review flow (app/add-review): the header's "Add a review" (owner 2026-11-19, as on classic). */
 const ADD = "/add-review";
-export type Section = "rackets" | "rankings" | "creators" | "brands" | "guides" | "stories" | null;
+export type Section = "rackets" | "rankings" | "community" | "creators" | "brands" | "guides" | "stories" | null;
 /** Creators sits after Rankings on sites with creator pages (owner mock 2026-11-27, lib/thread/sites.ts REVIEWER_PAGES). */
 const PADEL_NAV: [Exclude<Section, null>, string, string][] = [["rackets", niche.words.Many, catalogPath], ["rankings", "Rankings", "/rankings"],
+  // The community (owner mocks 2026-12-02: Paddles · Rankings · Community · Creators · Guides) on the forum sites.
+  ...(forumSite(niche.id) ? [["community", "Community", "/forum"] as [Exclude<Section, null>, string, string]] : []),
   ...(reviewerPagesOn(niche.id) ? [["creators", "Creators", "/creators"] as [Exclude<Section, null>, string, string]] : []), ["guides", "Guides", GUIDE_PATHS.racket]];
 /** StackRecs (no guides yet): Tools and Rankings. "rackets" stays the catalogue's section key. */
 const STACK_NAV: [Exclude<Section, null>, string, string][] = [["rackets", "Tools", catalogPath], ["rankings", "Rankings", "/rankings"]];
@@ -38,7 +40,9 @@ function Search({ id, shortcut = true }: { id: string; shortcut?: boolean }) {
   return <RacketSearch thread id={id} shortcut={shortcut} placeholder={niche.id === "audio" ? "Search headphones" : niche.id === "coffee" ? "Search coffee gear" : `Search ${niche.words.many}`} hidden={THREAD_DEFAULT ? {} : { look: "thread" }}/>;
 }
 
-export function ThreadHeader({ active, stories = false }: { active: Section; /** Member stories are live (PadelRecs). */ stories?: boolean }) {
+/** cta: the header's button in place of "Add a review" (the community pages: "+ New post", owner mocks 2026-12-02). */
+export type HeaderCta = { label: string; href: string };
+export function ThreadHeader({ active, stories = false, cta }: { active: Section; /** Member stories are live (PadelRecs). */ stories?: boolean; cta?: HeaderCta }) {
   const NAV = stories ? [...SITE_NAV, ["stories", "Stories", "/stories"] as [Exclude<Section, null>, string, string]] : SITE_NAV;
   const [open, setOpen] = useState(false);
   // The height left above the phone keyboard (visualViewport), so the menu's suggestion list ends above it and scrolls.
@@ -57,8 +61,8 @@ export function ThreadHeader({ active, stories = false }: { active: Section; /**
       <span className="th-grow"/>
       <Search id="th-q"/>
       {ACCOUNTS && <AccountLink className="th-acct"/>}
-      <a className="th-add" href={ADD}>Add a review</a>
-      <a className="th-add-plus" href={ADD} aria-label="Add a review">+</a>
+      <a className="th-add" href={cta?.href ?? ADD}>{cta?.label ?? "Add a review"}</a>
+      <a className="th-add-plus" href={cta?.href ?? ADD} aria-label={cta?.label.replace(/^\+\s*/, "") ?? "Add a review"}>+</a>
       <button type="button" className="th-menu-btn" aria-expanded={open} aria-controls="th-menu" onClick={() => setOpen(o => !o)}>
         <span className="th-burger" aria-hidden="true"><i/><i/><i/></span>{open ? "Close" : "Menu"}
       </button>
@@ -67,7 +71,7 @@ export function ThreadHeader({ active, stories = false }: { active: Section; /**
       {/* Search first (owner 2026-11-25, iPhone): at the bottom it sat behind the keyboard with its suggestions under it. */}
       <Search id="th-q-menu" shortcut={false}/>
       {NAV.map(([k, label, href]) => <a key={k} href={th(href)} aria-current={active === k ? "page" : undefined}>{label}</a>)}
-      <a href={ADD}>Add a review</a>
+      <a href={cta?.href ?? ADD}>{cta?.label.replace(/^\+\s*/, "") ?? "Add a review"}</a>
       {ACCOUNTS && <AccountLink/>}
     </div>}
   </header>;

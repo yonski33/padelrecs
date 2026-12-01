@@ -20,7 +20,6 @@ import { W } from "../../../../../lib/thread/words";
 import "../../../pop.css";
 import "../../../pop-pd.css";
 import "../../../pop-pd-fix.css";
-import "../../../pop-pdf.css";
 
 export const revalidate = 21600;
 type P = { params: Promise<{ slug: string }> };

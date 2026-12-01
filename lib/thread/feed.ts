@@ -18,8 +18,9 @@ export function postFlair(body: string): "question" | null {
 
 /** A post's flair on the sites with saved types: a saved Question or Tip wins, an admin's "none" (drizzle/0038) means no
  *  flair whatever the words say, else the words rule above. */
-export function flairFor(type: "question" | "tip" | "none" | null | undefined, body: string): "question" | "tip" | null {
-  return type === "none" ? null : type ?? postFlair(body);
+export function flairFor(type: "question" | "tip" | "none" | "review" | "bag" | "deal" | "discussion" | null | undefined, body: string): "question" | "tip" | null {
+  // The community's wider types (drizzle/0043) carry no Question/Tip flair on the older feeds.
+  return type === "question" || type === "tip" ? type : type ? null : postFlair(body);
 }
 
 /** The rule before 2026-11-21 (QUESTION or TIP from the words), kept for the other sites on this feed (AudioRecs). */

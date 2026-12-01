@@ -107,7 +107,7 @@ export function CommunityFeed({ id, model, cards, web, plastics }: { id: string;
       // Top-level posts only (replies carry no flair), on the sites with saved types.
       ...(TYPED && !c.parentId ? [{ label: "Edit flair", run: () => setFlairOpen(c.id) }] : [])] : []}/>;
   const helpBox = (c: C) => helpOpen === c.id && <HelpfulEditor kind="comment" id={c.id} onClose={() => setHelpOpen(null)}/>;
-  const flairBox = (c: C) => flairOpen === c.id && <FlairEditor id={c.id} body={c.body} type={c.type}
+  const flairBox = (c: C) => flairOpen === c.id && <FlairEditor id={c.id} body={c.body} type={c.type === "question" || c.type === "tip" || c.type === "none" ? c.type : undefined}
     onSaved={p => setPicks(m => ({ ...m, [c.id]: p }))} onClose={() => setFlairOpen(null)}/>;
   const up = (c: C) => <button type="button" className="th7-up" aria-label="Upvote" aria-pressed={c.mine === 1} onClick={() => t.vote(c, 1)}><span aria-hidden="true">▲</span>{c.score}</button>;
   const head = (c: C, flair?: Flair | null) => <div className="th7-cm-head">{flair && <span className={`th-flair ${flair}`}>{FLAIR_WORD[flair]}</span>}

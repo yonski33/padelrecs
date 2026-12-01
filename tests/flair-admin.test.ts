@@ -15,10 +15,13 @@ type Database = ReturnType<typeof getDb>;
 const TARIQ = "would love a smaller travel size of this, 100 ml is a lot to carry around. red bean and peptides combo sounds interesting for the price";
 const WHEN_0038 = (JSON.parse(readFileSync("drizzle/meta/_journal.json", "utf8")) as { entries: { tag: string; when: number }[] })
   .entries.find(e => e.tag === "0038_comment_flair_none")!.when;
+// 0043 (PickleballRecs community, 2026-12-02) widens the same check again; "a site without 0038" has neither.
+const WHEN_0043 = (JSON.parse(readFileSync("drizzle/meta/_journal.json", "utf8")) as { entries: { tag: string; when: number }[] })
+  .entries.find(e => e.tag === "0043_community_live")!.when;
 
 async function setup(with0038 = true) {
   const engine = new PGlite();
-  for (const m of migrationsFor("padelrecs")) if (with0038 || m.folderMillis !== WHEN_0038) await engine.exec(m.sql.join("\n"));
+  for (const m of migrationsFor("padelrecs")) if (with0038 || (m.folderMillis !== WHEN_0038 && m.folderMillis !== WHEN_0043)) await engine.exec(m.sql.join("\n"));
   const db = drizzle(engine) as unknown as Database;
   await db.insert(comments).values([
     { id: "t1", page: "racket:r1", parentId: null, alias: "Tariq", body: TARIQ },
@@ -47,7 +50,7 @@ test("setFlair saves Question, Tip, none and back to auto on a top-level post; r
     assert.equal(await setFlair(db, "missing", "tip"), false);
     assert.equal(await setFlair(db, "q1", null), true);
     assert.deepEqual([...(await postTypes(db, ["q1"]))], [], "auto: no saved type, the words decide again");
-    await assert.rejects(engine.exec(`update "padelrecs"."comments" set "post_type" = 'review' where id = 't1'`), /comment_post_type/);
+    await assert.rejects(engine.exec(`update "padelrecs"."comments" set "post_type" = 'nonsense' where id = 't1'`), /comment_post_type/);
   } finally { await engine.close(); }
 });
 
@@ -82,5 +85,5 @@ test("0038 only swaps the check; the route and menu use the Edit helpful admin g
   // Owner items only (t.admin), top-level posts only, and only where post types are saved.
   assert.match(feed, /owner=\{t\.admin && [^]*?TYPED && !c\.parentId \? \[\{ label: "Edit flair"/);
   // Visitors still can't post "none": the public API takes Question or Tip only.
-  assert.match(readFileSync("app/api/comments/route.ts", "utf8"), /postType: z\.enum\(\["question", "tip"\]\)/);
+  assert.match(readFileSync("app/api/comments/route.ts", "utf8"), /postType: z\.enum\(POST_TYPES/);
 });

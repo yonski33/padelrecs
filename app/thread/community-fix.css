@@ -1,0 +1,9 @@
+/* Community pages: hand-written fixes on top of the mocks' own stylesheets (community-hub.css, community-post.css: generated,
+   do not edit those). */
+/* The guest name box in the compose options (the mock has no accounts), and the post's status line. */
+body:has(.th) .th .lvc .compose .nm { margin-left: auto; border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13px; background: #fff; }
+body:has(.th) .th .lvc .compose .cmsg { margin: 8px 2px 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+/* Post page: the guest name box beside "Post reply", the status line, and the empty replies line. */
+body:has(.th) .th .lvt .reply .nm { border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13.5px; background: #fff; }
+body:has(.th) .th .lvt .cmsg { margin: 10px 2px 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+body:has(.th) .th .lvt .none0 { margin: 6px 0 2px; color: var(--muted); font-size: 14px; }

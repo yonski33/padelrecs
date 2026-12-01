@@ -90,8 +90,6 @@ export function threadView(request:NextRequest) {
  if(to==="/thread/rankings"&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname="/thread/pop/rankings";
  const popInfo=/^\/thread\/(about|affiliate|contact|privacy)$/.exec(to);
  if(popInfo&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname=`/thread/pop/info/${popInfo[1]}`;
- const popForum=/^\/thread\/forum(\/[a-z0-9-]+)?$/.exec(to);
- if(popForum&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname=`/thread/pop/forum${popForum[1] ?? ""}`;
  const popWho=/^\/thread\/reviewers(\/[a-z0-9-]+)?$/.exec(to);
  if(popWho&&request.nextUrl.searchParams.get("view")===POP_VIEW&&POP_SITES.includes(niche.id))url.pathname=`/thread/pop/reviewers${popWho[1] ?? ""}`;
  const popPad=/^\/thread\/rackets\/([a-z0-9-]+)$/.exec(to);

@@ -281,6 +281,13 @@
       "when": 1794892500000,
       "tag": "0042_forum_posts",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1794892501000,
+      "tag": "0043_community_live",
+      "breakpoints": true
     }
   ]
 }
