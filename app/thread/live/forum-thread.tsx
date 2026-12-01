@@ -42,7 +42,7 @@ export function ForumThreadView({ d }: { d: TView }) {
         <h1>{d.title}</h1>
         {!d.pinned && <div className="ph"><Cav n={d.who}/><div className="pw"><b>{d.who}</b>{d.level && <span className="lvl">{d.level}</span>}<small>{`${d.kind === "question" ? "Asked" : "Posted"} ${d.ago}`}</small></div></div>}
         {paras(d.body).map((p, i) => <p key={i}>{p}</p>)}
-        {d.addReview && <p><a className="cpost" href={d.addReview} style={{ display: "inline-block", textDecoration: "none" }}>+ Add your review</a></p>}
+        {d.addReview && <p><a className="cpost" href={d.addReview} onClick={e => { const t = document.getElementById("ansT"); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "center" }); t.focus({ preventScroll: true }); }} style={{ display: "inline-block", textDecoration: "none" }}>+ Add your review</a></p>}
         {d.rackets.length > 0 && <div className="mentions">Paddles mentioned: {d.rackets.map((p, k) => <span key={p.href}>{k > 0 && ", "}<a className="plk" href={pop(p.href)}>{p.name}</a></span>)}</div>}
       </article>
       <div className="rh"><h2>{d.pinned ? `${all.length} ${all.length === 1 ? "post" : "posts"}` : `${all.length} ${all.length === 1 ? "reply" : "replies"}`}</h2>{all.length > 1 && <span>Oldest first</span>}</div>
@@ -51,11 +51,11 @@ export function ForumThreadView({ d }: { d: TView }) {
         {paras(r.body).map((p, k) => <p key={k}>{p}</p>)}
         <div className="pa"><button type="button" onClick={() => quote(r.who)}>Quote</button><button type="button" onClick={() => share(`a${i + 1}`)}>Share</button>
           <a href={pop("/contact")}>Report</a></div></article>)}</div>}
-      <section className="compose" id="compose"><h2>Reply</h2>
+      <section className="compose" id="compose"><h2>{d.pinned ? "Add your review" : "Reply"}</h2>
         {!me && <input className="cname" value={name} onChange={e => setName(e.target.value)} placeholder="Your name" aria-label="Your name" maxLength={40}/>}
-        <textarea id="ansT" rows={5} placeholder="Write a reply…" value={text} onChange={e => setText(e.target.value)}/>
+        <textarea id="ansT" rows={5} placeholder={d.pinned ? "How does it play for you? A line or two is plenty." : "Write a reply…"} value={text} onChange={e => setText(e.target.value)}/>
         <div className="cf"><small>{me ? `Posting as ${me.name}. ` : <><a href={signInHref("#compose")}>Sign in</a>{" to post under your reserved name. "}</>}Be kind and specific. Mention the paddle you play.</small>
-          <button type="button" className="cpost" disabled={busy} onClick={send}>{busy ? "Posting…" : "Post reply"}</button></div>
+          <button type="button" className="cpost" disabled={busy} onClick={send}>{busy ? "Posting…" : d.pinned ? "Post review" : "Post reply"}</button></div>
         {msg && <p className="cmsg" role="status">{msg}</p>}</section>
     </div>
     <aside id="cright" aria-label="Thread sidebar">
