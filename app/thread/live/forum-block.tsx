@@ -8,7 +8,7 @@ import { KIND, type ForumKind } from "../../../lib/thread/forum";
 import { th } from "../../../lib/thread/look";
 import { useAccount } from "./use-account";
 
-export type BlockRow = { slug: string; kind: ForumKind; title: string; who: string; ago: string; replies: number; stance: string | null; pinned?: boolean };
+export type BlockRow = { slug: string; kind: ForumKind; title: string; who: string; ago: string; replies: number; stance: string | null; pinned?: boolean; pic?: string | null };
 const CAV = ["#bbf7d0", "#ede9fe", "#ccfbf1", "#ffe4c7", "#fef3c7", "#dbeafe", "#e0f2fe", "#fce7f3"];
 const cavOf = (n: string) => CAV[[...n].reduce((s, c) => s + c.charCodeAt(0), 0) % CAV.length]!;
 const pop = (h: string) => `${th(h)}?view=pop`;
@@ -42,7 +42,7 @@ export function ForumBlock({ racketId, short, voters, rows }: { racketId: string
     </div>
     {all.length > 0 && <div className="ftabs">{([["all", "All"], ["q", "Questions"], ["r", "Player reviews"]] as const).map(([k, l]) =>
       <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>}
-    <div className="flist">{shown.slice(0, SHOW).map((r, i) => { const inner = <><Cav n={r.who} size={34}/>
+    <div className="flist">{shown.slice(0, SHOW).map((r, i) => { const inner = <>{r.pinned && r.pic ? <span className="fcav pthumb" style={{ width: 34, height: 34 }}><img src={r.pic} alt="" loading="lazy"/></span> : <Cav n={r.who} size={34}/>}
       <span className="ftt"><strong className="ftl">{r.title}</strong><small><span className="fty" style={{ background: KIND[r.kind].bg, color: KIND[r.kind].fg }}>{KIND[r.kind].label}</span>
         {r.stance && <span className="fvd">{r.stance[0]!.toUpperCase() + r.stance.slice(1)}</span>}{r.pinned ? `📌 Pinned · latest ${r.ago}` : `${r.who} · ${r.ago}`}</small></span>
       <span className="frn"><b>{r.replies}</b>{r.pinned ? (r.replies === 1 ? "review" : "reviews") : r.replies === 1 ? "reply" : "replies"}</span><span className="far" aria-hidden="true">›</span></>;

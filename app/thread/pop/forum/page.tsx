@@ -19,7 +19,7 @@ const BANDS = ["#c7f2ec", "#ffd6e7", "#fef3c7", "#ecfccb", "#c8f7dc", "#ffe4e6"]
 export default async function ForumHubPage() {
   if (niche.id !== "pickleball") notFound();
   const { threads, rackets } = await forumThreads(), now = Date.now(), weekAgo = new Date(now - 7 * 864e5).toISOString();
-  const rows: HubRow[] = threads.map(t => ({ slug: t.slug, kind: t.kind, title: t.title, who: t.who, ago: ago(t.pinned ? t.lastAt : t.at, now), pinned: !!t.pinned,
+  const rows: HubRow[] = threads.map(t => ({ slug: t.slug, kind: t.kind, title: t.title, who: t.who, ago: ago(t.pinned ? t.lastAt : t.at, now), pinned: !!t.pinned, pic: t.pinned ? rackets.get(t.rackets[0] ?? "")?.pic ?? null : null,
     rackets: t.rackets.flatMap(id => { const p = rackets.get(id); return p ? [{ name: p.name, href: p.href }] : []; }), replies: t.replies.length, lastWho: t.lastWho,
     lastAgo: ago(t.lastAt, now), lastAt: t.lastAt, week: (t.at >= weekAgo ? 1 : 0) + t.replies.filter(r => r.at >= weekAgo).length }));
   // "Paddles people talk about": the paddles with the most threads and replies.
