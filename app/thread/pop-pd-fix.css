@@ -21,3 +21,6 @@ body:has(.th) .th .pkp :is(.pd-traits, .pd-talk) { line-height: 1.5; }
 /* "From the community": the guest name field and the status line (the mock has neither: it assumes a member). */
 body:has(.th) .th .pkp .fask .fname { display: block; margin: 8px 0 0; width: 100%; max-width: 260px; border: 2px solid #e4e4e7; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; background: #fff; }
 body:has(.th) .th .pkp .fsec .fmsg { margin: 8px 0 0; font-size: 13px; font-weight: 700; }
+/* "From the community": the reviews thread's row shows the paddle photo in the round thumb. */
+body:has(.th) .th .pkp .fcav.pthumb { background: #fff; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; }
+body:has(.th) .th .pkp .fcav.pthumb img { width: auto; height: 80%; object-fit: contain; }

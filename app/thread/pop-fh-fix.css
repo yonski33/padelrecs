@@ -2,3 +2,6 @@
 body:has(.th) .th .pkf [hidden] { display: none !important; }
 /* Real paddle photos where the mock draws paddles. */
 body:has(.th) .th .pkf .pp2 .pt img { width: auto; height: 22px; object-fit: contain; display: block; margin: 0 auto; }
+/* A paddle's reviews thread: its photo in the round thumb instead of an initial. */
+body:has(.th) .th .pkf .cav.pthumb { background: #fff; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; }
+body:has(.th) .th .pkf .cav.pthumb img { width: auto; height: 80%; object-fit: contain; }

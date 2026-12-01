@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { KIND, type ForumKind } from "../../../lib/thread/forum";
 import { th } from "../../../lib/thread/look";
 
-export type HubRow = { slug: string; kind: ForumKind; title: string; who: string; ago: string; pinned?: boolean; rackets: { name: string; href: string }[];
+export type HubRow = { slug: string; kind: ForumKind; title: string; who: string; ago: string; pinned?: boolean; /** the paddle photo, on its reviews thread */ pic?: string | null; rackets: { name: string; href: string }[];
   replies: number; lastWho: string; lastAgo: string; lastAt: string; week: number };
 export type HubPaddle = { name: string; href: string; pic: string | null; band: string };
 const PAGE = 20;
@@ -41,7 +41,7 @@ export function ForumHub({ rows, paddles }: { rows: HubRow[]; paddles: HubPaddle
         <button type="button" role="tab" aria-selected={tab === "top"} onClick={() => { setTab("top"); setPage(1); }}>Top this week</button></div>
         <input className="fs" type="search" placeholder="Search the community…" value={q} onChange={e => { setQ(e.target.value); setPage(1); }} aria-label="Search threads"/></div>
       <div className="tl2">{shown.length ? shown.map((r, i) => <div key={r.slug} className="tr2" hidden={i < (cur - 1) * PAGE || i >= cur * PAGE}>
-        <Cav n={r.who} size={36}/>
+        {r.pinned && r.pic ? <span className="cav pthumb" style={{ width: 36, height: 36 }}><img src={r.pic} alt="" loading="lazy"/></span> : <Cav n={r.who} size={36}/>}
         <span className="tt2"><a className="ttl" href={pop(`/forum/${r.slug}`)}>{r.title}</a>
           <small><span className="ty" style={{ background: KIND[r.kind].bg, color: KIND[r.kind].fg }}>{KIND[r.kind].label}</span>
             <span>{r.pinned ? `📌 Pinned · latest ${r.ago}` : `${r.who} · ${r.ago}`}</span>
