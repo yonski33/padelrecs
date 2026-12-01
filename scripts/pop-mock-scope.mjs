@@ -31,7 +31,8 @@ root.walkRules(r => {
   if (!sels.length) r.remove(); else r.selectors = sels;
 });
 // The mock loads Barlow Condensed in 800 only, so every Barlow line in it renders 800; the site also has 700, so say 800.
-root.walkRules(r => { if (!r.nodes?.some(d => d.type === "decl" && d.prop === "font-family" && /--head|Barlow Condensed/.test(d.value))) return;
+// --keep-weight (the live-style community mocks, 2026-12-02): they load Barlow 600/700 and set their own weights; keep them.
+if (!process.argv.includes("--keep-weight")) root.walkRules(r => { if (!r.nodes?.some(d => d.type === "decl" && d.prop === "font-family" && /--head|Barlow Condensed/.test(d.value))) return;
   r.walkDecls("font-weight", d => d.remove()); r.append({ prop: "font-weight", value: "800" }); });
 // Before the mock's rules: put the site's global element styles (globals.css details/summary/input, .th h1-h3, line-height 1.5)
 // back to browser defaults inside the wrapper, as the mock page has them. :where() keeps it below every mock rule. The live

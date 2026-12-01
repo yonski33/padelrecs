@@ -18,7 +18,8 @@ const ACCOUNTS = accountSite(niche.id);
 
 export type C = { id: string; parentId: string | null; alias: string; body: string; at: string; score: number; mine: number; member?: boolean; level?: string | null; side?: string | null;
   /** PadelRecs community feed (drizzle/0035): a saved Question or Tip, or an admin's "none" (no flair, 0038); absent for
-   *  plain posts and older rows. */ type?: "question" | "tip" | "none" };
+   *  plain posts and older rows. The community's wider types and its "Plays it" badge: drizzle/0043 (PickleballRecs). */
+  type?: "question" | "tip" | "none" | "review" | "bag" | "deal" | "discussion"; playsIt?: boolean };
 /** A written player review shown in the Discussion with a Review flair (owner 2026-12-02); read-only (no votes or replies). */
 export type ReviewItem = { id: string; alias: string; body: string; at: string; take: "pos" | "mix" | "neg"; level?: string | null };
 const TAKE_WORD = { pos: "Loved it", mix: "Mixed", neg: "Not for me" } as const;

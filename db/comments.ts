@@ -10,8 +10,9 @@ import { nameProblem } from "../lib/thread/display-name";
 
 type Database = ReturnType<typeof getDb>;
 export const COMMENTS_PER_HOUR = 20;
-/** "reviews:<racketId>" (PickleballRecs community, 2026-12-01): replies in a paddle's pinned reviews thread. */
-export const PAGE_KEY = /^(racket|ranking|guide|story|reviews):[A-Za-z0-9_-]{1,100}$/;
+/** "reviews:<racketId>" (PickleballRecs community, 2026-12-01): replies in a paddle's pinned reviews thread. "review:<reviewId>"
+ *  (2026-12-02): replies under one written review, shown as a community post; "forum:general": a community post with no paddle. */
+export const PAGE_KEY = /^(racket|ranking|guide|story|reviews|review|forum):[A-Za-z0-9_-]{1,100}$/;
 /** No tags (owner 2026-11-19): the is_question column stays in the table, unused (always false). */
 export type ThreadComment = { id: string; parentId: string | null; alias: string; body: string; at: string; score: number; mine: number };
 
@@ -69,7 +70,9 @@ export async function addComment(db: Database, c: { page: string; parentId: stri
  *  plain post and for every row from before it. Read and written with plain SQL and kept out of the shared table definition
  *  on purpose: only schemas that ran 0035 have the column, and a missing column there must never break a select() of the
  *  table. Both helpers are quiet no-ops where the column is missing (Postgres 42703). */
-export type PostType = "question" | "tip";
+export type PostType = "question" | "tip" | "review" | "bag" | "deal" | "discussion";
+/** The types a post can be saved with: question and tip everywhere with 0035; the rest only on PickleballRecs (drizzle/0043). */
+export const POST_TYPES: readonly PostType[] = ["question", "tip", "review", "bag", "deal", "discussion"];
 const noColumn = (e: unknown) => /42703|column .* does not exist/.test(String((e as { code?: string })?.code ?? "") + String((e as Error)?.message ?? e) + String((e as { cause?: { code?: string } })?.cause?.code ?? ""));
 export async function setPostType(db: Pick<Database, "execute">, id: string, type: PostType) {
   try { await db.execute(sql`update ${comments} set "post_type" = ${type} where ${comments.id} = ${id}`); return true; }
@@ -77,7 +80,7 @@ export async function setPostType(db: Pick<Database, "execute">, id: string, typ
 }
 /** What the column can hold: a type, or (drizzle/0038) "none", an admin's "no flair" that beats the words guess. */
 export type SavedType = PostType | "none";
-const SAVED: readonly string[] = ["question", "tip", "none"];
+const SAVED: readonly string[] = ["question", "tip", "none", "review", "bag", "deal", "discussion"];
 /** The admin's "Edit flair" (app/api/funtimes/flair): Question, Tip, "none" (no flair, drizzle/0038) or null (back to the
  *  words guess), on a top-level post only. Unlike setPostType it throws, so the route can say what went wrong (a missing
  *  column, or a site without 0038 refusing "none"). True when a post changed. */
@@ -93,6 +96,20 @@ export async function postTypes(db: Pick<Database, "execute">, ids: string[]): P
     const list = (Array.isArray(rows) ? rows : (rows as { rows?: unknown[] }).rows ?? []) as { id: string; t: SavedType }[];
     return new Map(list.filter(r => SAVED.includes(r.t)).map(r => [r.id, r.t]));
   } catch (error) { if (!noColumn(error)) console.error("Post types read failed", error); return new Map(); }
+}
+
+/** "Plays it" (drizzle/0043, PickleballRecs community, owner 2026-12-02): the poster says they play the paddle. Plain SQL like
+ *  post_type, and a quiet no-op where the column is missing. */
+export async function setPlaysIt(db: Pick<Database, "execute">, id: string, on: boolean) {
+  try { await db.execute(sql`update ${comments} set "plays_it" = ${on} where ${comments.id} = ${id}`); return true; }
+  catch (error) { if (!noColumn(error)) console.error("Plays it save failed", error); return false; }
+}
+export async function playsIt(db: Pick<Database, "execute">, ids: string[]): Promise<Set<string>> {
+  if (!ids.length) return new Set();
+  try {
+    const rows = await db.execute(sql`select ${comments.id} as id from ${comments} where ${inArray(comments.id, ids)} and "plays_it"`);
+    return new Set(((Array.isArray(rows) ? rows : (rows as { rows?: unknown[] }).rows ?? []) as { id: string }[]).map(r => r.id));
+  } catch (error) { if (!noColumn(error)) console.error("Plays it read failed", error); return new Set(); }
 }
 
 /** ▲ (1), ▼ (-1) or clear (0) this device's vote on a shown comment. */

@@ -5,7 +5,7 @@ import { activity, flairFor } from "./feed";
 
 export type QComment = { id: string; page: string; parentId: string | null; alias: string; body: string; at: string; score: number;
   /** A saved Question or Tip (drizzle/0035), or an admin's "none" (0038); absent for plain posts and older rows. */
-  type?: "question" | "tip" | "none" };
+  type?: "question" | "tip" | "none" | "review" | "bag" | "deal" | "discussion" };
 export type QRacket = { id: string; name: string; href: string; pic: string | null };
 export type Question = { id: string; racket: QRacket; alias: string; body: string; at: string; activity: string; answers: number;
   /** The most ▲'d answer (ties: the earliest), as "Name: first line". */ top: { alias: string; line: string } | null;

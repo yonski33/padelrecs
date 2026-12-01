@@ -65,7 +65,9 @@ test("post_type (drizzle/0035): one nullable column, padel only in the API, kept
   assert.doesNotMatch(readFileSync("db/schema.ts", "utf8"), /post_type|postType/);
   const api = readFileSync("app/api/comments/route.ts", "utf8");
   assert.match(api, /const TYPED = postTypeSite\(niche\.id\);/);
-  assert.match(api, /TYPED && v\.postType && !v\.parentId/);
+  assert.match(api, /TYPED && wanted && !v\.parentId/);
+  // The wider types (drizzle/0043) only on the community sites.
+  assert.match(api, /v\.postType && \(FORUM \|\| v\.postType === "question" \|\| v\.postType === "tip"\)/);
   // AudioRecs (same feed) keeps the earlier guessed QUESTION / TIP.
   assert.equal(guessedFlair("Two overgrips helped."), "tip");
   assert.equal(guessedFlair("Is it heavy?"), "question");

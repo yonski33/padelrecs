@@ -2,11 +2,17 @@
 // Titles for posts that came from the paddle pages are automatic (owner OK 2026-12-01): a post's own first sentence, cut at
 // a natural break near 80 characters; written reviews too (owner 2026-12-01), "<Paddle> review: loved it" only as a fallback.
 export type ForumKind = "question" | "tip" | "review" | "bag" | "deal" | "discussion";
-/** The mock's type labels and pill colours (prototypes: .ty spans). */
-export const KIND: Record<ForumKind, { label: string; bg: string; fg: string; chip: string }> = {
-  question: { label: "Question", bg: "#e0f2fe", fg: "#075985", chip: "Questions" }, review: { label: "Paddle reviews", bg: "#dcfce7", fg: "#166534", chip: "Paddle reviews" },
-  tip: { label: "Tip", bg: "#fef3c7", fg: "#92400e", chip: "Tips" }, bag: { label: "Show your bag", bg: "#ede9fe", fg: "#5b21b6", chip: "Bags" },
-  deal: { label: "Deal", bg: "#fee2e2", fg: "#991b1b", chip: "Deals" }, discussion: { label: "Discussion", bg: "#f4f4f5", fg: "#3f3f46", chip: "Discussion" } };
+/** Type labels and pill colours: the live-style community mocks (owner 2026-12-02, mocks-live/community: TY), the label in
+ *  sentence case and `tag` as the mock prints it on a row. */
+export const KIND: Record<ForumKind, { label: string; tag: string; bg: string; fg: string; chip: string }> = {
+  question: { label: "Question", tag: "QUESTION", fg: "#1d4ed8", bg: "#dbeafe", chip: "Questions" },
+  review: { label: "Player review", tag: "PLAYER REVIEW", fg: "#15803d", bg: "#dcfce7", chip: "Player reviews" },
+  tip: { label: "Tip", tag: "TIP", fg: "#92400e", bg: "#fef3c7", chip: "Tips" },
+  bag: { label: "Show your bag", tag: "SHOW YOUR BAG", fg: "#6d28d9", bg: "#ede9fe", chip: "Bags" },
+  deal: { label: "Deal", tag: "DEAL", fg: "#b91c1c", bg: "#fee2e2", chip: "Deals" },
+  discussion: { label: "Discussion", tag: "DISCUSSION", fg: "#3f3f46", bg: "#f4f4f5", chip: "Discussion" } };
+/** The order the hub's type chips and the compose box's type buttons follow (the mock's TY). */
+export const KIND_ORDER: ForumKind[] = ["question", "review", "tip", "bag", "deal", "discussion"];
 export const STANCE_WORD = { pos: "loved it", mix: "mixed", neg: "not for me" } as const;
 
 const MAX = 90, SOFT = 70;

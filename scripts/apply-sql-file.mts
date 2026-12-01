@@ -18,7 +18,7 @@ try {
       const out = `${backup}/${schema}-${t}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`; await writeFile(out, JSON.stringify(rows)); console.log(`backup ${t}: ${rows.length} rows -> ${out}`); } }
   await client.begin(async tx => {
     for (const s of statements) { await tx.unsafe(s); console.log("ok:", s.split("\n").filter(l => !l.startsWith("--")).join(" ").slice(0, 110)); }
-    const cols = await tx.unsafe(`select table_name, column_name from information_schema.columns where table_schema = '${schema}' and column_name in ('post_type','solution_id') order by 1, 2`);
+    const cols = await tx.unsafe(`select table_name, column_name from information_schema.columns where table_schema = '${schema}' and column_name in ('post_type','solution_id','plays_it') order by 1, 2`);
     console.log("columns now:", cols.map(c => `${c.table_name}.${c.column_name}`).join(", "));
     if (!apply) throw new Error("__dry_run__");
   }).catch(e => { if (String(e?.message) === "__dry_run__") console.log(`DRY RUN on "${schema}": rolled back, nothing changed. Add --apply to commit.`); else throw e; });
