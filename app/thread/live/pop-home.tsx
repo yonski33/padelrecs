@@ -216,8 +216,8 @@ function CalmHome({ calm, cards, byId, shown, mine, picks, setPicks, anyPick, op
   picks: Picks; setPicks: (p: Partial<Picks>) => void; anyPick: boolean;
   open: string[]; cols: Record<string, number>; flip: (id: string) => void; tabRow: (i: number) => ReactNode; wall: React.RefObject<HTMLDivElement | null>; total: number }) {
   const [ask, setAsk] = useState("");
-  // Top voted: most loved first; with a pick, the top 3 by the match (the live Quick match logic).
-  const top = anyPick && mine ? shown.slice(0, 3) : [...cards].sort((a, b) => b.pos - a.pos).slice(0, 5).map(c => c.id);
+  // Top voted: most loved first; with a pick, the top 5 by the match (the live Quick match logic), a full row (owner 2026-12-02).
+  const top = anyPick && mine ? shown.slice(0, 5) : [...cards].sort((a, b) => b.pos - a.pos).slice(0, 5).map(c => c.id);
   const talk = calm.discussed.filter(id => byId.has(id) && !top.includes(id)).slice(0, 5);
   const card = (id: string, i: number) => { const c = byId.get(id)!, on = open.includes(id);
     return <PopCardView key={id} c={c} rank={i + 1} showRank={!anyPick} on={on} col={on ? cols[id] : undefined} hidden={false} fade={false} hint={false} flip={() => flip(id)} before={null}/>; };
@@ -232,8 +232,8 @@ function CalmHome({ calm, cards, byId, shown, mine, picks, setPicks, anyPick, op
       <span className="sep"/>
       <span className="grp"><strong>I want</strong>{STYLE_OPTS.map(v => <button key={v} type="button" className="chip" aria-pressed={picks.style === v} onClick={() => setPicks({ style: picks.style === v ? null : v })}>{STYLE[v]}</button>)}
         <button type="button" className="chip" aria-pressed={picks.arm} onClick={() => setPicks({ arm: !picks.arm })}>Arm comfort</button></span>
-      <span className="fhint">{anyPick ? <button type="button" className="chip" onClick={() => setPicks({ level: null, style: null, arm: false })}>Reset</button> : "Pick one or both to see the top 3"}</span></div></section>
-    <div className="gsec"><h2>{anyPick ? `★ Top 3 for ${pickWords}` : "★ Top voted by the community"}</h2>
+      <span className="fhint">{anyPick ? <button type="button" className="chip" onClick={() => setPicks({ level: null, style: null, arm: false })}>Reset</button> : "Pick one or both to see the top 5"}</span></div></section>
+    <div className="gsec"><h2>{anyPick ? `★ Top 5 for ${pickWords}` : "★ Top voted by the community"}</h2>
       <span>{anyPick ? "by your match, from player votes" : `Most loved across ${calm.votes.toLocaleString("en-US")} player votes`}</span><a href={popUrl("/rankings/best-pickleball-paddles")}>Full ranking ›</a></div>
     <div className="pp"><div className="pp-wall">{top.map(card)}</div></div>
     <section className="comm2" id="comm" aria-label="Community"><div className="ch2"><h2>💬 From the community</h2>
