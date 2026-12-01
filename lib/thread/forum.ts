@@ -1,6 +1,6 @@
 // PickleballRecs community (owner mocks 2026-12-01): the forum's words and rules, pure so they can be tested.
 // Titles for posts that came from the paddle pages are automatic (owner OK 2026-12-01): a post's own first sentence, cut at
-// a natural break near 80 characters; a written review is "<Paddle> review: loved it" from its own stars. No rewriting.
+// a natural break near 80 characters; written reviews too (owner 2026-12-01), "<Paddle> review: loved it" only as a fallback.
 export type ForumKind = "question" | "tip" | "review" | "bag" | "deal" | "discussion";
 /** The mock's type labels and pill colours (prototypes: .ty spans). */
 export const KIND: Record<ForumKind, { label: string; bg: string; fg: string; chip: string }> = {
