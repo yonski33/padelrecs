@@ -362,3 +362,6 @@ body:has(.th-skin .cv), body:has(.th-skin .cv) .th { background: #f6f1ec; }
 .th-pk .cv .hero .hl { background: none; border: 0; padding: 0; transform: none; display: inline; }
 .th-pk .cv .hero .sub { margin-top: 10px; font-family: 'Barlow', 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.4; color: #4a5068; }
 @media (max-width: 700px) { .th-pk .cv.cv .hero h1 { font-size: 38px; } }
+/* The header on a white card like the home's hero (.tch-hero: 2px ink frame, 14px radius, 18px 22px 16px). */
+.th-pk .cv .hero { background: #fff; border: 2px solid #17203a; border-radius: 14px; padding: 18px 22px 16px; margin: 18px 0 6px; }
+@media (max-width: 700px) { .th-pk .cv .hero { padding: 14px 16px; margin-top: 12px; } }

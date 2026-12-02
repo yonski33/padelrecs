@@ -38,7 +38,7 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
         {owner && href && <a className="act mod" href={`${href}#mod`}>Moderate</a>}</div>
     </article>; };
   return <div className="cv"><div className="page">
-    <section className="hero"><h1>{`The ${CW.sport} `}<span className="hl">community</span></h1>
+    <section className="hero"><h1>{CW.heroTitle ?? <>{`The ${CW.sport} `}<span className="hl">community</span></>}</h1>
       <p className="sub">{CW.heroSub}</p></section>
     <main><div className="panel" id="hub-list">
       <Composer paddles={paddles} toast={toast.show} onPosted={p => { setMine(m => [p, ...m]); setFl(""); setQ(""); }}/>
