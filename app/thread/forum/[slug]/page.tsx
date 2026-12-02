@@ -8,15 +8,15 @@ import { notFound } from "next/navigation";
 import { niche } from "../../../../lib/niche";
 import { forumSite } from "../../../../lib/thread/sites";
 import { Shell } from "../../shell";
-import { CommunityFonts } from "../../community-fonts";
+import { Fonts, FLAIR } from "../../live/community-ui";
+import { threadRankings } from "../../rankings-data";
 import { forumThread, type ForumReply, type ForumThread } from "../../forum-data";
 import { ago, KIND, STANCE_WORD, memberSlug } from "../../../../lib/thread/forum";
 import { withoutYear, shortModel } from "../../../../lib/brand-name";
 import { JsonLd, crumbs, base } from "../../seo";
 import { forumPostingLd, type LdReply } from "../../../../lib/thread/forum-ld";
 import { CommunityPost, type PostReply, type PostView } from "../../live/community-post";
-import "../../community-post.css";
-import "../../community-fix.css";
+import "../../community-v2.css";
 
 export const revalidate = 600;
 type P = { params: Promise<{ slug: string }> };
@@ -49,22 +49,21 @@ function tree(t: ForumThread, now: number): PostReply[] {
 
 export default async function CommunityPostPage({ params }: P) {
   if (!forumSite(niche.id)) notFound();
-  const x = await forumThread((await params).slug); if (!x) notFound();
+  const [x, lists] = await Promise.all([forumThread((await params).slug), threadRankings()]); if (!x) notFound();
   const { t, rackets, threads } = x, now = Date.now();
   const rk = t.rackets[0] ? rackets.get(t.rackets[0]) : undefined, short = rk ? shortModel(withoutYear(rk.name), rk.brand) : null;
-  const note = (o: ForumThread) => o.kind === "review" && o.rackets[0] ? `${KIND.review.label} · ${(() => { const o2 = rackets.get(o.rackets[0]!); return o2 ? shortModel(withoutYear(o2.name), o2.brand) : ""; })()}`
-    : `${KIND[o.kind].label} · ${o.replies.length} ${o.replies.length === 1 ? "reply" : "replies"}`;
+  const note = (o: ForumThread) => `${o.flair ? `${FLAIR[o.flair]} · ` : ""}${o.replies.length} ${o.replies.length === 1 ? "reply" : "replies"}`;
+  // "#2 Best overall · #1 Best for spin": the paddle's best two spots in the top 10 of the rankings.
+  const ranks = rk ? lists.filter(l => !l.kids).map(l => ({ l: l.label, i: l.ids.indexOf(rk.id) })).filter(r => r.i >= 0 && r.i < 10).sort((a, b) => a.i - b.i).slice(0, 2).map(r => `#${r.i + 1} ${r.l}`) : [];
   const posts = threads.filter(o => o.community), profiles = [...new Set(posts.flatMap(o => [o.who, ...o.replies.map(r => r.who)]).map(memberSlug))];
   const same = rk ? posts.filter(o => o.id !== t.id && o.rackets.includes(rk.id)) : [];
-  const similar = posts.filter(o => o.id !== t.id && o.kind === t.kind && !(rk && o.rackets.includes(rk.id))).sort((a, b) => b.replies.length - a.replies.length || b.at.localeCompare(a.at)).slice(0, 3);
   const paras = t.body.split(/\n{2,}|\r?\n/).map(s => s.trim()).filter(Boolean);
-  const d: PostView = { page: t.page, parentId: t.parentId, childReplies: t.source !== "comment", kind: KIND[t.kind], crumbType: { label: KIND[t.kind].chip, href: `/forum?type=${t.kind}` },
+  const d: PostView = { page: t.page, parentId: t.parentId, childReplies: t.source !== "comment", flair: t.flair, crumbType: t.flair ? { label: KIND[t.flair].chip, href: `/forum?type=${t.flair}` } : null,
     title: t.title, paras: paras.length ? paras : [t.body], who: t.who, level: t.level, ago: ago(t.at, now), playsIt: t.playsIt,
     vote: t.stance ? STANCE_WORD[t.stance].charAt(0).toUpperCase() + STANCE_WORD[t.stance].slice(1) : null,
-    paddle: rk ? { name: withoutYear(rk.name), short: short ?? withoutYear(rk.name), href: rk.href, pic: rk.pic, pos: rk.pos, mix: rk.mix, neg: rk.neg } : null,
+    paddle: rk ? { name: withoutYear(rk.name), short: short ?? withoutYear(rk.name), href: rk.href, pic: rk.pic, pos: rk.pos, mix: rk.mix, neg: rk.neg, ranks } : null,
     replies: tree(t, now), more: same.slice(0, 3).map(o => ({ href: `/forum/${o.slug}`, title: o.title, note: note(o) })),
-    moreAll: rk && same.length >= 1 ? { href: `/forum?q=${encodeURIComponent(withoutYear(rk.name))}`, n: same.length + 1 } : null,
-    similar: similar.map(o => ({ href: `/forum/${o.slug}`, title: o.title, note: note(o) })) };
+    moreAll: rk && same.length >= 1 ? { href: `/forum?q=${encodeURIComponent(withoutYear(rk.name))}`, n: same.length + 1 } : null };
   // Search: breadcrumbs and the DiscussionForumPosting, from the same rows the page shows (lib/thread/forum-ld.ts).
   const ldOf = (r: PostReply): LdReply => ({ id: r.id, who: r.who, at: r.at, body: r.body, kids: r.kids.map(ldOf) });
   const ld = { "@context": "https://schema.org", "@graph": [
@@ -72,5 +71,5 @@ export default async function CommunityPostPage({ params }: P) {
     ...(!t.community ? [] : [forumPostingLd({ base: base(), slug: t.slug, title: t.title, body: t.body, who: t.who, at: t.at, replies: d.replies.map(ldOf), replyCount: t.replies.length,
       paddle: rk ? { name: withoutYear(rk.name), href: rk.href } : null })]),
   ] };
-  return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}><CommunityFonts/><JsonLd data={ld}/><CommunityPost d={d} profiles={profiles}/></Shell>;
+  return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}><Fonts/><JsonLd data={ld}/><CommunityPost d={d} profiles={profiles}/></Shell>;
 }

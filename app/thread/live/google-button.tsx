@@ -13,7 +13,7 @@ const load = () => new Promise<Gis>((ok, no) => {
 });
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
 
-export function GoogleButton({ clientId, next, fallback }: { clientId: string; next: string | null; fallback: string }) {
+export function GoogleButton({ clientId, next, fallback, width = 320, fallbackClass = "th-google" }: { clientId: string; next: string | null; fallback: string; width?: number; fallbackClass?: string }) {
   const box = useRef<HTMLDivElement>(null), [state, setState] = useState<"loading" | "ready" | "busy" | "failed">("loading"), [err, setErr] = useState("");
   useEffect(() => {
     let live = true;
@@ -30,14 +30,14 @@ export function GoogleButton({ clientId, next, fallback }: { clientId: string; n
               window.location.href = next ? `/account?next=${encodeURIComponent(next)}` : "/account";
             } catch (x) { setErr(x instanceof Error ? x.message : "Google sign-in didn't work. Try again?"); setState("ready"); }
           } });
-        g.accounts.id.renderButton(box.current, { type: "standard", theme: "outline", size: "large", shape: "pill", text: "continue_with", logo_alignment: "center", width: 320, locale: "en" });
+        g.accounts.id.renderButton(box.current, { type: "standard", theme: "outline", size: "large", shape: "pill", text: "continue_with", logo_alignment: "center", width, locale: "en" });
         setState("ready");
       } catch { if (live) setState("failed"); }
     })();
     return () => { live = false; };
-  }, [clientId, next]);
+  }, [clientId, next, width]);
   // If Google's script can't load (blocked, offline), the redirect button still works.
-  if (state === "failed") return <a className="th-google" href={fallback}>Continue with Google</a>;
+  if (state === "failed") return <a className={fallbackClass} href={fallback}>Continue with Google</a>;
   return <div className="th-gis"><div ref={box} aria-busy={state !== "ready"} style={{ minHeight: 44 }}/>{state === "busy" && <span className="th-note">Signing you in…</span>}
     {err && <span className="th-err" role="alert">{err}</span>}</div>;
 }

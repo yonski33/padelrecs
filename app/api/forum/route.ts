@@ -16,8 +16,9 @@ import { network, json, foreign } from "../thread-device";
 
 const off = () => !forumSite(niche.id) || !process.env.DATABASE_URL;
 const burst = createLimiter({ limit: 8, windowMs: 60 * 60_000 });
-const body = z.object({ title: z.string().trim().min(1).max(FORUM_TITLE.max + 20), body: z.string().trim().min(1).max(FORUM_BODY.max + 200),
-  kind: z.enum(POST_KINDS as [ForumKind, ...ForumKind[]]), rackets: z.array(z.string().max(100)).max(FORUM_PADDLES_MAX).default([]),
+const body = z.object({ title: z.string().trim().min(1).max(FORUM_TITLE.max + 20), body: z.string().trim().max(FORUM_BODY.max + 200).default(""),
+  // No flair is fine (owner handoff 2026-12-02): null.
+  kind: z.enum(POST_KINDS as [ForumKind, ...ForumKind[]]).nullable().default(null), rackets: z.array(z.string().max(100)).max(FORUM_PADDLES_MAX).default([]),
   formToken: z.string().optional(), website: z.string().optional(), name: z.string().trim().max(NAME_MAX).optional() });
 
 export async function GET(request: Request) {
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
   if (foreign(request)) return json({ error: "Post from the community page, please." }, 403);
   if (!burst.hit(clientIp(request))) return json({ error: "Too many posts. Try again later." }, 429);
   let parsed; try { parsed = body.safeParse(await request.json()); } catch { return json({ error: "Invalid request." }, 400); }
-  if (!parsed.success) return json({ error: "Check the title, the type and the post." }, 400);
+  if (!parsed.success) return json({ error: "Check the title and the post." }, 400);
   const v = parsed.data;
   if (v.website) return json({ status: "pending" }); // honeypot
   if (tokenRejects(checkFormToken(v.formToken))) return json({ error: "The form expired. Reload the page and try again." }, 400);

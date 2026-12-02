@@ -5,23 +5,20 @@ import { notFound } from "next/navigation";
 import { niche } from "../../../../../lib/niche";
 import { forumSite } from "../../../../../lib/thread/sites";
 import { Shell } from "../../../shell";
-import { CommunityFonts } from "../../../community-fonts";
+import { Fonts } from "../../../live/community-ui";
 import { forumMembers } from "../../../members-data";
 import { forumThreads } from "../../../forum-data";
-import { ago, KIND, STANCE_WORD } from "../../../../../lib/thread/forum";
+import { ago, STANCE_WORD, memberSlug } from "../../../../../lib/thread/forum";
 import { withoutYear } from "../../../../../lib/brand-name";
 import { JsonLd, crumbs, base } from "../../../seo";
 import { profilePageLd } from "../../../../../lib/thread/forum-ld";
 import { CommunityMember, type MemberView } from "../../../live/community-member";
-import "../../../community-member.css";
-import "../../../community-fix.css";
+import "../../../community-v2.css";
 
 export const revalidate = 600;
 type P = { params: Promise<{ slug: string }> };
 const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).replace(/\s+\S*$/, "")}…` : s);
 const month = (at: string) => new Date(at).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
-/** Three answered questions make a "Helpful answerer" (the mock's green badge), counted, never given by hand. */
-const HELPFUL = 3;
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!forumSite(niche.id)) return {};
@@ -37,19 +34,21 @@ export default async function MemberPage({ params }: P) {
   const m = members.get((await params).slug); if (!m) notFound();
   const now = Date.now(), pad = (id: string | undefined) => { const r = id ? rackets.get(id) : undefined; return r ? { name: withoutYear(r.name), href: r.href, pic: r.pic } : null; };
   const take = (t: (typeof m.reviews)[number]) => STANCE_WORD[t.stance ?? "mix"];
-  const view: MemberView = { name: m.name,
-    badges: [...(m.level ? [{ text: `${m.level} player`, tone: "lv" as const }] : []), ...(m.side ? [{ text: m.side.charAt(0).toUpperCase() + m.side.slice(1), tone: "" as const }] : []),
-      ...(m.answered >= HELPFUL ? [{ text: "Helpful answerer", tone: "g" as const }] : [])],
+  const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1), flat = (s: string) => s.replace(/\s+/g, " ").trim();
+  // Who a reply answered: the reply it sits under, an "@Name" at its start, else the post's author.
+  const toOf = ({ r, t }: (typeof m.replies)[number]) => { const at = /^@(\S+)\s/.exec(r.body)?.[1], up = r.parentId ? t.replies.find(x => x.id === r.parentId) : undefined;
+    const n = up?.who ?? (at ? t.replies.find(x => x.who.replace(/\s+/g, "").toLowerCase() === at.toLowerCase())?.who ?? at : t.who); return memberSlug(n) === m.slug ? null : n; };
+  const view: MemberView = { name: m.name, member: !!m.joined, level: m.level, side: m.side ? cap(m.side) : null, joined: m.joined ? month(m.joined) : null,
     posts: m.posts.length, replies: m.replies.length, rated: new Set(m.reviews.map(t => t.rackets[0])).size,
-    postRows: m.posts.map(t => ({ href: `/forum/${t.slug}`, tag: KIND[t.kind].tag, fg: KIND[t.kind].fg, bg: KIND[t.kind].bg, ago: ago(t.at, now), paddle: pad(t.rackets[0]), title: t.title, replies: t.replies.length })),
-    replyRows: m.replies.slice(0, 50).map(({ r, t }) => ({ text: cut(r.body.replace(/^@\S+\s+/, ""), 220), on: { title: t.title, href: `/forum/${t.slug}#r-${r.id}` }, ago: ago(r.at, now) })),
+    postRows: m.posts.map(t => ({ href: `/forum/${t.slug}`, flair: t.flair, ago: ago(t.at, now), paddle: pad(t.rackets[0]), title: t.title, excerpt: cut(flat(t.body), 320), replies: t.replies.length })),
+    replyRows: m.replies.slice(0, 50).map(x => ({ text: cut(flat(x.r.body.replace(/^@\S+\s+/, "")), 400), to: toOf(x), on: { title: x.t.title, href: `/forum/${x.t.slug}#r-${x.r.id}` }, ago: ago(x.r.at, now) })),
     votes: m.reviews.flatMap(t => { const p = pad(t.rackets[0]); if (!p) return []; const w = take(t);
-      return [{ href: p.href, name: p.name, pic: p.pic, take: w.charAt(0).toUpperCase() + w.slice(1), tone: t.stance === "pos" ? "l" as const : t.stance === "neg" ? "n" as const : "m" as const }]; }),
+      return [{ href: p.href, name: p.name, pic: p.pic, take: cap(w), tone: t.stance === "pos" ? "l" as const : t.stance === "neg" ? "n" as const : "m" as const, note: cut(flat(t.body), 200), ago: ago(t.at, now) }]; }),
     bag: m.plays.flatMap(id => { const p = pad(id); if (!p) return []; const rv = m.reviews.find(t => t.rackets[0] === id), w = rv ? take(rv) : null;
-      return [{ href: p.href, name: p.name, pic: p.pic, note: `Plays it${w ? ` · ${w.charAt(0).toUpperCase() + w.slice(1)}` : ""}` }]; }),
-    about: [[m.joined ? "Member since" : "First post", month(m.joined ?? m.firstAt)], ...(m.level ? [["Level", m.level] as [string, string]] : []),
-      ...(m.side ? [["Plays", m.side.charAt(0).toUpperCase() + m.side.slice(1)] as [string, string]] : []), ["Last active", ago(m.lastAt, now)]] };
+      return [{ href: p.href, name: p.name, pic: p.pic, note: `Plays it${w ? ` · ${cap(w)}` : ""}` }]; }),
+    about: [...(m.level ? [["Level", m.level] as [string, string]] : []), ...(m.side ? [["Plays", cap(m.side)] as [string, string]] : []),
+      [m.joined ? "Member since" : "First post", month(m.joined ?? m.firstAt)], ["Last active", ago(m.lastAt, now)]] };
   const ld = { "@context": "https://schema.org", "@graph": [crumbs([{ name: "Community", path: "/forum" }, { name: m.name, path: `/forum/members/${m.slug}` }]),
     profilePageLd({ base: base(), name: m.name, dateCreated: m.joined ?? m.firstAt, dateModified: m.lastAt, posts: m.posts.length, replies: m.replies.length })] };
-  return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}><CommunityFonts/><JsonLd data={ld}/><CommunityMember d={view}/></Shell>;
+  return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}><Fonts/><JsonLd data={ld}/><CommunityMember d={view}/></Shell>;
 }
