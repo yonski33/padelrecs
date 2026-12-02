@@ -2541,3 +2541,7 @@ body:has(.th-pk .thc), body:has(.th-pk .thc) .th.th-pk { background: #f1f0e8; }
 .th-pk .rk5-talk .th-cm-av.sm { flex-basis: 24px; width: 24px; height: 24px; font-size: 10px; }
 .th-pk .rk5-talk #comments.th-card { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 18px 20px 8px; box-shadow: none; }
 .th-pk .rk5-talk button { box-shadow: none; }
+/* The paddle page's sizes (owner 2026-12-03: "the same size like in the paddle page"): the open-box bar at 15px. */
+.th-pk .rk5-talk .th-open { font-size: 15px; line-height: 1.5; padding: 9px 16px; }
+.th-pk .rk5-talk .th-cm p { font-size: 15.5px; }
+.th-pk .rk5-talk .th-cm-head { font-size: 13px; }
