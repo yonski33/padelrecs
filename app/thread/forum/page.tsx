@@ -44,7 +44,7 @@ export default async function CommunityPage() {
   const helpers = [...helped].map(([who, s]) => ({ who, n: s.size })).sort((a, b) => b.n - a.n || a.who.localeCompare(b.who)).slice(0, 3);
   const rankings = lists.filter(l => !l.kids).slice(0, 6).map(l => ({ label: l.label, href: l.href }));
   const paddles = all.filter(r => r.current !== false).map(r => ({ id: r.id, name: withoutYear(r.name), pic: r.pic, href: r.href })).sort((a, b) => a.name.localeCompare(b.name));
-  return <Shell active="community" cta={{ label: "+ New post", href: "/forum#compose" }}><CommunityFonts/>
+  return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}><CommunityFonts/>
     <JsonLd data={{ "@context": "https://schema.org", "@graph": [crumbs([{ name: "Community", path: "/forum" }]), forumListLd(base(), threads.slice(0, 30))] }}/>
     <CommunityHub posts={posts} paddles={paddles} side={{ talked, rankings, helpers }}/>
   </Shell>;

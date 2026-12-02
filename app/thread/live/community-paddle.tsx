@@ -6,13 +6,12 @@
 // racket-votes); "How it plays" is the live page's own vote boxes (TraitVotes); the discussion is the community feed for this
 // paddle and posts to its page. "I play this paddle" is a per-browser setting (the mock's toast: your posts here then carry
 // the "Plays it" badge).
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { sendVote, loadProfile } from "../../quick-vote";
 import { TraitVotes } from "./trait-votes";
 import type { TraitSeed } from "../../../lib/thread/trait-seed";
 import type { TraitGroup } from "../../../lib/thread/traits";
 import { VideoProvider, clipOf, playClick, usePlay } from "./video-overlay";
-import { useAccount } from "./use-account";
 import { avOf, ini } from "./community-hub";
 import type { ForumKind } from "../../../lib/thread/forum";
 
@@ -48,13 +47,11 @@ function Videos({ list }: { list: PdVideo[] }) {
 }
 
 export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
-  const me = useAccount(), token = useRef(""), [own, setOwn] = useState(false), [toast, setToast] = useState(""), [tab, setTab] = useState<"all" | "question" | "review" | "tip" | "un">("all");
-  const [q, setQ] = useState(""), [name, setName] = useState(""), [busy, setBusy] = useState(false), [mine, setMine] = useState<PdPost[]>([]), [bn, setBn] = useState(SHOW);
+  const [own, setOwn] = useState(false), [toast, setToast] = useState(""), [tab, setTab] = useState<"all" | "question" | "review" | "tip" | "un">("all");
+  const [bn, setBn] = useState(SHOW);
   const [votes, setVotes] = useState<Record<K, number> | null>(null), [myVote, setMyVote] = useState<K | null>(null);
   const say = (t: string) => { setToast(t); window.setTimeout(() => setToast(""), 1900); };
   useEffect(() => { try { setOwn(localStorage.getItem(OWN_KEY(d.id)) === "1"); } catch { /* private mode */ } }, [d.id]);
-  useEffect(() => { fetch(`/api/comments?page=${encodeURIComponent(`racket:${d.id}`)}&token=1`, { cache: "no-store" }).then(r => r.ok ? r.json() : null)
-    .then((b: { token?: string } | null) => { token.current = b?.token ?? ""; }).catch(() => {}); }, [d.id]);
   const load = () => fetch(`/api/thread-poll?racket=${encodeURIComponent(d.id)}`, { cache: "no-store" }).then(r => r.ok ? r.json() : null)
     .then((b: { votes?: Record<K, number>; mine?: number | null } | null) => { if (!b?.votes) return; setVotes(b.votes); setMyVote(b.mine ? (b.mine >= 4 ? "positive" : b.mine === 3 ? "mixed" : "negative") : null); }).catch(() => {});
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -65,18 +62,8 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
     catch { setMyVote(was); } };
   const n = (k: K) => (k === "positive" ? d.pos : k === "mixed" ? d.mix : d.neg) + (votes?.[k] ?? 0), total = n("positive") + n("mixed") + n("negative");
   const toggleOwn = () => { const v = !own; setOwn(v); try { localStorage.setItem(OWN_KEY(d.id), v ? "1" : "0"); } catch { /* private mode */ } if (v) say("Added. Your posts here show a “Plays it” badge."); };
-  const go = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); if (id === "ask") window.setTimeout(() => document.getElementById("qin")?.focus({ preventScroll: true }), 400); };
-  const ask = async () => { const t = q.trim(); if (busy) return; if (t.length < 8) { document.getElementById("qin")?.focus(); say("Write something first"); return; }
-    if (!me && !name.trim()) { say("Add your name first"); return; }
-    setBusy(true);
-    try { const kind: ForumKind = /\?\s*$/.test(t) ? "question" : "discussion";
-      const r = await fetch("/api/comments", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ page: `racket:${d.id}`, alias: me?.name ?? name.trim(), body: t,
-        postType: kind, playsIt: own, formToken: token.current, website: "" }) });
-      const b = await r.json().catch(() => ({})) as { status?: string; error?: string };
-      if (r.status === 201 && b.status === "approved") { setMine(m => [{ href: "/forum", kind, who: me?.name ?? name.trim(), ago: "just now", playsIt: own, title: t, body: null, first: null, replies: 0 }, ...m]); setQ(""); setTab("all"); say("Posted to the discussion"); }
-      else say(r.ok ? "Thanks! It shows once it's checked." : b.error ?? "Could not post that. Try again?");
-    } catch { say("Could not post that. Try again?"); } finally { setBusy(false); } };
-  const posts = [...mine, ...d.posts].filter(p => tab === "all" || (tab === "un" ? p.kind === "question" && p.replies === 0 : p.kind === tab));
+  const go = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const posts = d.posts.filter(p => tab === "all" || (tab === "un" ? p.kind === "question" && p.replies === 0 : p.kind === tab));
   const row = (p: PdPost, i: number) => { const ty = TAG[p.kind] ?? ["POST", " t"], un = p.kind === "question" && p.replies === 0;
     return <div key={`${p.href}-${i}`} className="q"><Av n={p.who}/><div><div className="h"><span className={`tq${ty[1]}`}>{ty[0]}</span><b>{p.who}</b>{p.playsIt && <span className="own">Plays it</span>}<span>{p.ago}</span></div>
       <p className="tt">{p.title}</p>{p.body && <p className="bd">{p.body}</p>}
@@ -106,9 +93,9 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
         {d.groups.length > 0 && <div className="pd-traits"><TraitVotes id={d.id} seed={d.seed} groups={d.groups} title={d.traitsTitle} tieNone/></div>}
         <div className="vfoot"><span>Tap the options that match how it plays for you. Your votes update these counts.</span></div></section>
       <section className="panel" id="ask"><div className="ph"><h2><span className="ic">💬</span>{`${d.name} discussion`}</h2><small>Reviews, tips and questions from players</small></div>
-        <div className="ask"><input id="qin" value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === "Enter") ask(); }} placeholder={`Share a review, a tip or a question about the ${d.short}…`} aria-label="Your post" maxLength={2000}/>
-          {!me && q.trim() && <input className="nm" value={name} onChange={e => setName(e.target.value)} placeholder="Your name" aria-label="Your name" maxLength={40}/>}
-          <button type="button" className="btn n" disabled={busy} onClick={ask}>{busy ? "…" : "Post"}</button></div>
+        {/* Owner 2026-12-02: a post needs a title and a body: the box opens the new-post page with this paddle tagged. */}
+        <div className="ask"><a className="askl" href={`/forum/new?paddle=${encodeURIComponent(d.id)}`}>{`Share a review, a tip or a question about the ${d.short}…`}</a>
+          <a className="btn n" href={`/forum/new?paddle=${encodeURIComponent(d.id)}`} style={{ textDecoration: "none" }}>Start a post</a></div>
         <div className="tabs" role="tablist">{([["all", "All"], ["question", "Questions"], ["review", "Player reviews"], ["tip", "Tips"], ["un", "Unanswered"]] as const).map(([k, l]) =>
           <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
         <div id="ql">{posts.length ? posts.slice(0, FIRST).map(row) : <p style={{ color: "var(--muted)", padding: "10px 0" }}>{d.posts.length ? "Nothing here yet." : "No posts yet. Ask the first question."}</p>}</div>

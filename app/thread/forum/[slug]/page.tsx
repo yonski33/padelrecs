@@ -72,5 +72,5 @@ export default async function CommunityPostPage({ params }: P) {
     ...(!t.community ? [] : [forumPostingLd({ base: base(), slug: t.slug, title: t.title, body: t.body, who: t.who, at: t.at, replies: d.replies.map(ldOf), replyCount: t.replies.length,
       paddle: rk ? { name: withoutYear(rk.name), href: rk.href } : null })]),
   ] };
-  return <Shell active="community" cta={{ label: "+ New post", href: "/forum#compose" }}><CommunityFonts/><JsonLd data={ld}/><CommunityPost d={d} profiles={profiles}/></Shell>;
+  return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}><CommunityFonts/><JsonLd data={ld}/><CommunityPost d={d} profiles={profiles}/></Shell>;
 }
