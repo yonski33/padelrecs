@@ -5,7 +5,7 @@
 // search and pages are client-side. The compose box posts a short post (a comment with a type, drizzle/0043) on the tagged
 // paddle's page, or on the community's own page when no paddle is tagged. Real counts only.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { KIND, KIND_ORDER, type ForumKind } from "../../../lib/thread/forum";
+import { KIND, KIND_ORDER, memberHref, type ForumKind } from "../../../lib/thread/forum";
 import { useAccount } from "./use-account";
 
 export type HubPost = { slug: string; kind: ForumKind; title: string; who: string; ago: string; playsIt: boolean; paddle: { name: string; pic: string | null; href: string } | null;
@@ -60,7 +60,7 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
   const pick = (p: HubPaddle) => { setPad(p); setFind(""); };
   const row = (p: HubPost, i: number) => { const ty = KIND[p.kind], href = p.slug ? `/forum/${p.slug}` : undefined;
     return <div key={p.slug || `new-${i}`} className="q" hidden={i < (cur - 1) * PAGE || i >= cur * PAGE}><Av n={p.who}/><div>
-      <div className="h"><span className="tq" style={{ color: ty.fg, background: ty.bg }}>{ty.tag}</span><b>{p.who}</b>{p.playsIt && <span className="own">Plays it</span>}<span>{p.ago}</span></div>
+      <div className="h"><span className="tq" style={{ color: ty.fg, background: ty.bg }}>{ty.tag}</span><b><a className="who" href={memberHref(p.who)}>{p.who}</a></b>{p.playsIt && <span className="own">Plays it</span>}<span>{p.ago}</span></div>
       {p.paddle && <a className="pchip" href={p.paddle.href}>{p.paddle.pic ? <img src={p.paddle.pic} alt="" loading="lazy"/> : "🏓"}{p.paddle.name}</a>}
       {href ? <a className="tt" href={href}>{p.title}</a> : <span className="tt">{p.title}</span>}
       {p.first && <div className="ans"><b>{`${p.first.who}${p.first.playsIt ? " (plays it)" : ""}:`}</b>{` ${p.first.body}`}</div>}</div>
@@ -105,7 +105,7 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
         {d.pic ? <img src={d.pic} alt=""/> : <span/>}<span>{d.name}</span><em>{d.note}</em></a>)}</div></div>}
       {side.rankings.length > 0 && <div className="panel navy"><h3>Rankings</h3>{side.rankings.map(r => <a key={r.href} href={r.href}><span className="p">{r.label}</span>→</a>)}</div>}
       {side.helpers.length > 0 && <div className="panel"><h3>Helpful this week</h3><div id="helpers">{side.helpers.map(h => <div key={h.who} className="who2"><Av n={h.who}/>
-        <span className="t"><b>{h.who}</b><br/><small>{`Answered ${h.n} ${h.n === 1 ? "question" : "questions"}`}</small></span></div>)}</div></div>}
+        <span className="t"><b><a className="who" href={memberHref(h.who)}>{h.who}</a></b><br/><small>{`Answered ${h.n} ${h.n === 1 ? "question" : "questions"}`}</small></span></div>)}</div></div>}
       <div className="panel rules"><h3>House rules</h3><ul><li>Say your level and what you play</li><li>Tag the paddle you’re talking about</li><li>No brand reps posting as players</li><li>Be kind to beginners</li></ul></div>
     </aside></div>
   </main></div>;

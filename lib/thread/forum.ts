@@ -58,3 +58,9 @@ export function forumPostProblem(p: { title: string; body: string; rackets?: str
   if ((p.rackets?.length ?? 0) > FORUM_PADDLES_MAX) return `Tag ${FORUM_PADDLES_MAX} paddles at most.`;
   return null;
 }
+
+/** A member's profile address (owner 2026-12-02): one profile per display name, case and spacing ignored ("Sarah K" and
+ *  "sarah k" are one page). Members' names are reserved, so a guest can't post under one. */
+export const memberSlug = (name: string) => name.trim().toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "player";
+export const memberHref = (name: string) => `/forum/members/${memberSlug(name)}`;
+

@@ -5,6 +5,7 @@ import { catalogPath, niche, productHref } from "../lib/niche";
 import { amazonLinksOn } from "../lib/amazon-offer";
 import { threadStories } from "./thread/stories-data";
 import { forumThreads } from "./thread/forum-data";
+import { forumMembers } from "./thread/members-data";
 import { forumSite } from "../lib/thread/sites";
 import { comparePairs, pairHref } from "../lib/compare-pairs";
 import { laptopLines } from "../lib/thread/laptop-lines";
@@ -117,5 +118,7 @@ async function forumEntries(base: string): Promise<MetadataRoute.Sitemap> {
   if (!threads.length) return [];
   const newest = threads.reduce((a, t) => (t.lastAt > a ? t.lastAt : a), threads[0]!.lastAt);
   return [{ url: `${base}/forum`, lastModified: new Date(newest), changeFrequency: "daily" as const, priority: 0.7 },
-    ...threads.map(t => ({ url: `${base}/forum/${t.slug}`, lastModified: new Date(t.lastAt), changeFrequency: "weekly" as const, priority: 0.5 }))];
+    ...threads.map(t => ({ url: `${base}/forum/${t.slug}`, lastModified: new Date(t.lastAt), changeFrequency: "weekly" as const, priority: 0.5 })),
+    // Member profiles (owner 2026-12-02), dated by their latest post or reply.
+    ...[...(await forumMembers()).values()].map(m => ({ url: `${base}/forum/members/${m.slug}`, lastModified: new Date(m.lastAt), changeFrequency: "weekly" as const, priority: 0.3 }))];
 }
