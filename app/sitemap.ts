@@ -4,6 +4,8 @@ import { catalog, score } from "../db/data";
 import { catalogPath, niche, productHref } from "../lib/niche";
 import { amazonLinksOn } from "../lib/amazon-offer";
 import { threadStories } from "./thread/stories-data";
+import { forumThreads } from "./thread/forum-data";
+import { forumSite } from "../lib/thread/sites";
 import { comparePairs, pairHref } from "../lib/compare-pairs";
 import { laptopLines } from "../lib/thread/laptop-lines";
 import { laptopReadiness } from "../lib/thread/laptop-ready";
@@ -49,6 +51,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(await threadExtras(base, latest(allNotes))),
     // Member stories (PadelRecs pilot): the list and each live story, once one is live.
     ...(await storyEntries(base)),
+    // PickleballRecs community (owner 2026-12-02): the hub and every post, dated by its newest reply.
+    ...(await forumEntries(base)),
     ...(niche.typePages ?? []).map(t => ({
       url: `${base}/${t.slug}`,
       lastModified: latest(listed.filter(r => r.shape?.toLowerCase() === t.shape.toLowerCase()).flatMap(r => [r.createdAt, ...notesFor(r.id)])),
@@ -105,4 +109,13 @@ async function storyEntries(base: string): Promise<MetadataRoute.Sitemap> {
   const newest = new Date(list.map(s => s.updatedAt).reduce((a, b) => a > b ? a : b));
   return [{ url: `${base}/stories`, lastModified: newest, changeFrequency: "daily", priority: 0.6 },
     ...list.map(s => ({ url: `${base}/stories/${s.slug}`, lastModified: new Date(s.updatedAt), changeFrequency: "monthly" as const, priority: 0.6 }))];
+}
+
+async function forumEntries(base: string): Promise<MetadataRoute.Sitemap> {
+  if (!forumSite(niche.id)) return [];
+  const { threads } = await forumThreads();
+  if (!threads.length) return [];
+  const newest = threads.reduce((a, t) => (t.lastAt > a ? t.lastAt : a), threads[0]!.lastAt);
+  return [{ url: `${base}/forum`, lastModified: new Date(newest), changeFrequency: "daily" as const, priority: 0.7 },
+    ...threads.map(t => ({ url: `${base}/forum/${t.slug}`, lastModified: new Date(t.lastAt), changeFrequency: "weekly" as const, priority: 0.5 }))];
 }

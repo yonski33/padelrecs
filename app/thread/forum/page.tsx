@@ -12,7 +12,8 @@ import { threadRows } from "../data";
 import { threadRankings } from "../rankings-data";
 import { ago, KIND } from "../../../lib/thread/forum";
 import { withoutYear } from "../../../lib/brand-name";
-import { JsonLd, crumbs } from "../seo";
+import { JsonLd, crumbs, base } from "../seo";
+import { forumListLd } from "../../../lib/thread/forum-ld";
 import { CommunityHub, type HubPost, type HubSide } from "../live/community-hub";
 import "../community-hub.css";
 import "../community-fix.css";
@@ -42,7 +43,7 @@ export default async function CommunityPage() {
   const rankings = lists.filter(l => !l.kids).slice(0, 6).map(l => ({ label: l.label, href: l.href }));
   const paddles = all.filter(r => r.current !== false).map(r => ({ id: r.id, name: withoutYear(r.name), pic: r.pic, href: r.href })).sort((a, b) => a.name.localeCompare(b.name));
   return <Shell active="community" cta={{ label: "+ New post", href: "/forum#compose" }}><CommunityFonts/>
-    <JsonLd data={{ "@context": "https://schema.org", "@graph": [crumbs([{ name: "Community", path: "/forum" }])] }}/>
+    <JsonLd data={{ "@context": "https://schema.org", "@graph": [crumbs([{ name: "Community", path: "/forum" }]), forumListLd(base(), threads.slice(0, 30))] }}/>
     <CommunityHub posts={posts} paddles={paddles} side={{ talked, rankings, helpers }}/>
   </Shell>;
 }

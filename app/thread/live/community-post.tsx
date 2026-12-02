@@ -12,7 +12,7 @@ export type PostReply = { id: string; who: string; level: string | null; ago: st
 export type PostView = { page: string; parentId: string | null; /** replies to a reply: a real child (review, story pages) or an "@Name" reply under the post */ childReplies: boolean;
   kind: { tag: string; fg: string; bg: string }; crumbType: { label: string; href: string }; title: string; paras: string[]; who: string; level: string | null; ago: string;
   playsIt: boolean; vote: string | null;
-  paddle: { name: string; short: string; href: string; pic: string | null; pos: number; mix: number; neg: number; price: { label: string; url: string; rel: string } | null } | null;
+  paddle: { name: string; short: string; href: string; pic: string | null; pos: number; mix: number; neg: number } | null;
   replies: PostReply[]; more: { href: string; title: string; note: string }[]; moreAll: { href: string; n: number } | null; similar: { href: string; title: string; note: string }[] };
 const Av = ({ n }: { n: string }) => <span className="av" style={{ background: avOf(n) }}>{ini(n)}</span>;
 const Bar = ({ p }: { p: { pos: number; mix: number; neg: number } }) => <span className="bar" style={{ display: "flex" }}>
@@ -85,7 +85,6 @@ export function CommunityPost({ d }: { d: PostView }) {
     <aside>
       {d.paddle && <div className="panel side-p">{d.paddle.pic && <img src={d.paddle.pic} alt=""/>}<strong>{d.paddle.name}</strong><Bar p={d.paddle}/>
         <small>{`${d.paddle.pos + d.paddle.mix + d.paddle.neg} player opinions · ${d.paddle.pos} loved · ${d.paddle.mix} mixed · ${d.paddle.neg} not for me`}</small>
-        {d.paddle.price && <a className="mono" href={d.paddle.price.url} target="_blank" rel={d.paddle.price.rel}>{d.paddle.price.label}</a>}
         <a className="btn y" href={d.paddle.href}>See the paddle page ›</a></div>}
       {d.more.length > 0 && <div className="panel"><h3>{`More about the ${d.paddle?.short ?? "paddle"}`}</h3><div id="more">{d.more.map(m => <a key={m.href} className="more2" href={m.href}><strong>{m.title}</strong><small>{m.note}</small></a>)}</div>
         {d.moreAll && <a className="seeall" href={d.moreAll.href} style={{ display: "inline-block", marginTop: 8, fontWeight: 700, fontSize: 13.5 }}>{`All ${d.moreAll.n} ${d.paddle?.short ?? ""} posts →`}</a>}</div>}
