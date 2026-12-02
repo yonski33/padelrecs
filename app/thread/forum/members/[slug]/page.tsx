@@ -51,5 +51,5 @@ export default async function MemberPage({ params }: P) {
       ...(m.side ? [["Plays", m.side.charAt(0).toUpperCase() + m.side.slice(1)] as [string, string]] : []), ["Last active", ago(m.lastAt, now)]] };
   const ld = { "@context": "https://schema.org", "@graph": [crumbs([{ name: "Community", path: "/forum" }, { name: m.name, path: `/forum/members/${m.slug}` }]),
     profilePageLd({ base: base(), name: m.name, dateCreated: m.joined ?? m.firstAt, dateModified: m.lastAt, posts: m.posts.length, replies: m.replies.length })] };
-  return <Shell active="community" cta={{ label: "+ New post", href: "/forum#compose" }}><CommunityFonts/><JsonLd data={ld}/><CommunityMember d={view}/></Shell>;
+  return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}><CommunityFonts/><JsonLd data={ld}/><CommunityMember d={view}/></Shell>;
 }
