@@ -2505,3 +2505,10 @@ body:has(.th) .th .rk5-gb a.full { align-self: flex-start; font-weight: 800; fon
   .rk5-row.has-gist .rk5-pm { grid-column: 4; grid-row: 1; }
   .rk5-gb .boxes, .rk5-gb .boxes.two { grid-template-columns: minmax(0, 1fr); } .rk5-gb .boxes .col { flex-direction: column; } .rk5-gb .vc { flex-basis: 82%; }
 }
+
+/* "Continue with Google" on the account sign-in (owner 2026-12-02), above the email form. */
+.th-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 360px; margin: 18px 0 4px; padding: 11px 16px;
+  border: 1.5px solid #dadce0; border-radius: 999px; background: #fff; color: #1f1f1f; font-weight: 600; font-size: 15px; text-decoration: none; }
+.th-google:hover { background: #f8f9fa; border-color: #c4c7c5; }
+.th-or { display: flex; align-items: center; gap: 10px; max-width: 360px; margin: 14px 0 4px; color: var(--muted, #6b7280); font-size: 13px; }
+.th-or::before, .th-or::after { content: ""; flex: 1; height: 1px; background: var(--div, #e5e7eb); }
