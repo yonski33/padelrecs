@@ -365,3 +365,8 @@ body:has(.th-skin .cv), body:has(.th-skin .cv) .th { background: #f6f1ec; }
 /* The header on a white card like the home's hero (.tch-hero: 2px ink frame, 14px radius, 18px 22px 16px). */
 .th-pk .cv .hero { background: #fff; border: 2px solid #17203a; border-radius: 14px; padding: 18px 22px 16px; margin: 18px 0 6px; }
 @media (max-width: 700px) { .th-pk .cv .hero { padding: 14px 16px; margin-top: 12px; } }
+/* Owner mock 2026-12-03: a smaller, quieter header (title ~26px, 15px line, tighter card). */
+.th-pk .cv.cv .hero h1 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
+.th-pk .cv .hero { padding: 14px 18px 14px; }
+.th-pk .cv .hero .sub { margin-top: 6px; font-size: 15px; }
+@media (max-width: 700px) { .th-pk .cv.cv .hero h1 { font-size: 24px; } }

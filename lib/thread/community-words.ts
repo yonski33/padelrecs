@@ -9,8 +9,8 @@ const PICKLEBALL = {
   /** The placeholder picture when a product has no photo. */ icon: "🏓",
   /** The hub's heading: "The <sport> <community>". */ sport: "pickleball",
   /** The hub's own heading when set (owner 2026-12-03: not the home's "The pickleball community"); null = "The <sport> community". */
-  heroTitle: "Player talk" as string | null,
-  heroSub: "Questions, tips and paddle reviews from players at every level.",
+  heroTitle: "Pickleball discussions" as string | null,
+  heroSub: "Talk paddles, ask questions and share your experiences with fellow players.",
   /** The badge on a post by someone who owns the product, and the reply box's tick ("I play the Vatic Pro"). */ owns: "Plays it", ownsVerb: "I play the",
   /** The people word in "12 player opinions". */ opinion: "player opinion",
   pinTitle: "New here? Say hi and share what you play", pinSub: "Your level, your paddle, what you want to get better at",
