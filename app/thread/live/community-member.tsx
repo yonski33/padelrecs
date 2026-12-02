@@ -4,6 +4,7 @@
 // tabs with counts (Posts, Replies, Paddle votes), "In the bag" and "About" on the side. A guest (a name with no account)
 // gets the same page without the Member badge, plus "Is this you? Sign in to keep this name". Real values only: no bio
 // (not stored), no follow or followers.
+import { CW } from "../../../lib/thread/community-words";
 import { useState } from "react";
 import type { ForumKind } from "../../../lib/thread/forum";
 import { Flair, avOf, ini, copyLink, plural, useToast } from "./community-ui";
@@ -19,7 +20,7 @@ const DOT = { l: "#22c55e", m: "#facc15", n: "#ef4444" } as const;
 export function CommunityMember({ d }: { d: MemberView }) {
   type Tab = "posts" | "replies" | "votes";
   const [tab, setTab] = useState<Tab>(d.postRows.length || (!d.replyRows.length && !d.votes.length) ? "posts" : d.replyRows.length ? "replies" : "votes"), toast = useToast();
-  const tabs: [Tab, string, number][] = [["posts", "Posts", d.postRows.length], ["replies", "Replies", d.replyRows.length], ["votes", "Paddle votes", d.votes.length]];
+  const tabs: [Tab, string, number][] = [["posts", "Posts", d.postRows.length], ["replies", "Replies", d.replyRows.length], ["votes", `${CW.Item} votes`, d.votes.length]];
   const empty = <div className="empty">Nothing here yet.</div>;
   return <div className="cv"><div className="page">
     <main style={{ paddingTop: 0 }}>
@@ -31,12 +32,12 @@ export function CommunityMember({ d }: { d: MemberView }) {
         <button type="button" className="pill" onClick={() => copyLink(location.pathname, toast.show)}>Share profile</button></div>
         {!d.member && <p className="claim">Is this you? <a href="/account">Sign in</a> to keep this name.</p>}
         <div className="stats2"><span><b>{d.posts}</b>{d.posts === 1 ? "post" : "posts"}</span><span><b>{d.replies}</b>{d.replies === 1 ? "reply" : "replies"}</span>
-          <span><b>{d.rated}</b>{d.rated === 1 ? "paddle vote" : "paddle votes"}</span></div></section>
+          <span><b>{d.rated}</b>{d.rated === 1 ? `${CW.item} vote` : `${CW.item} votes`}</span></div></section>
       <section className="panel"><div className="tabs" role="tablist">{tabs.map(([k, l, n]) =>
         <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}<em>{n}</em></button>)}</div>
         {/* Every tab's rows are in the HTML (search engines read them); the others are hidden. */}
         <div hidden={tab !== "posts"}>{d.postRows.length ? d.postRows.map(p => <div key={p.href} className="it"><h2><a href={p.href}>{p.title}</a></h2>
-          {(p.flair || p.paddle) && <div className="tags"><Flair k={p.flair}/>{p.paddle && <a className="pchip" href={p.paddle.href}>{p.paddle.pic ? <img src={p.paddle.pic} alt=""/> : "🏓"}{p.paddle.name}</a>}</div>}
+          {(p.flair || p.paddle) && <div className="tags"><Flair k={p.flair}/>{p.paddle && <a className="pchip" href={p.paddle.href}>{p.paddle.pic ? <img src={p.paddle.pic} alt=""/> : CW.icon}{p.paddle.name}</a>}</div>}
           {p.excerpt && <p>{p.excerpt}</p>}<div className="ft"><span>{p.ago}</span><span>{`${plural(p.replies, "reply", "replies")}`}</span></div></div>) : empty}</div>
         <div hidden={tab !== "replies"}>{d.replyRows.length ? d.replyRows.map((r, i) => <div key={i} className="it">
           <div className="ctx">{r.to ? `Replied to ${r.to} on ` : "Replied on "}<a href={r.on.href}>{r.on.title}</a></div><p>{r.text}</p><div className="ft"><span>{r.ago}</span></div></div>) : empty}</div>
@@ -46,7 +47,7 @@ export function CommunityMember({ d }: { d: MemberView }) {
       </section>
     </main>
     <aside className="show-m"><div className="side">
-      {d.bag.length > 0 && <div className="card"><h3>In the bag</h3>{d.bag.map(b => <a key={b.href} className="bag" href={b.href}>{b.pic ? <img src={b.pic} alt=""/> : <span className="ph0"/>}
+      {d.bag.length > 0 && <div className="card"><h3>{CW.bag}</h3>{d.bag.map(b => <a key={b.href} className="bag" href={b.href}>{b.pic ? <img src={b.pic} alt=""/> : <span className="ph0"/>}
         <span><b>{b.name}</b><small>{b.note}</small></span></a>)}</div>}
       <div className="card"><h3>About</h3><dl className="facts">{d.about.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
     </div></aside>

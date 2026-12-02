@@ -1,5 +1,6 @@
 // PickleballRecs member profile (/forum/members/<name>, owner mock 2026-12-02): what one player posted, replied and rated,
 // from the community feed (members-data.ts), with a ProfilePage for search built from the same values (lib/thread/forum-ld.ts).
+import { CW } from "../../../../../lib/thread/community-words";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { niche } from "../../../../../lib/niche";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const m = (await forumMembers()).get((await params).slug); if (!m) return {};
   const n = m.posts.length + m.replies.length;
   return { title: `${m.name} | Community`, alternates: { canonical: `/forum/members/${m.slug}` },
-    description: `${m.name} on the ${niche.site.name} community: ${n} ${n === 1 ? "post" : "posts and replies"}${m.reviews.length ? `, ${m.reviews.length} paddle ${m.reviews.length === 1 ? "review" : "reviews"}` : ""}.` };
+    description: `${m.name} on the ${niche.site.name} community: ${n} ${n === 1 ? "post" : "posts and replies"}${m.reviews.length ? `, ${m.reviews.length} ${CW.item} ${m.reviews.length === 1 ? "review" : "reviews"}` : ""}.` };
 }
 
 export default async function MemberPage({ params }: P) {
@@ -45,8 +46,8 @@ export default async function MemberPage({ params }: P) {
     votes: m.reviews.flatMap(t => { const p = pad(t.rackets[0]); if (!p) return []; const w = take(t);
       return [{ href: p.href, name: p.name, pic: p.pic, take: cap(w), tone: t.stance === "pos" ? "l" as const : t.stance === "neg" ? "n" as const : "m" as const, note: cut(flat(t.body), 200), ago: ago(t.at, now) }]; }),
     bag: m.plays.flatMap(id => { const p = pad(id); if (!p) return []; const rv = m.reviews.find(t => t.rackets[0] === id), w = rv ? take(rv) : null;
-      return [{ href: p.href, name: p.name, pic: p.pic, note: `Plays it${w ? ` · ${cap(w)}` : ""}` }]; }),
-    about: [...(m.level ? [["Level", m.level] as [string, string]] : []), ...(m.side ? [["Plays", cap(m.side)] as [string, string]] : []),
+      return [{ href: p.href, name: p.name, pic: p.pic, note: `${CW.owns}${w ? ` · ${cap(w)}` : ""}` }]; }),
+    about: [...(m.level ? [[CW.levelRow, m.level] as [string, string]] : []), ...(m.side ? [[CW.sideRow, cap(m.side)] as [string, string]] : []),
       [m.joined ? "Member since" : "First post", month(m.joined ?? m.firstAt)], ["Last active", ago(m.lastAt, now)]] };
   const ld = { "@context": "https://schema.org", "@graph": [crumbs([{ name: "Community", path: "/forum" }, { name: m.name, path: `/forum/members/${m.slug}` }]),
     profilePageLd({ base: base(), name: m.name, dateCreated: m.joined ?? m.firstAt, dateModified: m.lastAt, posts: m.posts.length, replies: m.replies.length })] };
