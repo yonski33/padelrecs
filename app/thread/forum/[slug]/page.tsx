@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const x = await forumThread((await params).slug);
   // Older paddle-page comments and reviews (not community posts, forum-data.ts COMMUNITY_START) keep a page for the paddle
   // page's links, but are not offered to search as forum threads.
-  return x ? { title: `${x.t.title} | ${niche.site.name}`, description: cut(x.t.body.replace(/\s+/g, " "), 155), alternates: { canonical: `/forum/${x.t.slug}` },
+  return x ? { title: x.t.title, description: cut(x.t.body.replace(/\s+/g, " "), 155), alternates: { canonical: `/forum/${x.t.slug}` },
     ...(x.t.community ? {} : { robots: { index: false, follow: true } }) } : {};
 }
 

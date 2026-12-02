@@ -23,6 +23,7 @@ import { W } from "../../lib/thread/words";
 import { ago } from "../../lib/thread/forum";
 import { withoutYear, shortModel } from "../../lib/brand-name";
 import { JsonLd, crumbs } from "./seo";
+import { paddleReviews } from "./paddle-reviews";
 import { CommunityPaddle, type CommunityPaddleView, type PdVideo } from "./live/community-paddle";
 import "./community-paddle.css";
 import "./community-fix.css";
@@ -52,7 +53,7 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
   // The community for this paddle: its posts (newest first), who plays it, what got answered.
   const mine = forum.threads.filter(t => t.rackets.includes(r.id));
   const owners = new Set<string>(); for (const t of mine) { if (t.playsIt) owners.add(t.who); for (const x of t.replies) if (x.playsIt) owners.add(x.who); }
-  const events = mine.flatMap(t => [{ who: t.who, at: t.at, head: t.title, text: t.body }, ...t.replies.map(x => ({ who: x.who, at: x.at, head: t.title, text: x.body }))]).sort((a, b) => b.at.localeCompare(a.at));
+  const events = mine.flatMap(t => { const head = t.source === "story" ? t.title : ""; return [{ who: t.who, at: t.at, head, text: t.body }, ...t.replies.map(x => ({ who: x.who, at: x.at, head, text: x.body }))]; }).sort((a, b) => b.at.localeCompare(a.at));
   // "157 players vote “lots of spin”": the spin box's top answer, when it is "Lots".
   const spin = p.hip.find(h => h.label === "Spin")?.vote?.[0];
   const view: CommunityPaddleView = {
@@ -62,11 +63,8 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
     pos: me.pos, mix: me.mix, neg: me.neg, price: me.price ? { amount: me.price.amount, label: prices[r.id]?.price?.label ?? `${me.price.amount ? `from ${me.price.amount} · ` : ""}check price ↗`, url: me.price.url, rel: me.price.rel } : null,
     owners: owners.size, ownerNames: [...owners].slice(0, 5), answered: mine.filter(t => t.kind === "question" && t.replies.length > 0).length,
     tldr: p.reddit?.text ?? null, reviewsCounted: p.reviewers.total, seed: traitSeed(niche.id, r.id), groups: creatorVoteGroups(niche.id), traitsTitle: W.traitsTitle,
-    posts: mine.slice(0, 40).map(t => { const f = t.replies[0];
-      return { href: `/forum/${t.slug}`, kind: t.kind, who: t.who, ago: ago(t.at, now), playsIt: t.playsIt, title: t.title,
-        body: t.kind !== "question" && t.body.trim() !== t.title.replace(/…$/, "") ? cut(t.body.replace(/\s+/g, " "), 200) : null,
-        first: f ? { who: f.who, body: cut(f.body, 180), playsIt: f.playsIt } : null, replies: t.replies.length }; }),
-    // "See all N posts" goes to the community, which lists community posts only (owner 2026-12-02: start from zero).
+    reviews: await paddleReviews(r.id), nicknames: niche.form.quickVote?.nicknames ?? [],
+    // "N community posts" goes to the community, which lists community posts only (owner 2026-12-02: start from zero).
     postsAll: { href: `/forum?q=${encodeURIComponent(name)}`, n: mine.filter(t => t.community).length },
     videos: p.reviews.filter(x => x.kind === "youtube").map((x): PdVideo => { const id = ytId(x.url, x.video);
       return { who: x.who, take: TAKE[x.stance], date: day(x.date), text: para(x), url: x.url, video: x.video, len: clock(x.len), pic: id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : r.pic, ...(x.noEmbed ? { noEmbed: true } : {}) }; }),

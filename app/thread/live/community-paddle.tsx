@@ -13,9 +13,8 @@ import type { TraitSeed } from "../../../lib/thread/trait-seed";
 import type { TraitGroup } from "../../../lib/thread/traits";
 import { VideoProvider, clipOf, playClick, usePlay } from "./video-overlay";
 import { avOf, ini } from "./community-hub";
-import type { ForumKind } from "../../../lib/thread/forum";
+import { Comments, type ReviewItem } from "./comments";
 
-export type PdPost = { href: string; kind: ForumKind; who: string; ago: string; playsIt: boolean; title: string; body: string | null; first: { who: string; body: string; playsIt: boolean } | null; replies: number };
 export type PdVideo = { who: string; take: "Loved it" | "Mixed" | "Not for me"; date: string; text: string; url: string; video: string | null; len: string | null; pic: string | null; noEmbed?: boolean };
 export type PdBlog = { who: string; take: "Loved it" | "Mixed" | "Not for me"; date: string; text: string; url: string };
 export type CommunityPaddleView = {
@@ -23,7 +22,8 @@ export type CommunityPaddleView = {
   pos: number; mix: number; neg: number; price: { amount: string | null; label: string; url: string; rel: string } | null;
   owners: number; ownerNames: string[]; answered: number;
   tldr: string | null; reviewsCounted: number; seed: TraitSeed | null; groups: TraitGroup[]; traitsTitle: string;
-  posts: PdPost[]; postsAll: { href: string; n: number }; videos: PdVideo[]; blogs: PdBlog[];
+  /** The discussion (owner 2026-12-02: "a normal comment section"): the paddle page's comments plus its written reviews. */
+  reviews: ReviewItem[]; nicknames: string[]; postsAll: { href: string; n: number }; videos: PdVideo[]; blogs: PdBlog[];
   experts: { badge: string; outlet: string; title: string; pick: string | null; date: string; url: string }[];
   similar: { href: string; name: string; pic: string | null; line: string | null; pos: number; mix: number; neg: number }[];
   shops: { shop: string; price: string; url: string; rel: string }[]; ranked: { rank: number; label: string; href: string }[];
@@ -32,9 +32,8 @@ export type CommunityPaddleView = {
 type K = "positive" | "mixed" | "negative";
 const Av = ({ n }: { n: string }) => <span className="av" style={{ background: avOf(n) }}>{ini(n)}</span>;
 const Bar = ({ p }: { p: { pos: number; mix: number; neg: number } }) => <div className="bar"><i style={{ flex: p.pos, background: "#22c55e" }}/><i style={{ flex: p.mix, background: "#facc15" }}/><i style={{ flex: p.neg, background: "#ef4444" }}/></div>;
-const TAG: Partial<Record<ForumKind, [string, string]>> = { question: ["QUESTION", ""], review: ["PLAYER REVIEW", " r"], tip: ["TIP", " t"] };
 const OWN_KEY = (id: string) => `pb-plays:${id}`;
-const FIRST = 5, SHOW = 3;
+const SHOW = 3;
 
 function Videos({ list }: { list: PdVideo[] }) {
   const play = usePlay(), [n, setN] = useState(SHOW);
@@ -47,7 +46,7 @@ function Videos({ list }: { list: PdVideo[] }) {
 }
 
 export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
-  const [own, setOwn] = useState(false), [toast, setToast] = useState(""), [tab, setTab] = useState<"all" | "question" | "review" | "tip" | "un">("all");
+  const [own, setOwn] = useState(false), [toast, setToast] = useState("");
   const [bn, setBn] = useState(SHOW);
   const [votes, setVotes] = useState<Record<K, number> | null>(null), [myVote, setMyVote] = useState<K | null>(null);
   const say = (t: string) => { setToast(t); window.setTimeout(() => setToast(""), 1900); };
@@ -63,12 +62,6 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
   const n = (k: K) => (k === "positive" ? d.pos : k === "mixed" ? d.mix : d.neg) + (votes?.[k] ?? 0), total = n("positive") + n("mixed") + n("negative");
   const toggleOwn = () => { const v = !own; setOwn(v); try { localStorage.setItem(OWN_KEY(d.id), v ? "1" : "0"); } catch { /* private mode */ } if (v) say("Added. Your posts here show a “Plays it” badge."); };
   const go = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  const posts = d.posts.filter(p => tab === "all" || (tab === "un" ? p.kind === "question" && p.replies === 0 : p.kind === tab));
-  const row = (p: PdPost, i: number) => { const ty = TAG[p.kind] ?? ["POST", " t"], un = p.kind === "question" && p.replies === 0;
-    return <div key={`${p.href}-${i}`} className="q"><Av n={p.who}/><div><div className="h"><span className={`tq${ty[1]}`}>{ty[0]}</span><b>{p.who}</b>{p.playsIt && <span className="own">Plays it</span>}<span>{p.ago}</span></div>
-      <p className="tt">{p.title}</p>{p.body && <p className="bd">{p.body}</p>}
-      {p.first && <div className="ans"><b>{`${p.first.who}${p.first.playsIt ? " (plays it)" : ""}:`}</b>{` ${p.first.body}`}</div>}</div>
-      <div className="r">{un ? <><span className="no">No answers yet</span><a href={`${p.href}#reply`}>Answer first ›</a></> : p.replies ? <a href={p.href}>{`${p.replies} ${p.replies === 1 ? "reply" : "replies"} · Read ›`}</a> : <a href={`${p.href}#reply`}>Reply ›</a>}</div></div>; };
   const VB: [K, string, string, string][] = [["positive", "Loved it", "#d1f5d0", "#22c55e"], ["mixed", "Mixed", "#fbefb9", "#facc15"], ["negative", "Not for me", "#fddcd3", "#ef4444"]];
   return <VideoProvider><div className="lvp"><main className="wrap">
     <div className="crumbs"><a href="/paddles">Paddles</a>{d.brand && <>{" › "}<a href={d.brand.href}>{d.brand.name}</a></>}{` › ${d.short}`}</div>
@@ -92,14 +85,11 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
             <span className="d" style={{ background: dot }}/><span className="l">{`${l}${me2 ? " · your vote" : ""}`}</span><span className="n"><b>{n(k)}</b> votes</span></button>; })}</div>
         {d.groups.length > 0 && <div className="pd-traits"><TraitVotes id={d.id} seed={d.seed} groups={d.groups} title={d.traitsTitle} tieNone/></div>}
         <div className="vfoot"><span>Tap the options that match how it plays for you. Your votes update these counts.</span></div></section>
-      <section className="panel" id="ask"><div className="ph"><h2><span className="ic">💬</span>{`${d.name} discussion`}</h2><small>Reviews, tips and questions from players</small></div>
-        {/* Owner 2026-12-02: a post needs a title and a body: the box opens the new-post page with this paddle tagged. */}
-        <div className="ask"><a className="askl" href={`/forum/new?paddle=${encodeURIComponent(d.id)}`}>{`Share a review, a tip or a question about the ${d.short}…`}</a>
-          <a className="btn n" href={`/forum/new?paddle=${encodeURIComponent(d.id)}`} style={{ textDecoration: "none" }}>Start a post</a></div>
-        <div className="tabs" role="tablist">{([["all", "All"], ["question", "Questions"], ["review", "Player reviews"], ["tip", "Tips"], ["un", "Unanswered"]] as const).map(([k, l]) =>
-          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
-        <div id="ql">{posts.length ? posts.slice(0, FIRST).map(row) : <p style={{ color: "var(--muted)", padding: "10px 0" }}>{d.posts.length ? "Nothing here yet." : "No posts yet. Ask the first question."}</p>}</div>
-        {d.postsAll.n > 0 && <a className="seeall" href={d.postsAll.href}>{`See all ${d.postsAll.n} ${d.postsAll.n === 1 ? "post" : "posts"} about the ${d.short} →`}</a>}</section>
+      {/* Owner 2026-12-02: the paddle page has a normal comment section (comment, reply, vote; written reviews with a Review tag).
+          Full posts with a title live in the community; a link goes there when it has posts about this paddle. */}
+      <section className="panel" id="ask"><div className="pd-talk"><Comments page={`racket:${d.id}`} title={`${d.name} discussion`} avatars nicknames={d.nicknames} reviews={d.reviews}
+        prompt={`Share a tip, a question or how the ${d.short} plays for you…`} placeholder={`What do you think of the ${d.short}?`}/></div>
+        {d.postsAll.n > 0 && <a className="seeall" href={d.postsAll.href}>{`${d.postsAll.n} community ${d.postsAll.n === 1 ? "post" : "posts"} about the ${d.short} →`}</a>}</section>
       {d.videos.length > 0 && <section className="panel"><div className="ph"><h2><span className="ic">▶</span>Latest YouTube review summaries</h2><small>{`${d.videos.length} ${d.videos.length === 1 ? "review" : "reviews"} summed up`}</small></div>
         <div id="yl"><Videos list={d.videos}/></div></section>}
       {d.blogs.length > 0 && <section className="panel"><div className="ph"><h2><span className="ic">✎</span>Latest blog review summaries</h2><small>{`${d.blogs.length} blog ${d.blogs.length === 1 ? "test" : "tests"} summed up`}</small></div>
@@ -121,7 +111,7 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
       <div className="panel ownbox"><h3>Play this paddle?</h3><p>Tell other players how it plays. It takes a minute and helps people at your level.</p>
         <button type="button" className="btn n" onClick={() => go("say")}>Vote on how it plays</button><button type="button" className="btn" style={{ marginTop: 8 }} onClick={() => go("ask")}>Write a quick review</button></div>
       {d.ranked.length > 0 && <div className="panel navy"><h3>Ranked in</h3>{d.ranked.map(r => <a key={r.href} href={r.href}><b>{`#${r.rank}`}</b><span className="p">{r.label}</span>→</a>)}</div>}
-      {d.latest.length > 0 && <div className="panel"><h3>Latest from the comments</h3><div id="lc">{d.latest.map((c, i) => <div key={i} className="cm"><div className="h"><b>{c.who}</b>{` · ${c.ago}`}</div><b>{c.head}</b><br/>{c.text}</div>)}</div></div>}
+      {d.latest.length > 0 && <div className="panel"><h3>Latest from the comments</h3><div id="lc">{d.latest.map((c, i) => <div key={i} className="cm"><div className="h"><b>{c.who}</b>{` · ${c.ago}`}</div>{c.head && <><b>{c.head}</b><br/></>}{c.text}</div>)}</div></div>}
       {d.web.length > 0 && <div className="panel"><h3>New from around the web</h3>{d.web.map(w => <div key={w.url} className="web"><span className="rd">Reddit</span> <small>{w.sub}</small><br/>
         <a href={w.url} target="_blank" rel="noopener nofollow"><b>{w.title}</b></a><br/>{w.text}</div>)}</div>}
     </aside></div>

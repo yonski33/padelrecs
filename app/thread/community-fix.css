@@ -30,3 +30,14 @@ body:has(.th) .th .lvc .npost .signin span { flex: 1 1 260px; font-size: 14px; c
 body:has(.th) .th .lvc .startbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; }
 body:has(.th) .th .lvc .startbar span { flex: 1 1 260px; color: var(--muted); font-size: 15px; }
 body:has(.th) .th .lvc .startbar .btn { text-decoration: none; }
+
+/* Paddle page discussion = the site's normal comment section (owner 2026-12-02): it sits inside the panel, so its own card drops
+   its border and padding, and it keeps the comment styles (.pd-talk is left out of the mock's reset). */
+body:has(.th) .th .lvp .pd-talk { min-width: 0; line-height: 1.5; }
+body:has(.th) .th .lvp .pd-talk #comments.th-card { border: 0; box-shadow: none; padding: 0; margin: 0; background: none; }
+body:has(.th) .th .lvp .pd-talk button { box-shadow: none; }
+/* The comment avatars (their rules live under .thc, the old paddle page). */
+body:has(.th) .th .lvp .pd-talk .th-cm-head { align-items: center; }
+body:has(.th) .th .lvp .pd-talk .th-cm-av { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ink); display: inline-flex; align-items: center;
+  justify-content: center; font-size: 11px; font-weight: 800; color: var(--ink); margin-right: 2px; }
+body:has(.th) .th .lvp .pd-talk .th-cm-av.sm { flex-basis: 24px; width: 24px; height: 24px; font-size: 10px; }

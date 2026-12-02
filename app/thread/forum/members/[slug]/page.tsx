@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!forumSite(niche.id)) return {};
   const m = (await forumMembers()).get((await params).slug); if (!m) return {};
   const n = m.posts.length + m.replies.length;
-  return { title: `${m.name} | ${niche.site.name} community`, alternates: { canonical: `/forum/members/${m.slug}` },
+  return { title: `${m.name} | Community`, alternates: { canonical: `/forum/members/${m.slug}` },
     description: `${m.name} on the ${niche.site.name} community: ${n} ${n === 1 ? "post" : "posts and replies"}${m.reviews.length ? `, ${m.reviews.length} paddle ${m.reviews.length === 1 ? "review" : "reviews"}` : ""}.` };
 }
 
