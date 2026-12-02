@@ -631,10 +631,11 @@ body:has(.th) .th .th-pick-list li.first a:hover { color: var(--ink); text-decor
    fonts change; every layout and behaviour rule above is shared with padel. Scoped to .th-pb (app/thread/shell.tsx adds it on
    NICHE=pickleball), so padel's pages are untouched. Where the site already has a token (lib/niche/pickleball.ts theme, on
    <html>), it is used, with the README value as the fallback. */
-/* Owner 2026-11-23: every PickleballRecs page on the paddle page's cream (the Hybrid v19 tokens), not the grey. */
-body:has(.th-pb) { background: #FEFAF4; }
+/* Owner 2026-12-03: every PickleballRecs page on DiscGolfRecs' grey paper (#f1f0e8), like the community home; was the
+   paddle page's cream (#FEFAF4, owner 2026-11-23). The community pages and the paddle page follow at the end of this file. */
+body:has(.th-pb) { background: #f1f0e8; }
 .th.th-pb {
-  --ink: var(--site-ink, #17203a); --bg: #FEFAF4; --card: #FFFCF8; --soft: #FBF6EE; --frame: #F6F0E6;
+  --ink: var(--site-ink, #17203a); --bg: #f1f0e8; --card: #FFFCF8; --soft: #FBF6EE; --frame: #F6F0E6;
   --ink2: var(--site-soft, #4a5068); --body: var(--site-text, #2a3150); --muted: #5d6380;
   --div: #e6e7ec; --line: #dfe1e8; --chip: #c5c9d4; --box: #d6d9cf;
   --lime: var(--site-acc, oklch(0.92 0.17 105)); --lime-box: var(--site-top, oklch(0.975 0.05 105));
@@ -2513,3 +2514,10 @@ body:has(.th) .th .rk5-gb a.full { align-self: flex-start; font-weight: 800; fon
 .th-or { display: flex; align-items: center; gap: 10px; max-width: 360px; margin: 14px 0 4px; color: var(--muted, #6b7280); font-size: 13px; }
 .th-or::before, .th-or::after { content: ""; flex: 1; height: 1px; background: var(--div, #e5e7eb); }
 .th-gis { display: flex; flex-direction: column; gap: 6px; margin: 18px 0 4px; max-width: 360px; }
+
+/* PickleballRecs on the grey paper everywhere (owner 2026-12-03): the community pages (community-v2.css --page), the paddle
+   page (community-paddle.css .lvp --bg) and the creator pages (creators.css) had their own cream. More specific than theirs,
+   so the load order does not matter. */
+.th.th-pb .cv { --page: #f1f0e8; }
+body:has(.th) .th.th-pb .lvp { --bg: #f1f0e8; }
+body:has(.th-pb .thc), body:has(.th-pb .thc) .th.th-pb { background: #f1f0e8; }
