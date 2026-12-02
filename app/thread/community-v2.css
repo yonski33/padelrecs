@@ -353,3 +353,7 @@ body:has(.th-skin .cv), body:has(.th-skin .cv) .th { background: #f6f1ec; }
 .tch-cm .cv.cv-home .post h3 a::after { content: ''; position: absolute; inset: 0; }
 .tch-cm .cv-home .bar { margin-bottom: 4px; }
 .tch-cm .cv-home .more .pill { height: 42px; padding: 0 22px; border: 2px solid var(--ink); font-weight: 600; }
+/* PickleballRecs in DiscGolfRecs' look (owner 2026-12-03, .th-pk in thread.css): the community's cream lines, hovers and the
+   composer/reply fill were left from the old cream site; neutral greys here, the same as the paddle and ranking comment boxes. */
+.th-pk .cv { --line: #e0e2e7; --soft: #f1f2f4; --hv: #fbfaf6; --cream: #fbfaf6; }
+.th-pk .cv :is(.composer, .reply) { background: #fbfaf6; border-color: #cfd2da; }

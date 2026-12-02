@@ -2545,3 +2545,5 @@ body:has(.th-pk .thc), body:has(.th-pk .thc) .th.th-pk { background: #f1f0e8; }
 .th-pk .rk5-talk .th-open { font-size: 15px; line-height: 1.5; padding: 9px 16px; }
 .th-pk .rk5-talk .th-cm p { font-size: 15.5px; }
 .th-pk .rk5-talk .th-cm-head { font-size: 13px; }
+/* In the list's column on desktop; under 1000px the columns flatten, so it goes after the side boxes, last as before. */
+@media (max-width: 999px) { .rk5-talk { order: 4; } }
