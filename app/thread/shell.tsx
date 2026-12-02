@@ -18,8 +18,8 @@ export async function Shell({ active = null, cta, children }: { active?: Section
   // pages stay. Set STORIES_IN_MENU to bring it back.
   const stories = STORIES_IN_MENU && (await liveStoryTotal()) > 0;
   // PickleballRecs has its own colours and fonts (owner 2026-11-19: the handoff README tokens), scoped by th-pb in thread.css;
-  // th-pk is PickleballRecs alone (owner 2026-12-03: DiscGolfRecs' look), since LaptopRecs and CoffeeRecs share th-pb.
-  return <div className={niche.id === "pickleball" ? "th th-pb th-pk" : niche.id === "laptop" ? "th th-pb th-lt" : niche.id === "coffee" ? "th th-pb th-cf" : niche.id === "skin" ? "th th-skin" : niche.id === "stackrecs" ? "th th-stack"
+  // th-pk is DiscGolfRecs' look (owner 2026-12-03): PickleballRecs, then SkinRecs the same day; LaptopRecs and CoffeeRecs share th-pb.
+  return <div className={niche.id === "pickleball" ? "th th-pb th-pk" : niche.id === "laptop" ? "th th-pb th-lt" : niche.id === "coffee" ? "th th-pb th-cf" : niche.id === "skin" ? "th th-skin th-pk" : niche.id === "stackrecs" ? "th th-stack"
     : niche.id === "discgolf" ? "th th-dg" : niche.id === "padel" ? "th th-pr" : niche.id === "audio" ? "th th-audio" : niche.id === "simracing" ? "th th-pr th-srv3" : niche.id === "tennis" ? "th th-pr th-tnv3" : "th"}>
     <ThreadHeader active={active} {...(stories ? { stories } : {})} {...(cta ? { cta } : {})}/>
     {children}

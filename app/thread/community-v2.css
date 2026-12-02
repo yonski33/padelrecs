@@ -370,3 +370,10 @@ body:has(.th-skin .cv), body:has(.th-skin .cv) .th { background: #f6f1ec; }
 .th-pk .cv .hero { padding: 14px 18px 14px; }
 .th-pk .cv .hero .sub { margin-top: 6px; font-size: 15px; }
 @media (max-width: 700px) { .th-pk .cv.cv .hero h1 { font-size: 24px; } }
+/* SkinRecs in DiscGolfRecs' look (owner 2026-12-03, as PickleballRecs above): grey paper, white cards in the 2px ink frame,
+   neutral lines, Familjen Grotesk headings; the hero card's frame and title in skin's espresso ink, its rose accent kept. */
+.th-skin.th-pk .cv { --line: #e0e2e7; --soft: #f1f2f4; --hv: #fbfaf6; --cream: #fbfaf6; --frame: var(--ink); --fw: 2px; --page: #f1f0e8;
+  --head: 'Familjen Grotesk', 'Arial Narrow', sans-serif; }
+body:has(.th-skin.th-pk .cv), body:has(.th-skin.th-pk .cv) .th { background: #f1f0e8; }
+.th-skin.th-pk .cv.cv .hero h1 { color: #2b2221; }
+.th-skin.th-pk .cv .hero { border-color: #2b2221; }

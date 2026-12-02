@@ -82,3 +82,13 @@ body:has(.th) .th.th-skin .lvp .btn, body:has(.th) .th.th-skin .lvp .buy .offer.
 body:has(.th) .th .lvp .sim img { width: 100%; height: 52px; object-fit: contain; }
 body:has(.th) .th.th-skin .lvp .sim { grid-template-columns: 56px minmax(0, 1fr) 170px; }
 @media (max-width: 600px) { body:has(.th) .th.th-skin .lvp .sim { grid-template-columns: 48px minmax(0, 1fr); } }
+/* SkinRecs in DiscGolfRecs' look (owner 2026-12-03, the same as PickleballRecs: .th-pk in thread.css): grey paper, white
+   cards in the 2px ink frame, neutral grey lines, Familjen Grotesk headings. Skin's espresso ink and rose accent stay. */
+body:has(.th) .th.th-skin.th-pk .lvp { --bg: #f1f0e8; --muted: #5b6168; --line: #e0e2e7; --head: 'Familjen Grotesk', 'Arial Narrow', sans-serif; }
+body:has(.th-skin.th-pk .lvp), body:has(.th-skin.th-pk .lvp) .th { background: #f1f0e8; }
+body:has(.th) .th.th-skin.th-pk .lvp .panel { border: 2px solid var(--ink); }
+body:has(.th) .th.th-skin.th-pk .lvp .pimg { border-color: #e0e2e7; }
+body:has(.th) .th.th-skin.th-pk .lvp .tldr { background: #fbfaf6; }
+body:has(.th) .th.th-skin.th-pk .lvp .vo .t i { background: #f1f2f4; }
+body:has(.th) .th.th-skin.th-pk .lvp .navy a:hover { background: #fbfaf6; }
+body:has(.th) .th.th-skin.th-pk .lvp :is(h1, h2, h3) { letter-spacing: -0.02em; }

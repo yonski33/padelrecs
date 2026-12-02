@@ -268,3 +268,9 @@ body:has(.th-pk .tch), body:has(.th-pk .tch) .th { background: #f1f0e8; }
   .th-pk .tch-stat { align-items: flex-start; text-align: left; }
   .th-pk .tch .tch-match, .th-pk .tch .tch-match.g, .th-pk .tch .tch-match.y { align-self: flex-start; } .th-pk .tch-links { justify-content: flex-start; }
 }
+/* SkinRecs in DiscGolfRecs' look (owner 2026-12-03, as PickleballRecs above): neutral grey lines and the 2px ink frame in
+   place of skin's rose-beige lines; its espresso ink and rose accent stay. */
+.th-skin.th-pk .tch { --line: #cfd2da; --soft: #f1f2f4; }
+.th-skin.th-pk .tch :is(.tch-card, .tch-rank-box, .thq-sec) { border: 2px solid var(--ink); }
+.th-skin.th-pk .tch .tch-ph, .th-skin.th-pk .tch .tch-new-ph { background: #fff; }
+.th-skin.th-pk .tch .tch-rank-box > div { background: #f1f2f4; }

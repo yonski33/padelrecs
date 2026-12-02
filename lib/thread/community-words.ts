@@ -40,8 +40,8 @@ const PICKLEBALL = {
 type Words = typeof PICKLEBALL;
 const SITES: Record<string, Words> = {
   pickleball: PICKLEBALL,
-  skin: { ...PICKLEBALL, heroTitle: null, item: "product", items: "products", Item: "Product", Items: "Products", icon: "🧴", sport: "skincare",
-    heroSub: "Reviews, routines, tips and questions from people who use the products. Tag the product you’re talking about so others who use it can find it.",
+  skin: { ...PICKLEBALL, heroTitle: "Skincare discussions", item: "product", items: "products", Item: "Product", Items: "Products", icon: "🧴", sport: "skincare",
+    heroSub: "Talk products, ask questions and share your routines and experiences with others.",
     owns: "Uses it", ownsVerb: "I use the", opinion: "opinion",
     pinTitle: "New here? Say hi and share your routine", pinSub: "Your skin type, what you use, what you want to fix",
     shareSub: "A quick review, a tip or a question. Tag the product so people who use it can find it.",
