@@ -207,3 +207,31 @@ body:has(.th-skin .tch), body:has(.th-skin .tch) .th { background: #f6f1ec; }
 .th-skin .tch .tch-reddit { border-color: var(--line); }
 /* The hand-drawn yellow strokes (inline in the markup) turn rose. */
 .th-skin .tch svg[stroke="oklch(0.92 0.17 105)"] { stroke: oklch(0.8 0.08 20); }
+
+/* PickleballRecs community home in DiscGolfRecs' calmer look (owner 2026-12-03: "the top area and the list of products ...
+   the grey background and white background on the content area"). Grey paper, plain white cards, the hero in a card with a
+   divider above the quick match, Familjen Grotesk headings at DiscGolfRecs' sizes, Poppins text, quiet rank numbers, no
+   hand-drawn strokes or stickers. Pickleball keeps its navy ink and yellow picks. Scoped to .th-pb, so other homes stay. */
+body:has(.th-pb .tch), body:has(.th-pb .tch) .th { background: #f1f0e8; }
+.th-pb .tch { --card: #fff; --div: #e4e3dc; font-family: Poppins, system-ui, sans-serif; }
+.th-pb .tch :is(h1, h2, h3, .tch-all, .tch-fg-h, .tch-rank-box > div) { font-family: 'Familjen Grotesk', 'Arial Narrow', sans-serif; font-weight: 700; }
+.th-pb .tch-hero { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 20px 24px 18px; gap: 16px; }
+.th-pb .tch-hero-top { padding-bottom: 16px; border-bottom: 1px solid var(--div); align-items: center; }
+.th-pb .tch-hero-t h1 { letter-spacing: -0.02em; line-height: 1; }
+.th-pb .tch-hero-t > span { font-size: 16px; color: var(--ink2); }
+.th-pb .tch :is(.tch-art, .tch-sticker, svg[stroke="oklch(0.92 0.17 105)"]) { display: none; }
+.th-pb .tch-count { margin-top: 0; }
+.th-pb .tch-cm .cv { font-family: inherit; }
+.th-pb .tch h2 { font-size: 32px !important; letter-spacing: -0.02em; }
+.th-pb .tch-top, .th-pb .tch-sec { padding: 18px 22px 16px; }
+.th-pb .tch-rank { font-family: Poppins, system-ui, sans-serif; font-size: 18px; font-weight: 700; color: var(--ink2); }
+.th-pb .tch .tch-name a { font-size: 17px; }
+.th-pb .tch-desc { font-size: 14.5px; color: var(--ink2); }
+.th-pb .tch-all { font-size: 16px; }
+.th-pb .tch .tch-rank-box > div { font-size: 21px; }
+@media (max-width: 639px) {
+  .th-pb .tch-hero { padding: 16px 16px 14px; }
+  .th-pb .tch-hero-t h1 { font-size: 34px !important; } .th-pb .tch h2 { font-size: 26px !important; }
+  .th-pb .tch-top, .th-pb .tch-sec { padding: 14px 14px 12px; }
+  .th-pb .tch-rank { font-size: 15px; }
+}

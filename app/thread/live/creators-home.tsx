@@ -110,7 +110,7 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
         <div className="tch-hero-l">
           {HS.art}
           <div className="tch-hero-t">
-            <h1>{HS.title}<svg width="26" height="28" viewBox="0 0 30 30" fill="none" stroke="oklch(0.92 0.17 105)" strokeWidth="4" strokeLinecap="round" aria-hidden="true"><path d="M6 14 L12 4 M12 20 L24 13 M14 27 L27 26"/></svg></h1>
+            <h1>{HS.title}{!HS.community && <svg width="26" height="28" viewBox="0 0 30 30" fill="none" stroke="oklch(0.92 0.17 105)" strokeWidth="4" strokeLinecap="round" aria-hidden="true"><path d="M6 14 L12 4 M12 20 L24 13 M14 27 L27 26"/></svg>}</h1>
             <span>{HS.line ?? "Reviews from YouTube, blogs and Reddit, read and summed up so you don't have to."}</span>
           </div>
         </div>
@@ -164,7 +164,7 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
                   : <span className="tch-n">{opinionsLabel(t, W.person)}</span>}
                 <span className="tch-bar" aria-hidden="true"><i className="p" style={{ flex: r.pos }}/><i className="m" style={{ flex: r.mix }}/><i className="n" style={{ flex: r.neg }}/></span>
                 <span className="tch-counts">{countsLine(siteSentiment(r))}</span>
-                <RowLinks href={r.href} x={x} {...(HS.community ? { label: `${HS.one[0]!.toUpperCase()}${HS.one.slice(1)} page ›` } : {})}/>
+                <RowLinks href={r.href} x={x} {...(HS.community ? { label: `${HS.one[0]!.toUpperCase()}${HS.one.slice(1)} page ›`, price: false } : {})}/>
               </div>
             </div>; })}
           {list.length === 0 && <div className="tch-none">{`No ${HS.many} match. `}<button type="button" onClick={clearAll}>Clear all</button></div>}

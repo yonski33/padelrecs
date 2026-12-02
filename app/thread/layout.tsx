@@ -26,7 +26,8 @@ SITE_FONTS.simracing = SITE_FONTS.padel;
 /** TennisRecs too (owner 2026-11-21, v3 wave 2). */
 SITE_FONTS.tennis = SITE_FONTS.padel;
 /** PickleballRecs too (owner 2026-11-22: padel's fonts, its own colours). */
-SITE_FONTS.pickleball = SITE_FONTS.padel;
+SITE_FONTS.pickleball = [...SITE_FONTS.padel!,
+  /** The community home in DiscGolfRecs' look (owner 2026-12-03): Familjen Grotesk headings. */ SITE_FONTS.discgolf![0]!];
 /** CoffeeRecs on PickleballRecs' look (2026-11-28, the v3 port). */
 SITE_FONTS.coffee = SITE_FONTS.padel;
 /** LaptopRecs on PickleballRecs' look (owner 2026-11-24: pickleball is the default copy for every site). */
