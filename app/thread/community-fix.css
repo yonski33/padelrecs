@@ -41,3 +41,17 @@ body:has(.th) .th .lvp .pd-talk .th-cm-head { align-items: center; }
 body:has(.th) .th .lvp .pd-talk .th-cm-av { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ink); display: inline-flex; align-items: center;
   justify-content: center; font-size: 11px; font-weight: 800; color: var(--ink); margin-right: 2px; }
 body:has(.th) .th .lvp .pd-talk .th-cm-av.sm { flex-basis: 24px; width: 24px; height: 24px; font-size: 10px; }
+
+/* Where to buy (owner 2026-12-02: the price shows once, here, and the box looked loose): shop rows, the lowest with a button. */
+body:has(.th) .th .lvp .buy .offers { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+body:has(.th) .th .lvp .buy .offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 10px 12px;
+  border: 1.5px solid var(--line); border-radius: 10px; color: var(--ink); text-decoration: none; }
+body:has(.th) .th .lvp .buy .offer:hover { border-color: var(--ink); }
+body:has(.th) .th .lvp .buy .offer .who { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; min-width: 0; }
+body:has(.th) .th .lvp .buy .offer .who em { font-style: normal; font-size: 11px; font-weight: 800; background: #dcfce7; color: #14532d; border-radius: 999px; padding: 1px 7px; }
+body:has(.th) .th .lvp .buy .offer b { font-family: var(--head); font-size: 20px; line-height: 1; }
+body:has(.th) .th .lvp .buy .offer .go { grid-column: 1 / -1; display: none; }
+body:has(.th) .th .lvp .buy .offer:not(.best) b::after { content: " ↗"; font-family: var(--body, inherit); font-size: 13px; color: var(--muted); }
+body:has(.th) .th .lvp .buy .offer.best { border: 2px solid var(--ink); }
+body:has(.th) .th .lvp .buy .offer.best .go { display: block; text-align: center; margin-top: 6px; background: var(--yel); border: 2px solid var(--ink); border-radius: 8px;
+  padding: 8px; font-weight: 800; font-size: 14px; }

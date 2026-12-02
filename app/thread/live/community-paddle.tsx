@@ -62,6 +62,9 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
   const n = (k: K) => (k === "positive" ? d.pos : k === "mixed" ? d.mix : d.neg) + (votes?.[k] ?? 0), total = n("positive") + n("mixed") + n("negative");
   const toggleOwn = () => { const v = !own; setOwn(v); try { localStorage.setItem(OWN_KEY(d.id), v ? "1" : "0"); } catch { /* private mode */ } if (v) say("Added. Your posts here show a “Plays it” badge."); };
   const go = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  // The shops with a price; with none, the one price link (Amazon or a shop), named by its site.
+  const site = (u: string) => { try { const h = new URL(u).hostname.replace(/^www\./, ""); return /amazon\.|amzn\./.test(h) ? "Amazon" : h; } catch { return "Shop"; } };
+  const offers = d.shops.length ? d.shops : d.price ? [{ shop: site(d.price.url), price: d.price.amount ?? "", url: d.price.url, rel: d.price.rel }] : [];
   const VB: [K, string, string, string][] = [["positive", "Loved it", "#d1f5d0", "#22c55e"], ["mixed", "Mixed", "#fbefb9", "#facc15"], ["negative", "Not for me", "#fddcd3", "#ef4444"]];
   return <VideoProvider><div className="lvp"><main className="wrap">
     <div className="crumbs"><a href="/paddles">Paddles</a>{d.brand && <>{" › "}<a href={d.brand.href}>{d.brand.name}</a></>}{` › ${d.short}`}</div>
@@ -71,7 +74,7 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
         <h1>{d.name}</h1>{d.sum && <p className="sum">{d.sum}</p>}{d.praise && <span className="praise" id="spinv">{d.praise}</span>}
         <div className="op" style={{ marginTop: 14 }}><div><b className="n">{`${total} player opinions`}</b><Bar p={{ pos: n("positive"), mix: n("mixed"), neg: n("negative") }}/>
           <small>{`${n("positive")} loved · ${n("mixed")} mixed · ${n("negative")} not for me`}</small></div>
-          {d.price && <div className="price">{d.price.amount && <strong>{d.price.amount}</strong>}<a className="mono" href={d.price.url} target="_blank" rel={d.price.rel}>{d.price.label}</a></div>}</div>
+          {/* Owner 2026-12-02: the price shows once, in Where to buy. */}</div>
         <div className="acts"><button type="button" className="btn n" aria-pressed={own} onClick={toggleOwn}>{own ? "✓ You play this paddle" : "✓ I play this paddle"}</button>
           <button type="button" className="btn y" onClick={() => go("ask")}>Join the discussion</button><button type="button" className="btn" onClick={() => go("say")}>See what players say</button></div>
         {(d.owners > 0 || d.answered > 0) && <div className="owners">{d.ownerNames.length > 0 && <span className="avs" id="avs">{d.ownerNames.map(w => <Av key={w} n={w}/>)}</span>}
@@ -104,9 +107,10 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
           <div><b style={{ fontSize: 13 }}>{`${s.pos + s.mix + s.neg} player opinions`}</b><Bar p={s}/><small>{`${s.pos} loved · ${s.mix} mixed · ${s.neg} not for me`}</small></div></a>)}</div></section>}
     </div>
     <aside>
-      {(d.price || d.shops.length > 0) && <div className="panel buy"><h3>Where to buy</h3>{d.price?.amount && <strong>{d.price.amount}</strong>}
-        {d.price && <a className="mono" href={d.price.url} target="_blank" rel={d.price.rel}>{d.price.label}</a>}
-        {d.shops.map(s => <div key={s.shop} className="shop"><span>{s.shop}</span><a className="mono" href={s.url} target="_blank" rel={s.rel}>{`${s.price} ↗`}</a></div>)}
+      {/* Where to buy (owner 2026-12-02: the one place the price shows): one row per shop, the first (lowest) with a button. */}
+      {offers.length > 0 && <div className="panel buy"><h3>Where to buy</h3>
+        <div className="offers">{offers.map((o, i) => <a key={o.url} className={`offer${i === 0 ? " best" : ""}`} href={o.url} target="_blank" rel={o.rel}>
+          <span className="who">{o.shop}{i === 0 && offers.length > 1 && <em>Lowest</em>}</span>{o.price && <b>{o.price}</b>}<span className="go">{i === 0 ? "Check price ↗" : "↗"}</span></a>)}</div>
         <small>Affiliate links. A commission never changes what players say.</small></div>}
       <div className="panel ownbox"><h3>Play this paddle?</h3><p>Tell other players how it plays. It takes a minute and helps people at your level.</p>
         <button type="button" className="btn n" onClick={() => go("say")}>Vote on how it plays</button><button type="button" className="btn" style={{ marginTop: 8 }} onClick={() => go("ask")}>Write a quick review</button></div>
