@@ -256,6 +256,9 @@ body:has(.th-pb .tch), body:has(.th-pb .tch) .th { background: #f1f0e8; }
 .th-pb .tch-links { justify-content: center; }
 .th-pb .tch .tch-go { font-size: 13.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .th-pb .tch-all { font-size: 16px; }
+/* "Show N more paddles" as DiscGolfRecs' .th-btn in .tc-foot: regular weight, 2px frame, 8px corners. */
+.th-pb .tch-more { padding: 10px 0 12px; border-top: 1px solid var(--div); }
+.th-pb .tch .tch-more button { font-family: inherit; font-size: 16px; font-weight: 400; line-height: 24px; padding: 7px 16px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); }
 .th-pb .tch .tch-rank-box > div { font-size: 21px; }
 @media (max-width: 639px) {
   .th-pb .tch-hero { padding: 16px 16px 14px; }
