@@ -22,9 +22,14 @@ import { threadRows } from "./data";
 import writtenTitles from "../../db/forum-titles.json";
 const TITLES = writtenTitles as Record<string, string>;
 
+/** When the community went live (#835 merged, 2026-12-01). Owner 2026-12-02: the community starts from zero. Older paddle-page
+ *  comments and written reviews stay on their paddle pages (and their own thread pages, noindex) but are not community posts:
+ *  they are left out of the hub, the sitemap, member profiles and the community's lists. */
+export const COMMUNITY_START = "2026-12-01T20:39:29Z";
+
 export type ForumRacket = { id: string; name: string; brand: string | null; href: string; pic: string | null; pct: number | null; pos: number; mix: number; neg: number };
 export type ForumReply = { id: string; who: string; level: string | null; at: string; body: string; score: number; parentId: string | null; playsIt: boolean };
-export type ForumThread = { id: string; slug: string; source: "comment" | "review" | "story"; kind: ForumKind; title: string; body: string; who: string;
+export type ForumThread = { id: string; slug: string; source: "comment" | "review" | "story"; /** a real community post (COMMUNITY_START) */ community: boolean; kind: ForumKind; title: string; body: string; who: string;
   level: string | null; at: string; rackets: string[]; /** a written review's take */ stance: "pos" | "mix" | "neg" | null; playsIt: boolean;
   /** where replies to this post are saved, and under which parent */ page: string; parentId: string | null;
   replies: ForumReply[]; lastAt: string; lastWho: string; score: number };
@@ -57,7 +62,7 @@ export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; ra
       if (rid && !rackets.has(rid)) continue;
       const t = types.get(c.id), kind: ForumKind = t && t !== "none" ? TYPED[t] ?? "discussion" : t === "none" ? "discussion" : postFlair(c.body) ?? "discussion";
       const rs = oldest([...(kids.get(c.id) ?? [])]), last = rs[rs.length - 1], title = TITLES[c.id] ?? forumTitle(c.body);
-      threads.push({ id: c.id, slug: forumSlug(title, c.id), source: "comment", kind, title, body: c.body, who: c.alias, level: LEVEL(members.get(c.id)?.level), at: c.at,
+      threads.push({ id: c.id, slug: forumSlug(title, c.id), source: "comment", community: !rid || Date.parse(c.at) >= Date.parse(COMMUNITY_START), kind, title, body: c.body, who: c.alias, level: LEVEL(members.get(c.id)?.level), at: c.at,
         rackets: rid ? [rid] : [], stance: null, playsIt: owns.has(c.id), page: c.page, parentId: c.id, replies: rs, lastAt: last?.at ?? c.at, lastWho: last?.who ?? c.alias, score: c.score });
     }
     // Written player reviews.
@@ -65,12 +70,12 @@ export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; ra
       created_at: reviews.createdAt }).from(reviews).where(and(eq(reviews.status, "approved"), sql`length(coalesce(${reviews.reviewText}, '')) >= 40`)).orderBy(desc(reviews.createdAt)).limit(2000);
     for (const r of rows) { if (!rackets.has(r.racket_id)) continue;
       const body = (r.review_text ?? "").trim(), title = TITLES[r.id] ?? forumTitle(body), rs = oldest([...(kids.get(`review:${r.id}`) ?? [])]), last = rs[rs.length - 1];
-      threads.push({ id: r.id, slug: forumSlug(title, r.id), source: "review", kind: "review", title, body, who: r.alias ?? "A player", level: LEVEL(r.player_level), at: r.created_at,
+      threads.push({ id: r.id, slug: forumSlug(title, r.id), source: "review", community: false, kind: "review", title, body, who: r.alias ?? "A player", level: LEVEL(r.player_level), at: r.created_at,
         rackets: [r.racket_id], stance: r.rating >= 4 ? "pos" : r.rating === 3 ? "mix" : "neg", playsIt: true, page: `review:${r.id}`, parentId: null,
         replies: rs, lastAt: last?.at ?? r.created_at, lastWho: last?.who ?? r.alias ?? "A player", score: 0 }); }
     // Member stories saved as forum posts (drizzle/0042).
     for (const p of posts) { const rs = oldest([...(kids.get(`story:${p.slug}`) ?? [])]), last = rs[rs.length - 1];
-      threads.push({ id: p.id, slug: p.slug, source: "story", kind: p.kind, title: p.title, body: p.body, who: p.who, level: LEVEL(p.level), at: p.at,
+      threads.push({ id: p.id, slug: p.slug, source: "story", community: true, kind: p.kind, title: p.title, body: p.body, who: p.who, level: LEVEL(p.level), at: p.at,
         rackets: p.rackets.filter(id => rackets.has(id)), stance: null, playsIt: false, page: `story:${p.slug}`, parentId: null, replies: rs, lastAt: last?.at ?? p.at, lastWho: last?.who ?? p.who, score: 0 }); }
     // Newest post first (the mock's Latest: by when it was posted).
     threads.sort((a, b) => b.at.localeCompare(a.at));

@@ -66,7 +66,8 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
       return { href: `/forum/${t.slug}`, kind: t.kind, who: t.who, ago: ago(t.at, now), playsIt: t.playsIt, title: t.title,
         body: t.kind !== "question" && t.body.trim() !== t.title.replace(/…$/, "") ? cut(t.body.replace(/\s+/g, " "), 200) : null,
         first: f ? { who: f.who, body: cut(f.body, 180), playsIt: f.playsIt } : null, replies: t.replies.length }; }),
-    postsAll: { href: `/forum?q=${encodeURIComponent(name)}`, n: mine.length },
+    // "See all N posts" goes to the community, which lists community posts only (owner 2026-12-02: start from zero).
+    postsAll: { href: `/forum?q=${encodeURIComponent(name)}`, n: mine.filter(t => t.community).length },
     videos: p.reviews.filter(x => x.kind === "youtube").map((x): PdVideo => { const id = ytId(x.url, x.video);
       return { who: x.who, take: TAKE[x.stance], date: day(x.date), text: para(x), url: x.url, video: x.video, len: clock(x.len), pic: id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : r.pic, ...(x.noEmbed ? { noEmbed: true } : {}) }; }),
     blogs: p.reviews.filter(x => x.kind === "blog").map(x => ({ who: x.who, take: TAKE[x.stance], date: day(x.date), text: para(x), url: x.url })),
