@@ -65,11 +65,11 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
   const toggle = (id: string) => { setOpen(open === id ? null : id); setKid(""); };
   const one = (r: PostReply) => { const shut = !!closed[r.id];
     return <div key={r.id} className="cm" id={`r-${r.id}`}>{r.kids.length > 0 && !shut && <span className="tline"/>}{head(r, true)}
-      {!shut && <div className="bd"><p>{r.body}</p><div className="ca"><button type="button" className="act" onClick={() => toggle(r.id)}>💬 Reply</button>
-        <button type="button" className="act" onClick={() => share(`#r-${r.id}`)}>↗ Share</button>
+      {!shut && <div className="bd"><p>{r.body}</p><div className="ca"><button type="button" className="act" onClick={() => toggle(r.id)}>Reply</button>
+        <button type="button" className="act" onClick={() => share(`#r-${r.id}`)}>Share</button>
         {r.kids.length > 0 && <button type="button" className="coll" onClick={() => setClosed(c => ({ ...c, [r.id]: true }))}>⊖ Hide replies</button>}</div>{inline(r)}</div>}
       {!shut && r.kids.length > 0 && <div className="kids">{r.kids.map(k => <div key={k.id} className="cm" id={`r-${k.id}`}>{head(k, true)}
-        <div className="bd"><p>{k.body}</p><div className="ca"><button type="button" className="act" onClick={() => toggle(r.id)}>💬 Reply</button></div></div></div>)}</div>}
+        <div className="bd"><p>{k.body}</p><div className="ca"><button type="button" className="act" onClick={() => toggle(r.id)}>Reply</button></div></div></div>)}</div>}
       {shut && <div style={{ paddingLeft: 40 }}><button type="button" className="coll" onClick={() => setClosed(c => ({ ...c, [r.id]: false }))}>{`⊕ Show ${plural(r.kids.length + 1, "reply", "replies")}`}</button></div>}
     </div>; };
   return <div className="cv"><div className="page">
@@ -86,8 +86,8 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
           <em>See the paddle ›</em></a>}
         {d.vote && <div className="voted"><i/>{`${d.who} voted “${d.vote}”`}</div>}
         <div className="body">{d.paras.map((p, i) => <p key={i}>{p}</p>)}</div>
-        <div className="pacts"><button type="button" className="act" onClick={openForm}>{`💬 ${n ? plural(n, "reply", "replies") : "Reply"}`}</button>
-          <button type="button" className="act" onClick={() => share()}>↗ Share</button><a className="act" href="/contact">⚑ Report</a></div>
+        <div className="pacts"><button type="button" className="act" onClick={openForm}>{`${n ? plural(n, "reply", "replies") : "Reply"}`}</button>
+          <button type="button" className="act" onClick={() => share()}>Share</button><a className="act" href="/contact">Report</a></div>
       </article>
       <section className="panel" id="replies"><h2 className="sh">Replies</h2>
         {!form ? <div className="reply" role="button" tabIndex={0} onClick={openForm} onFocus={openForm}>Join the conversation</div> : <div className="rform">
