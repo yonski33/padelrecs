@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 /** Replies as the page shows them: under the reply they answer. */
 function tree(t: ForumThread, now: number): PostReply[] {
-  const view = (r: ForumReply, body = r.body): PostReply => ({ id: r.id, who: r.who, level: r.level, ago: ago(r.at, now), at: r.at, body, playsIt: r.playsIt, kids: [] });
+  const view = (r: ForumReply, body = r.body): PostReply => ({ id: r.id, who: r.who, level: r.level, ago: ago(r.at, now), at: r.at, body, raw: r.body, playsIt: r.playsIt, kids: [] });
   const top: PostReply[] = [];
   if (t.source !== "comment") {
     const byId = new Map<string, PostReply>();
@@ -58,7 +58,9 @@ export default async function CommunityPostPage({ params }: P) {
   const posts = threads.filter(o => o.community), profiles = [...new Set(posts.flatMap(o => [o.who, ...o.replies.map(r => r.who)]).map(memberSlug))];
   const same = rk ? posts.filter(o => o.id !== t.id && o.rackets.includes(rk.id)) : [];
   const paras = t.body.split(/\n{2,}|\r?\n/).map(s => s.trim()).filter(Boolean);
-  const d: PostView = { page: t.page, parentId: t.parentId, childReplies: t.source !== "comment", flair: t.flair, crumbType: t.flair ? { label: KIND[t.flair].chip, href: `/forum?type=${t.flair}` } : null,
+  // The admin's tools on the page (app/api/funtimes/forum): a community post or a comment by id; a written review opens in the admin editor.
+  const mod: PostView["mod"] = t.source === "review" ? { kind: null, id: t.id, title: t.title, body: t.body } : { kind: t.source === "story" ? "story" : "comment", id: t.id, title: t.title, body: t.body };
+  const d: PostView = { mod, page: t.page, parentId: t.parentId, childReplies: t.source !== "comment", flair: t.flair, crumbType: t.flair ? { label: KIND[t.flair].chip, href: `/forum?type=${t.flair}` } : null,
     title: t.title, paras: paras.length ? paras : [t.body], who: t.who, level: t.level, ago: ago(t.at, now), playsIt: t.playsIt,
     vote: t.stance ? STANCE_WORD[t.stance].charAt(0).toUpperCase() + STANCE_WORD[t.stance].slice(1) : null,
     paddle: rk ? { name: withoutYear(rk.name), short: short ?? withoutYear(rk.name), href: rk.href, pic: rk.pic, pos: rk.pos, mix: rk.mix, neg: rk.neg, ranks } : null,

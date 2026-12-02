@@ -9,6 +9,7 @@ import { NAME_MAX, NAME_MIN } from "../../../lib/thread/display-name";
 import { useAccountState, signInHref } from "./use-account";
 import { savedName, saveName } from "./name";
 import { Av, Flair, FLAIR, FLAIR_FILTER, FLAIR_PICK, PaddleTags, Rules, copyLink, plural, useToast, type TagPaddle } from "./community-ui";
+import { useOwner } from "./community-mod";
 export { avOf, ini } from "./community-ui";
 
 export type HubPost = { slug: string; flair: ForumKind | null; title: string; excerpt: string; who: string; ago: string; playsIt: boolean;
@@ -19,7 +20,7 @@ const PAGE = 20;
 
 export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddles: HubPaddle[]; side: HubSide }) {
   const [fl, setFl] = useState<ForumKind | "">(""), [q, setQ] = useState(""), [shownN, setShownN] = useState(PAGE), toast = useToast();
-  const [mine, setMine] = useState<HubPost[]>([]);
+  const [mine, setMine] = useState<HubPost[]>([]), owner = useOwner();
   // "See all <paddle> posts" from a paddle page arrives with ?q=<paddle>, a post page's crumb with ?type=<kind>.
   useEffect(() => { const u = new URLSearchParams(location.search), w = u.get("q"), t = u.get("type") as ForumKind | null; if (w) setQ(w); if (t && t in KIND) setFl(t); }, []);
   const all = useMemo(() => [...mine, ...posts], [mine, posts]);
@@ -32,7 +33,8 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
       {(p.flair || p.paddle) && <div className="tags"><Flair k={p.flair}/>{p.paddle && <a className="pchip" href={p.paddle.href}>{p.paddle.pic ? <img src={p.paddle.pic} alt="" loading="lazy"/> : "🏓"}{p.paddle.name}</a>}</div>}
       {p.excerpt && <p className="ex">{p.excerpt}</p>}
       <div className="acts"><a className="act" href={href ? `${href}#replies` : "#"}>{`${p.replies ? plural(p.replies, "reply", "replies") : "Reply"}`}</a>
-        {href && <button type="button" className="act" onClick={() => copyLink(href, toast.show)}>Share</button>}</div>
+        {href && <button type="button" className="act" onClick={() => copyLink(href, toast.show)}>Share</button>}
+        {owner && href && <a className="act mod" href={`${href}#mod`}>Moderate</a>}</div>
     </article>; };
   return <div className="cv"><div className="page">
     <section className="hero"><h1>The pickleball <span className="hl">community</span></h1>
