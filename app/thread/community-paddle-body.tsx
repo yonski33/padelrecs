@@ -45,7 +45,8 @@ const linkTitle = (u: string) => { const t = threadTitle(u); return t && t.lengt
 const monthYear = (d: string) => { const t = Date.parse(d.length === 7 ? `${d}-01` : d); return Number.isFinite(t) ? new Date(t).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : d; };
 
 export async function CommunityPaddleBody({ slug }: { slug: string }) {
-  if (!forumSite(niche.id)) return null;
+  // PickleballRecs only for now: SkinRecs has the community (#851) but keeps its own product page until its version is built.
+  if (!forumSite(niche.id) || niche.id !== "pickleball") return null;
   const [{ all, ctx }, d, lists, forum] = await Promise.all([threadRows(), padelListData(), threadRankings(), forumThreads()]);
   const r = all.find(x => x.slug === slug); if (!r) return null;
   const current = d.rows.filter(x => x.current !== false), rows = current.some(x => x.id === r.id) ? current : [r, ...current];
