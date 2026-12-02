@@ -61,3 +61,24 @@ body:has(.th) .th .lvp .pd-specs { display: grid; grid-template-columns: repeat(
 body:has(.th) .th .lvp .pd-specs > div { border: 1px solid var(--line, #e5e7eb); border-radius: 10px; padding: 8px 10px; background: #fff; min-width: 0; }
 body:has(.th) .th .lvp .pd-specs dt { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0; }
 body:has(.th) .th .lvp .pd-specs dd { margin: 2px 0 0; font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+/* The product photo stays inside its frame (owner 2026-12-03: a wide SkinRecs photo spilled over the frame). */
+body:has(.th) .th .lvp .pimg { overflow: hidden; }
+body:has(.th) .th .lvp .pimg img { max-width: calc(100% - 16px); object-fit: contain; }
+@media (max-width: 600px) { body:has(.th) .th .lvp .pimg img { max-width: calc(100% - 8px); } }
+/* SkinRecs product page (owner 2026-12-03: the community layout in skin's own soft look, not pickleball's yellow and navy):
+   the same tokens as the skin community (community-v2.css .th-skin .cv). */
+body:has(.th) .th.th-skin .lvp { --ink: #2b2221; --bg: #f6f1ec; --muted: #7a6a65; --line: #ece1db; --yel: oklch(0.9 0.05 20); --navy: #2b2221;
+  --head: var(--bc), 'Bricolage Grotesque', 'Arial Narrow', sans-serif; font-family: 'Barlow', 'Atkinson Hyperlegible', system-ui, sans-serif; }
+body:has(.th-skin .lvp), body:has(.th-skin .lvp) .th { background: #f6f1ec; }
+body:has(.th) .th.th-skin .lvp .panel { border: 1.5px solid #ddcfc8; }
+body:has(.th) .th.th-skin .lvp :is(h1, h2, h3) { letter-spacing: -0.01em; }
+body:has(.th) .th.th-skin .lvp .pimg { background: #fff; border-color: #ece1db; }
+body:has(.th) .th.th-skin .lvp .tldr { background: #f8f1ed; border-left-color: oklch(0.78 0.09 20); }
+body:has(.th) .th.th-skin .lvp .vo .t i { background: #f4ebe6; }
+body:has(.th) .th.th-skin .lvp .vo.top .t i { background: oklch(0.9 0.05 20); }
+body:has(.th) .th.th-skin .lvp .navy a:hover { background: #fbf6f3; }
+body:has(.th) .th.th-skin .lvp .btn, body:has(.th) .th.th-skin .lvp .buy .offer.best .go, body:has(.th) .th.th-skin .lvp .praise { border-width: 1.5px; }
+/* "Also compared" photos stay in their column (owner 2026-12-03: wide jars ran over the names). SkinRecs gets a wider column. */
+body:has(.th) .th .lvp .sim img { width: 100%; height: 52px; object-fit: contain; }
+body:has(.th) .th.th-skin .lvp .sim { grid-template-columns: 56px minmax(0, 1fr) 170px; }
+@media (max-width: 600px) { body:has(.th) .th.th-skin .lvp .sim { grid-template-columns: 48px minmax(0, 1fr); } }

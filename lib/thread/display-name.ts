@@ -8,15 +8,15 @@ import { sideWord } from "../byline";
 
 /** The longest name the Thread forms accept. */
 export const NAME_MAX = 24, NAME_MIN = 2;
-/** The name an old row with nothing else to go on gets. */
-export const NO_NAME = "Player";
+/** The name an old row with nothing else to go on gets. SkinRecs never says "player" or "user" (owner 2026-12-03). */
+export const NO_NAME = niche.id === "skin" ? "Someone" : "Player";
 const FIRST = [...new Set([...NICK_A, ...(niche.form.quickVote?.nickFirst ?? [])])];
 const SECOND = [...new Set([...DEFAULT_NICKNAMES, ...(niche.form.quickVote?.nicknames ?? [])])];
 const GENERATED = new RegExp(`^(${FIRST.join("|")})(${SECOND.join("|")})\\d{3}$`);
 /** A nickname lib/nickname.ts made up (first half, second half, 3 digits), not one a person typed. */
 export const isGeneratedNickname = (alias: string) => GENERATED.test(alias.trim());
 /** Placeholders older code stored for "no name". */
-const PLACEHOLDER = /^(a |an )?\S+ player$|^anonymous$|^player$|^\[removed\]$/i;
+const PLACEHOLDER = /^(a |an )?\S+ player$|^anonymous$|^(a |an )?(player|user|someone)$|^\[removed\]$/i;
 
 /** The name a person typed, or null when the stored alias is empty, generated or a placeholder. */
 export function typedName(alias: string | null | undefined): string | null {
