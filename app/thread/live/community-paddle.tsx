@@ -27,7 +27,7 @@ export type CommunityPaddleView = {
   reviews: ReviewItem[]; nicknames: string[]; postsAll: { href: string; n: number }; videos: PdVideo[]; blogs: PdBlog[];
   experts: { badge: string; outlet: string; title: string; pick: string | null; date: string; url: string }[];
   similar: { href: string; name: string; pic: string | null; line: string | null; pos: number; mix: number; neg: number }[];
-  shops: { shop: string; price: string; url: string; rel: string }[]; ranked: { rank: number; label: string; href: string }[];
+  shops: { shop: string; price: string; url: string; rel: string; low?: boolean }[]; ranked: { rank: number; label: string; href: string }[];
   /** Catalog specs as [label, value] (weight, core thickness, surface, swing weight…). */ specs: [string, string][]; web: { sub: string; title: string; text: string; url: string }[];
 };
 type K = "positive" | "mixed" | "negative";
@@ -45,6 +45,9 @@ function Videos({ list }: { list: PdVideo[] }) {
         {y.pic ? <img src={y.pic} alt="" loading="lazy"/> : null}<span className="who">{y.who}</span><span className="pl">▶</span>{y.len && <span className="du">{y.len}</span>}</a></div></div>; })}
     <div className="more" id="ymore">{list.length > n && <button type="button" onClick={() => setN(x => x + SHOW)}>Show more ↓</button>}</div></>;
 }
+
+/** A spec that is a long comma list (SkinRecs' key ingredients): its own row of chips, after the short boxes. */
+const isList = (v: string) => CW.listSpecs && v.includes(",") && v.length > 24;
 
 export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
   const [own, setOwn] = useState(false), [toast, setToast] = useState("");
@@ -76,7 +79,9 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
         <h1>{d.name}</h1>{d.sum && <p className="sum">{d.sum}</p>}{d.praise && <span className="praise" id="spinv">{d.praise}</span>}
         {/* Owner 2026-12-02: the price shows once, in Where to buy; the loved/mixed/not-for-me counts once, in the vote box. */}
         <div className="op" style={{ marginTop: 14 }}><div><b className="n">{`${total} ${CW.opinions}`}</b><Bar p={{ pos: n("positive"), mix: n("mixed"), neg: n("negative") }}/></div></div>
-        {d.specs.length > 0 && <dl className="pd-specs">{d.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+        {d.specs.length > 0 && <dl className="pd-specs">{[...d.specs].sort((a, b) => +isList(a[1]) - +isList(b[1])).map(([k, v]) => isList(v)
+          ? <div key={k} className="list"><dt>{k}</dt><dd>{v.split(/\s*,\s*/).filter(Boolean).map(x => <span key={x}>{x}</span>)}</dd></div>
+          : <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
         <div className="acts"><button type="button" className="btn n" aria-pressed={own} onClick={toggleOwn}>{own ? CW.ownOn : CW.ownBtn}</button>
           <button type="button" className="btn y" onClick={() => go("ask")}>Join the discussion</button></div>
         {/* "N questions answered" only from 3 (owner 2026-12-02: "1 question answered" made the page look quiet). */}
@@ -113,7 +118,7 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
       {/* Where to buy (owner 2026-12-02: the one place the price shows): one row per shop, the first (lowest) with a button. */}
       {offers.length > 0 && <div className="panel buy"><h3>Where to buy</h3>
         <div className="offers">{offers.map((o, i) => <a key={o.url} className={`offer${i === 0 ? " best" : ""}`} href={o.url} target="_blank" rel={o.rel}>
-          <span className="who">{o.shop}{i === 0 && offers.length > 1 && <em>Lowest</em>}</span>{o.price && <b>{o.price}</b>}<span className="go">{i === 0 ? "Check price ↗" : "↗"}</span></a>)}</div>
+          <span className="who">{o.shop}{o.low && <em>Lowest</em>}</span>{o.price && <b>{o.price}</b>}<span className="go">{i === 0 ? "Check price ↗" : "↗"}</span></a>)}</div>
         <small>{CW.affiliate}</small></div>}
       {/* Owner 2026-12-02: no "Play this paddle?" box (the hero button and the vote box ask the same) and no "Latest from the
           comments" (the discussion is right there). */}

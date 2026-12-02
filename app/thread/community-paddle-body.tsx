@@ -13,6 +13,8 @@ import { threadRows } from "./data";
 import { padelListData } from "./padel-list-data";
 import { threadRankings } from "./rankings-data";
 import { rowLinks } from "./row-links";
+import { amazonButton } from "../../lib/amazon-offer";
+import { amazonPhoto } from "../../lib/amazon-photos";
 import { popCards } from "./pop-data";
 import { popPaddle, type PdReview } from "./pop-paddle-data";
 import { forumThreads } from "./forum-data";
@@ -62,6 +64,13 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
   const owners = new Set<string>(); for (const t of mine) { if (t.playsIt) owners.add(t.who); for (const x of t.replies) if (x.playsIt) owners.add(x.who); }
   // "157 players vote “lots of spin”": the spin box's top answer, when it is "Lots".
   const spin = p.hip.find(h => h.label === "Spin")?.vote?.[0];
+  // Where to buy: Amazon always first (owner 2026-12-03), with the site's own tagged link (the saved listing, else the Amazon
+  // lookup or a search for the name, as the creator page did); a price only when the sweep or the lookup has one.
+  const live = await amazonButton({ name: r.name, brand: brand?.name ?? me.brand }).catch(() => null);
+  const saved = full ? amazonPhoto(full as Parameters<typeof amazonPhoto>[0]) : null, amzUrl = saved?.url ?? live?.url ?? null;
+  const amzRel = "sponsored nofollow noopener", hasAmz = p.shops.some(x => x.shop === "Amazon");
+  const shops = amzUrl ? (hasAmz ? p.shops.map(x => x.shop === "Amazon" ? { ...x, url: amzUrl, rel: amzRel } : x)
+    : [{ shop: "Amazon", price: live?.price ?? "", url: amzUrl, rel: amzRel, low: false }, ...p.shops]) : p.shops;
   const view: CommunityPaddleView = {
     id: r.id, name, short, root: { label: niche.words.Many, href: catalogPath }, brand: brand ? { name: brand.name, href: `${catalogPath}?q=${encodeURIComponent(brand.name)}` } : null, pic: r.pic,
     rank: p.ranked.length ? `#${Math.min(...p.ranked.map(x => x.rank))}` : null, pills: [me.brand, me.shape ? `${me.shape[0]!.toUpperCase()}${me.shape.slice(1)}${CW.shapeWord}` : null, me.core].filter((x): x is string => !!x),
@@ -77,7 +86,7 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
     blogs: p.reviews.filter(x => x.kind === "blog").map(x => ({ who: x.who, take: TAKE[x.stance], date: day(x.date), text: para(x), url: x.url })),
     experts: expertPicks(niche.id, r.slug).map(x => ({ badge: `#${x.position}`, outlet: x.l.outlet, title: x.l.title, pick: x.label, date: `Updated ${monthYear(x.l.date)}`, url: x.l.url })),
     similar: p.similar.map(s => ({ href: s.c.href, name: withoutYear(`${s.c.brand} ${s.c.name}`.replace(new RegExp(`^${s.c.brand}\\s+${s.c.brand}\\s+`, "i"), `${s.c.brand} `)), pic: s.c.pic, line: s.plus ?? s.c.line, pos: s.c.pos, mix: s.c.mix, neg: s.c.neg })),
-    shops: p.shops, ranked: p.ranked.map(x => ({ rank: x.rank, label: x.label, href: x.href })).sort((a, b) => a.rank - b.rank),
+    shops, ranked: p.ranked.map(x => ({ rank: x.rank, label: x.label, href: x.href })).sort((a, b) => a.rank - b.rank),
     // The catalog's specs (owner 2026-12-02), in the site's spec order; empty ones are left out, and the shape (already a pill).
     specs: niche.specs.filter(s => s.column !== "shape").map(s => [s.label, String((full as Record<string, unknown> | undefined)?.[s.column] ?? "").trim()] as [string, string]).filter(([, v]) => v !== ""),
     // One item per Reddit thread (owner 2026-12-02: two comments from one thread looked doubled). A title from the link

@@ -92,3 +92,12 @@ body:has(.th) .th.th-skin.th-pk .lvp .tldr { background: #fbfaf6; }
 body:has(.th) .th.th-skin.th-pk .lvp .vo .t i { background: #f1f2f4; }
 body:has(.th) .th.th-skin.th-pk .lvp .navy a:hover { background: #fbfaf6; }
 body:has(.th) .th.th-skin.th-pk .lvp :is(h1, h2, h3) { letter-spacing: -0.02em; }
+/* SkinRecs' key ingredients (owner 2026-12-03: the long list squeezed into one spec box): a full-width row under the short
+   specs, one chip per ingredient (live/community-paddle.tsx isList). */
+body:has(.th) .th .lvp .pd-specs > div.list { grid-column: 1 / -1; }
+body:has(.th) .th .lvp .pd-specs > div.list dd { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-weight: 600; font-size: 13.5px; }
+body:has(.th) .th .lvp .pd-specs > div.list dd span { padding: 2px 10px; border-radius: 999px; background: #f1f2f4; border: 1px solid var(--line, #e5e7eb); line-height: 1.5; }
+/* With a list row the short boxes share the full width (the grid kept an empty fourth column). */
+body:has(.th) .th .lvp .pd-specs:has(> div.list) { display: flex; flex-wrap: wrap; }
+body:has(.th) .th .lvp .pd-specs:has(> div.list) > div { flex: 1 1 120px; }
+body:has(.th) .th .lvp .pd-specs:has(> div.list) > div.list { flex-basis: 100%; }

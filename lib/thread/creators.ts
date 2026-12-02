@@ -102,7 +102,8 @@ export function tiktokStances(takes: TikTokTake[]) {
   return stanceCounts([...latest.values()]);
 }
 export type Offer = { shop: string; url: string; price: number; inStock: boolean; edition: string | null; affiliate: boolean;
-  /** When the price was read (ISO); the page shows it for Amazon's price, as Amazon asks. */ checkedAt?: string | null };
+  /** When the price was read (ISO); the page shows it for Amazon's price, as Amazon asks. */ checkedAt?: string | null;
+  /** The shop's listing title (its size when `edition` is empty, as on Amazon). */ title?: string | null };
 
 /** "$110", "$159.99". */
 /** A shop's name short enough for the price box (owner 2026-11-23): no "(brand store)" / "(sold by …)" note, no trailing
