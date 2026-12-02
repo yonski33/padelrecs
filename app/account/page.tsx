@@ -7,6 +7,7 @@ import { Shell } from "../thread/shell";
 import { AccountPanel } from "../thread/live/account";
 import { accountSite, forumSite } from "../../lib/thread/sites";
 import { CommunitySignIn } from "../thread/live/community-signin";
+import { Fonts } from "../thread/live/community-ui";
 import "../thread/community-v2.css";
 import { niche } from "../../lib/niche";
 import { database } from "../../db/data";
@@ -26,11 +27,17 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   // The community site's signed-out page in the refreshed look (owner handoff 2026-12-02).
   if (!me && forumSite(niche.id)) return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}>
     <CommunitySignIn next={q.next ? safeNext(q.next) : null} failed={q.signin === "failed"} google={await googleSignIn()} googleId={await googleClientId()}/></Shell>;
+  const panel = <AccountPanel initial={initial} next={q.next ? safeNext(q.next) : null} failed={q.signin === "failed"}
+    levels={profileValues("playerLevel")} sides={profileValues("playingSide")} google={!me && await googleSignIn()} googleId={me ? null : await googleClientId()}/>;
+  // Signed in on the community site: the same panel in the refreshed look (community-v2.css maps its th-* classes).
+  if (forumSite(niche.id)) return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}><div className="cv"><Fonts/><div className="acct">
+    {/* Owner 2026-12-02: a clear way back to the community from the account page. */}
+    <nav className="acct-top" aria-label="Community"><a className="pill" href={q.next ? safeNext(q.next) : "/forum"}>{q.next && safeNext(q.next) !== "/forum" ? "← Back to where you were" : "← Back to the community"}</a>
+      <a className="pill pri" href="/forum/new">＋ Start a post</a></nav>{panel}</div></div></Shell>;
   return <Shell>
     <main className="th-main">
       <div className="th-col" style={{ maxWidth: 620 }}>
-        <AccountPanel initial={initial} next={q.next ? safeNext(q.next) : null} failed={q.signin === "failed"}
-          levels={profileValues("playerLevel")} sides={profileValues("playingSide")} google={!me && await googleSignIn()} googleId={me ? null : await googleClientId()}/>
+        {panel}
       </div>
     </main>
   </Shell>;
