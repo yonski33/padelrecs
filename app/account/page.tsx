@@ -5,7 +5,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Shell } from "../thread/shell";
 import { AccountPanel } from "../thread/live/account";
-import { accountSite } from "../../lib/thread/sites";
+import { accountSite, forumSite } from "../../lib/thread/sites";
+import { CommunitySignIn } from "../thread/live/community-signin";
+import "../thread/community-v2.css";
 import { niche } from "../../lib/niche";
 import { database } from "../../db/data";
 import { currentPlayer, safeNext } from "../../lib/thread/account-session";
@@ -21,6 +23,9 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   let me: Awaited<ReturnType<typeof currentPlayer>> = null;
   try { if (process.env.DATABASE_URL) me = await currentPlayer(await database()); } catch (error) { console.error("Account page read failed", error); }
   const initial = me ? { signedIn: true as const, email: me.user.email, account: me.account && { name: me.account.name, level: me.account.level, side: me.account.side, status: me.account.status } } : { signedIn: false as const };
+  // The community site's signed-out page in the refreshed look (owner handoff 2026-12-02).
+  if (!me && forumSite(niche.id)) return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}>
+    <CommunitySignIn next={q.next ? safeNext(q.next) : null} failed={q.signin === "failed"} google={await googleSignIn()} googleId={await googleClientId()}/></Shell>;
   return <Shell>
     <main className="th-main">
       <div className="th-col" style={{ maxWidth: 620 }}>
