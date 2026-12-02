@@ -55,7 +55,7 @@ export function forumPostProblem(p: { title: string; body: string; rackets?: str
   if (title.length > FORUM_TITLE.max) return `Keep the title under ${FORUM_TITLE.max} characters.`;
   if (body.length > FORUM_BODY.max) return `Keep it under ${FORUM_BODY.max.toLocaleString("en-US")} characters.`;
   if (shopLink(title) || shopLink(body)) return "Shop and affiliate links aren't allowed in posts.";
-  if ((p.rackets?.length ?? 0) > FORUM_PADDLES_MAX) return `Tag ${FORUM_PADDLES_MAX} paddles at most.`;
+  if ((p.rackets?.length ?? 0) > FORUM_PADDLES_MAX) return `Tag ${FORUM_PADDLES_MAX} at most.`;
   return null;
 }
 

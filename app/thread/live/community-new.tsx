@@ -3,6 +3,7 @@
 // 2026-12-02, prototype/newpost.html): your name (guests post under a name, remembered on the device), optional flair,
 // title (6 to 120 characters, live counter), optional body, up to 3 paddles. Saves through /api/forum (db/forum-posts.ts:
 // auto-checked, a clean post is live at once), then shows "Posted!" with a link to the post.
+import { CW } from "../../../lib/thread/community-words";
 import { useEffect, useRef, useState } from "react";
 import { FORUM_BODY, FORUM_PADDLES_MAX, FORUM_TITLE, KIND, type ForumKind } from "../../../lib/thread/forum";
 import { NAME_MAX, NAME_MIN } from "../../../lib/thread/display-name";
@@ -11,8 +12,7 @@ import { savedName, saveName } from "./name";
 import { FLAIR, FLAIR_PICK, PaddleTags, Rules, useToast, type TagPaddle } from "./community-ui";
 
 export type NewPaddle = { id: string; slug: string; name: string; pic: string | null };
-const HINT: Record<ForumKind, string> = { question: "e.g. First paddle for a 3.0 under $150?", review: "e.g. Coral Pro after three months: soft hands, some dead spots",
-  tip: "e.g. Lead tape at 3 and 9 fixed the twist", bag: "e.g. My bag after a year of trying everything", deal: "e.g. First paddle for a 3.0 under $150?", discussion: "e.g. Is thermoformed worth it for a 3.5?" };
+const HINT: Record<ForumKind, string> = CW.hint;
 
 export function CommunityNew({ paddles }: { paddles: NewPaddle[] }) {
   const me = useAccountState(), token = useRef(""), toast = useToast(), out = me === null;
@@ -41,9 +41,9 @@ export function CommunityNew({ paddles }: { paddles: NewPaddle[] }) {
   return <div className="cv"><div className="page">
     <main style={{ paddingTop: 0 }}>
       <div className="crumbs" style={{ paddingBottom: 0 }}><a href="/forum">Community</a> › New post</div>
-      <div className="nhero"><h1>Start a <span className="hl">post</span></h1><p>Ask a question, share a tip, review your paddle or show your bag.</p></div>
+      <div className="nhero"><h1>Start a <span className="hl">post</span></h1><p>{CW.newSub}</p></div>
       <div className="panel">{done ? <div className="done2"><div className="ic" aria-hidden="true">✓</div><h2>Posted!</h2>
-        <p>{done.slug ? (done.tagged ? "It’s live in the community and on the paddle pages you tagged." : "It’s live in the community.") : "Thanks! It shows once it’s checked."}</p>
+        <p>{done.slug ? (done.tagged ? `It’s live in the community and on the ${CW.item} pages you tagged.` : "It’s live in the community.") : "Thanks! It shows once it’s checked."}</p>
         <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>{done.slug && <a className="pill pri" href={`/forum/${done.slug}`}>See your post</a>}
           <a className="pill" href="/forum">Back to the community</a></div></div> : <fieldset disabled={me === "checking"} style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
         {out ? <div className="f"><label htmlFor="nn">Your name</label>
@@ -58,9 +58,9 @@ export function CommunityNew({ paddles }: { paddles: NewPaddle[] }) {
           <div className="hint"><span className="err">{titleErr ? "Add a title people can answer" : ""}</span><span>{`${title.length}/${FORUM_TITLE.max}`}</span></div></div>
         <div className="f"><label htmlFor="nb">Your post <small>(optional)</small></label>
           <textarea id="nb" value={body} onChange={e => setBody(e.target.value)} maxLength={FORUM_BODY.max}
-            placeholder="Say your level and what you play, then the details: what you tried, what you noticed, what you want to know."/></div>
-        <div className="f"><span className="lbl">Paddles <small>{`(optional, up to ${FORUM_PADDLES_MAX})`}</small></span>
-          <PaddleTags paddles={paddles} tags={tags} setTags={setTags} max={FORUM_PADDLES_MAX} placeholder={`🏓 Search ${Math.floor(paddles.length / 100) * 100 || paddles.length}+ paddles…`}/></div>
+            placeholder={CW.bodyHint}/></div>
+        <div className="f"><span className="lbl">{CW.Items} <small>{`(optional, up to ${FORUM_PADDLES_MAX})`}</small></span>
+          <PaddleTags paddles={paddles} tags={tags} setTags={setTags} max={FORUM_PADDLES_MAX} placeholder={`${CW.icon} Search ${Math.floor(paddles.length / 100) * 100 || paddles.length}+ ${CW.items}…`}/></div>
         {msg && <p className="err" role="alert" style={{ margin: "0 0 12px", fontSize: 14 }}>{msg}</p>}
         <div className="foot"><small>Be kind. Posts that break the house rules are removed.</small>
           <div className="btns"><a className="pill" href="/forum" style={{ height: 42, padding: "0 22px", fontSize: 15, justifyContent: "center" }}>Cancel</a>
@@ -68,7 +68,7 @@ export function CommunityNew({ paddles }: { paddles: NewPaddle[] }) {
       </fieldset>}</div>
     </main>
     <aside className="show-m"><div className="side">
-      <div className="card"><h3>Good posts</h3><ul><li>A clear title people can answer</li><li>Your level and the paddle you play now</li><li>What you tried and what happened</li></ul></div>
+      <div className="card"><h3>Good posts</h3><ul>{CW.goodPosts.map(g => <li key={g}>{g}</li>)}</ul></div>
       <Rules/>
     </div></aside>
   </div>{toast.node}</div>;

@@ -1,0 +1,49 @@
+// The community pages' words per site (owner 2026-12-03: the PickleballRecs community on the other Recs sites, SkinRecs
+// first). PickleballRecs keeps its words exactly; SkinRecs says "product", "Uses it" and skin type, never "users" or
+// "players" (its handoff README). Pure and small, so the browser bundles of the community pages can read it.
+import type { ForumKind } from "./forum";
+import { niche } from "../niche";
+
+const PICKLEBALL = {
+  /** One product, many, and the capitalised forms. */ item: "paddle", items: "paddles", Item: "Paddle", Items: "Paddles",
+  /** The placeholder picture when a product has no photo. */ icon: "🏓",
+  /** The hub's heading: "The <sport> <community>". */ sport: "pickleball",
+  heroSub: "Reviews, tips and questions from players. Tag the paddle you’re talking about so other owners can find it.",
+  /** The badge on a post by someone who owns the product, and the reply box's tick ("I play the Vatic Pro"). */ owns: "Plays it", ownsVerb: "I play the",
+  /** The people word in "12 player opinions". */ opinion: "player opinion",
+  pinTitle: "New here? Say hi and share what you play", pinSub: "Your level, your paddle, what you want to get better at",
+  shareSub: "A quick review, a tip or a question. Tag the paddle so players who own it can find it.",
+  newSub: "Ask a question, share a tip, review your paddle or show your bag.",
+  bodyHint: "Say your level and what you play, then the details: what you tried, what you noticed, what you want to know.",
+  goodPosts: ["A clear title people can answer", "Your level and the paddle you play now", "What you tried and what happened"],
+  rules: ["Say your level and what you play", "Tag the paddle you’re talking about", "No brand reps posting as players", "Be kind to beginners"],
+  perks: ["Your name is yours: nobody else can post as you", "A small member mark on your posts and replies", "Your level and how you play on your profile"],
+  /** The member profile: the side card, the level and side rows. */ bag: "In the bag", levelRow: "Level", sideRow: "Plays",
+  /** The hub's first post for newcomers. */ hiTitle: "Hi! New here",
+  /** Flair words (Deal is a filter only). */
+  flair: { question: "Question", review: "Player review", tip: "Tip", bag: "My bag", deal: "Deal", discussion: "Discussion" } as Record<ForumKind, string>,
+  /** A title's example per flair, on the new-post page. */
+  hint: { question: "e.g. First paddle for a 3.0 under $150?", review: "e.g. Coral Pro after three months: soft hands, some dead spots",
+    tip: "e.g. Lead tape at 3 and 9 fixed the twist", bag: "e.g. My bag after a year of trying everything", deal: "e.g. First paddle for a 3.0 under $150?",
+    discussion: "e.g. Is thermoformed worth it for a 3.5?" } as Record<ForumKind, string>,
+};
+type Words = typeof PICKLEBALL;
+const SITES: Record<string, Words> = {
+  pickleball: PICKLEBALL,
+  skin: { ...PICKLEBALL, item: "product", items: "products", Item: "Product", Items: "Products", icon: "🧴", sport: "skincare",
+    heroSub: "Reviews, routines, tips and questions from people who use the products. Tag the product you’re talking about so others who use it can find it.",
+    owns: "Uses it", ownsVerb: "I use the", opinion: "opinion",
+    pinTitle: "New here? Say hi and share your routine", pinSub: "Your skin type, what you use, what you want to fix",
+    shareSub: "A quick review, a tip or a question. Tag the product so people who use it can find it.",
+    newSub: "Ask a question, share a tip, review a product or show your routine.",
+    bodyHint: "Say your skin type and what you use, then the details: what you tried, what you noticed, what you want to know.",
+    goodPosts: ["A clear title people can answer", "Your skin type and what you use now", "What you tried, for how long, and what happened"],
+    rules: ["Say your skin type and what you use", "Tag the product you’re talking about", "No brand reps posting as customers", "Be kind: every skin is different"],
+    perks: ["Your name is yours: nobody else can post as you", "A small member mark on your posts and replies", "Your skin type and main concern on your profile"],
+    bag: "In the routine", levelRow: "Skin type", sideRow: "Main concern",
+    flair: { question: "Question", review: "Review", tip: "Tip", bag: "My routine", deal: "Deal", discussion: "Discussion" },
+    hint: { question: "e.g. Gentle cleanser for oily, acne-prone skin?", review: "e.g. CeraVe PM lotion after two months: calmer, less tight",
+      tip: "e.g. Retinol every other night stopped the peeling", bag: "e.g. My morning routine for dry, sensitive skin", deal: "e.g. Gentle cleanser for oily, acne-prone skin?",
+      discussion: "e.g. Is double cleansing worth it for normal skin?" } },
+};
+export const CW: Words = SITES[niche.id] ?? PICKLEBALL;

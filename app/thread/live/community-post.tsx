@@ -4,6 +4,7 @@
 // actions), then the replies: "Join the conversation" opens "Replying as <name>", replies nest one level with a thread line,
 // a thread can be hidden, and each reply has Reply and Share. Replies post through the live comments route on the post's own
 // page (forum-data.ts ForumThread.page). No votes, no prices or shop links (owner 2026-12-02: none inside the forum).
+import { CW } from "../../../lib/thread/community-words";
 import { useEffect, useRef, useState } from "react";
 import { useAccount, signInHref } from "./use-account";
 import { savedName, saveName } from "./name";
@@ -70,7 +71,7 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
     setTimeout(() => document.getElementById(!me && !name.trim() ? "rn" : "rin")?.focus({ preventScroll: true }), 300); };
   const postWho = ov.post?.who ?? nm(d.who);
   const share = (hash = "") => copyLink(`${location.pathname}${hash}`, toast.show);
-  const head = (r: PostReply, md: boolean) => <div className="hd"><Av n={r.who} md={md}/><div className="meta"><b><Who n={r.who}/></b>{r.playsIt && <span className="own">Plays it</span>}
+  const head = (r: PostReply, md: boolean) => <div className="hd"><Av n={r.who} md={md}/><div className="meta"><b><Who n={r.who}/></b>{r.playsIt && <span className="own">{CW.owns}</span>}
     {r.level && <span className="lvl">{r.level}</span>}<span className="dot">{r.ago}</span></div></div>;
   const inline = (r: PostReply) => open === r.id && <div className="ib">
     <input id="kin" autoFocus value={kid} onChange={e => setKid(e.target.value)} placeholder={`Reply to ${r.who}…`} maxLength={2000}
@@ -95,13 +96,13 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
       {ov.post?.gone ? <article className="panel"><p style={{ margin: 0 }}>{ov.post.gone === "blocked" ? "Member blocked. Their posts leave the community once the page refreshes." : ov.post.gone === "hidden" ? "Post hidden from the site." : "Post deleted."}{" "}
         <a href="/forum" style={{ textDecoration: "underline" }}>Back to the community</a></p></article> : <article className="panel">
         <div className="ph"><a className="back" href="/forum" aria-label="Back to the community">←</a><div className="meta"><Av n={postWho} md/>
-          <span><b><Who n={postWho}/></b> {d.playsIt && <span className="own">Plays it</span>} {d.level && <span className="lvl">{d.level}</span>}<br/>
+          <span><b><Who n={postWho}/></b> {d.playsIt && <span className="own">{CW.owns}</span>} {d.level && <span className="lvl">{d.level}</span>}<br/>
             <span>{d.ago} in <a href="/forum" style={{ color: "var(--ink)", fontWeight: 600 }}>Community</a></span></span></div></div>
         <h1 className="pt">{ov.post?.title ?? d.title}</h1>
         {d.flair && <div className="tags" style={{ marginBottom: 12 }}><Flair k={d.flair}/></div>}
         {d.paddle && <a className="pcard" href={d.paddle.href}>{d.paddle.pic ? <img src={d.paddle.pic} alt=""/> : <span/>}<span><b>{d.paddle.name}</b>
-          {d.paddle.pos + d.paddle.mix + d.paddle.neg > 0 && <><Bar p={d.paddle}/><small>{`${plural(d.paddle.pos + d.paddle.mix + d.paddle.neg, "player opinion")} · ${d.paddle.pos} loved`}</small></>}</span>
-          <em>See the paddle ›</em></a>}
+          {d.paddle.pos + d.paddle.mix + d.paddle.neg > 0 && <><Bar p={d.paddle}/><small>{`${plural(d.paddle.pos + d.paddle.mix + d.paddle.neg, CW.opinion)} · ${d.paddle.pos} loved`}</small></>}</span>
+          <em>{`See the ${CW.item} ›`}</em></a>}
         {d.vote && <div className="voted"><i/>{`${d.who} voted “${d.vote}”`}</div>}
         <div className="body">{(ov.post?.body != null ? ov.post.body.split(/\n{2,}|\r?\n/).filter(Boolean) : d.paras).map((p, i) => <p key={i}>{p}</p>)}</div>
         <div className="pacts"><button type="button" className="act" onClick={openForm}>{`${n ? plural(n, "reply", "replies") : "Reply"}`}</button>
@@ -116,7 +117,7 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
           <div className="who"><span>Replying as</span>{me ? <b style={{ color: "var(--ink)" }}>{me.name}</b> : <><input id="rn" value={name} onChange={e => setName(e.target.value)} placeholder="Your name" maxLength={NAME_MAX} aria-label="Your name" autoComplete="nickname"/>
             <small>No account needed · <a href={signIn}>Sign in</a></small></>}</div>
           <textarea id="rin" placeholder="Share your experience, a tip or a question…" aria-label="Your reply" value={text} maxLength={2000} onChange={e => setText(e.target.value)}/>
-          <div className="row">{d.paddle ? <label className="own2"><input type="checkbox" checked={own} onChange={e => setOwn(e.target.checked)}/>{` I play the ${d.paddle.short}`}</label> : <span className="grow"/>}
+          <div className="row">{d.paddle ? <label className="own2"><input type="checkbox" checked={own} onChange={e => setOwn(e.target.checked)}/>{` ${CW.ownsVerb} ${d.paddle.short}`}</label> : <span className="grow"/>}
             <button type="button" className="pill sm" onClick={() => { setText(""); setForm(false); setMsg(""); }}>Cancel</button>
             <button type="button" className="pill sm pri" disabled={busy} onClick={async () => { if (await send(text, null)) { setText(""); setForm(false); } }}>{busy ? "Posting…" : "Reply"}</button></div>
           {msg && <p className="rmsg err" role="alert">{msg}</p>}</div>}
@@ -125,12 +126,12 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
       </section>
     </main>
     <aside><div className="side">
-      {d.paddle && <div className="card"><h3>About this paddle</h3><div className="pimg">{d.paddle.pic && <img src={d.paddle.pic} alt=""/>}<div><b>{d.paddle.name}</b>
+      {d.paddle && <div className="card"><h3>{`About this ${CW.item}`}</h3><div className="pimg">{d.paddle.pic && <img src={d.paddle.pic} alt=""/>}<div><b>{d.paddle.name}</b>
         {d.paddle.ranks.length > 0 && <small>{d.paddle.ranks.join(" · ")}</small>}</div></div>
         {d.paddle.pos + d.paddle.mix + d.paddle.neg > 0 && <><Bar p={d.paddle}/>
-          <small className="o">{`${plural(d.paddle.pos + d.paddle.mix + d.paddle.neg, "player opinion")} · ${d.paddle.pos} loved · ${d.paddle.mix} mixed · ${d.paddle.neg} not for me`}</small></>}
-        <a className="pill br" href={d.paddle.href} style={{ width: "100%", justifyContent: "center", marginTop: 4 }}>See the paddle page</a></div>}
-      {d.more.length > 0 && <div className="card rel"><h3>{`More about the ${d.paddle?.short ?? "paddle"}`}</h3>{d.more.map(m => <a key={m.href} href={m.href}><b>{m.title}</b><small>{m.note}</small></a>)}
+          <small className="o">{`${plural(d.paddle.pos + d.paddle.mix + d.paddle.neg, CW.opinion)} · ${d.paddle.pos} loved · ${d.paddle.mix} mixed · ${d.paddle.neg} not for me`}</small></>}
+        <a className="pill br" href={d.paddle.href} style={{ width: "100%", justifyContent: "center", marginTop: 4 }}>{`See the ${CW.item} page`}</a></div>}
+      {d.more.length > 0 && <div className="card rel"><h3>{`More about the ${d.paddle?.short ?? CW.item}`}</h3>{d.more.map(m => <a key={m.href} href={m.href}><b>{m.title}</b><small>{m.note}</small></a>)}
         {d.moreAll && <a className="all" href={d.moreAll.href}>{`All ${d.moreAll.n} ${d.paddle?.short ?? ""} posts →`}</a>}</div>}
       <Rules/>
     </div></aside>

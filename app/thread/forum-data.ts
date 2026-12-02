@@ -18,14 +18,15 @@ import { memberMap } from "../../lib/thread/member-marks";
 import { postFlair } from "../../lib/thread/feed";
 import { forumTitle, forumSlug, type ForumKind } from "../../lib/thread/forum";
 import { niche } from "../../lib/niche";
+import { forumSite } from "../../lib/thread/sites";
 import { threadRows } from "./data";
 import writtenTitles from "../../db/forum-titles.json";
 const TITLES = writtenTitles as Record<string, string>;
 
-/** When the community went live (#835 merged, 2026-12-01). Owner 2026-12-02: the community starts from zero. Older paddle-page
+/** When the community went live (#835 merged, 2026-12-01; SkinRecs from 2026-12-03). Owner 2026-12-02: the community starts from zero. Older paddle-page
  *  comments and written reviews stay on their paddle pages (and their own thread pages, noindex) but are not community posts:
  *  they are left out of the hub, the sitemap, member profiles and the community's lists. */
-export const COMMUNITY_START = "2026-12-01T20:39:29Z";
+export const COMMUNITY_START = ({ skin: "2026-12-03T12:00:00Z" } as Record<string, string>)[niche.id] ?? "2026-12-01T20:39:29Z";
 
 export type ForumRacket = { id: string; name: string; brand: string | null; href: string; pic: string | null; pct: number | null; pos: number; mix: number; neg: number };
 export type ForumReply = { id: string; who: string; level: string | null; at: string; body: string; score: number; parentId: string | null; playsIt: boolean };
@@ -34,12 +35,14 @@ export type ForumThread = { id: string; slug: string; source: "comment" | "revie
   /** where replies to this post are saved, and under which parent */ page: string; parentId: string | null;
   replies: ForumReply[]; lastAt: string; lastWho: string; score: number };
 
-const LEVEL = (l: string | null | undefined) => (l && /^[0-9.]+$/.test(l) ? l : null);
+/** The level shown next to a name: a rating on PickleballRecs ("3.5"); a skin type on SkinRecs (its profile's options). */
+const LEVELS = new Set((niche.profile.playerLevel?.options ?? []).map(o => o.value));
+const LEVEL = (l: string | null | undefined) => (l && (niche.id === "pickleball" ? /^[0-9.]+$/.test(l) : LEVELS.has(l)) ? l : null);
 const TYPED: Record<string, ForumKind> = { question: "question", tip: "tip", review: "review", bag: "bag", deal: "deal", discussion: "discussion" };
 
 export const forumThreads = cache(async (): Promise<{ threads: ForumThread[]; rackets: Map<string, ForumRacket> }> => {
   const empty = { threads: [] as ForumThread[], rackets: new Map<string, ForumRacket>() };
-  if (!process.env.DATABASE_URL || niche.id !== "pickleball") return empty;
+  if (!process.env.DATABASE_URL || !forumSite(niche.id)) return empty;
   try {
     const db = await database();
     const [{ all }, onRackets, onForum, onReviews, posts, onPosts] = await Promise.all([threadRows(), racketComments(db), racketComments(db, 2000, "forum:%"),

@@ -2,6 +2,7 @@
 // The refreshed sign-in page on the community site (owner handoff "pickleballrecs-community-handoff", 2026-12-02,
 // prototype/signin.html): "Keep your name", three perks, Continue with Google (Google's own button, google-button.tsx), or an
 // email sign-in link (plus the email's 6-digit code for another device). Same routes as the classic panel (account.tsx).
+import { CW } from "../../../lib/thread/community-words";
 import { useState } from "react";
 import { GoogleButton } from "./google-button";
 import { forgetAccount } from "./use-account";
@@ -33,7 +34,7 @@ export function CommunitySignIn({ next, failed, google, googleId }: { next: stri
   return <div className="cv"><Fonts/><div className="auth"><div className="panel">
     {!sent ? <>
       <h1>Keep your name</h1><p className="lead">An account is optional. Posting with just a name still works.</p>
-      <ul className="perks"><li>Your name is yours: nobody else can post as you</li><li>A small member mark on your posts and replies</li><li>Your level and how you play on your profile</li></ul>
+      <ul className="perks">{CW.perks.map(p => <li key={p}>{p}</li>)}</ul>
       {google && <>{googleId ? <div className="gwrap"><GoogleButton clientId={googleId} next={next} fallback={gHref} width={380} fallbackClass="pill gbtn"/></div>
         : <a className="pill gbtn" href={gHref}>{G}Continue with Google</a>}<div className="or">or use your email</div></>}
       <form onSubmit={send} noValidate><label className="l" htmlFor="em">Email</label>

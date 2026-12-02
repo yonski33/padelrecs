@@ -5,7 +5,7 @@
 // PickleballRecs (plans/PICKLEBALL-THREAD-PLAN.md) runs the same pages, previewed with ?look=thread until its flag is on.
 import { niche, catalogPath } from "../niche";
 
-import { threadDefaultFor, ELBOW_SLUG, storiesSite, v3Site, questionsSite, creatorPlainSite, reviewerPagesOn } from "./sites";
+import { threadDefaultFor, ELBOW_SLUG, forumSite, storiesSite, v3Site, questionsSite, creatorPlainSite, reviewerPagesOn } from "./sites";
 export { THREAD_DEFAULTS, threadDefaultFor, threadSite, THREAD_MOVED, ELBOW_SLUG } from "./sites";
 /** The running site's flag. */
 export const THREAD_DEFAULT = threadDefaultFor(niche.id);
@@ -163,8 +163,8 @@ export function threadPath(pathname: string, catalog = catalogPath, nicheId = ni
     const who = /^\/creators\/([a-z0-9-]{1,80})$/.exec(p);
     if (who) return `/thread/reviewers/${who[1]}`;
   }
-  // PickleballRecs community (owner mocks 2026-12-01): the forum, served only in the pop preview for now (proxy.ts).
-  if (nicheId === "pickleball") {
+  // The community (owner mocks 2026-12-01; PickleballRecs, SkinRecs since 2026-12-03): lib/thread/sites.ts FORUM_SITES.
+  if (forumSite(nicheId)) {
     if (p === "/forum") return "/thread/forum";
     const member = /^\/forum\/members\/([a-z0-9-]{1,60})$/.exec(p);
     if (member) return `/thread/forum/members/${member[1]}`;

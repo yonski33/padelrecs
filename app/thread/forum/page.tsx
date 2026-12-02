@@ -19,7 +19,7 @@ import "../community-v2.css";
 
 export const revalidate = 600;
 export const metadata: Metadata = { title: "The community", alternates: { canonical: "/forum" },
-  description: `Questions, tips and player reviews from ${niche.words.one} players, each tagged with the ${niche.words.one} it is about.` };
+  description: niche.id === "skin" ? "Questions, tips, routines and reviews from people who use the products, each tagged with the product it is about." : `Questions, tips and player reviews from ${niche.words.one} players, each tagged with the ${niche.words.one} it is about.` };
 
 export default async function CommunityPage() {
   if (!forumSite(niche.id)) notFound();
