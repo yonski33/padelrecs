@@ -20,6 +20,14 @@ const PICKLEBALL = {
   perks: ["Your name is yours: nobody else can post as you", "A small member mark on your posts and replies", "Your level and how you play on your profile"],
   /** The member profile: the side card, the level and side rows. */ bag: "In the bag", levelRow: "Level", sideRow: "Plays",
   /** The hub's first post for newcomers. */ hiTitle: "Hi! New here",
+  /** The product page (community focus): the "I own it" button and its toast, the people word, the sections' words. */
+  ownBtn: "✓ I play this paddle", ownOn: "✓ You play this paddle", ownToast: "Added. Your posts here show a “Plays it” badge.",
+  person: "player", people: "players", ownsLine: ["here plays this paddle", "here play this paddle"] as [string, string],
+  opinions: "player opinions", sayTitle: "What players say", tldrTitle: "TL;DR from player posts", usedQ: "Played it? How was it overall?",
+  voteToast: "Vote counted. Now tap how it plays below.", traitsFoot: "Tap the options that match how it plays for you. Your votes update these counts.",
+  /** "how the <short> plays for you": the discussion box's prompt. */ worksVerb: "plays",
+  alsoTitle: "Players also compare", alsoSub: "Similar paddles players look at", affiliate: "Affiliate links. A commission never changes what players say.",
+  /** The shape pill: "Elongated shape" on pickleball. */ shapeWord: " shape",
   /** Flair words (Deal is a filter only). */
   flair: { question: "Question", review: "Player review", tip: "Tip", bag: "My bag", deal: "Deal", discussion: "Discussion" } as Record<ForumKind, string>,
   /** A title's example per flair, on the new-post page. */
@@ -41,6 +49,12 @@ const SITES: Record<string, Words> = {
     rules: ["Say your skin type and what you use", "Tag the product you’re talking about", "No brand reps posting as customers", "Be kind: every skin is different"],
     perks: ["Your name is yours: nobody else can post as you", "A small member mark on your posts and replies", "Your skin type and main concern on your profile"],
     bag: "In the routine", levelRow: "Skin type", sideRow: "Main concern",
+    ownBtn: "✓ I use this", ownOn: "✓ You use this", ownToast: "Added. Your posts here show a “Uses it” badge.",
+    person: "person", people: "people", ownsLine: ["here uses this", "here use this"] as [string, string],
+    opinions: "opinions", sayTitle: "What people say", tldrTitle: "TL;DR from skincare posts", usedQ: "Used it? How was it overall?",
+    voteToast: "Vote counted. Now tap how it works for you below.", traitsFoot: "Tap the options that match how it works for you. Your votes update these counts.",
+    worksVerb: "works", alsoTitle: "Also compared", alsoSub: "Similar products people look at", affiliate: "Affiliate links. A commission never changes what people say.",
+    shapeWord: "",
     flair: { question: "Question", review: "Review", tip: "Tip", bag: "My routine", deal: "Deal", discussion: "Discussion" },
     hint: { question: "e.g. Gentle cleanser for oily, acne-prone skin?", review: "e.g. CeraVe PM lotion after two months: calmer, less tight",
       tip: "e.g. Retinol every other night stopped the peeling", bag: "e.g. My morning routine for dry, sensitive skin", deal: "e.g. Gentle cleanser for oily, acne-prone skin?",

@@ -6,6 +6,7 @@
 //  - expert picks (lib/thread/expert-lists.ts) and the newest Reddit threads with a summary (external reviews).
 import { niche, catalogPath, catalogLabel } from "../../lib/niche";
 import { forumSite } from "../../lib/thread/sites";
+import { CW } from "../../lib/thread/community-words";
 import { Shell } from "./shell";
 import { CommunityFonts } from "./community-fonts";
 import { threadRows } from "./data";
@@ -45,8 +46,9 @@ const linkTitle = (u: string) => { const t = threadTitle(u); return t && t.lengt
 const monthYear = (d: string) => { const t = Date.parse(d.length === 7 ? `${d}-01` : d); return Number.isFinite(t) ? new Date(t).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : d; };
 
 export async function CommunityPaddleBody({ slug }: { slug: string }) {
-  // PickleballRecs only for now: SkinRecs has the community (#851) but keeps its own product page until its version is built.
-  if (!forumSite(niche.id) || niche.id !== "pickleball") return null;
+  // The community sites (PickleballRecs, SkinRecs since 2026-12-03 in its own words and soft look: community-words.ts,
+  // community-fix.css .th-skin .lvp).
+  if (!forumSite(niche.id)) return null;
   const [{ all, ctx }, d, lists, forum] = await Promise.all([threadRows(), padelListData(), threadRankings(), forumThreads()]);
   const r = all.find(x => x.slug === slug); if (!r) return null;
   const current = d.rows.filter(x => x.current !== false), rows = current.some(x => x.id === r.id) ? current : [r, ...current];
@@ -61,8 +63,8 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
   // "157 players vote “lots of spin”": the spin box's top answer, when it is "Lots".
   const spin = p.hip.find(h => h.label === "Spin")?.vote?.[0];
   const view: CommunityPaddleView = {
-    id: r.id, name, short, brand: brand ? { name: brand.name, href: `/paddles?q=${encodeURIComponent(brand.name)}` } : null, pic: r.pic,
-    rank: p.ranked.length ? `#${Math.min(...p.ranked.map(x => x.rank))}` : null, pills: [me.brand, me.shape ? `${me.shape[0]!.toUpperCase()}${me.shape.slice(1)} shape` : null, me.core].filter((x): x is string => !!x),
+    id: r.id, name, short, root: { label: niche.words.Many, href: catalogPath }, brand: brand ? { name: brand.name, href: `${catalogPath}?q=${encodeURIComponent(brand.name)}` } : null, pic: r.pic,
+    rank: p.ranked.length ? `#${Math.min(...p.ranked.map(x => x.rank))}` : null, pills: [me.brand, me.shape ? `${me.shape[0]!.toUpperCase()}${me.shape.slice(1)}${CW.shapeWord}` : null, me.core].filter((x): x is string => !!x),
     sum: me.line, praise: spin && /^lots/i.test(spin.label) && spin.count >= 20 ? `${spin.count} players vote “lots of spin”` : null,
     pos: me.pos, mix: me.mix, neg: me.neg, price: me.price ? { amount: me.price.amount, label: prices[r.id]?.price?.label ?? `${me.price.amount ? `from ${me.price.amount} · ` : ""}check price ↗`, url: me.price.url, rel: me.price.rel } : null,
     owners: owners.size, ownerNames: [...owners].slice(0, 5), answered: mine.filter(t => t.kind === "question" && t.replies.length > 0).length,
