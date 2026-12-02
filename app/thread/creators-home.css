@@ -208,45 +208,60 @@ body:has(.th-skin .tch), body:has(.th-skin .tch) .th { background: #f6f1ec; }
 /* The hand-drawn yellow strokes (inline in the markup) turn rose. */
 .th-skin .tch svg[stroke="oklch(0.92 0.17 105)"] { stroke: oklch(0.8 0.08 20); }
 
-/* PickleballRecs community home in DiscGolfRecs' calmer look (owner 2026-12-03: "the top area and the list of products ...
-   the grey background and white background on the content area"). Grey paper, plain white cards, the hero in a card with a
-   divider above the quick match, Familjen Grotesk headings at DiscGolfRecs' sizes, Poppins text, quiet rank numbers, no
-   hand-drawn strokes or stickers. Pickleball keeps its navy ink and yellow picks. Scoped to .th-pb, so other homes stay. */
+/* PickleballRecs community home in DiscGolfRecs' look (owner 2026-12-03: "the top area and the list of products ... the grey
+   background and white background on the content area"; then "just see the css on discgolf and copy it"). Every value below
+   is DiscGolfRecs' own, read from its live home (thread.css .th-dg / .th-hp3 / .tc-*): grey paper, white cards, Familjen
+   Grotesk headings, Atkinson Hyperlegible text with Barlow digits, light chips and sort, the hero card with a line above the
+   quick match, and the calm vote column. Only the ink stays pickleball navy. Scoped to .th-pb, so other homes stay. */
 body:has(.th-pb .tch), body:has(.th-pb .tch) .th { background: #f1f0e8; }
-.th-pb .tch { --card: #fff; --div: #e4e3dc; font-family: Poppins, system-ui, sans-serif; }
-.th-pb .tch :is(h1, h2, h3, .tch-all, .tch-fg-h, .tch-rank-box > div) { font-family: 'Familjen Grotesk', 'Arial Narrow', sans-serif; font-weight: 700; }
-.th-pb .tch-hero { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 20px 24px 18px; gap: 16px; }
-.th-pb .tch-hero-top { padding-bottom: 16px; border-bottom: 1px solid var(--div); align-items: center; }
-.th-pb .tch-hero-t h1 { letter-spacing: -0.02em; line-height: 1; }
-.th-pb .tch-hero-t > span { font-size: 16px; color: var(--ink2); }
+.th-pb .tch { --card: #fff; --div: #e0e2e7; --line2: #cfd2da; font-family: Barlow, 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+.th-pb .tch :is(h1, h2, h3, .tch-all, .tch-fg-h, .tch-rank, .tch-rank-box > div) { font-family: 'Familjen Grotesk', 'Arial Narrow', sans-serif; font-weight: 700; }
 .th-pb .tch :is(.tch-art, .tch-sticker, svg[stroke="oklch(0.92 0.17 105)"]) { display: none; }
-.th-pb .tch-count { margin-top: 0; }
 .th-pb .tch-cm .cv { font-family: inherit; }
-.th-pb .tch h2 { font-size: 32px !important; letter-spacing: -0.02em; }
-.th-pb .tch-top, .th-pb .tch-sec { padding: 18px 22px 16px; }
-/* The rows as DiscGolfRecs draws them (owner 2026-12-03: "look how calm the sentiment bar area is"): Familjen rank and name,
-   plain description, and a centred vote column with a light count, a borderless bar in three rounded pieces, ink counts
-   and an underlined link. */
-.th-pb .tch-row { gap: 8px 24px; padding: 10px 0; }
-.th-pb .tch-rank { font-family: 'Familjen Grotesk', 'Arial Narrow', sans-serif; font-size: 22px; font-weight: 800; }
-.th-pb .tch .tch-name a { font-family: 'Familjen Grotesk', 'Arial Narrow', sans-serif; font-size: 21px; }
-.th-pb .tch-type { font-size: 13px; padding: 0 10px; }
-.th-pb .tch-desc { font-size: 15px; line-height: 1.4; }
+/* Hero card */
+.th-pb .tch-hero { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 18px 22px 16px; gap: 14px; }
+.th-pb .tch-hero-top { align-items: flex-start; }
+.th-pb .tch-hero-t h1 { font-size: 52px !important; line-height: 1; letter-spacing: -1.04px; }
+.th-pb .tch-hero-t > span { font-size: 17px; line-height: 1.4; color: var(--ink2); }
+.th-pb .tch-count { margin-top: 0; font-size: 14.5px; font-weight: 400; color: var(--ink2); padding: 3px 11px; gap: 7px; border: 1.5px solid var(--line2); }
+.th-pb .tch-qm { border-top: 1px solid var(--div); padding-top: 10px; gap: 6px; }
+.th-pb .tch-qm-l { font-size: 15px; font-weight: 700; }
+.th-pb .tch :is(.tch-chip, .tch-arm) { font-size: 16px; font-weight: 400; }
+.th-pb .tch .tch-chip { padding: 5px 13px; line-height: 24px; }
+.th-pb .tch .tch-chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.th-pb .tch .tch-arm[aria-pressed="true"] > span { background: var(--ink); color: #fff; }
+.th-pb .tch .tch-qm-sep { width: 1px; background: var(--div); }
+.th-pb .tch :is(.tch-ft, .tch-reset) { font-weight: 400; }
+/* List card */
+.th-pb .tch h2 { font-size: 32px !important; line-height: 1.1; letter-spacing: -0.64px; }
+.th-pb .tch-top { padding: 10px 18px 6px; }
+.th-pb .tch-sec { padding: 18px 22px 16px; }
+.th-pb .tch-sort, .th-pb .tch-sort > button { font-size: 16px; }
+.th-pb .tch-sort > button { font-weight: 400; padding: 6px 14px; gap: 12px; border-radius: 10px; }
+.th-pb .tch-row { gap: 8px 28px; padding: 10px 0; border-bottom: 0; border-top: 1px solid var(--div); }
+.th-pb .tch-top-h + .tch-row { border-top: 0; }
+.th-pb .tch-rank { font-size: 22px; font-weight: 800; line-height: 1.5; }
+.th-pb .tch .tch-name a { font-family: 'Familjen Grotesk', 'Arial Narrow', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.15; }
+.th-pb .tch-type { font-size: 13px; font-weight: 600; padding: 0 10px; line-height: 1.6; }
+.th-pb .tch-desc { font-size: 15px; line-height: 1.4; color: var(--ink); }
+.th-pb .tch-vote { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 2px 11px 2px 6px; border-radius: 999px; background: #e3f6b5; }
+.th-pb .tch-vote > span { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #3e9a2e; box-sizing: border-box; }
+/* Vote column */
 .th-pb .tch-stat { align-items: center; text-align: center; gap: 6px; }
 .th-pb .tch-n { font-size: 14.5px; font-weight: 500; }
+.th-pb .tch .tch-match, .th-pb .tch .tch-match.g, .th-pb .tch .tch-match.y { align-self: center; font-size: 13.5px; font-weight: 700; line-height: 1.5; padding: 2px 11px; border: 1.5px solid var(--ink); background: #e4f8e7; }
 .th-pb .tch-bar { border: 0; border-radius: 0; height: 11px; width: 200px; max-width: 100%; gap: 2px; }
-.th-pb .tch-bar i:first-child { border-radius: 999px 0 0 999px; } .th-pb .tch-bar i:last-child { border-radius: 0 999px 999px 0; }
-.th-pb .tch-bar .p { background: rgb(98, 200, 120); } .th-pb .tch-bar .m { background: rgb(240, 209, 107); } .th-pb .tch-bar .n { background: rgb(240, 121, 106); }
-.th-pb .tch-counts { color: var(--ink); }
+.th-pb .tch-bar .p { background: #62c878; border-radius: 999px 0 0 999px; } .th-pb .tch-bar .m { background: #f0d16b; } .th-pb .tch-bar .n { background: #f0796a; border-radius: 0 999px 999px 0; }
+.th-pb .tch-counts { font-size: 12.5px; color: var(--ink); }
 .th-pb .tch-links { justify-content: center; }
-.th-pb .tch .tch-go { text-decoration: underline; text-underline-offset: 3px; }
-.th-pb .tch-match { background: #e3f6d4; border-color: var(--ink); } .th-pb .tch-match.g { background: #c9efcf; } .th-pb .tch-match.y { background: #fbefc4; }
+.th-pb .tch .tch-go { font-size: 13.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .th-pb .tch-all { font-size: 16px; }
 .th-pb .tch .tch-rank-box > div { font-size: 21px; }
 @media (max-width: 639px) {
   .th-pb .tch-hero { padding: 16px 16px 14px; }
   .th-pb .tch-hero-t h1 { font-size: 34px !important; } .th-pb .tch h2 { font-size: 26px !important; }
-  .th-pb .tch-top, .th-pb .tch-sec { padding: 14px 14px 12px; }
-  .th-pb .tch-rank { font-size: 18px; } .th-pb .tch .tch-name a { font-size: 18px; } .th-pb .tch-row { gap: 8px 12px; }
-  .th-pb .tch-stat { align-items: flex-start; text-align: left; } .th-pb .tch-links { justify-content: flex-start; }
+  .th-pb .tch-top { padding: 10px 14px 6px; } .th-pb .tch-sec { padding: 14px 14px 12px; }
+  .th-pb .tch-rank { font-size: 18px; } .th-pb .tch .tch-name a { font-size: 19px; } .th-pb .tch-row { gap: 8px 12px; }
+  .th-pb .tch-stat { align-items: flex-start; text-align: left; }
+  .th-pb .tch .tch-match, .th-pb .tch .tch-match.g, .th-pb .tch .tch-match.y { align-self: flex-start; } .th-pb .tch-links { justify-content: flex-start; }
 }

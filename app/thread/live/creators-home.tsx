@@ -157,7 +157,7 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
               <div className="tch-txt">
                 <span className="tch-name"><a href={th(x?.href ?? r.href)}>{named(r)}</a>{oneShape(r.shape) && <span className="tch-type">{oneShape(r.shape)}</span>}</span>
                 {r.line && <span className="tch-desc">{r.line}</span>}
-                {!HS.community && x?.pill && <span className="tch-pill">{x.pill}</span>}
+                {x?.pill && (HS.community ? <span className="tch-vote"><span aria-hidden="true"/>{x.pill}</span> : <span className="tch-pill">{x.pill}</span>)}
               </div>
               <div className="tch-stat">
                 {mine && m != null ? <span className={`tch-match ${m >= 85 ? "g" : m >= 70 ? "y" : ""}`}>{`${m}% your match`}</span>

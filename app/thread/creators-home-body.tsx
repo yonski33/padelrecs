@@ -78,7 +78,10 @@ export async function CreatorsHomeBody() {
   // as the catalogue list (padelListData, PR #600). Creator reviews add a praise line and a price, never the order or counts.
   const rows = d.rows, curated = d.curated, brands = d.brands;
   // Each row's links (app/thread/row-links.ts, shared with the ranking lists): praise pill, See reviews, the current price.
-  const extra: Record<string, HomeExtra> = await rowLinks(rows, { pills: d.pills ?? {}, hrefOf });
+  const links: Record<string, HomeExtra> = await rowLinks(rows, { pills: d.pills ?? {}, hrefOf });
+  // The community home (owner 2026-12-03): the pill is the paddle's top site vote ("Lots of spin · 12 players",
+  // lib/thread/vote-pill.ts, as on DiscGolfRecs), never the creator-review praise line.
+  const extra: Record<string, HomeExtra> = COMMUNITY ? Object.fromEntries(Object.entries(links).map(([id, x]) => [id, { ...x, pill: d.pills?.[id] ?? null }])) : links;
   const now = Date.now();
   const total = home ? `${home.total.toLocaleString("en-US")} reviews ${niche.id === "pickleball" || niche.id === "skin" ? "summarized" : "summarised"}` : "";
   const name = (slug: string) => { const r = bySlug.get(slug); return r ? withoutYear(r.name) : slug; };
