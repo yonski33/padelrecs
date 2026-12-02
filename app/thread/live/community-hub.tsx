@@ -31,8 +31,8 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
       <h2>{href ? <a href={href}>{p.title}</a> : p.title}</h2>
       {(p.flair || p.paddle) && <div className="tags"><Flair k={p.flair}/>{p.paddle && <a className="pchip" href={p.paddle.href}>{p.paddle.pic ? <img src={p.paddle.pic} alt="" loading="lazy"/> : "🏓"}{p.paddle.name}</a>}</div>}
       {p.excerpt && <p className="ex">{p.excerpt}</p>}
-      <div className="acts"><a className="act" href={href ? `${href}#replies` : "#"}>{`💬 ${p.replies ? plural(p.replies, "reply", "replies") : "Reply"}`}</a>
-        {href && <button type="button" className="act" onClick={() => copyLink(href, toast.show)}>↗ Share</button>}</div>
+      <div className="acts"><a className="act" href={href ? `${href}#replies` : "#"}>{`${p.replies ? plural(p.replies, "reply", "replies") : "Reply"}`}</a>
+        {href && <button type="button" className="act" onClick={() => copyLink(href, toast.show)}>Share</button>}</div>
     </article>; };
   return <div className="cv"><div className="page">
     <section className="hero"><h1>The pickleball <span className="hl">community</span></h1>
