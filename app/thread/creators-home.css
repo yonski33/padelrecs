@@ -224,14 +224,29 @@ body:has(.th-pb .tch), body:has(.th-pb .tch) .th { background: #f1f0e8; }
 .th-pb .tch-cm .cv { font-family: inherit; }
 .th-pb .tch h2 { font-size: 32px !important; letter-spacing: -0.02em; }
 .th-pb .tch-top, .th-pb .tch-sec { padding: 18px 22px 16px; }
-.th-pb .tch-rank { font-family: Poppins, system-ui, sans-serif; font-size: 18px; font-weight: 700; color: var(--ink2); }
-.th-pb .tch .tch-name a { font-size: 17px; }
-.th-pb .tch-desc { font-size: 14.5px; color: var(--ink2); }
+/* The rows as DiscGolfRecs draws them (owner 2026-12-03: "look how calm the sentiment bar area is"): Familjen rank and name,
+   plain description, and a centred vote column with a light count, a borderless bar in three rounded pieces, ink counts
+   and an underlined link. */
+.th-pb .tch-row { gap: 8px 24px; padding: 10px 0; }
+.th-pb .tch-rank { font-family: 'Familjen Grotesk', 'Arial Narrow', sans-serif; font-size: 22px; font-weight: 800; }
+.th-pb .tch .tch-name a { font-family: 'Familjen Grotesk', 'Arial Narrow', sans-serif; font-size: 21px; }
+.th-pb .tch-type { font-size: 13px; padding: 0 10px; }
+.th-pb .tch-desc { font-size: 15px; line-height: 1.4; }
+.th-pb .tch-stat { align-items: center; text-align: center; gap: 6px; }
+.th-pb .tch-n { font-size: 14.5px; font-weight: 500; }
+.th-pb .tch-bar { border: 0; border-radius: 0; height: 11px; width: 200px; max-width: 100%; gap: 2px; }
+.th-pb .tch-bar i:first-child { border-radius: 999px 0 0 999px; } .th-pb .tch-bar i:last-child { border-radius: 0 999px 999px 0; }
+.th-pb .tch-bar .p { background: rgb(98, 200, 120); } .th-pb .tch-bar .m { background: rgb(240, 209, 107); } .th-pb .tch-bar .n { background: rgb(240, 121, 106); }
+.th-pb .tch-counts { color: var(--ink); }
+.th-pb .tch-links { justify-content: center; }
+.th-pb .tch .tch-go { text-decoration: underline; text-underline-offset: 3px; }
+.th-pb .tch-match { background: #e3f6d4; border-color: var(--ink); } .th-pb .tch-match.g { background: #c9efcf; } .th-pb .tch-match.y { background: #fbefc4; }
 .th-pb .tch-all { font-size: 16px; }
 .th-pb .tch .tch-rank-box > div { font-size: 21px; }
 @media (max-width: 639px) {
   .th-pb .tch-hero { padding: 16px 16px 14px; }
   .th-pb .tch-hero-t h1 { font-size: 34px !important; } .th-pb .tch h2 { font-size: 26px !important; }
   .th-pb .tch-top, .th-pb .tch-sec { padding: 14px 14px 12px; }
-  .th-pb .tch-rank { font-size: 15px; }
+  .th-pb .tch-rank { font-size: 18px; } .th-pb .tch .tch-name a { font-size: 18px; } .th-pb .tch-row { gap: 8px 12px; }
+  .th-pb .tch-stat { align-items: flex-start; text-align: left; } .th-pb .tch-links { justify-content: flex-start; }
 }
