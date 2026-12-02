@@ -20,7 +20,6 @@ import { threadTitle } from "../../lib/thread/web-sources";
 import { creatorVoteGroups } from "../../lib/thread/creator-votes";
 import { traitSeed } from "../../lib/thread/trait-seed";
 import { W } from "../../lib/thread/words";
-import { ago } from "../../lib/thread/forum";
 import { withoutYear, shortModel } from "../../lib/brand-name";
 import { JsonLd, crumbs } from "./seo";
 import { paddleReviews } from "./paddle-reviews";
@@ -38,6 +37,11 @@ const day = (d: string) => { const t = Date.parse(d); if (!Number.isFinite(t)) r
 const para = (r: PdReview) => [sentence(r.quote), sentence(r.plus), sentence(r.minus)].filter(Boolean).join(" ");
 const clock = (s: number | null) => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : null);
 const ytId = (url: string, video: string | null) => video ?? /(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/.exec(url)?.[1] ?? null;
+/** The thread a Reddit link points at (its /comments/<id>), so comments from one thread count once. */
+const threadOf = (u: string) => /\/comments\/([a-z0-9]+)/i.exec(u)?.[1] ?? u;
+const webItems = <T extends { sourceUrl: string }>(list: T[]) => { const seen = new Set<string>(); return list.filter(e => { const k = threadOf(e.sourceUrl); if (seen.has(k)) return false; seen.add(k); return true; }); };
+/** Reddit cuts link slugs at about 50 characters, so a title that long is likely cut: it gets "…". */
+const linkTitle = (u: string) => { const t = threadTitle(u); return t && t.length >= 44 ? `${t}…` : t; };
 const monthYear = (d: string) => { const t = Date.parse(d.length === 7 ? `${d}-01` : d); return Number.isFinite(t) ? new Date(t).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : d; };
 
 export async function CommunityPaddleBody({ slug }: { slug: string }) {
@@ -49,11 +53,10 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
   const cards = await popCards(rows, { prices, external: ctx.data.external }), byId = new Map(cards.map(c => [c.id, c])), me = byId.get(r.id); if (!me) return null;
   const p = await popPaddle(r, me, { all: current, lists, cards: byId, external: ctx.data.external });
   const full = ctx.data.listed.find(x => x.id === r.id), brand = full ? ctx.data.brands.find(b => b.id === full.brandId) ?? null : null;
-  const name = withoutYear(r.name), short = shortModel(name, brand?.name ?? me.brand), now = Date.now();
+  const name = withoutYear(r.name), short = shortModel(name, brand?.name ?? me.brand);
   // The community for this paddle: its posts (newest first), who plays it, what got answered.
   const mine = forum.threads.filter(t => t.rackets.includes(r.id));
   const owners = new Set<string>(); for (const t of mine) { if (t.playsIt) owners.add(t.who); for (const x of t.replies) if (x.playsIt) owners.add(x.who); }
-  const events = mine.flatMap(t => { const head = t.source === "story" ? t.title : ""; return [{ who: t.who, at: t.at, head, text: t.body }, ...t.replies.map(x => ({ who: x.who, at: x.at, head, text: x.body }))]; }).sort((a, b) => b.at.localeCompare(a.at));
   // "157 players vote “lots of spin”": the spin box's top answer, when it is "Lots".
   const spin = p.hip.find(h => h.label === "Spin")?.vote?.[0];
   const view: CommunityPaddleView = {
@@ -72,9 +75,12 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
     experts: expertPicks(niche.id, r.slug).map(x => ({ badge: `#${x.position}`, outlet: x.l.outlet, title: x.l.title, pick: x.label, date: `Updated ${monthYear(x.l.date)}`, url: x.l.url })),
     similar: p.similar.map(s => ({ href: s.c.href, name: withoutYear(`${s.c.brand} ${s.c.name}`.replace(new RegExp(`^${s.c.brand}\\s+${s.c.brand}\\s+`, "i"), `${s.c.brand} `)), pic: s.c.pic, line: s.plus ?? s.c.line, pos: s.c.pos, mix: s.c.mix, neg: s.c.neg })),
     shops: p.shops, ranked: p.ranked.map(x => ({ rank: x.rank, label: x.label, href: x.href })).sort((a, b) => a.rank - b.rank),
-    latest: events.slice(0, 3).map(e => ({ who: e.who, ago: ago(e.at, now), head: cut(e.head, 60), text: cut(e.text.replace(/^@\S+\s+/, ""), 140) })),
-    web: ctx.data.external.filter(e => e.racketId === r.id && e.sourcePlatform === "Reddit" && e.summary).sort((a, b) => (b.sourceDate ?? b.createdAt).localeCompare(a.sourceDate ?? a.createdAt)).slice(0, 2)
-      .map(e => ({ sub: e.sourceUrl.match(/reddit\.com\/(r\/[A-Za-z0-9_]+)/)?.[1] ?? e.sourceName, title: threadTitle(e.sourceUrl) ?? e.sourceName, text: cut(e.summary!.replace(/\s+/g, " "), 140), url: e.sourceUrl })),
+    // The catalog's specs (owner 2026-12-02), in the site's spec order; empty ones are left out, and the shape (already a pill).
+    specs: niche.specs.filter(s => s.column !== "shape").map(s => [s.label, String((full as Record<string, unknown> | undefined)?.[s.column] ?? "").trim()] as [string, string]).filter(([, v]) => v !== ""),
+    // One item per Reddit thread (owner 2026-12-02: two comments from one thread looked doubled). A title from the link
+    // ends in "…" when Reddit cut the link short.
+    web: webItems(ctx.data.external.filter(e => e.racketId === r.id && e.sourcePlatform === "Reddit" && e.summary).sort((a, b) => (b.sourceDate ?? b.createdAt).localeCompare(a.sourceDate ?? a.createdAt)))
+      .slice(0, 2).map(e => ({ sub: e.sourceUrl.match(/reddit\.com\/(r\/[A-Za-z0-9_]+)/)?.[1] ?? e.sourceName, title: linkTitle(e.sourceUrl) ?? e.sourceName, text: cut(e.summary!.replace(/\s+/g, " "), 140), url: e.sourceUrl })),
   };
   const ld = { "@context": "https://schema.org", "@graph": [crumbs([{ name: catalogLabel, path: catalogPath }, ...(brand ? [{ name: brand.name, path: `/brands/${brand.slug}` }] : []), { name: r.name, path: r.href }])] };
   return <Shell active="rackets"><CommunityFonts/><JsonLd data={ld}/><CommunityPaddle d={view}/></Shell>;
