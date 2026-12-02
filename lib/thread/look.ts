@@ -164,11 +164,12 @@ export function threadPath(pathname: string, catalog = catalogPath, nicheId = ni
     if (who) return `/thread/reviewers/${who[1]}`;
   }
   // The community (owner mocks 2026-12-01; PickleballRecs, SkinRecs since 2026-12-03): lib/thread/sites.ts FORUM_SITES.
+  // Public address /discussions since 2026-12-03 (owner); the old /forum addresses answer with a 301 (forumMove below).
   if (forumSite(nicheId)) {
-    if (p === "/forum") return "/thread/forum";
-    const member = /^\/forum\/members\/([a-z0-9-]{1,60})$/.exec(p);
+    if (p === "/discussions") return "/thread/forum";
+    const member = /^\/discussions\/members\/([a-z0-9-]{1,60})$/.exec(p);
     if (member) return `/thread/forum/members/${member[1]}`;
-    const thread = /^\/forum\/([a-z0-9-]{1,100})$/.exec(p);
+    const thread = /^\/discussions\/([a-z0-9-]{1,100})$/.exec(p);
     if (thread) return `/thread/forum/${thread[1]}`;
   }
   if (p === "/brands") return "/thread/brands";
@@ -197,4 +198,13 @@ export function th(href: string, catalog = catalogPath, preview = !THREAD_DEFAUL
   if (!threadPath(path, catalog)) return href;
   const q = new URLSearchParams(query); q.set("look", THREAD_LOOK);
   return `${path}?${q.toString()}${hash ? `#${hash}` : ""}`;
+}
+
+/** The community moved from /forum to /discussions (owner 2026-12-03): the old address of a page on a community site, mapped
+ *  to its new one (the query kept by the caller), or null. Covers the hub, posts, /forum/new and member pages. */
+export function forumMove(p: string, nicheId: string): string | null {
+  if (!forumSite(nicheId)) return null;
+  if (p === "/forum" || p === "/forum/") return "/discussions";
+  const m = /^\/forum(\/[a-z0-9-]{1,100}(?:\/[a-z0-9-]{1,60})?)\/?$/.exec(p);
+  return m ? `/discussions${m[1]}` : null;
 }

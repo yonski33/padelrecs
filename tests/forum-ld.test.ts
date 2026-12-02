@@ -14,7 +14,7 @@ const post = forumPostingLd({ base: "https://www.pickleballrecs.com", slug: "cor
 const required = (x: Record<string, unknown>, where: string) => {
   const a = x.author as { "@type": string; name: string } | undefined;
   assert.equal(a?.["@type"], "Person", `${where}: author`); assert.ok(a?.name, `${where}: author name`);
-  assert.match(String((a as { url?: string }).url), /^https:\/\/www\.pickleballrecs\.com\/forum\/members\/[a-z0-9-]+$/, `${where}: author profile url`);
+  assert.match(String((a as { url?: string }).url), /^https:\/\/www\.pickleballrecs\.com\/discussions\/members\/[a-z0-9-]+$/, `${where}: author profile url`);
   assert.match(String(x.datePublished), /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/, `${where}: ISO 8601 date with a timezone`);
   assert.ok(String(x.text ?? "").length > 0, `${where}: text`);
 };
@@ -22,7 +22,7 @@ const required = (x: Record<string, unknown>, where: string) => {
 test("the post parses as JSON and has the required fields, with absolute urls", () => {
   const p = JSON.parse(JSON.stringify(post)) as Record<string, unknown>;
   assert.equal(p["@type"], "DiscussionForumPosting");
-  assert.equal(p.url, "https://www.pickleballrecs.com/forum/coral-pro-three-months-in-ab12cd34");
+  assert.equal(p.url, "https://www.pickleballrecs.com/discussions/coral-pro-three-months-in-ab12cd34");
   assert.equal(p.mainEntityOfPage, p.url);
   assert.equal(p.headline, "Coral Pro, three months in");
   required(p, "post");
@@ -35,7 +35,7 @@ test("every reply, nested as on the page, has the required fields and its own ad
   assert.equal(top.length, 2);
   const kid = (top[0]!.comment as Record<string, unknown>[])[0]!;
   for (const [x, w] of [[top[0]!, "reply"], [kid, "nested reply"], [top[1]!, "second reply"]] as const) {
-    assert.equal(x["@type"], "Comment"); required(x, w); assert.match(String(x["@id"]), /^https:\/\/www\.pickleballrecs\.com\/forum\/.+#r-r\d$/); }
+    assert.equal(x["@type"], "Comment"); required(x, w); assert.match(String(x["@id"]), /^https:\/\/www\.pickleballrecs\.com\/discussions\/.+#r-r\d$/); }
   assert.equal("comment" in top[1]!, false, "no empty comment arrays");
 });
 
@@ -47,14 +47,14 @@ test("text is plain (tags stripped, line breaks kept) and dates become ISO 8601"
 test("the hub lists posts without making one the main entity", () => {
   const l = forumListLd("https://www.pickleballrecs.com", [{ slug: "a-1", title: "A" }, { slug: "b-2", title: "B" }]);
   assert.equal(l["@type"], "ItemList");
-  assert.deepEqual(l.itemListElement.map(x => [x.position, x.url]), [[1, "https://www.pickleballrecs.com/forum/a-1"], [2, "https://www.pickleballrecs.com/forum/b-2"]]);
+  assert.deepEqual(l.itemListElement.map(x => [x.position, x.url]), [[1, "https://www.pickleballrecs.com/discussions/a-1"], [2, "https://www.pickleballrecs.com/discussions/b-2"]]);
 });
 
 test("a member profile is a ProfilePage about one Person, with real counts and no follow numbers", () => {
   const p = JSON.parse(JSON.stringify(profilePageLd({ base: "https://www.pickleballrecs.com", name: "Sarah K", dateCreated: "2026-08-01 10:00:00+00", dateModified: "2026-11-28T09:00:00Z", posts: 4, replies: 9 }))) as Record<string, any>;
   assert.equal(p["@type"], "ProfilePage");
   assert.equal(p.mainEntity["@type"], "Person"); assert.equal(p.mainEntity.name, "Sarah K");
-  assert.equal(p.url, "https://www.pickleballrecs.com/forum/members/sarah-k");
+  assert.equal(p.url, "https://www.pickleballrecs.com/discussions/members/sarah-k");
   assert.equal(p.mainEntity.agentInteractionStatistic.userInteractionCount, 13);
   assert.equal(p.dateCreated, "2026-08-01T10:00:00.000Z");
   assert.equal(JSON.stringify(p).includes("FollowAction"), false, "no follow feature, no follow counts");

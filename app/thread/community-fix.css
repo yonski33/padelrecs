@@ -7,10 +7,10 @@ body:has(.th) .th .lvc .compose .cmsg { margin: 8px 2px 0; font-size: 13px; font
 body:has(.th) .th .lvt .reply .nm { border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13.5px; background: #fff; }
 body:has(.th) .th .lvt .cmsg { margin: 10px 2px 0; font-size: 13px; font-weight: 600; color: var(--muted); }
 body:has(.th) .th .lvt .none0 { margin: 6px 0 2px; color: var(--muted); font-size: 14px; }
-/* Author names link to their profile (/forum/members/<name>) without looking like links until hovered. */
+/* Author names link to their profile (/discussions/members/<name>) without looking like links until hovered. */
 body:has(.th) .th :is(.lvc, .lvt) a.who { color: inherit; text-decoration: none; }
 body:has(.th) .th :is(.lvc, .lvt) a.who:hover { text-decoration: underline; }
-/* New post page (/forum/new): the form in the hub's own look. */
+/* New post page (/discussions/new): the form in the hub's own look. */
 body:has(.th) .th .lvc .npost fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 body:has(.th) .th .lvc .npost fieldset:disabled { opacity: .55; }
 body:has(.th) .th .lvc .npost .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 16px; }

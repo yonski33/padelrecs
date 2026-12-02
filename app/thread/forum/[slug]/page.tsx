@@ -1,4 +1,4 @@
-// PickleballRecs community post (/forum/<slug>) in the live design (owner mock "Post page (live homepage style)", 2026-12-02).
+// PickleballRecs community post (/discussions/<slug>) in the live design (owner mock "Post page (live homepage style)", 2026-12-02).
 // The post is a paddle-page post, a written review or a community post (forum-data.ts); replies nest under the reply they
 // answer: a real child on review and story pages, an "@Name" reply on paddle-page posts (comments keep one level). Its search
 // data: the breadcrumbs and a DiscussionForumPosting built from what the page shows. No prices or shop links anywhere in the
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const x = await forumThread((await params).slug);
   // Older paddle-page comments and reviews (not community posts, forum-data.ts COMMUNITY_START) keep a page for the paddle
   // page's links, but are not offered to search as forum threads.
-  return x ? { title: x.t.title, description: cut(x.t.body.replace(/\s+/g, " "), 155), alternates: { canonical: `/forum/${x.t.slug}` },
+  return x ? { title: x.t.title, description: cut(x.t.body.replace(/\s+/g, " "), 155), alternates: { canonical: `/discussions/${x.t.slug}` },
     ...(x.t.community ? {} : { robots: { index: false, follow: true } }) } : {};
 }
 
@@ -60,18 +60,18 @@ export default async function CommunityPostPage({ params }: P) {
   const paras = t.body.split(/\n{2,}|\r?\n/).map(s => s.trim()).filter(Boolean);
   // The admin's tools on the page (app/api/funtimes/forum): a community post or a comment by id; a written review opens in the admin editor.
   const mod: PostView["mod"] = t.source === "review" ? { kind: null, id: t.id, title: t.title, body: t.body } : { kind: t.source === "story" ? "story" : "comment", id: t.id, title: t.title, body: t.body };
-  const d: PostView = { mod, page: t.page, parentId: t.parentId, childReplies: t.source !== "comment", flair: t.flair, crumbType: t.flair ? { label: KIND[t.flair].chip, href: `/forum?type=${t.flair}` } : null,
+  const d: PostView = { mod, page: t.page, parentId: t.parentId, childReplies: t.source !== "comment", flair: t.flair, crumbType: t.flair ? { label: KIND[t.flair].chip, href: `/discussions?type=${t.flair}` } : null,
     title: t.title, paras: paras.length ? paras : [t.body], who: t.who, level: t.level, ago: ago(t.at, now), playsIt: t.playsIt,
     vote: t.stance ? STANCE_WORD[t.stance].charAt(0).toUpperCase() + STANCE_WORD[t.stance].slice(1) : null,
     paddle: rk ? { name: withoutYear(rk.name), short: short ?? withoutYear(rk.name), href: rk.href, pic: rk.pic, pos: rk.pos, mix: rk.mix, neg: rk.neg, ranks } : null,
-    replies: tree(t, now), more: same.slice(0, 3).map(o => ({ href: `/forum/${o.slug}`, title: o.title, note: note(o) })),
-    moreAll: rk && same.length >= 1 ? { href: `/forum?q=${encodeURIComponent(withoutYear(rk.name))}`, n: same.length + 1 } : null };
+    replies: tree(t, now), more: same.slice(0, 3).map(o => ({ href: `/discussions/${o.slug}`, title: o.title, note: note(o) })),
+    moreAll: rk && same.length >= 1 ? { href: `/discussions?q=${encodeURIComponent(withoutYear(rk.name))}`, n: same.length + 1 } : null };
   // Search: breadcrumbs and the DiscussionForumPosting, from the same rows the page shows (lib/thread/forum-ld.ts).
   const ldOf = (r: PostReply): LdReply => ({ id: r.id, who: r.who, at: r.at, body: r.body, kids: r.kids.map(ldOf) });
   const ld = { "@context": "https://schema.org", "@graph": [
-    crumbs([{ name: "Community", path: "/forum" }, { name: t.title, path: `/forum/${t.slug}` }]),
+    crumbs([{ name: "Discussions", path: "/discussions" }, { name: t.title, path: `/discussions/${t.slug}` }]),
     ...(!t.community ? [] : [forumPostingLd({ base: base(), slug: t.slug, title: t.title, body: t.body, who: t.who, at: t.at, replies: d.replies.map(ldOf), replyCount: t.replies.length,
       paddle: rk ? { name: withoutYear(rk.name), href: rk.href } : null })]),
   ] };
-  return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}><Fonts/><JsonLd data={ld}/><CommunityPost d={d} profiles={profiles}/></Shell>;
+  return <Shell active="community" cta={{ label: "+ New post", href: "/discussions/new" }}><Fonts/><JsonLd data={ld}/><CommunityPost d={d} profiles={profiles}/></Shell>;
 }

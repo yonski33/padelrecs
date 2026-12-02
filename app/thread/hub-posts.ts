@@ -1,4 +1,4 @@
-// The community feed's rows (live/community-hub.tsx HubPost) from the community posts: the /forum feed and the PickleballRecs
+// The community feed's rows (live/community-hub.tsx HubPost) from the community posts: the /discussions feed and the PickleballRecs
 // home's "From the community" (owner 2026-12-03) show the same rows.
 import { ago } from "../../lib/thread/forum";
 import { withoutYear } from "../../lib/brand-name";

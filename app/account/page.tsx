@@ -25,15 +25,15 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   try { if (process.env.DATABASE_URL) me = await currentPlayer(await database()); } catch (error) { console.error("Account page read failed", error); }
   const initial = me ? { signedIn: true as const, email: me.user.email, account: me.account && { name: me.account.name, level: me.account.level, side: me.account.side, status: me.account.status } } : { signedIn: false as const };
   // The community site's signed-out page in the refreshed look (owner handoff 2026-12-02).
-  if (!me && forumSite(niche.id)) return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}>
+  if (!me && forumSite(niche.id)) return <Shell active="community" cta={{ label: "+ New post", href: "/discussions/new" }}>
     <CommunitySignIn next={q.next ? safeNext(q.next) : null} failed={q.signin === "failed"} google={await googleSignIn()} googleId={await googleClientId()}/></Shell>;
   const panel = <AccountPanel initial={initial} next={q.next ? safeNext(q.next) : null} failed={q.signin === "failed"}
     levels={profileValues("playerLevel")} sides={profileValues("playingSide")} google={!me && await googleSignIn()} googleId={me ? null : await googleClientId()}/>;
   // Signed in on the community site: the same panel in the refreshed look (community-v2.css maps its th-* classes).
-  if (forumSite(niche.id)) return <Shell active="community" cta={{ label: "+ New post", href: "/forum/new" }}><div className="cv"><Fonts/><div className="acct">
+  if (forumSite(niche.id)) return <Shell active="community" cta={{ label: "+ New post", href: "/discussions/new" }}><div className="cv"><Fonts/><div className="acct">
     {/* Owner 2026-12-02: a clear way back to the community from the account page. */}
-    <nav className="acct-top" aria-label="Community"><a className="pill" href={q.next ? safeNext(q.next) : "/forum"}>{q.next && safeNext(q.next) !== "/forum" ? "← Back to where you were" : "← Back to the community"}</a>
-      <a className="pill pri" href="/forum/new">＋ Start a post</a></nav>{panel}</div></div></Shell>;
+    <nav className="acct-top" aria-label="Community"><a className="pill" href={q.next ? safeNext(q.next) : "/discussions"}>{q.next && safeNext(q.next) !== "/discussions" ? "← Back to where you were" : "← Back to discussions"}</a>
+      <a className="pill pri" href="/discussions/new">＋ Start a post</a></nav>{panel}</div></div></Shell>;
   return <Shell>
     <main className="th-main">
       <div className="th-col" style={{ maxWidth: 620 }}>

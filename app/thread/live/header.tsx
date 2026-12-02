@@ -26,7 +26,7 @@ export type Section = "rackets" | "rankings" | "community" | "creators" | "brand
 /** Creators sits after Rankings on sites with creator pages (owner mock 2026-11-27, lib/thread/sites.ts REVIEWER_PAGES). */
 const PADEL_NAV: [Exclude<Section, null>, string, string][] = [["rackets", niche.words.Many, catalogPath], ["rankings", "Rankings", "/rankings"],
   // The community (owner mocks 2026-12-02: Paddles · Rankings · Community · Creators · Guides) on the forum sites.
-  ...(forumSite(niche.id) ? [["community", "Community", "/forum"] as [Exclude<Section, null>, string, string]] : []),
+  ...(forumSite(niche.id) ? [["community", "Discussions", "/discussions"] as [Exclude<Section, null>, string, string]] : []),
   ...(reviewerPagesOn(niche.id) ? [["creators", "Creators", "/creators"] as [Exclude<Section, null>, string, string]] : []), ["guides", "Guides", GUIDE_PATHS.racket]];
 /** StackRecs (no guides yet): Tools and Rankings. "rackets" stays the catalogue's section key. */
 const STACK_NAV: [Exclude<Section, null>, string, string][] = [["rackets", "Tools", catalogPath], ["rankings", "Rankings", "/rankings"]];
@@ -42,7 +42,10 @@ function Search({ id, shortcut = true }: { id: string; shortcut?: boolean }) {
 
 /** cta: the header's button in place of "Add a review" (the community pages: "+ New post", owner mocks 2026-12-02). */
 export type HeaderCta = { label: string; href: string };
-export function ThreadHeader({ active, stories = false, cta }: { active: Section; /** Member stories are live (PadelRecs). */ stories?: boolean; cta?: HeaderCta }) {
+/** PickleballRecs (owner 2026-12-03): "+ New post" in place of "Add a review" on every page. */
+const SITE_CTA: HeaderCta | undefined = niche.id === "pickleball" ? { label: "+ New post", href: "/discussions/new" } : undefined;
+export function ThreadHeader({ active, stories = false, cta: pageCta }: { active: Section; /** Member stories are live (PadelRecs). */ stories?: boolean; cta?: HeaderCta }) {
+  const cta = pageCta ?? SITE_CTA;
   const NAV = stories ? [...SITE_NAV, ["stories", "Stories", "/stories"] as [Exclude<Section, null>, string, string]] : SITE_NAV;
   const [open, setOpen] = useState(false);
   // The height left above the phone keyboard (visualViewport), so the menu's suggestion list ends above it and scrolls.

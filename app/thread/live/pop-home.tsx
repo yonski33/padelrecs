@@ -225,7 +225,7 @@ function CalmHome({ calm, cards, byId, shown, mine, picks, setPicks, anyPick, op
   return <VideoProvider><div className="ppc" ref={wall}>
     <div className="top"><h1>The pickleball paddle <span>community</span></h1>
       <p>Players sharing what they actually play. Every ranking here comes from player votes, plus YouTube and Reddit reviews.</p>
-      <div className="counts">{calm.threads > 0 && <a className="cnt" href={popUrl("/forum")}><b>{calm.threads}</b>{` community ${calm.threads === 1 ? "thread" : "threads"} · join ›`}</a>}
+      <div className="counts">{calm.threads > 0 && <a className="cnt" href={popUrl("/discussions")}><b>{calm.threads}</b>{` community ${calm.threads === 1 ? "thread" : "threads"} · join ›`}</a>}
         {calm.week > 0 && <span><b>{calm.week}</b>{` new ${calm.week === 1 ? "post" : "posts"} this week`}</span>}<span><b>{calm.votes.toLocaleString("en-US")}</b> player votes</span></div></div>
     <section className="finder" id="finder" aria-label="Find my paddle"><div className="fq"><span className="tag">FIND MY PADDLE</span>
       <span className="grp"><strong>I’m</strong>{LEVEL_OPTS.map(v => <button key={v} type="button" className="chip" aria-pressed={picks.level === v} onClick={() => setPicks({ level: picks.level === v ? null : v })}>{LEVEL[v]}</button>)}</span>
@@ -239,19 +239,19 @@ function CalmHome({ calm, cards, byId, shown, mine, picks, setPicks, anyPick, op
     {/* Owner 2026-12-02: no community section on the home until the community has posts. */}
     {calm.threads > 0 && <section className="comm2" id="comm" aria-label="Community"><div className="ch2"><h2>💬 From the community</h2>
       <span className="live"><i/>{`${calm.threads} ${calm.threads === 1 ? "thread" : "threads"}${calm.week ? ` · ${calm.week} new this week` : ""}`}</span></div>
-      <div className="askrow"><input value={ask} onChange={e => setAsk(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && ask.trim()) location.href = `${popUrl("/forum/new")}&t=${encodeURIComponent(ask.trim())}`; }}
+      <div className="askrow"><input value={ask} onChange={e => setAsk(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && ask.trim()) location.href = `${popUrl("/discussions/new")}&t=${encodeURIComponent(ask.trim())}`; }}
         placeholder="Ask a question, share a tip or review your paddle…" aria-label="Your question"/>
-        <a className="post" href={`${popUrl("/forum/new")}${ask.trim() ? `&t=${encodeURIComponent(ask.trim())}` : ""}`}>Post</a></div>
+        <a className="post" href={`${popUrl("/discussions/new")}${ask.trim() ? `&t=${encodeURIComponent(ask.trim())}` : ""}`}>Post</a></div>
       <h3 className="trh">🔥 Trending this week</h3>
-      <div className="tlist">{calm.trending.map(t => <a key={t.slug} className="tl" href={popUrl(`/forum/${t.slug}`)}>
+      <div className="tlist">{calm.trending.map(t => <a key={t.slug} className="tl" href={popUrl(`/discussions/${t.slug}`)}>
         <span className="cav" style={{ width: 32, height: 32, background: tcav(t.who), fontSize: 13 }}>{(t.who.trim()[0] ?? "?").toUpperCase()}</span>
         <span className="tlt"><strong>{t.title}</strong><small><span className="ty" style={{ background: KIND[t.kind].bg, color: KIND[t.kind].fg }}>{KIND[t.kind].label}</span>
           {[t.who, t.topic, t.ago].filter(Boolean).join(" · ")}</small></span>
         <span className="trn"><b>{t.replies}</b>{t.replies === 1 ? "reply" : "replies"}</span></a>)}</div>
-      <a className="go2" href={popUrl("/forum")}>Go to the community ›</a></section>}
+      <a className="go2" href={popUrl("/discussions")}>See all discussions ›</a></section>}
     <div className="pp"><div className="pp-wall">{tabRow(0)}{tabRow(1)}</div></div>
     {talk.length > 0 && <><div className="gsec"><h2>💬 Most discussed this week</h2><span>The paddles players are talking about in the community right now</span>
-      <a href={popUrl("/forum")}>Go to the community ›</a></div>
+      <a href={popUrl("/discussions")}>See all discussions ›</a></div>
       <div className="pp"><div className="pp-wall">{talk.map(card)}</div></div></>}
     <a className="allp" href={popUrl("/paddles")}>{`See all ${total} paddles, with filters ›`}</a>
   </div></VideoProvider>;
