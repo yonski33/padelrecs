@@ -74,7 +74,7 @@ export function RankRows({ rows, ratingLabel, opinions, markLoved = false, wire,
         <span className="n">{total > 0 ? `${total} ${total === 1 ? opinions[0] : opinions[1]}` : `No ${opinions[1]} yet`}</span>
         {total > 0 && <span className="bar" aria-hidden="true"><i className="pos" style={{ flex: r.pos }}/><i className="mix" style={{ flex: r.mix }}/><i className="neg" style={{ flex: r.neg }}/></span>}
         {total > 0 && <span className="cnt">{markLoved ? <mark className="mk">{`${r.pos} loved`}</mark> : `${r.pos} loved`}{` · ${r.mix} mixed · ${r.neg} not for me`}</span>}
-        {links && <RowLinks href={r.href} x={x} go={niche.id !== "pickleball"}/>}
+        {links && <RowLinks href={r.href} x={x} go={niche.id !== "pickleball" && niche.id !== "skin"}/>}
       </span>
       {g && <button type="button" className="rk5-pm" aria-expanded={on} aria-controls={`gist-${r.id}`} aria-label={on ? `Hide the quick look at ${r.name}` : `Quick look at ${r.name}`}
         onClick={() => flip(r.id)}/>}

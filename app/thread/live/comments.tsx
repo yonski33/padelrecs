@@ -22,7 +22,6 @@ export type C = { id: string; parentId: string | null; alias: string; body: stri
   type?: "question" | "tip" | "none" | "review" | "bag" | "deal" | "discussion"; playsIt?: boolean };
 /** A written player review shown in the Discussion with a Review flair (owner 2026-12-02); read-only (no votes or replies). */
 export type ReviewItem = { id: string; alias: string; body: string; at: string; take: "pos" | "mix" | "neg"; level?: string | null };
-const TAKE_WORD = { pos: "Loved it", mix: "Mixed", neg: "Not for me" } as const;
 const HELD = "Thanks! Your comment will show once a person has checked it.";
 
 
@@ -147,7 +146,7 @@ export function Comments({ page, title = "Comments", prompt = "Join the conversa
     {err && <span className="th-err" role="alert">{err}</span>}
     <div style={{ display: "flex", flexDirection: "column" }}>
       {rows.map(row => { if ("r" in row) { const r = row.r; return <div key={`rv-${r.id}`} className="th-cm">
-        <div className="th-cm-head">{avatars && <Av name={commenterName(r.alias)}/>}<strong>{commenterName(r.alias)}</strong><span className="th-pill lime">Review</span><span className={`th-pill ${r.take}`}>{TAKE_WORD[r.take]}</span>{r.level && <span>{`· ${r.level}`}</span>}<span>{`· ${ago(r.at)}`}</span></div>
+        <div className="th-cm-head">{avatars && <Av name={commenterName(r.alias)}/>}<strong>{commenterName(r.alias)}</strong>{/* No Review / Loved it pills (owner 2026-12-03: too noisy and childish). */}{r.level && <span>{`· ${r.level}`}</span>}<span>{`· ${ago(r.at)}`}</span></div>
         <p>{r.body}</p></div>; }
         const c = row.c; return <div key={c.id} className="th-cm">
         <div className="th-cm-head">{avatars && <Av name={commenterName(c.alias)}/>}<strong>{commenterName(c.alias)}</strong>{c.member && <MemberMark/>}{c.member && profileLine(c.level, c.side) && <span>{`· ${profileLine(c.level, c.side)}`}</span>}<span>{`· ${ago(c.at)}`}</span><Rename c={c}/></div>

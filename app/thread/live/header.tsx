@@ -42,8 +42,8 @@ function Search({ id, shortcut = true }: { id: string; shortcut?: boolean }) {
 
 /** cta: the header's button in place of "Add a review" (the community pages: "+ New post", owner mocks 2026-12-02). */
 export type HeaderCta = { label: string; href: string };
-/** PickleballRecs (owner 2026-12-03): "+ New post" in place of "Add a review" on every page. */
-const SITE_CTA: HeaderCta | undefined = niche.id === "pickleball" ? { label: "+ New post", href: "/discussions/new" } : undefined;
+/** The community sites (owner 2026-12-03: PickleballRecs, then SkinRecs): "+ New post" in place of "Add a review" on every page. */
+const SITE_CTA: HeaderCta | undefined = forumSite(niche.id) ? { label: "+ New post", href: "/discussions/new" } : undefined;
 export function ThreadHeader({ active, stories = false, cta: pageCta }: { active: Section; /** Member stories are live (PadelRecs). */ stories?: boolean; cta?: HeaderCta }) {
   const cta = pageCta ?? SITE_CTA;
   const NAV = stories ? [...SITE_NAV, ["stories", "Stories", "/stories"] as [Exclude<Section, null>, string, string]] : SITE_NAV;

@@ -31,3 +31,6 @@ body:has(.th) .th.th-skin .cp3-card a.pic { background: transparent; border-colo
 .th.th-skin .rkh-group-h a { color: inherit; text-decoration: none; }
 .th.th-skin .rkh-group-h a:hover { text-decoration: underline; }
 .th.th-skin .rkh > .th-crumbs { font-size: 14px; }
+/* SkinRecs in DiscGolfRecs' look (owner 2026-12-03, thread.css .th-pk): the rankings in DiscGolfRecs' bar and pill colours. */
+.th.th-skin.th-pk .rk5 { --r5-soft: #EFFADB; --r5-chip: #E3F6B5; --r5-pos: #62C878; --r5-mix: #F0D16B; --r5-neg: #F0796A; }
+.th.th-skin.th-pk .rkh { --rh-line: #e0e2e7; --rh-pos: #62C878; --rh-mix: #F0D16B; --rh-neg: #F0796A; }

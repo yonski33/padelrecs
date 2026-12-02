@@ -76,7 +76,7 @@ export function offersFromRows(rows: Record<string, unknown>[], now = Date.now()
   // Dollars only, and only US shops (a euro shop saved as USD showed its euros as dollars), never a review site or a dead link
   // (lib/thread/creator-text.ts shownShop); a shop saved as its web address shows its own name.
   const offers = rows.filter(r => (str(r.currency) ?? "USD") === "USD" && shownShop(String(r.url))).map(r => ({ shop: shopName(String(r.shop)), url: String(r.url), price: Number(r.price),
-    inStock: r.in_stock === true || r.in_stock === "t", edition: str(r.edition), affiliate: r.affiliate === true || r.affiliate === "t", checkedAt: str(r.checked_at) }))
+    inStock: r.in_stock === true || r.in_stock === "t", edition: str(r.edition), affiliate: r.affiliate === true || r.affiliate === "t", checkedAt: str(r.checked_at), title: str(r.listing_title) }))
     .sort((a, b) => Number(b.inStock) - Number(a.inStock) || a.price - b.price);
   if (!offers.length) return null;
   const checked = rows.map(r => str(r.checked_at) ?? "").sort().pop()!.slice(0, 10);

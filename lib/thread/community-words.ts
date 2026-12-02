@@ -30,6 +30,7 @@ const PICKLEBALL = {
   /** "how the <short> plays for you": the discussion box's prompt. */ worksVerb: "plays",
   alsoTitle: "Players also compare", alsoSub: "Similar paddles players look at", affiliate: "Affiliate links. A commission never changes what players say.",
   /** The shape pill: "Elongated shape" on pickleball. */ shapeWord: " shape",
+  /** A long comma list in the specs (SkinRecs' key ingredients, owner 2026-12-03) as a full-width row of chips under the boxes. */ listSpecs: false,
   /** Flair words (Deal is a filter only). */
   flair: { question: "Question", review: "Player review", tip: "Tip", bag: "My bag", deal: "Deal", discussion: "Discussion" } as Record<ForumKind, string>,
   /** A title's example per flair, on the new-post page. */
@@ -40,8 +41,8 @@ const PICKLEBALL = {
 type Words = typeof PICKLEBALL;
 const SITES: Record<string, Words> = {
   pickleball: PICKLEBALL,
-  skin: { ...PICKLEBALL, heroTitle: null, item: "product", items: "products", Item: "Product", Items: "Products", icon: "🧴", sport: "skincare",
-    heroSub: "Reviews, routines, tips and questions from people who use the products. Tag the product you’re talking about so others who use it can find it.",
+  skin: { ...PICKLEBALL, heroTitle: "Skincare discussions", item: "product", items: "products", Item: "Product", Items: "Products", icon: "🧴", sport: "skincare",
+    heroSub: "Talk products, ask questions and share your routines and experiences with others.",
     owns: "Uses it", ownsVerb: "I use the", opinion: "opinion",
     pinTitle: "New here? Say hi and share your routine", pinSub: "Your skin type, what you use, what you want to fix",
     shareSub: "A quick review, a tip or a question. Tag the product so people who use it can find it.",
@@ -56,7 +57,7 @@ const SITES: Record<string, Words> = {
     opinions: "opinions", sayTitle: "What people say", tldrTitle: "TL;DR from skincare posts", usedQ: "Used it? How was it overall?",
     voteToast: "Vote counted. Now tap how it works for you below.", traitsFoot: "Tap the options that match how it works for you. Your votes update these counts.",
     worksVerb: "works", alsoTitle: "Also compared", alsoSub: "Similar products people look at", affiliate: "Affiliate links. A commission never changes what people say.",
-    shapeWord: "",
+    shapeWord: "", listSpecs: true,
     flair: { question: "Question", review: "Review", tip: "Tip", bag: "My routine", deal: "Deal", discussion: "Discussion" },
     hint: { question: "e.g. Gentle cleanser for oily, acne-prone skin?", review: "e.g. CeraVe PM lotion after two months: calmer, less tight",
       tip: "e.g. Retinol every other night stopped the peeling", bag: "e.g. My morning routine for dry, sensitive skin", deal: "e.g. Gentle cleanser for oily, acne-prone skin?",

@@ -45,7 +45,8 @@ const cap = (s: string) => s ? s[0].toUpperCase() + s.slice(1) : s;
 const short = (label: string) => label.replace(/^Best (for )?/, "").replace(/^./, c => c.toUpperCase());
 
 const { one: ONE, many: MANY } = niche.words;
-const PICKLEBALL = niche.id === "pickleball", DG = niche.id === "discgolf", SKIN = niche.id === "skin", SR = niche.id === "simracing", LT = niche.id === "laptop", CF = niche.id === "coffee";
+// The community sites (owner 2026-12-03, PickleballRecs then SkinRecs): the product page's comment section in the list's column.
+const PICKLEBALL = niche.id === "pickleball", TALK = PICKLEBALL || niche.id === "skin", DG = niche.id === "discgolf", SKIN = niche.id === "skin", SR = niche.id === "simracing", LT = niche.id === "laptop", CF = niche.id === "coffee";
 /** Sites whose ranking rows carry the home rows' See reviews and price links (owner 2026-11-27). */
 const ROW_LINKS = new Set(["pickleball", "padel", "skin", "discgolf", "laptop"]);
 /** The sidebar's "See how you match": the site's own quick match, the one its home shows, or no card (lib/thread/sites.ts). */
@@ -339,7 +340,7 @@ async function RankingV5({ l, lists, list, rated, label, faqs, ld, picOf }: { l:
               : <RankRows rows={rows} ratingLabel={label} opinions={opinions} markLoved={loved} {...(wire ? { wire } : {})} {...(links ? { links } : {})} {...(gists ? { gists } : {})} {...(listFor ? { listFor } : {})}/>}
           </section>
           {/* PickleballRecs (owner 2026-12-03): the paddle page's comment section, in the list's column (as wide as the list). */}
-          {PICKLEBALL && <div className="rk5-talk"><Comments page={`ranking:${l.slug}`} title="Community discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []}
+          {TALK && <div className="rk5-talk"><Comments page={`ranking:${l.slug}`} title="Community discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []}
         prompt="Ask a question or share a thought about this ranking…" placeholder="What do you want to know about this list?"/></div>}
         </div>
         <aside className="rk5-side">
@@ -363,7 +364,7 @@ async function RankingV5({ l, lists, list, rated, label, faqs, ld, picOf }: { l:
         </aside>
       </div>
       {/* Other sites keep the v7b discussion under the grid (PickleballRecs has its comment section in the list's column above). */}
-      {!PICKLEBALL && <Discussion page={`ranking:${l.slug}`} model={l.label} words={{ heading: "Community discussion", sub: "General discussions, comparisons and picks for this ranking.",
+      {!TALK && <Discussion page={`ranking:${l.slug}`} model={l.label} words={{ heading: "Community discussion", sub: "General discussions, comparisons and picks for this ranking.",
         askIcon: "?", ask: "Ask a question or share a thought about this ranking…", placeholder: "What do you want to know about this list?" }}/>}
       <section className="rk5-explore"><h2 className="th-h2">More to explore</h2>
         <div>{explore.map(e => <a key={e.href} className="th-card" href={th(e.href)}><span className={`strip ${e.tone}`}>{e.imgs.map(src => <img key={src} src={src} alt="" loading="lazy"/>)}<span className="tag">{e.tag}</span></span><strong>{e.title}</strong><span className="desc">{e.desc}</span><span className="cta">{`${e.cta} →`}</span></a>)}</div>

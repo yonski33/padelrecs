@@ -66,8 +66,9 @@ const TYPE_BG: Record<string, string> = { Widebody: "oklch(0.94 0.06 125)", Stan
 /** The creators home (the owner's Home Thread v6 handoff). */
 export async function CreatorsHomeBody() {
   const home = await creatorHome(niche.id);
-  // PickleballRecs' community home (owner 2026-12-03): "From the community" under the list, the /discussions feed's newest posts.
-  const COMMUNITY = niche.id === "pickleball" && forumSite(niche.id);
+  // The community homes (owner 2026-12-03, PickleballRecs then SkinRecs): "From the community" under the list, the
+  // /discussions feed's newest posts.
+  const COMMUNITY = forumSite(niche.id);
   const community = COMMUNITY ? await forumThreads().then(f => hubPosts(f.threads, f.rackets).slice(0, 30)).catch(() => []) : [];
   const [{ all, rows: byId, ctx }, d, side, lists, feed, picks, tales] = await Promise.all([threadRows(), padelListData(), threadHomeSide(), threadRankings(), threadFeed(), threadTopPicks(),
     storiesSite(niche.id) ? threadStories(3) : []]);

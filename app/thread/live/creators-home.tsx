@@ -62,7 +62,8 @@ const LAPTOP_HOME: HomeSite = { title: "Every laptop review, summed up", one: "l
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="6" width="20" height="14" rx="1.5"/><path d="M2 24h26l-2 3H4z"/></svg> };
 /** SkinRecs (2026-11-26, onto the pickleball template in its own soft look): a jar in the same line style; Type (its product
  *  types) and Texture (what people report) in place of Shape and Feel. */
-const SKIN_HOME: HomeSite = { title: "Every skincare review, summed up", one: "product", many: "products",
+// Owner 2026-12-03: SkinRecs is a community site too, so its hero says so (never "users" or "players" on SkinRecs).
+const SKIN_HOME: HomeSite = { community: true, title: "The skincare community", line: "Real opinions, votes, and comments on the top skincare products.", one: "product", many: "products",
   groups: [["shape", "Type", ["Cleanser", "Toner", "Serum", "Moisturizer", "Sunscreen", "Balm & ointment", "Eye cream", "Exfoliant", "Mask", "Treatment"]], ["feel", "Texture", ["Light", "Medium", "Rich"]]],
   art: <svg className="tch-art" width="70" height="80" viewBox="0 0 70 80" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect x="14" y="14" width="34" height="12" rx="3" fill="#fff"/><path d="M10 30h42v38a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z" fill="#fff"/><path d="M19 44h24M19 52h16"/>
