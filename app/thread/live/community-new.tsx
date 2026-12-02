@@ -16,7 +16,7 @@ const HINT: Record<ForumKind, string> = { question: "e.g. First paddle for a 3.0
 export function CommunityNew({ paddles }: { paddles: NewPaddle[] }) {
   const me = useAccountState(), token = useRef("");
   const [kind, setKind] = useState<ForumKind>("question"), [title, setTitle] = useState(""), [body, setBody] = useState("");
-  const [tags, setTags] = useState<NewPaddle[]>([]), [find, setFind] = useState(""), [hi, setHi] = useState(0);
+  const [tags, setTags] = useState<NewPaddle[]>([]), [find, setFind] = useState(""), [hi, setHi] = useState(0), [listOpen, setListOpen] = useState(false);
   // ?paddle=<id or slug> (from a paddle page), ?t= a title, ?type= a type: the proxy drops the query on the server.
   useEffect(() => { const u = new URLSearchParams(location.search), w = u.get("paddle"), t = u.get("t"), k = u.get("type") as ForumKind | null;
     const p = w ? paddles.find(x => x.id === w || x.slug === w) : undefined; if (p) setTags([p]); if (t) setTitle(t.slice(0, FORUM_TITLE.max)); if (k && k in KIND) setKind(k); }, [paddles]);
@@ -24,7 +24,10 @@ export function CommunityNew({ paddles }: { paddles: NewPaddle[] }) {
   useEffect(() => { setSignIn(signInHref()); fetch("/api/forum?token=1", { cache: "no-store" }).then(r => r.ok ? r.json() : null)
     .then((b: { token?: string } | null) => { token.current = b?.token ?? ""; }).catch(() => {}); }, []);
   const hits = useMemo(() => { const w = find.trim().toLowerCase(); return w ? paddles.filter(p => p.name.toLowerCase().includes(w) && !tags.some(t => t.id === p.id)).slice(0, 6) : []; }, [find, paddles, tags]);
-  const pick = (p: NewPaddle) => { if (tags.length < FORUM_PADDLES_MAX) setTags(t => [...t, p]); setFind(""); };
+  // A click anywhere outside the paddle box closes its list (with onBlur and Escape; the typed text stays).
+  useEffect(() => { if (!listOpen) return; const off = (e: MouseEvent) => { if (!(e.target as Element | null)?.closest?.(".ptag")) setListOpen(false); };
+    document.addEventListener("mousedown", off); return () => document.removeEventListener("mousedown", off); }, [listOpen]);
+  const pick = (p: NewPaddle) => { if (tags.length < FORUM_PADDLES_MAX) setTags(t => [...t, p]); setFind(""); setListOpen(false); };
   const send = async () => {
     if (busy) return;
     if (title.trim().length < FORUM_TITLE.min) { setMsg(`Give it a title of ${FORUM_TITLE.min} characters or more.`); document.getElementById("nt")?.focus(); return; }
@@ -57,10 +60,13 @@ export function CommunityNew({ paddles }: { paddles: NewPaddle[] }) {
           <div className="row"><span className="lb">Paddles <small>(optional, up to {FORUM_PADDLES_MAX})</small></span>
             <span className="ptag">{tags.map(t => <span key={t.id} className="tagged">{t.pic ? <img src={t.pic} alt="" style={{ height: 18 }}/> : "🏓"}{t.name}
               <button type="button" aria-label={`Remove ${t.name}`} onClick={() => setTags(x => x.filter(y => y.id !== t.id))}>×</button></span>)}
-              {tags.length < FORUM_PADDLES_MAX && <><input id="pin" placeholder={`Search ${paddles.length}+ paddles…`} autoComplete="off" aria-label="Tag a paddle" value={find} onChange={e => { setFind(e.target.value); setHi(0); }}
+              {tags.length < FORUM_PADDLES_MAX && <><input id="pin" placeholder={`Search ${paddles.length}+ paddles…`} autoComplete="off" aria-label="Tag a paddle" value={find} onChange={e => { setFind(e.target.value); setHi(0); setListOpen(true); }}
+                onFocus={() => setListOpen(true)} onBlur={() => setListOpen(false)}
                 onKeyDown={e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (hits.length) setHi(h => (h + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length); }
-                  else if (e.key === "Enter") { e.preventDefault(); if (hits[hi]) pick(hits[hi]!); } else if (e.key === "Escape") setFind(""); }}/>
-                {find.trim() && <div className="sug" id="sug">{hits.length ? hits.map((p, i) => { const w = find.trim().toLowerCase(), k = p.name.toLowerCase().indexOf(w);
+                  else if (e.key === "Enter") { e.preventDefault(); if (hits[hi]) pick(hits[hi]!); } else if (e.key === "Escape") setListOpen(false); }}/>
+                {/* The list closes when the box loses focus (a click elsewhere, Tab) or on Escape; the typed text stays. Its
+                    buttons take the click before the box blurs (onMouseDown preventDefault). */}
+                {listOpen && find.trim() && <div className="sug" id="sug">{hits.length ? hits.map((p, i) => { const w = find.trim().toLowerCase(), k = p.name.toLowerCase().indexOf(w);
                   return <button key={p.id} type="button" className={i === hi ? "on" : undefined} onMouseDown={e => e.preventDefault()} onClick={() => pick(p)}>
                     {p.pic ? <img src={p.pic} alt=""/> : <span style={{ width: 16, textAlign: "center" }}>🏓</span>}<span>{p.name.slice(0, k)}<mark>{p.name.slice(k, k + w.length)}</mark>{p.name.slice(k + w.length)}</span></button>; })
                   : <div className="none">No paddle found. Post without one, or <a href="/contact">suggest it</a>.</div>}</div>}</>}</span></div>
