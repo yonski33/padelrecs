@@ -10,7 +10,7 @@ import { niche } from "../../lib/niche";
 import { database } from "../../db/data";
 import { currentPlayer, safeNext } from "../../lib/thread/account-session";
 import { profileValues } from "../../lib/review-options";
-import { googleSignIn } from "../../lib/thread/google-signin";
+import { googleSignIn, googleClientId } from "../../lib/thread/google-signin";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Your account", robots: { index: false, follow: false } };
@@ -25,7 +25,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
     <main className="th-main">
       <div className="th-col" style={{ maxWidth: 620 }}>
         <AccountPanel initial={initial} next={q.next ? safeNext(q.next) : null} failed={q.signin === "failed"}
-          levels={profileValues("playerLevel")} sides={profileValues("playingSide")} google={!me && await googleSignIn()}/>
+          levels={profileValues("playerLevel")} sides={profileValues("playingSide")} google={!me && await googleSignIn()} googleId={me ? null : await googleClientId()}/>
       </div>
     </main>
   </Shell>;
