@@ -13,7 +13,7 @@ import { CommunityNew } from "../../live/community-new";
 import "../../community-hub.css";
 import "../../community-fix.css";
 
-export const metadata: Metadata = { title: `New post | ${niche.site.name} community`, robots: { index: false, follow: true } };
+export const metadata: Metadata = { title: "New post | Community", robots: { index: false, follow: true } };
 
 export default async function NewPostPage() {
   if (!forumSite(niche.id)) notFound();
