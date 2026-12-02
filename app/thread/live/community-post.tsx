@@ -22,7 +22,7 @@ export type PostView = { page: string; parentId: string | null; /** replies to a
 export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: string[] }) {
   const Who = ({ n }: { n: string }) => profiles.includes(memberSlug(n)) ? <a className="nm" href={memberHref(n)}>{n}</a> : <>{n}</>;
   const me = useAccount(), token = useRef(""), toast = useToast();
-  const [sort, setSort] = useState<"old" | "new">("old"), [open, setOpen] = useState<string | null>(null), [form, setForm] = useState(false), [closed, setClosed] = useState<Record<string, boolean>>({});
+  const [sort, setSort] = useState<"old" | "new">("new"), [open, setOpen] = useState<string | null>(null), [form, setForm] = useState(false), [closed, setClosed] = useState<Record<string, boolean>>({});
   const [text, setText] = useState(""), [kid, setKid] = useState(""), [own, setOwn] = useState(false), [name, setName] = useState(""), [msg, setMsg] = useState(""), [busy, setBusy] = useState(false);
   const [mine, setMine] = useState<PostReply[]>([]), [mineKids, setMineKids] = useState<Record<string, PostReply[]>>({});
   // The sign-in link reads the address, so it is filled in after load (the server's HTML has no address to read).
@@ -46,7 +46,7 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
       if (r.ok && !me) saveName(name);
       if (r.status === 201 && b.status === "approved") {
         const x: PostReply = { id: `new-${Date.now()}`, who, level: me?.level ?? null, ago: "just now", at: new Date().toISOString(), body: body.trim(), playsIt: !!d.paddle && own && !to, kids: [] };
-        if (to) setMineKids(m => ({ ...m, [to.id]: [...(m[to.id] ?? []), x] })); else { setMine(m => [...m, x]); setSort("old"); }
+        if (to) setMineKids(m => ({ ...m, [to.id]: [...(m[to.id] ?? []), x] })); else { setMine(m => [...m, x]); setSort("new"); }
         toast.show("Reply posted"); return true;
       }
       if (r.ok) { toast.show("Thanks! Your reply shows once it's checked."); return true; }
@@ -98,7 +98,7 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
             <button type="button" className="pill sm" onClick={() => { setText(""); setForm(false); setMsg(""); }}>Cancel</button>
             <button type="button" className="pill sm pri" disabled={busy} onClick={async () => { if (await send(text, null)) { setText(""); setForm(false); } }}>{busy ? "Posting…" : "Reply"}</button></div>
           {msg && <p className="rmsg err" role="alert">{msg}</p>}</div>}
-        {n > 1 && <div className="sorter">Sort by: <select aria-label="Sort replies" value={sort} onChange={e => setSort(e.target.value as "old" | "new")}><option value="old">Oldest</option><option value="new">Newest</option></select></div>}
+        {n > 1 && <div className="sorter">Sort by: <select aria-label="Sort replies" value={sort} onChange={e => setSort(e.target.value as "old" | "new")}><option value="new">Newest</option><option value="old">Oldest</option></select></div>}
         <div id="rl" style={n > 1 ? undefined : { marginTop: 8 }}>{list.map(one)}</div>
       </section>
     </main>
