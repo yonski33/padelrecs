@@ -133,7 +133,7 @@ export async function CreatorsHomeBody() {
               </a>; })}</div>
           </section>}
 
-          {home && latest.length > 0 && <section key="yt" id="reviews" className="tch-card tch-sec tch-yt">
+          {!COMMUNITY && home && latest.length > 0 && <section key="yt" id="reviews" className="tch-card tch-sec tch-yt">
             <div className="tch-sec-h"><h2><svg width="28" height="26" viewBox="0 0 30 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M15 3C8 3 3 7.3 3 12.5c0 2.6 1.3 5 3.4 6.7L5 25l6.3-3.2c1.2.3 2.4.5 3.7.5 7 0 12-4.3 12-9.8S22 3 15 3z"/><g fill="currentColor" stroke="none"><circle cx="10" cy="12.5" r="1.5"/><circle cx="15" cy="12.5" r="1.5"/><circle cx="20" cy="12.5" r="1.5"/></g></svg>Latest YouTube review summaries</h2></div>
             {latest.map(c => { const r = bySlug.get(c.slug), href = r ? hrefOf(c.slug, r.href) : catalogPath;
               return <article key={`${c.slug}:${c.creator}`}>
@@ -145,7 +145,8 @@ export async function CreatorsHomeBody() {
             <a className="tch-all c" href={th(catalogPath)}>See all summaries →</a>
           </section>}
 
-          <LatestQuestions key="lq"/>
+          {/* The community home (owner 2026-12-03) drops "Latest YouTube review summaries" and "Latest questions". */}
+          {!COMMUNITY && <LatestQuestions key="lq"/>}
         </>}
         side={<aside className="tch-side">
           {said.length > 0 && <section key="cm" className="tch-card tch-sbox">
