@@ -346,3 +346,10 @@
 body:has(.th-skin .cv), body:has(.th-skin .cv) .th { background: #f6f1ec; }
 .th-skin .cv.cv :is(h1, h2, h3) { letter-spacing: -0.01em; }
 .th-skin .cv .hl { border-width: 1.5px; border-color: var(--ink); }
+/* The PickleballRecs home's "From the community" (owner 2026-12-03, live/home-community.tsx): the feed rows inside a home card. */
+.tch-cm .cv.cv-home { background: none; min-height: 0; }
+.tch-cm span.cv.cv-home { display: inline-flex; }
+.tch-cm .cv.cv-home .post h3 { margin: 6px 0; font-family: var(--font); font-size: 18px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; color: var(--ink); }
+.tch-cm .cv.cv-home .post h3 a::after { content: ''; position: absolute; inset: 0; }
+.tch-cm .cv-home .bar { margin-bottom: 4px; }
+.tch-cm .cv-home .more .pill { height: 42px; padding: 0 22px; border: 2px solid var(--ink); font-weight: 600; }

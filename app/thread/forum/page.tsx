@@ -14,6 +14,7 @@ import { ago, KIND } from "../../../lib/thread/forum";
 import { withoutYear } from "../../../lib/brand-name";
 import { JsonLd, crumbs, base } from "../seo";
 import { forumListLd } from "../../../lib/thread/forum-ld";
+import { hubPosts } from "../hub-posts";
 import { CommunityHub, type HubPost, type HubSide } from "../live/community-hub";
 import "../community-v2.css";
 
@@ -28,10 +29,7 @@ export default async function CommunityPage() {
   const threads = every.filter(t => t.community);
   const now = Date.now();
   const short = (id: string) => { const r = rackets.get(id); return r ? withoutYear(r.name) : null; };
-  const excerpt = (s: string) => { const t = s.replace(/\s+/g, " ").trim(); return t.length > 320 ? `${t.slice(0, 318).replace(/\s+\S*$/, "")}…` : t; };
-  const posts: HubPost[] = threads.map(t => { const r = t.rackets[0] ? rackets.get(t.rackets[0]) : undefined;
-    return { slug: t.slug, flair: t.flair, title: t.title, excerpt: excerpt(t.body), who: t.who, ago: ago(t.at, now), playsIt: t.playsIt,
-      paddle: r ? { name: withoutYear(r.name), pic: r.pic, href: r.href } : null, replies: t.replies.length }; });
+  const posts: HubPost[] = hubPosts(threads, rackets, now);
   // Most talked-about: the paddles with the newest activity (a post or a reply), what it was and when.
   const events = threads.flatMap(t => t.rackets[0] ? [{ id: t.rackets[0], at: t.at, what: t.flair ? `New ${KIND[t.flair].label.toLowerCase()}` : "New post" },
     ...t.replies.map(r => ({ id: t.rackets[0]!, at: r.at, what: "New reply" }))] : []).sort((a, b) => b.at.localeCompare(a.at));

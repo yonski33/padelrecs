@@ -35,9 +35,11 @@ const SHAPES = ["Widebody", "Standard", "Elongated", "Hybrid"], FEELS = ["Soft",
 /** The home's words and drawings per site (PickleballRecs is the template, owner 2026-11-24). `groups`: the fine-tune groups
  *  other than Brand, as [row key, title, values]. `line`: the hero's line, when it differs from pickleball's. Same shape as
  *  LaptopRecs' (#683), merged as one table. */
-type HomeSite = { title: string; one: string; many: string; groups: [Key, string, string[]][]; art: ReactNode; rowIcon: ReactNode; line?: string };
+type HomeSite = { title: string; one: string; many: string; groups: [Key, string, string[]][]; art: ReactNode; rowIcon: ReactNode; line?: string;
+  /** The community home (PickleballRecs, owner 2026-12-03): no "Praised for…" pill under the names, and the row link says
+   *  "<Item> page ›" in place of "See reviews ›". */ community?: boolean };
 // Owner 2026-12-03: PickleballRecs is a community site now, so its hero says so, like DiscGolfRecs (home-padel.tsx).
-const PICKLEBALL_HOME: HomeSite = { title: "The pickleball community", line: "Real player opinions, votes, and comments on the top pickleball paddles.", one: "paddle", many: "paddles", groups: [["shape", "Shape", SHAPES], ["feel", "Feel", FEELS]],
+const PICKLEBALL_HOME: HomeSite = { community: true, title: "The pickleball community", line: "Real player opinions, votes, and comments on the top pickleball paddles.", one: "paddle", many: "paddles", groups: [["shape", "Shape", SHAPES], ["feel", "Feel", FEELS]],
   art: <svg className="tch-art" width="74" height="80" viewBox="0 0 74 80" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <ellipse cx="33" cy="30" rx="20" ry="24" transform="rotate(28 33 30)" fill="#fff"/>
             <g fill="currentColor" stroke="none">{[[27, 20], [35, 18], [24, 28], [32, 26], [40, 25], [29, 34], [37, 33], [26, 41], [34, 41]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="2.1"/>)}</g>
@@ -155,14 +157,14 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
               <div className="tch-txt">
                 <span className="tch-name"><a href={th(x?.href ?? r.href)}>{named(r)}</a>{oneShape(r.shape) && <span className="tch-type">{oneShape(r.shape)}</span>}</span>
                 {r.line && <span className="tch-desc">{r.line}</span>}
-                {x?.pill && <span className="tch-pill">{x.pill}</span>}
+                {!HS.community && x?.pill && <span className="tch-pill">{x.pill}</span>}
               </div>
               <div className="tch-stat">
                 {mine && m != null ? <span className={`tch-match ${m >= 85 ? "g" : m >= 70 ? "y" : ""}`}>{`${m}% your match`}</span>
                   : <span className="tch-n">{opinionsLabel(t, W.person)}</span>}
                 <span className="tch-bar" aria-hidden="true"><i className="p" style={{ flex: r.pos }}/><i className="m" style={{ flex: r.mix }}/><i className="n" style={{ flex: r.neg }}/></span>
                 <span className="tch-counts">{countsLine(siteSentiment(r))}</span>
-                <RowLinks href={r.href} x={x}/>
+                <RowLinks href={r.href} x={x} {...(HS.community ? { label: `${HS.one[0]!.toUpperCase()}${HS.one.slice(1)} page ›` } : {})}/>
               </div>
             </div>; })}
           {list.length === 0 && <div className="tch-none">{`No ${HS.many} match. `}<button type="button" onClick={clearAll}>Clear all</button></div>}
