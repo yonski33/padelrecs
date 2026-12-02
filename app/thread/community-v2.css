@@ -357,3 +357,8 @@ body:has(.th-skin .cv), body:has(.th-skin .cv) .th { background: #f6f1ec; }
    composer/reply fill were left from the old cream site; neutral greys here, the same as the paddle and ranking comment boxes. */
 .th-pk .cv { --line: #e0e2e7; --soft: #f1f2f4; --hv: #fbfaf6; --cream: #fbfaf6; }
 .th-pk .cv :is(.composer, .reply) { background: #fbfaf6; border-color: #cfd2da; }
+/* The community header in the home's calmer look (owner 2026-12-03): Familjen at the home's size, no boxed word, 17px line. */
+.th-pk .cv.cv .hero h1 { font-family: 'Familjen Grotesk', 'Arial Narrow', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--th-ink, #17203a); }
+.th-pk .cv .hero .hl { background: none; border: 0; padding: 0; transform: none; display: inline; }
+.th-pk .cv .hero .sub { margin-top: 10px; font-family: 'Barlow', 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.4; color: #4a5068; }
+@media (max-width: 700px) { .th-pk .cv.cv .hero h1 { font-size: 38px; } }

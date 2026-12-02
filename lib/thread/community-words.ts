@@ -8,7 +8,7 @@ const PICKLEBALL = {
   /** One product, many, and the capitalised forms. */ item: "paddle", items: "paddles", Item: "Paddle", Items: "Paddles",
   /** The placeholder picture when a product has no photo. */ icon: "🏓",
   /** The hub's heading: "The <sport> <community>". */ sport: "pickleball",
-  heroSub: "Reviews, tips and questions from players. Tag the paddle you’re talking about so other owners can find it.",
+  heroSub: "Questions, tips and paddle talk from players at every level. Jump in, no account needed.",
   /** The badge on a post by someone who owns the product, and the reply box's tick ("I play the Vatic Pro"). */ owns: "Plays it", ownsVerb: "I play the",
   /** The people word in "12 player opinions". */ opinion: "player opinion",
   pinTitle: "New here? Say hi and share what you play", pinSub: "Your level, your paddle, what you want to get better at",
