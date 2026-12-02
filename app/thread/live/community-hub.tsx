@@ -36,9 +36,9 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
       <div className="h"><span className="tq" style={{ color: ty.fg, background: ty.bg }}>{ty.tag}</span><b><a className="who" href={memberHref(p.who)}>{p.who}</a></b>{p.playsIt && <span className="own">Plays it</span>}<span>{p.ago}</span></div>
       {p.paddle && <a className="pchip" href={p.paddle.href}>{p.paddle.pic ? <img src={p.paddle.pic} alt="" loading="lazy"/> : "🏓"}{p.paddle.name}</a>}
       {href ? <a className="tt" href={href}>{p.title}</a> : <span className="tt">{p.title}</span>}
-      {p.first && <div className="ans"><b>{`${p.first.who}${p.first.playsIt ? " (plays it)" : ""}:`}</b>{` ${p.first.body}`}</div>}</div>
-      {unanswered(p) && href ? <a className="r ans1" href={`${href}#reply`}>Answer first ›</a>
-        : <a className="r" href={href ?? "#"}><b>{p.replies}</b><small>{p.replies === 1 ? "reply" : "replies"}</small></a>}</div>; };
+      {/* Owner 2026-12-02: no quote of the first reply under the title. */}</div>
+      {/* Owner 2026-12-02: no "Answer first" button; a post with no replies yet leaves this spot blank. */}
+      {p.replies > 0 ? <a className="r" href={href ?? "#"}><b>{p.replies}</b><small>{p.replies === 1 ? "reply" : "replies"}</small></a> : <span className="r" aria-hidden="true"/>}</div>; };
   return <div className="lvc"><main className="wrap">
     <div className="top"><h1>The pickleball <span className="hl">community</span></h1>
       <p>Reviews, tips and questions from players. Every post can be tagged with the paddle it’s about.</p></div>
