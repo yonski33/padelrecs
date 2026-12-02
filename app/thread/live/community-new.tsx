@@ -1,11 +1,13 @@
 "use client";
 // PickleballRecs community: start a post (owner 2026-12-02: "community posting needs a title and body"). In the live design,
-// with the hub's own building blocks (community-hub.css, .lvc: panel, chips, the paddle search). Posting needs a signed-in
-// member (email sign-in, owner 2026-12-01); replies stay open to guests. Saves through /api/forum (db/forum-posts.ts:
-// auto-checked, a clean post is live at once) and opens the new post.
+// with the hub's own building blocks (community-hub.css, .lvc: panel, chips, the paddle search). Guests can post under a name
+// (owner 2026-12-02: no sign-in for now, to build a base), like comments; a signed-in member posts under their member name.
+// Saves through /api/forum (db/forum-posts.ts: auto-checked, a clean post is live at once) and opens the new post.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FORUM_BODY, FORUM_PADDLES_MAX, FORUM_TITLE, KIND, type ForumKind } from "../../../lib/thread/forum";
+import { NAME_MAX, NAME_MIN } from "../../../lib/thread/display-name";
 import { useAccountState, signInHref } from "./use-account";
+import { savedName, saveName } from "./name";
 
 export type NewPaddle = { id: string; slug: string; name: string; pic: string | null };
 const TYPES: ForumKind[] = ["question", "review", "tip", "bag", "discussion"];
@@ -20,8 +22,9 @@ export function CommunityNew({ paddles }: { paddles: NewPaddle[] }) {
   // ?paddle=<id or slug> (from a paddle page), ?t= a title, ?type= a type: the proxy drops the query on the server.
   useEffect(() => { const u = new URLSearchParams(location.search), w = u.get("paddle"), t = u.get("t"), k = u.get("type") as ForumKind | null;
     const p = w ? paddles.find(x => x.id === w || x.slug === w) : undefined; if (p) setTags([p]); if (t) setTitle(t.slice(0, FORUM_TITLE.max)); if (k && k in KIND) setKind(k); }, [paddles]);
-  const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [signIn, setSignIn] = useState("/account");
-  useEffect(() => { setSignIn(signInHref()); fetch("/api/forum?token=1", { cache: "no-store" }).then(r => r.ok ? r.json() : null)
+  const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [signIn, setSignIn] = useState("/account"), [name, setName] = useState("");
+  const out = me === null;
+  useEffect(() => { setName(savedName()); setSignIn(signInHref()); fetch("/api/forum?token=1", { cache: "no-store" }).then(r => r.ok ? r.json() : null)
     .then((b: { token?: string } | null) => { token.current = b?.token ?? ""; }).catch(() => {}); }, []);
   const hits = useMemo(() => { const w = find.trim().toLowerCase(); return w ? paddles.filter(p => p.name.toLowerCase().includes(w) && !tags.some(t => t.id === p.id)).slice(0, 6) : []; }, [find, paddles, tags]);
   // A click anywhere outside the paddle box closes its list (with onBlur and Escape; the typed text stays).
@@ -30,26 +33,28 @@ export function CommunityNew({ paddles }: { paddles: NewPaddle[] }) {
   const pick = (p: NewPaddle) => { if (tags.length < FORUM_PADDLES_MAX) setTags(t => [...t, p]); setFind(""); setListOpen(false); };
   const send = async () => {
     if (busy) return;
+    if (out && name.trim().length < NAME_MIN) { setMsg("Add your name, so players know who they’re talking to."); document.getElementById("nn")?.focus(); return; }
     if (title.trim().length < FORUM_TITLE.min) { setMsg(`Give it a title of ${FORUM_TITLE.min} characters or more.`); document.getElementById("nt")?.focus(); return; }
     if (body.trim().length < FORUM_BODY.min) { setMsg(`Add a bit more detail (${FORUM_BODY.min} characters or more).`); document.getElementById("nb")?.focus(); return; }
     setBusy(true); setMsg("");
     try {
       const r = await fetch("/api/forum", { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ title: title.trim(), body: body.trim(), kind, rackets: tags.map(t => t.id), formToken: token.current, website: "" }) });
+        body: JSON.stringify({ title: title.trim(), body: body.trim(), kind, rackets: tags.map(t => t.id), formToken: token.current, website: "", ...(out ? { name: name.trim() } : {}) }) });
       const b = await r.json().catch(() => ({})) as { status?: string; slug?: string; error?: string };
+      if (r.ok && out) saveName(name);
       if (r.ok && b.status === "live" && b.slug) { location.href = `/forum/${b.slug}`; return; }
       setMsg(r.ok ? "Thanks! Your post shows once it's checked." : b.error ?? "Could not post that. Try again?");
     } catch { setMsg("Could not post that. Try again?"); } finally { setBusy(false); }
   };
-  const out = me === null;
   return <div className="lvc"><main className="wrap">
     <div className="crumbs" style={{ fontSize: 13, color: "var(--muted)", padding: "16px 0 0" }}><a href="/forum" style={{ color: "var(--muted)" }}>Community</a> › New post</div>
     <div className="top"><h1>Start a <span className="hl">post</span></h1><p>Ask a question, share a tip, review your paddle or show your bag. Tag the paddles you’re talking about.</p></div>
     <div className="lay"><div>
       <section className="panel npost">
-        {out && <div className="signin"><strong>Sign in to post</strong><span>Posts go under your member name, so players know who they’re talking to. Replies don’t need an account.</span>
-          <a className="btn n" href={signIn}>Sign in with email</a></div>}
-        <fieldset disabled={out || me === "checking"}>
+        <fieldset disabled={me === "checking"}>
+          {out && <label className="row col" htmlFor="nn"><span className="lb">Your name</span>
+            <input id="nn" className="in" value={name} onChange={e => setName(e.target.value)} maxLength={NAME_MAX} placeholder="Name or nickname" autoComplete="nickname"/>
+            <small>No account needed. Have one? <a href={signIn}>Sign in</a> to post under your member name.</small></label>}
           <div className="row"><span className="lb">Type</span><span className="chips">{TYPES.map(k => <button key={k} type="button" className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{WORD[k]}</button>)}</span></div>
           <label className="row col" htmlFor="nt"><span className="lb">Title</span>
             <input id="nt" className="in" value={title} onChange={e => setTitle(e.target.value)} maxLength={FORUM_TITLE.max} placeholder={HINT[kind]}/>
