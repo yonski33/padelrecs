@@ -24,7 +24,9 @@ export const metadata: Metadata = { title: `The community | ${niche.site.name}`,
 
 export default async function CommunityPage() {
   if (!forumSite(niche.id)) notFound();
-  const [{ threads, rackets }, { all }, lists] = await Promise.all([forumThreads(), threadRows(), threadRankings()]);
+  const [{ threads: every, rackets }, { all }, lists] = await Promise.all([forumThreads(), threadRows(), threadRankings()]);
+  // Community posts only (owner 2026-12-02: start from zero; older paddle-page comments and reviews stay on their paddle pages).
+  const threads = every.filter(t => t.community);
   const now = Date.now(), weekAgo = new Date(now - 7 * 864e5).toISOString();
   const short = (id: string) => { const r = rackets.get(id); return r ? withoutYear(r.name) : null; };
   const posts: HubPost[] = threads.map(t => { const r = t.rackets[0] ? rackets.get(t.rackets[0]) : undefined, f = t.replies[0];

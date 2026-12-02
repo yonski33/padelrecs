@@ -14,7 +14,8 @@ export type Member = { slug: string; name: string; posts: ForumThread[]; replies
   level: string | null; side: string | null; joined: string | null; firstAt: string; lastAt: string; answered: number };
 
 export const forumMembers = cache(async (): Promise<Map<string, Member>> => {
-  const { threads } = await forumThreads(), out = new Map<string, Member>();
+  // Community posts only (owner 2026-12-02: the community starts from zero; forum-data.ts COMMUNITY_START).
+  const threads = (await forumThreads()).threads.filter(t => t.community), out = new Map<string, Member>();
   const get = (name: string, at: string) => { const slug = memberSlug(name); let m = out.get(slug);
     if (!m) { m = { slug, name, posts: [], replies: [], reviews: [], plays: [], level: null, side: null, joined: null, firstAt: at, lastAt: at, answered: 0 }; out.set(slug, m); }
     if (at < m.firstAt) m.firstAt = at; if (at >= m.lastAt) { m.lastAt = at; m.name = name; } return m; };

@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useAccount, signInHref } from "./use-account";
 import { avOf, ini } from "./community-hub";
-import { memberHref } from "../../../lib/thread/forum";
+import { memberHref, memberSlug } from "../../../lib/thread/forum";
 
 export type PostReply = { id: string; who: string; level: string | null; ago: string; at: string; body: string; playsIt: boolean; kids: PostReply[] };
 export type PostView = { page: string; parentId: string | null; /** replies to a reply: a real child (review, story pages) or an "@Name" reply under the post */ childReplies: boolean;
@@ -19,7 +19,9 @@ const Av = ({ n }: { n: string }) => <span className="av" style={{ background: a
 const Bar = ({ p }: { p: { pos: number; mix: number; neg: number } }) => <span className="bar" style={{ display: "flex" }}>
   <i style={{ flex: p.pos, background: "#22c55e" }}/><i style={{ flex: p.mix, background: "#facc15" }}/><i style={{ flex: p.neg, background: "#ef4444" }}/></span>;
 
-export function CommunityPost({ d }: { d: PostView }) {
+/** profiles: the member slugs with a profile page (community posters); other names show without a link. */
+export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: string[] }) {
+  const Who = ({ n }: { n: string }) => profiles.includes(memberSlug(n)) ? <a className="who" href={memberHref(n)}>{n}</a> : <>{n}</>;
   const me = useAccount(), token = useRef(""), [sort, setSort] = useState<"old" | "new">("old"), [open, setOpen] = useState<string | null>(null);
   const [text, setText] = useState(""), [kid, setKid] = useState(""), [own, setOwn] = useState(false), [name, setName] = useState(""), [msg, setMsg] = useState(""), [busy, setBusy] = useState(false);
   const [mine, setMine] = useState<PostReply[]>([]), [mineKids, setMineKids] = useState<Record<string, PostReply[]>>({});
@@ -51,7 +53,7 @@ export function CommunityPost({ d }: { d: PostView }) {
   const goReply = () => { document.getElementById("reply")?.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => document.getElementById("rin")?.focus({ preventScroll: true }), 350); };
   const share = () => { navigator.clipboard?.writeText(location.href).then(() => setMsg("Link copied."), () => {}); };
   const one = (r: PostReply, isKid: boolean) => <div key={r.id} className="rp" id={`r-${r.id}`}><Av n={r.who}/><div>
-    <div className="h"><b><a className="who" href={memberHref(r.who)}>{r.who}</a></b>{r.playsIt && <span className="own">Plays it</span>}{r.level && <span className="lvl">{r.level}</span>}<span>{r.ago}</span></div><p>{r.body}</p>
+    <div className="h"><b><Who n={r.who}/></b>{r.playsIt && <span className="own">Plays it</span>}{r.level && <span className="lvl">{r.level}</span>}<span>{r.ago}</span></div><p>{r.body}</p>
     {!isKid && <><button type="button" className="lk" onClick={() => { setOpen(open === r.id ? null : r.id); setKid(""); }}>Reply</button>
       {r.kids.length > 0 && <div className="kids">{r.kids.map(k => one(k, true))}</div>}
       {open === r.id && <div className="rbox2"><input id="kin" autoFocus value={kid} onChange={e => setKid(e.target.value)} placeholder={`Reply to ${r.who}…`} maxLength={2000}
@@ -62,7 +64,7 @@ export function CommunityPost({ d }: { d: PostView }) {
     <div className="crumbs"><a href="/forum">Community</a>{" › "}<a href={d.crumbType.href}>{d.crumbType.label}</a>{` › ${d.paddle?.name ?? d.title}`}</div>
     <div className="lay"><div>
       <article className="panel"><div className="op"><Av n={d.who}/><div>
-        <div className="h"><span className="tq" style={{ color: d.kind.fg, background: d.kind.bg }}>{d.kind.tag}</span><b><a className="who" href={memberHref(d.who)}>{d.who}</a></b>{d.playsIt && <span className="own">Plays it</span>}
+        <div className="h"><span className="tq" style={{ color: d.kind.fg, background: d.kind.bg }}>{d.kind.tag}</span><b><Who n={d.who}/></b>{d.playsIt && <span className="own">Plays it</span>}
           {d.level && <span className="lvl">{d.level}</span>}<span>{d.ago}</span></div>
         <h1>{d.title}</h1>
         {d.paddle && <a className="pcard" href={d.paddle.href}>{d.paddle.pic ? <img src={d.paddle.pic} alt=""/> : <span/>}<span><strong>{d.paddle.name}</strong><Bar p={d.paddle}/>

@@ -114,7 +114,7 @@ async function storyEntries(base: string): Promise<MetadataRoute.Sitemap> {
 
 async function forumEntries(base: string): Promise<MetadataRoute.Sitemap> {
   if (!forumSite(niche.id)) return [];
-  const { threads } = await forumThreads();
+  const threads = (await forumThreads()).threads.filter(t => t.community);
   if (!threads.length) return [];
   const newest = threads.reduce((a, t) => (t.lastAt > a ? t.lastAt : a), threads[0]!.lastAt);
   return [{ url: `${base}/forum`, lastModified: new Date(newest), changeFrequency: "daily" as const, priority: 0.7 },
