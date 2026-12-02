@@ -2512,3 +2512,4 @@ body:has(.th) .th .rk5-gb a.full { align-self: flex-start; font-weight: 800; fon
 .th-google:hover { background: #f8f9fa; border-color: #c4c7c5; }
 .th-or { display: flex; align-items: center; gap: 10px; max-width: 360px; margin: 14px 0 4px; color: var(--muted, #6b7280); font-size: 13px; }
 .th-or::before, .th-or::after { content: ""; flex: 1; height: 1px; background: var(--div, #e5e7eb); }
+.th-gis { display: flex; flex-direction: column; gap: 6px; margin: 18px 0 4px; max-width: 360px; }
