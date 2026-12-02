@@ -63,6 +63,7 @@ import { communityFor } from "../../community-data";
 import { comparePairs } from "../../../../lib/compare-pairs";
 import { creatorPageOn } from "../../../../lib/thread/sites";
 import { CreatorProductBody } from "../../creator-page";
+import { CommunityPaddleBody } from "../../community-paddle-body";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -139,6 +140,8 @@ const plastics = (cards: { version?: string | null }[]) => {
 
 export default async function ThreadRacket({ params }: P) {
   // The creator page (lib/thread/sites.ts CREATOR_PAGE): products with enough creator reviews; the rest keep this page.
+  // PickleballRecs (owner mock 2026-12-02): the community-focused paddle page on the forum sites.
+  { const body = await CommunityPaddleBody({ slug: (await params).slug }); if (body) return body; }
   if (creatorPageOn(niche.id)) { const body = await CreatorProductBody({ slug: (await params).slug }); if (body) return body; }
   const d = await racketData((await params).slug);
   if (!d) notFound();
