@@ -102,8 +102,8 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [pool, f, brands, moreBrands]);
   // The list title says what it holds once filters or a quick match are on (owner 2026-11-23): "Top Widebody, Medium paddles (8)".
-  // With nothing picked, the community home says whose list it is (owner 2026-12-03): "The community's most loved paddles".
-  const listTitle = chips.length ? `Top ${chips.map(c => c.v).join(", ")} ${HS.many}` : mine || arm ? "Your best matches" : HS.community ? `The community's most loved ${HS.many}` : `Top ${HS.many} right now`;
+  // With nothing picked, the community home says whose list it is (owner 2026-12-03): "Top voted paddles".
+  const listTitle = chips.length ? `Top ${chips.map(c => c.v).join(", ")} ${HS.many}` : mine || arm ? "Your best matches" : HS.community ? `Top voted ${HS.many}` : `Top ${HS.many} right now`;
   const sortLabel = l.sorts.find(([k]) => k === l.sort)?.[1] ?? l.sorts[0][1];
   return <>
     <section className="tch-hero">
