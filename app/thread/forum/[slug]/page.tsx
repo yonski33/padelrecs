@@ -14,6 +14,7 @@ import { rowLinks } from "../../row-links";
 import { ago, KIND, STANCE_WORD } from "../../../../lib/thread/forum";
 import { withoutYear, shortModel } from "../../../../lib/brand-name";
 import { JsonLd, crumbs, base } from "../../seo";
+import { forumPostingLd, type LdReply } from "../../../../lib/thread/forum-ld";
 import { CommunityPost, type PostReply, type PostView } from "../../live/community-post";
 import "../../community-post.css";
 import "../../community-fix.css";
@@ -63,13 +64,12 @@ export default async function CommunityPostPage({ params }: P) {
     replies: tree(t, now), more: same.slice(0, 3).map(o => ({ href: `/forum/${o.slug}`, title: o.title, note: note(o) })),
     moreAll: rk && same.length >= 1 ? { href: `/forum?q=${encodeURIComponent(withoutYear(rk.name))}`, n: same.length + 1 } : null,
     similar: similar.map(o => ({ href: `/forum/${o.slug}`, title: o.title, note: note(o) })) };
-  const url = `${base()}/forum/${t.slug}`;
+  // Search: breadcrumbs and the DiscussionForumPosting, from the same rows the page shows (lib/thread/forum-ld.ts).
+  const ldOf = (r: PostReply): LdReply => ({ id: r.id, who: r.who, at: r.at, body: r.body, kids: r.kids.map(ldOf) });
   const ld = { "@context": "https://schema.org", "@graph": [
     crumbs([{ name: "Community", path: "/forum" }, { name: t.title, path: `/forum/${t.slug}` }]),
-    { "@type": "DiscussionForumPosting", headline: t.title, text: t.body, url, datePublished: t.at, author: { "@type": "Person", name: t.who },
-      ...(rk ? { about: { "@type": "Product", name: withoutYear(rk.name), url: `${base()}${rk.href}` } } : {}),
-      interactionStatistic: { "@type": "InteractionCounter", interactionType: "https://schema.org/CommentAction", userInteractionCount: t.replies.length },
-      comment: t.replies.slice(0, 50).map(r => ({ "@type": "Comment", text: r.body, datePublished: r.at, author: { "@type": "Person", name: r.who } })) },
+    forumPostingLd({ base: base(), slug: t.slug, title: t.title, body: t.body, who: t.who, at: t.at, replies: d.replies.map(ldOf), replyCount: t.replies.length,
+      paddle: rk ? { name: withoutYear(rk.name), href: rk.href } : null }),
   ] };
   return <Shell active="community" cta={{ label: "+ New post", href: "/forum#compose" }}><CommunityFonts/><JsonLd data={ld}/><CommunityPost d={d}/></Shell>;
 }
