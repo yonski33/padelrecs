@@ -1,6 +1,6 @@
 "use client";
 // The creators home preview, top part (owner handoff "PickleballRecs Home Thread v6", 2026-11-22): the hero (paddle drawing,
-// "Every pickleball paddle review, summed up", the line, the review count pill), the quick match (I'm … | I want … · Arm
+// "The pickleball community" since 2026-12-03, the line, the review count pill), the quick match (I'm … | I want … · Arm
 // comfort, the "quick match" sticker, Reset, "Not sure yet? fine-tune"), the fine-tune panel and chips, then "Top paddles
 // right now" (ranked rows, sort menu, show more). The list state is the shared one (live/padel-list.tsx useRacketList): the
 // same picks store, the real match engine for "% your match" and the same fine-tune filters, all in the browser on the rows
@@ -36,7 +36,8 @@ const SHAPES = ["Widebody", "Standard", "Elongated", "Hybrid"], FEELS = ["Soft",
  *  other than Brand, as [row key, title, values]. `line`: the hero's line, when it differs from pickleball's. Same shape as
  *  LaptopRecs' (#683), merged as one table. */
 type HomeSite = { title: string; one: string; many: string; groups: [Key, string, string[]][]; art: ReactNode; rowIcon: ReactNode; line?: string };
-const PICKLEBALL_HOME: HomeSite = { title: "Every pickleball paddle review, summed up", one: "paddle", many: "paddles", groups: [["shape", "Shape", SHAPES], ["feel", "Feel", FEELS]],
+// Owner 2026-12-03: PickleballRecs is a community site now, so its hero says so, like DiscGolfRecs (home-padel.tsx).
+const PICKLEBALL_HOME: HomeSite = { title: "The pickleball community", line: "Real player opinions, votes, and comments on the top pickleball paddles.", one: "paddle", many: "paddles", groups: [["shape", "Shape", SHAPES], ["feel", "Feel", FEELS]],
   art: <svg className="tch-art" width="74" height="80" viewBox="0 0 74 80" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <ellipse cx="33" cy="30" rx="20" ry="24" transform="rotate(28 33 30)" fill="#fff"/>
             <g fill="currentColor" stroke="none">{[[27, 20], [35, 18], [24, 28], [32, 26], [40, 25], [29, 34], [37, 33], [26, 41], [34, 41]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="2.1"/>)}</g>
