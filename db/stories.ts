@@ -4,6 +4,9 @@
 import { and, count, desc, eq, gte, isNotNull, sql } from "drizzle-orm";
 import type { getDb } from "./index";
 import { stories, accounts, comments } from "./schema";
+import { adminGuestPosts } from "./forum-posts";
+import { forumSite } from "../lib/thread/sites";
+import { niche } from "../lib/niche";
 import { spamScore } from "../lib/review-spam";
 import { storyProblem, storySlug, freeSlug } from "../lib/thread/stories";
 
@@ -89,7 +92,12 @@ export type AdminStory = Story & { spamScore: number; pendingEdit: PendingEdit |
 export async function adminStories(db: Reader, status: StoryStatus | "all" | "edits", limit = 50): Promise<AdminStory[]> {
   const rows = await db.select({ ...pick, spamScore: stories.spamScore, pendingEdit: stories.pendingEdit }).from(stories).innerJoin(accounts, eq(accounts.id, stories.accountId))
     .where(status === "all" ? undefined : status === "edits" ? isNotNull(stories.pendingEdit) : eq(stories.status, status)).orderBy(desc(stories.createdAt)).limit(limit);
-  return (rows as (Row & { spamScore: number; pendingEdit: PendingEdit | null })[]).map(r => ({ ...story(r), spamScore: r.spamScore, pendingEdit: r.pendingEdit ?? null }));
+  const members = (rows as (Row & { spamScore: number; pendingEdit: PendingEdit | null })[]).map(r => ({ ...story(r), spamScore: r.spamScore, pendingEdit: r.pendingEdit ?? null }));
+  // Guest community posts (PickleballRecs, drizzle/0045) have no account, so the join above leaves them out.
+  if (status === "edits" || !forumSite(niche.id) || !("execute" in db)) return members;
+  const guests = (await adminGuestPosts(db as unknown as Database, status, limit)).map(g => ({ ...story({ ...g, level: null, side: null }), author: { name: `${g.name} (guest)`, level: null, side: null },
+    spamScore: g.spamScore, pendingEdit: null }));
+  return [...members, ...guests].sort((a, b) => b.at.localeCompare(a.at)).slice(0, limit);
 }
 
 /** A story for its author or an admin: any status, with its owner and any waiting edit (the edit page and "Your stories"). */
