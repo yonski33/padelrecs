@@ -631,7 +631,9 @@ body:has(.th) .th .th-pick-list li.first a:hover { color: var(--ink); text-decor
    fonts change; every layout and behaviour rule above is shared with padel. Scoped to .th-pb (app/thread/shell.tsx adds it on
    NICHE=pickleball), so padel's pages are untouched. Where the site already has a token (lib/niche/pickleball.ts theme, on
    <html>), it is used, with the README value as the fallback. */
-/* Owner 2026-11-23: every PickleballRecs page on the paddle page's cream (the Hybrid v19 tokens), not the grey. */
+/* Owner 2026-11-23: every PickleballRecs page on the paddle page's cream (the Hybrid v19 tokens), not the grey.
+   (PickleballRecs itself moved to DiscGolfRecs' look on 2026-12-03: the .th-pk block at the end of this file. LaptopRecs and
+   CoffeeRecs share .th-pb and keep this.) */
 body:has(.th-pb) { background: #FEFAF4; }
 .th.th-pb {
   --ink: var(--site-ink, #17203a); --bg: #FEFAF4; --card: #FFFCF8; --soft: #FBF6EE; --frame: #F6F0E6;
@@ -2513,3 +2515,35 @@ body:has(.th) .th .rk5-gb a.full { align-self: flex-start; font-weight: 800; fon
 .th-or { display: flex; align-items: center; gap: 10px; max-width: 360px; margin: 14px 0 4px; color: var(--muted, #6b7280); font-size: 13px; }
 .th-or::before, .th-or::after { content: ""; flex: 1; height: 1px; background: var(--div, #e5e7eb); }
 .th-gis { display: flex; flex-direction: column; gap: 6px; margin: 18px 0 4px; max-width: 360px; }
+
+/* PickleballRecs in DiscGolfRecs' look on every page (owner 2026-12-03: the community home first, then "change the background
+   colors to all the other pages", then /paddles and the rankings "to the same discgolf look"). .th-pk is PickleballRecs only
+   (app/thread/shell.tsx): LaptopRecs and CoffeeRecs share .th-pb and keep the cream. Values are DiscGolfRecs' own (.th-dg
+   above): grey paper, white cards, Familjen Grotesk headings at 700, Atkinson Hyperlegible text with Barlow digits. The ink
+   stays pickleball navy and the accent its yellow. The community pages (community-v2.css --page), the paddle page
+   (community-paddle.css .lvp --bg) and the creator pages (creators.css) had their own cream; these are more specific. */
+body:has(.th-pk) { background: #f1f0e8; }
+.th.th-pk { --bg: #f1f0e8; --card: #fff; --soft: #fbfaf6; --frame: #eef0f3; --div: #e0e2e7; --line: #dcdfe5; --chip: #cfd2da; --box: #cfd2da;
+  --bc: 'Familjen Grotesk', 'Arial Narrow', sans-serif; --body-font: 'Barlow', 'Atkinson Hyperlegible', system-ui, sans-serif; }
+body:has(.th-pk) .th-pk :is(h1, h2, h3), .th-pk :is(.th-logo, .th-rank, .th-row-name .mrank, .th-badge:not(.new), .th-sbox-head, .th-stitle, .th-tldr-h,
+  .th-hub-t b, .th-hub-row .r, .th-num, .th-sub-h), body:has(.th-pk) .th-pk .th-logo, body:has(.th-pk) .th-pk .th-menu a {
+  font-weight: 700; letter-spacing: -0.02em; }
+.th.th-pk .rkh { --rh-card: #fff; }
+.th.th-pk .cv { --page: #f1f0e8; }
+body:has(.th) .th.th-pk .lvp { --bg: #f1f0e8; }
+body:has(.th-pk .thc), body:has(.th-pk .thc) .th.th-pk { background: #f1f0e8; }
+/* Rankings: DiscGolfRecs' bar colours, and the home's green vote-pill colour on the pick chip. */
+.th.th-pk .rk5 { --r5-soft: #EFFADB; --r5-chip: #E3F6B5; --r5-pos: #62C878; --r5-mix: #F0D16B; --r5-neg: #F0796A; }
+/* The ranking's comment section = the paddle page's (owner 2026-12-03): its initials avatars (community-fix.css .lvp .pd-talk). */
+.th-pk .rk5-talk .th-cm-head { align-items: center; }
+.th-pk .rk5-talk .th-cm-av { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ink); display: inline-flex; align-items: center;
+  justify-content: center; font-size: 11px; font-weight: 800; color: var(--ink); margin-right: 2px; }
+.th-pk .rk5-talk .th-cm-av.sm { flex-basis: 24px; width: 24px; height: 24px; font-size: 10px; }
+.th-pk .rk5-talk #comments.th-card { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 18px 20px 8px; box-shadow: none; }
+.th-pk .rk5-talk button { box-shadow: none; }
+/* The paddle page's sizes (owner 2026-12-03: "the same size like in the paddle page"): the open-box bar at 15px. */
+.th-pk .rk5-talk .th-open { font-size: 15px; line-height: 1.5; padding: 9px 16px; }
+.th-pk .rk5-talk .th-cm p { font-size: 15.5px; }
+.th-pk .rk5-talk .th-cm-head { font-size: 13px; }
+/* In the list's column on desktop; under 1000px the columns flatten, so it goes after the side boxes, last as before. */
+@media (max-width: 999px) { .rk5-talk { order: 4; } }

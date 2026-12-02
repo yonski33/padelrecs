@@ -32,7 +32,12 @@ import { CreatorsHomeTop, type HomeExtra } from "./live/creators-home";
 import { storiesSite } from "../../lib/thread/sites";
 import { threadStories } from "./stories-data";
 import { MemberMark } from "./live/member-mark";
+import { forumSite } from "../../lib/thread/sites";
+import { forumThreads } from "./forum-data";
+import { hubPosts } from "./hub-posts";
+import { HomeCommunity } from "./live/home-community";
 import "./creators-home.css";
+import "./community-v2.css";
 
 
 const ICON = {
@@ -61,6 +66,9 @@ const TYPE_BG: Record<string, string> = { Widebody: "oklch(0.94 0.06 125)", Stan
 /** The creators home (the owner's Home Thread v6 handoff). */
 export async function CreatorsHomeBody() {
   const home = await creatorHome(niche.id);
+  // PickleballRecs' community home (owner 2026-12-03): "From the community" under the list, the /discussions feed's newest posts.
+  const COMMUNITY = niche.id === "pickleball" && forumSite(niche.id);
+  const community = COMMUNITY ? await forumThreads().then(f => hubPosts(f.threads, f.rackets).slice(0, 30)).catch(() => []) : [];
   const [{ all, rows: byId, ctx }, d, side, lists, feed, picks, tales] = await Promise.all([threadRows(), padelListData(), threadHomeSide(), threadRankings(), threadFeed(), threadTopPicks(),
     storiesSite(niche.id) ? threadStories(3) : []]);
   const bySlug = new Map(all.map(r => [r.slug, r]));
@@ -70,7 +78,10 @@ export async function CreatorsHomeBody() {
   // as the catalogue list (padelListData, PR #600). Creator reviews add a praise line and a price, never the order or counts.
   const rows = d.rows, curated = d.curated, brands = d.brands;
   // Each row's links (app/thread/row-links.ts, shared with the ranking lists): praise pill, See reviews, the current price.
-  const extra: Record<string, HomeExtra> = await rowLinks(rows, { pills: d.pills ?? {}, hrefOf });
+  const links: Record<string, HomeExtra> = await rowLinks(rows, { pills: d.pills ?? {}, hrefOf });
+  // The community home (owner 2026-12-03): the pill is the paddle's top site vote ("Lots of spin · 12 players",
+  // lib/thread/vote-pill.ts, as on DiscGolfRecs), never the creator-review praise line.
+  const extra: Record<string, HomeExtra> = COMMUNITY ? Object.fromEntries(Object.entries(links).map(([id, x]) => [id, { ...x, pill: d.pills?.[id] ?? null }])) : links;
   const now = Date.now();
   const total = home ? `${home.total.toLocaleString("en-US")} reviews ${niche.id === "pickleball" || niche.id === "skin" ? "summarized" : "summarised"}` : "";
   const name = (slug: string) => { const r = bySlug.get(slug); return r ? withoutYear(r.name) : slug; };
@@ -96,6 +107,7 @@ export async function CreatorsHomeBody() {
     <main className="tch">
       <CreatorsHomeTop rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})}
         after={<>
+          {COMMUNITY && <HomeCommunity key="fc" posts={community}/>}
           {bd.length > 0 && <section key="tp" className="tch-card tch-sec">
             <div className="tch-sec-h"><h2><svg width="28" height="26" viewBox="0 0 30 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M15 3C8 3 3 7.3 3 12.5c0 2.6 1.3 5 3.4 6.7L5 25l6.3-3.2c1.2.3 2.4.5 3.7.5 7 0 12-4.3 12-9.8S22 3 15 3z"/><g fill="currentColor" stroke="none"><circle cx="10" cy="12.5" r="1.5"/><circle cx="15" cy="12.5" r="1.5"/><circle cx="20" cy="12.5" r="1.5"/></g></svg>{`Top picks by ${W.people}`}
               <svg width="17" height="20" viewBox="0 0 20 22" fill="none" stroke="oklch(0.92 0.17 105)" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true"><path d="M4 9L10 3M6 14L16 10M7 19L17 19"/></svg></h2>
@@ -121,7 +133,7 @@ export async function CreatorsHomeBody() {
               </a>; })}</div>
           </section>}
 
-          {home && latest.length > 0 && <section key="yt" id="reviews" className="tch-card tch-sec tch-yt">
+          {!COMMUNITY && home && latest.length > 0 && <section key="yt" id="reviews" className="tch-card tch-sec tch-yt">
             <div className="tch-sec-h"><h2><svg width="28" height="26" viewBox="0 0 30 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M15 3C8 3 3 7.3 3 12.5c0 2.6 1.3 5 3.4 6.7L5 25l6.3-3.2c1.2.3 2.4.5 3.7.5 7 0 12-4.3 12-9.8S22 3 15 3z"/><g fill="currentColor" stroke="none"><circle cx="10" cy="12.5" r="1.5"/><circle cx="15" cy="12.5" r="1.5"/><circle cx="20" cy="12.5" r="1.5"/></g></svg>Latest YouTube review summaries</h2></div>
             {latest.map(c => { const r = bySlug.get(c.slug), href = r ? hrefOf(c.slug, r.href) : catalogPath;
               return <article key={`${c.slug}:${c.creator}`}>
@@ -133,7 +145,8 @@ export async function CreatorsHomeBody() {
             <a className="tch-all c" href={th(catalogPath)}>See all summaries →</a>
           </section>}
 
-          <LatestQuestions key="lq"/>
+          {/* The community home (owner 2026-12-03) drops "Latest YouTube review summaries" and "Latest questions". */}
+          {!COMMUNITY && <LatestQuestions key="lq"/>}
         </>}
         side={<aside className="tch-side">
           {said.length > 0 && <section key="cm" className="tch-card tch-sbox">

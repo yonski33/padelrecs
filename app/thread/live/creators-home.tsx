@@ -1,6 +1,6 @@
 "use client";
 // The creators home preview, top part (owner handoff "PickleballRecs Home Thread v6", 2026-11-22): the hero (paddle drawing,
-// "Every pickleball paddle review, summed up", the line, the review count pill), the quick match (I'm … | I want … · Arm
+// "The pickleball community" since 2026-12-03, the line, the review count pill), the quick match (I'm … | I want … · Arm
 // comfort, the "quick match" sticker, Reset, "Not sure yet? fine-tune"), the fine-tune panel and chips, then "Top paddles
 // right now" (ranked rows, sort menu, show more). The list state is the shared one (live/padel-list.tsx useRacketList): the
 // same picks store, the real match engine for "% your match" and the same fine-tune filters, all in the browser on the rows
@@ -35,8 +35,11 @@ const SHAPES = ["Widebody", "Standard", "Elongated", "Hybrid"], FEELS = ["Soft",
 /** The home's words and drawings per site (PickleballRecs is the template, owner 2026-11-24). `groups`: the fine-tune groups
  *  other than Brand, as [row key, title, values]. `line`: the hero's line, when it differs from pickleball's. Same shape as
  *  LaptopRecs' (#683), merged as one table. */
-type HomeSite = { title: string; one: string; many: string; groups: [Key, string, string[]][]; art: ReactNode; rowIcon: ReactNode; line?: string };
-const PICKLEBALL_HOME: HomeSite = { title: "Every pickleball paddle review, summed up", one: "paddle", many: "paddles", groups: [["shape", "Shape", SHAPES], ["feel", "Feel", FEELS]],
+type HomeSite = { title: string; one: string; many: string; groups: [Key, string, string[]][]; art: ReactNode; rowIcon: ReactNode; line?: string;
+  /** The community home (PickleballRecs, owner 2026-12-03): no "Praised for…" pill under the names, and the row link says
+   *  "<Item> page ›" in place of "See reviews ›". */ community?: boolean };
+// Owner 2026-12-03: PickleballRecs is a community site now, so its hero says so, like DiscGolfRecs (home-padel.tsx).
+const PICKLEBALL_HOME: HomeSite = { community: true, title: "The pickleball community", line: "Real player opinions, votes, and comments on the top pickleball paddles.", one: "paddle", many: "paddles", groups: [["shape", "Shape", SHAPES], ["feel", "Feel", FEELS]],
   art: <svg className="tch-art" width="74" height="80" viewBox="0 0 74 80" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <ellipse cx="33" cy="30" rx="20" ry="24" transform="rotate(28 33 30)" fill="#fff"/>
             <g fill="currentColor" stroke="none">{[[27, 20], [35, 18], [24, 28], [32, 26], [40, 25], [29, 34], [37, 33], [26, 41], [34, 41]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="2.1"/>)}</g>
@@ -99,7 +102,8 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [pool, f, brands, moreBrands]);
   // The list title says what it holds once filters or a quick match are on (owner 2026-11-23): "Top Widebody, Medium paddles (8)".
-  const listTitle = chips.length ? `Top ${chips.map(c => c.v).join(", ")} ${HS.many}` : mine || arm ? "Your best matches" : `Top ${HS.many} right now`;
+  // With nothing picked, the community home says whose list it is (owner 2026-12-03): "Top voted paddles".
+  const listTitle = chips.length ? `Top ${chips.map(c => c.v).join(", ")} ${HS.many}` : mine || arm ? "Your best matches" : HS.community ? `Top voted ${HS.many}` : `Top ${HS.many} right now`;
   const sortLabel = l.sorts.find(([k]) => k === l.sort)?.[1] ?? l.sorts[0][1];
   return <>
     <section className="tch-hero">
@@ -107,7 +111,7 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
         <div className="tch-hero-l">
           {HS.art}
           <div className="tch-hero-t">
-            <h1>{HS.title}<svg width="26" height="28" viewBox="0 0 30 30" fill="none" stroke="oklch(0.92 0.17 105)" strokeWidth="4" strokeLinecap="round" aria-hidden="true"><path d="M6 14 L12 4 M12 20 L24 13 M14 27 L27 26"/></svg></h1>
+            <h1>{HS.title}{!HS.community && <svg width="26" height="28" viewBox="0 0 30 30" fill="none" stroke="oklch(0.92 0.17 105)" strokeWidth="4" strokeLinecap="round" aria-hidden="true"><path d="M6 14 L12 4 M12 20 L24 13 M14 27 L27 26"/></svg>}</h1>
             <span>{HS.line ?? "Reviews from YouTube, blogs and Reddit, read and summed up so you don't have to."}</span>
           </div>
         </div>
@@ -154,14 +158,14 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
               <div className="tch-txt">
                 <span className="tch-name"><a href={th(x?.href ?? r.href)}>{named(r)}</a>{oneShape(r.shape) && <span className="tch-type">{oneShape(r.shape)}</span>}</span>
                 {r.line && <span className="tch-desc">{r.line}</span>}
-                {x?.pill && <span className="tch-pill">{x.pill}</span>}
+                {x?.pill && (HS.community ? <span className="tch-vote"><span aria-hidden="true"/>{x.pill}</span> : <span className="tch-pill">{x.pill}</span>)}
               </div>
               <div className="tch-stat">
                 {mine && m != null ? <span className={`tch-match ${m >= 85 ? "g" : m >= 70 ? "y" : ""}`}>{`${m}% your match`}</span>
                   : <span className="tch-n">{opinionsLabel(t, W.person)}</span>}
                 <span className="tch-bar" aria-hidden="true"><i className="p" style={{ flex: r.pos }}/><i className="m" style={{ flex: r.mix }}/><i className="n" style={{ flex: r.neg }}/></span>
                 <span className="tch-counts">{countsLine(siteSentiment(r))}</span>
-                <RowLinks href={r.href} x={x}/>
+                <RowLinks href={r.href} x={x} {...(HS.community ? { label: `${HS.one[0]!.toUpperCase()}${HS.one.slice(1)} page ›`, price: false } : {})}/>
               </div>
             </div>; })}
           {list.length === 0 && <div className="tch-none">{`No ${HS.many} match. `}<button type="button" onClick={clearAll}>Clear all</button></div>}

@@ -2,7 +2,7 @@
 // so the stories table, its admin tab and its comments ("story:<slug>") carry it. Auto-checked (owner 2026-12-01): a clean
 // post goes live at once, anything the spam check scores waits in the queue, spam is rejected. The post_type column is read
 // and written with SQL and every call tolerates it missing, so this code runs before 0042 is applied.
-import { and, count, eq, gte, sql } from "drizzle-orm";
+import { count, eq, sql } from "drizzle-orm";
 import { accounts, stories } from "./schema";
 import { spamScore } from "../lib/review-spam";
 import { hasShopLink, storySlug } from "../lib/thread/stories";
@@ -10,12 +10,9 @@ import { forumPostProblem, type ForumKind } from "../lib/thread/forum";
 import type { getDb } from "./index";
 type Database = ReturnType<typeof getDb>;
 
-const PER_DAY = 10;
 /** A post without a flair (owner handoff 2026-12-02) has no post_type, so from this date every pickleball story counts as a
  *  forum post (member stories are a PadelRecs pilot, so pickleball has none of its own). */
 const FLAIRLESS_SINCE = "2026-12-02T00:00:00Z";
-/** Guests (owner 2026-12-02, no sign-in for now): fewer posts a day, counted per network. */
-const GUEST_PER_DAY = 3;
 const noColumn = (e: unknown) => /post_type|solution_id|guest_name|column .* does not exist/i.test(String((e as { message?: string })?.message ?? e));
 const rowsOf = <T>(r: unknown) => (Array.isArray(r) ? r : (r as { rows?: unknown[] }).rows ?? []) as T[];
 
@@ -25,16 +22,14 @@ async function freeSlug(db: Database, base: string) {
   return `${base}-${crypto.randomUUID().slice(0, 6)}`;
 }
 
-/** Save a forum post by a member (accountId) or a guest (guestName, drizzle/0045). Returns invalid (with the problem), limited,
+/** Save a forum post by a member (accountId) or a guest (guestName, drizzle/0045). Returns invalid (with the problem),
  *  nocolumn (0042 / 0045 not in yet), or the saved status. */
 export async function addForumPost(db: Database, p: { accountId: string | null; guestName?: string | null; title: string; body: string; rackets: string[]; kind: ForumKind | null; network: string }, now = new Date()) {
   const title = p.title.trim(), body = p.body.trim(), rackets = [...new Set(p.rackets)], guest = p.accountId ? null : (p.guestName ?? "").trim();
   if (guest === "") return { status: "invalid" as const, problem: "Add your name." };
   const problem = forumPostProblem({ title, body, rackets }, hasShopLink); if (problem) return { status: "invalid" as const, problem };
-  const since = new Date(now.getTime() - 86_400_000).toISOString();
-  const [recent] = await db.select({ n: count() }).from(stories)
-    .where(and(p.accountId ? eq(stories.accountId, p.accountId) : eq(stories.network, p.network), gte(stories.createdAt, since)));
-  if (Number(recent?.n) >= (p.accountId ? PER_DAY : GUEST_PER_DAY)) return { status: "limited" as const };
+  // No daily cap per account or network (owner 2026-12-03: "remove this restriction"); the route's hourly burst limit, the
+  // form token, the honeypot and the spam check below still apply.
   const spam = spamScore({ reviewText: `${title}\n${body}` });
   const status = spam.spam ? "rejected" as const : spam.score === 0 ? "approved" as const : "pending" as const;
   const id = crypto.randomUUID(), at = now.toISOString(), slug = await freeSlug(db, storySlug(title));

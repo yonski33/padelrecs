@@ -1,5 +1,5 @@
 "use client";
-// PickleballRecs community post (/forum/<slug>) in the refreshed look (owner handoff "pickleballrecs-community-handoff",
+// PickleballRecs community post (/discussions/<slug>) in the refreshed look (owner handoff "pickleballrecs-community-handoff",
 // 2026-12-02, prototype/post.html): the post in one panel (author row, title, flair, paddle card, the author's vote, body,
 // actions), then the replies: "Join the conversation" opens "Replying as <name>", replies nest one level with a thread line,
 // a thread can be hidden, and each reply has Reply and Share. Replies post through the live comments route on the post's own
@@ -92,12 +92,12 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
     </div>; };
   return <div className="cv"><div className="page">
     <main style={{ paddingTop: 0 }}>
-      <div className="crumbs"><a href="/forum">Community</a>{d.crumbType && <>{" › "}<a href={d.crumbType.href}>{d.crumbType.label}</a></>}{d.paddle ? ` › ${d.paddle.name}` : ""}</div>
+      <div className="crumbs"><a href="/discussions">Discussions</a>{d.crumbType && <>{" › "}<a href={d.crumbType.href}>{d.crumbType.label}</a></>}{d.paddle ? ` › ${d.paddle.name}` : ""}</div>
       {ov.post?.gone ? <article className="panel"><p style={{ margin: 0 }}>{ov.post.gone === "blocked" ? "Member blocked. Their posts leave the community once the page refreshes." : ov.post.gone === "hidden" ? "Post hidden from the site." : "Post deleted."}{" "}
-        <a href="/forum" style={{ textDecoration: "underline" }}>Back to the community</a></p></article> : <article className="panel">
-        <div className="ph"><a className="back" href="/forum" aria-label="Back to the community">←</a><div className="meta"><Av n={postWho} md/>
+        <a href="/discussions" style={{ textDecoration: "underline" }}>Back to discussions</a></p></article> : <article className="panel">
+        <div className="ph"><a className="back" href="/discussions" aria-label="Back to discussions">←</a><div className="meta"><Av n={postWho} md/>
           <span><b><Who n={postWho}/></b> {d.playsIt && <span className="own">{CW.owns}</span>} {d.level && <span className="lvl">{d.level}</span>}<br/>
-            <span>{d.ago} in <a href="/forum" style={{ color: "var(--ink)", fontWeight: 600 }}>Community</a></span></span></div></div>
+            <span>{d.ago} in <a href="/discussions" style={{ color: "var(--ink)", fontWeight: 600 }}>Discussions</a></span></span></div></div>
         <h1 className="pt">{ov.post?.title ?? d.title}</h1>
         {d.flair && <div className="tags" style={{ marginBottom: 12 }}><Flair k={d.flair}/></div>}
         {d.paddle && <a className="pcard" href={d.paddle.href}>{d.paddle.pic ? <img src={d.paddle.pic} alt=""/> : <span/>}<span><b>{d.paddle.name}</b>

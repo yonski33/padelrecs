@@ -8,7 +8,9 @@ const PICKLEBALL = {
   /** One product, many, and the capitalised forms. */ item: "paddle", items: "paddles", Item: "Paddle", Items: "Paddles",
   /** The placeholder picture when a product has no photo. */ icon: "🏓",
   /** The hub's heading: "The <sport> <community>". */ sport: "pickleball",
-  heroSub: "Reviews, tips and questions from players. Tag the paddle you’re talking about so other owners can find it.",
+  /** The hub's own heading when set (owner 2026-12-03: not the home's "The pickleball community"); null = "The <sport> community". */
+  heroTitle: "Pickleball discussions" as string | null,
+  heroSub: "Talk paddles, ask questions and share your experiences with fellow players.",
   /** The badge on a post by someone who owns the product, and the reply box's tick ("I play the Vatic Pro"). */ owns: "Plays it", ownsVerb: "I play the",
   /** The people word in "12 player opinions". */ opinion: "player opinion",
   pinTitle: "New here? Say hi and share what you play", pinSub: "Your level, your paddle, what you want to get better at",
@@ -38,7 +40,7 @@ const PICKLEBALL = {
 type Words = typeof PICKLEBALL;
 const SITES: Record<string, Words> = {
   pickleball: PICKLEBALL,
-  skin: { ...PICKLEBALL, item: "product", items: "products", Item: "Product", Items: "Products", icon: "🧴", sport: "skincare",
+  skin: { ...PICKLEBALL, heroTitle: null, item: "product", items: "products", Item: "Product", Items: "Products", icon: "🧴", sport: "skincare",
     heroSub: "Reviews, routines, tips and questions from people who use the products. Tag the product you’re talking about so others who use it can find it.",
     owns: "Uses it", ownsVerb: "I use the", opinion: "opinion",
     pinTitle: "New here? Say hi and share your routine", pinSub: "Your skin type, what you use, what you want to fix",

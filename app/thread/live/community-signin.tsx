@@ -49,5 +49,5 @@ export function CommunitySignIn({ next, failed, google, googleId }: { next: stri
         <input id="cd" className="e" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e => { setCode(e.target.value.replace(/\D/g, "")); setError(""); }} placeholder="6-digit code" maxLength={10}/>
         <button type="submit" className="pill pri go" disabled={busy || code.length < 6}>{busy ? "Signing in…" : "Sign in"}</button>
         {error && <p className="msg err" role="alert">{error}</p>}</form></div>}
-  </div><p className="alt"><a href={next ?? "/forum"}>Continue without an account</a></p></div>{toast.node}</div>;
+  </div><p className="alt"><a href={next ?? "/discussions"}>Continue without an account</a></p></div>{toast.node}</div>;
 }

@@ -1,5 +1,5 @@
 "use client";
-// PickleballRecs community feed (/forum) in the refreshed look (owner handoff "pickleballrecs-community-handoff",
+// PickleballRecs community feed (/discussions) in the refreshed look (owner handoff "pickleballrecs-community-handoff",
 // 2026-12-02, prototype/index.html): hero, a quick composer (name, title, optional body, optional flair, one paddle), flair
 // filters, newest first, no votes or sort tabs. Rows are the real community posts (forum-data.ts), all in the HTML; filters
 // and "Load more posts" are client-side. Posts save through /api/forum (auto-checked, a clean post is live at once).
@@ -27,7 +27,7 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
   const all = useMemo(() => [...mine, ...posts], [mine, posts]);
   const shown = useMemo(() => { const w = q.trim().toLowerCase();
     return all.filter(p => (!fl || p.flair === fl) && (!w || `${p.title} ${p.paddle?.name ?? ""}`.toLowerCase().includes(w))); }, [all, fl, q]);
-  const row = (p: HubPost, i: number) => { const href = p.slug ? `/forum/${p.slug}` : undefined;
+  const row = (p: HubPost, i: number) => { const href = p.slug ? `/discussions/${p.slug}` : undefined;
     return <article key={p.slug || `new-${i}`} className="post" hidden={i >= shownN}>
       <div className="meta"><Av n={p.who}/><b><a className="nm" href={memberHref(p.who)}>{p.who}</a></b>{p.playsIt && <span className="own">{CW.owns}</span>}<span className="dot">{p.ago}</span></div>
       <h2>{href ? <a href={href}>{p.title}</a> : p.title}</h2>
@@ -38,7 +38,7 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
         {owner && href && <a className="act mod" href={`${href}#mod`}>Moderate</a>}</div>
     </article>; };
   return <div className="cv"><div className="page">
-    <section className="hero"><h1>{`The ${CW.sport} `}<span className="hl">community</span></h1>
+    <section className="hero"><h1>{CW.heroTitle ?? <>{`The ${CW.sport} `}<span className="hl">community</span></>}</h1>
       <p className="sub">{CW.heroSub}</p></section>
     <main><div className="panel" id="hub-list">
       <Composer paddles={paddles} toast={toast.show} onPosted={p => { setMine(m => [p, ...m]); setFl(""); setQ(""); }}/>
@@ -46,14 +46,14 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
         <button type="button" className="chip" aria-pressed={!fl} onClick={() => { setFl(""); setShownN(PAGE); }}>All</button>
         {FLAIR_FILTER.map(k => <button key={k} type="button" className="chip" aria-pressed={fl === k} onClick={() => { setFl(fl === k ? "" : k); setShownN(PAGE); }}>{FLAIR[k]}</button>)}</div></div>
       {q && <p className="meta" style={{ margin: "10px 0 0", fontSize: 13 }}>{`Posts about “${q}”`} · <button type="button" className="act" style={{ height: 22 }} onClick={() => setQ("")}>Show all</button></p>}
-      <a className="pin" href={`/forum/new?type=discussion&t=${encodeURIComponent(CW.hiTitle)}`}><span style={{ fontSize: 18 }} aria-hidden="true">📌</span>
+      <a className="pin" href={`/discussions/new?type=discussion&t=${encodeURIComponent(CW.hiTitle)}`}><span style={{ fontSize: 18 }} aria-hidden="true">📌</span>
         <span><b>{CW.pinTitle}</b><small>{CW.pinSub}</small></span></a>
-      <div id="feed">{shown.length ? shown.map(row) : <div className="empty">{all.length ? "No posts here yet." : "Nothing here yet."} <a href="/forum/new" style={{ textDecoration: "underline" }}>Start a post</a></div>}</div>
+      <div id="feed">{shown.length ? shown.map(row) : <div className="empty">{all.length ? "No posts here yet." : "Nothing here yet."} <a href="/discussions/new" style={{ textDecoration: "underline" }}>Start a post</a></div>}</div>
       {shown.length > shownN && <div className="more"><button type="button" className="pill" onClick={() => setShownN(n => n + PAGE)}>Load more posts</button></div>}
     </div></main>
     <aside><div className="side">
       <div className="card"><h3>Got something to share?</h3><p>{CW.shareSub}</p>
-        <a className="pill br" href="/forum/new" style={{ width: "100%", justifyContent: "center" }}>＋ New post</a></div>
+        <a className="pill br" href="/discussions/new" style={{ width: "100%", justifyContent: "center" }}>＋ New post</a></div>
       {side.talked.length > 0 && <div className="card"><h3>{`Most talked-about ${CW.items}`}</h3>{side.talked.map(d => <a key={d.href} className="lnk" href={d.href}>
         {d.pic ? <img src={d.pic} alt="" loading="lazy"/> : <span className="ph0"/>}<span>{d.name}<br/><small>{d.note}</small></span></a>)}</div>}
       {side.rankings.length > 0 && <div className="card navy"><h3>Rankings</h3>{side.rankings.map(r => <a key={r.href} href={r.href}>{r.label} <span>→</span></a>)}</div>}
@@ -62,7 +62,7 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
   </div>{toast.node}</div>;
 }
 
-/** The feed's quick composer: a pill that opens into the short form (owner handoff: one paddle here, up to 3 on /forum/new). */
+/** The feed's quick composer: a pill that opens into the short form (owner handoff: one paddle here, up to 3 on /discussions/new). */
 function Composer({ paddles, toast, onPosted }: { paddles: TagPaddle[]; toast: (m: string) => void; onPosted: (p: HubPost) => void }) {
   const me = useAccountState(), out = me === null, token = useRef("");
   const [open, setOpen] = useState(false), [name, setName] = useState(""), [title, setTitle] = useState(""), [body, setBody] = useState("");

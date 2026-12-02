@@ -71,7 +71,7 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
     tldr: p.reddit?.text ?? null, reviewsCounted: p.reviewers.total, seed: traitSeed(niche.id, r.id), groups: creatorVoteGroups(niche.id), traitsTitle: W.traitsTitle,
     reviews: await paddleReviews(r.id), nicknames: niche.form.quickVote?.nicknames ?? [],
     // "N community posts" goes to the community, which lists community posts only (owner 2026-12-02: start from zero).
-    postsAll: { href: `/forum?q=${encodeURIComponent(name)}`, n: mine.filter(t => t.community).length },
+    postsAll: { href: `/discussions?q=${encodeURIComponent(name)}`, n: mine.filter(t => t.community).length },
     videos: p.reviews.filter(x => x.kind === "youtube").map((x): PdVideo => { const id = ytId(x.url, x.video);
       return { who: x.who, take: TAKE[x.stance], date: day(x.date), text: para(x), url: x.url, video: x.video, len: clock(x.len), pic: id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : r.pic, ...(x.noEmbed ? { noEmbed: true } : {}) }; }),
     blogs: p.reviews.filter(x => x.kind === "blog").map(x => ({ who: x.who, take: TAKE[x.stance], date: day(x.date), text: para(x), url: x.url })),

@@ -1,5 +1,5 @@
 "use client";
-// PickleballRecs community: start a post (/forum/new) in the refreshed look (owner handoff "pickleballrecs-community-handoff",
+// PickleballRecs community: start a post (/discussions/new) in the refreshed look (owner handoff "pickleballrecs-community-handoff",
 // 2026-12-02, prototype/newpost.html): your name (guests post under a name, remembered on the device), optional flair,
 // title (6 to 120 characters, live counter), optional body, up to 3 paddles. Saves through /api/forum (db/forum-posts.ts:
 // auto-checked, a clean post is live at once), then shows "Posted!" with a link to the post.
@@ -40,12 +40,12 @@ export function CommunityNew({ paddles }: { paddles: NewPaddle[] }) {
   };
   return <div className="cv"><div className="page">
     <main style={{ paddingTop: 0 }}>
-      <div className="crumbs" style={{ paddingBottom: 0 }}><a href="/forum">Community</a> › New post</div>
+      <div className="crumbs" style={{ paddingBottom: 0 }}><a href="/discussions">Discussions</a> › New post</div>
       <div className="nhero"><h1>Start a <span className="hl">post</span></h1><p>{CW.newSub}</p></div>
       <div className="panel">{done ? <div className="done2"><div className="ic" aria-hidden="true">✓</div><h2>Posted!</h2>
         <p>{done.slug ? (done.tagged ? `It’s live in the community and on the ${CW.item} pages you tagged.` : "It’s live in the community.") : "Thanks! It shows once it’s checked."}</p>
-        <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>{done.slug && <a className="pill pri" href={`/forum/${done.slug}`}>See your post</a>}
-          <a className="pill" href="/forum">Back to the community</a></div></div> : <fieldset disabled={me === "checking"} style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
+        <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>{done.slug && <a className="pill pri" href={`/discussions/${done.slug}`}>See your post</a>}
+          <a className="pill" href="/discussions">Back to discussions</a></div></div> : <fieldset disabled={me === "checking"} style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
         {out ? <div className="f"><label htmlFor="nn">Your name</label>
           <input id="nn" className="in" value={name} onChange={e => setName(e.target.value)} maxLength={NAME_MAX} placeholder="e.g. Hugo" autoComplete="nickname"/>
           <div className="hint"><span>No account needed. Have one? <a href={signIn}>Sign in</a> to post under your member name.</span></div></div>
@@ -63,7 +63,7 @@ export function CommunityNew({ paddles }: { paddles: NewPaddle[] }) {
           <PaddleTags paddles={paddles} tags={tags} setTags={setTags} max={FORUM_PADDLES_MAX} placeholder={`${CW.icon} Search ${Math.floor(paddles.length / 100) * 100 || paddles.length}+ ${CW.items}…`}/></div>
         {msg && <p className="err" role="alert" style={{ margin: "0 0 12px", fontSize: 14 }}>{msg}</p>}
         <div className="foot"><small>Be kind. Posts that break the house rules are removed.</small>
-          <div className="btns"><a className="pill" href="/forum" style={{ height: 42, padding: "0 22px", fontSize: 15, justifyContent: "center" }}>Cancel</a>
+          <div className="btns"><a className="pill" href="/discussions" style={{ height: 42, padding: "0 22px", fontSize: 15, justifyContent: "center" }}>Cancel</a>
             <button type="button" className="pill pri" disabled={busy} onClick={send}>{busy ? "Posting…" : "Post"}</button></div></div>
       </fieldset>}</div>
     </main>

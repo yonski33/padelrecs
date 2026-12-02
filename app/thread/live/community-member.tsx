@@ -1,5 +1,5 @@
 "use client";
-// PickleballRecs member profile (/forum/members/<name>) in the refreshed look (owner handoff "pickleballrecs-community-handoff",
+// PickleballRecs member profile (/discussions/members/<name>) in the refreshed look (owner handoff "pickleballrecs-community-handoff",
 // 2026-12-02, prototype/profile.html): header (initials, name, Member badge, level and format, joined, Share profile, stats),
 // tabs with counts (Posts, Replies, Paddle votes), "In the bag" and "About" on the side. A guest (a name with no account)
 // gets the same page without the Member badge, plus "Is this you? Sign in to keep this name". Real values only: no bio
@@ -24,7 +24,7 @@ export function CommunityMember({ d }: { d: MemberView }) {
   const empty = <div className="empty">Nothing here yet.</div>;
   return <div className="cv"><div className="page">
     <main style={{ paddingTop: 0 }}>
-      <div className="crumbs"><a href="/forum">Community</a>{` › Members › ${d.name}`}</div>
+      <div className="crumbs"><a href="/discussions">Discussions</a>{` › Members › ${d.name}`}</div>
       <section className="panel"><div className="prof"><span className="big" style={{ background: avOf(d.name) }} aria-hidden="true">{ini(d.name)}</span>
         <div className="nm"><h1>{d.name}</h1><div className="sub">{d.member && <span className="mem">✓ Member</span>}
           {(d.level || d.side) && <span>{d.level && <b>{d.level}</b>}{d.level && d.side ? " · " : ""}{d.side?.toLowerCase()}</span>}

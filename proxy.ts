@@ -10,7 +10,7 @@ import { readChoice, choiceKey, readChoiceKey, homeHref, OTHER_HOME_PARAMS } fro
 import { viewKey, readViewKey, viewQuery, CATALOG_VIEW, RANKING_VIEW, RACKET_VIEW, SKIN_HOME_VIEW, SKIN_CATALOG_VIEW, SKIN_PRODUCT_VIEW, SKIN_RANKING_VIEW } from "./lib/view-key";
 import { catalogPath } from "./lib/niche";
 import { specGroups } from "./lib/guide";
-import { threadPath, threadSite, THREAD_LOOK, THREAD_DEFAULT, CLASSIC_LOOK } from "./lib/thread/look";
+import { threadPath, threadSite, forumMove, THREAD_LOOK, THREAD_DEFAULT, CLASSIC_LOOK } from "./lib/thread/look";
 import { creatorPageFor, CREATOR_VIEW, CREATOR_PAGE_SITES, creatorPageOn, creatorPlainSite, POP_VIEW, POP_SITES } from "./lib/thread/sites";
 import laptopCreatorPages from "./db/creators/laptop-pages.json";
 // The catalogue's cached views also hold the niche's spec filters (its guide config: padel balance and face).
@@ -131,6 +131,9 @@ export function creatorProduct(request:NextRequest){
 }
 
 export async function proxy(request:NextRequest) {
+ // The community's old /forum addresses → /discussions (owner 2026-12-03), a 301 with the query kept (?q=, ?type=, ?t=).
+ const forum=forumMove(request.nextUrl.pathname,niche.id);
+ if(forum){const url=request.nextUrl.clone();url.pathname=forum;return NextResponse.redirect(url,301);}
  const moved=await threadRedirect(request,async()=>(await import("./lib/product-lookup")).productLookup());
  if(moved)return moved;
  const thread=threadView(request);
