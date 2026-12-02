@@ -14,6 +14,7 @@ import type { PopCard } from "./pop-data";
 import reviewPoints from "../../db/creators/review-points.json";
 import roundups from "../../db/creators/reddit-roundups.json";
 import fitCards from "../../db/fit-card/pickleball.json";
+import { niche } from "../../lib/niche";
 
 export type PdVote = { label: string; count: number }[];
 export type PdHip = { label: string; grade: string | null; vote: PdVote | null; quote: string | null; mark: string | null };
@@ -29,11 +30,14 @@ export type PopPaddle = {
   reviews: PdReview[]; shops: { shop: string; price: string; url: string; rel: string }[]; ranked: PdRanked[]; similar: PdSimilar[];
 };
 
-const SITE = "pickleball", REDDIT_MIN = 5;
-/** Review point → its vote box (creator-page.tsx PB_POINT_VOTES); Resets has none. */
-const POINT_BOX: Record<string, string> = { spin: "spin", power: "pop", sweet: "sweet_spot", comfort: "arm" };
+// The site's own data (SkinRecs uses this page too since #853; a fixed "pickleball" here left its YouTube and blog
+// summaries, review points and Reddit roundup empty). The vote-box maps below are PickleballRecs' and SkinRecs' own.
+const SITE = niche.id, PB = SITE === "pickleball", REDDIT_MIN = 5;
+/** Review point → its vote box (creator-page.tsx PB_POINT_VOTES / SKIN_POINT_VOTES); Resets has none. */
+const POINT_BOX: Record<string, string> = PB ? { spin: "spin", power: "pop", sweet: "sweet_spot", comfort: "arm" }
+  : SITE === "skin" ? { gentle: "irritation", makeup: "makeup" } : {};
 /** Boxes the table shows without a reviewer point (the mock's Arm comfort and Feel rows). */
-const EXTRA: [string, string][] = [["arm", "Arm comfort"], ["feel", "Feel"]];
+const EXTRA: [string, string][] = PB ? [["arm", "Arm comfort"], ["feel", "Feel"]] : [];
 /** The "good" answer per box, for the vs lines on the similar cards. */
 const GOOD: Record<string, [string, string, string]> = { spin: ["lots", "More spin", "Less spin"], pop: ["high", "More pop", "Less pop"],
   sweet_spot: ["big", "Bigger sweet spot", "Smaller sweet spot"], arm: ["very", "More arm friendly", "Less arm friendly"], feel: ["soft", "Softer feel", "Firmer feel"] };
@@ -62,7 +66,7 @@ export async function popPaddle(r: ThreadRow, card: PopCard, o: { all: ThreadRow
   for (const [k, label] of EXTRA) if (!usedBoxes.has(k)) { const v = box(r.id, k); if (v) hip.push({ label, grade: null, vote: v, quote: null, mark: null }); }
   const rd = o.external.filter(e => e.racketId === r.id && e.sourcePlatform === "Reddit").length >= REDDIT_MIN
     ? (roundups as unknown as Record<string, Record<string, Roundup>>)[SITE]?.[r.slug] : undefined;
-  const fit = (fitCards as unknown as Record<string, { strengths?: { t: string }[]; catches?: { t: string }[] }>)[r.slug];
+  const fit = PB ? (fitCards as unknown as Record<string, { strengths?: { t: string }[]; catches?: { t: string }[] }>)[r.slug] : undefined;
   const reviewers = { loved: counted.filter(x => x.stance === "pos").length, mixed: counted.filter(x => x.stance === "mix").length, not: counted.filter(x => x.stance === "neg").length, total: counted.length };
   // Rankings this paddle is on, best place first; the hero's "#1 FOR SPIN" is the best of them.
   const loved = (x: ThreadRow | undefined) => { if (!x) return null; const n = x.pos + x.mix + x.neg; return n ? Math.round(x.pos / n * 100) : null; };
