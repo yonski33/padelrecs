@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   if (tokenRejects(checkFormToken(v.formToken))) return json({ error: "The form expired. Reload the page and try again." }, 400);
   try {
     // A signed-in member posts under their reserved name. Guests (owner 2026-12-02: no sign-in for now, to build a base) post
-    // under a name, with the same rules as comments: not a member's reserved name, and fewer posts a day (db/forum-posts.ts).
+    // under a name, with the same rule as comments: not a member's reserved name (no daily cap since 2026-12-03).
     const db = await database(), poster = await postingAs(db, v.name);
     if (poster.kind === "reserved") return json({ error: RESERVED }, 409);
     if (poster.kind === "blocked") return json({ error: BLOCKED }, 403);
@@ -48,7 +48,6 @@ export async function POST(request: Request) {
     const listed = new Set((await catalog()).listed.map(r => r.id)), rackets = v.rackets.filter(id => listed.has(id));
     const r = await addForumPost(db, { accountId: poster.kind === "member" ? poster.account.id : null, guestName, title: v.title, body: v.body, rackets, kind: v.kind, network: network(request) });
     if (r.status === "invalid") return json({ error: r.problem }, 400);
-    if (r.status === "limited") return json({ error: "That's a lot of posts for one day. Try again tomorrow." }, 429);
     if (r.status === "nocolumn") return json({ error: "Posting opens soon." }, 503);
     if (r.status === "approved") { try { revalidatePath("/", "layout"); } catch { /* outside a request */ } }
     return json({ status: r.status === "approved" ? "live" : r.status, ...(r.status === "approved" ? { slug: r.slug } : {}) });
