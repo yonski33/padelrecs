@@ -27,7 +27,7 @@ export type CommunityPaddleView = {
   experts: { badge: string; outlet: string; title: string; pick: string | null; date: string; url: string }[];
   similar: { href: string; name: string; pic: string | null; line: string | null; pos: number; mix: number; neg: number }[];
   shops: { shop: string; price: string; url: string; rel: string }[]; ranked: { rank: number; label: string; href: string }[];
-  latest: { who: string; ago: string; head: string; text: string }[]; web: { sub: string; title: string; text: string; url: string }[];
+  /** Catalog specs as [label, value] (weight, core thickness, surface, swing weight…). */ specs: [string, string][]; web: { sub: string; title: string; text: string; url: string }[];
 };
 type K = "positive" | "mixed" | "negative";
 const Av = ({ n }: { n: string }) => <span className="av" style={{ background: avOf(n) }}>{ini(n)}</span>;
@@ -61,6 +61,7 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
     catch { setMyVote(was); } };
   const n = (k: K) => (k === "positive" ? d.pos : k === "mixed" ? d.mix : d.neg) + (votes?.[k] ?? 0), total = n("positive") + n("mixed") + n("negative");
   const toggleOwn = () => { const v = !own; setOwn(v); try { localStorage.setItem(OWN_KEY(d.id), v ? "1" : "0"); } catch { /* private mode */ } if (v) say("Added. Your posts here show a “Plays it” badge."); };
+  const ans = d.answered >= 3 ? d.answered : 0;
   const go = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   // The shops with a price; with none, the one price link (Amazon or a shop), named by its site.
   const site = (u: string) => { try { const h = new URL(u).hostname.replace(/^www\./, ""); return /amazon\.|amzn\./.test(h) ? "Amazon" : h; } catch { return "Shop"; } };
@@ -72,14 +73,15 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
       <section className="panel"><div className="hero"><div className="pimg">{d.pic && <img src={d.pic} alt={d.name}/>}</div><div>
         <div className="meta">{d.rank && <span className="rk">{d.rank}</span>}{d.pills.map(p => <span key={p} className="pill">{p}</span>)}</div>
         <h1>{d.name}</h1>{d.sum && <p className="sum">{d.sum}</p>}{d.praise && <span className="praise" id="spinv">{d.praise}</span>}
-        <div className="op" style={{ marginTop: 14 }}><div><b className="n">{`${total} player opinions`}</b><Bar p={{ pos: n("positive"), mix: n("mixed"), neg: n("negative") }}/>
-          <small>{`${n("positive")} loved · ${n("mixed")} mixed · ${n("negative")} not for me`}</small></div>
-          {/* Owner 2026-12-02: the price shows once, in Where to buy. */}</div>
+        {/* Owner 2026-12-02: the price shows once, in Where to buy; the loved/mixed/not-for-me counts once, in the vote box. */}
+        <div className="op" style={{ marginTop: 14 }}><div><b className="n">{`${total} player opinions`}</b><Bar p={{ pos: n("positive"), mix: n("mixed"), neg: n("negative") }}/></div></div>
+        {d.specs.length > 0 && <dl className="pd-specs">{d.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
         <div className="acts"><button type="button" className="btn n" aria-pressed={own} onClick={toggleOwn}>{own ? "✓ You play this paddle" : "✓ I play this paddle"}</button>
-          <button type="button" className="btn y" onClick={() => go("ask")}>Join the discussion</button><button type="button" className="btn" onClick={() => go("say")}>See what players say</button></div>
-        {(d.owners > 0 || d.answered > 0) && <div className="owners">{d.ownerNames.length > 0 && <span className="avs" id="avs">{d.ownerNames.map(w => <Av key={w} n={w}/>)}</span>}
-          <span>{d.owners > 0 && <><b style={{ color: "var(--ink)" }}>{`${d.owners} ${d.owners === 1 ? "player" : "players"}`}</b>{d.owners === 1 ? " here plays this paddle" : " here play this paddle"}</>}{d.owners > 0 && d.answered > 0 && " · "}
-            {d.answered > 0 && `${d.answered} ${d.answered === 1 ? "question" : "questions"} answered`}</span></div>}
+          <button type="button" className="btn y" onClick={() => go("ask")}>Join the discussion</button></div>
+        {/* "N questions answered" only from 3 (owner 2026-12-02: "1 question answered" made the page look quiet). */}
+        {(d.owners > 0 || ans > 0) && <div className="owners">{d.ownerNames.length > 0 && <span className="avs" id="avs">{d.ownerNames.map(w => <Av key={w} n={w}/>)}</span>}
+          <span>{d.owners > 0 && <><b style={{ color: "var(--ink)" }}>{`${d.owners} ${d.owners === 1 ? "player" : "players"}`}</b>{d.owners === 1 ? " here plays this paddle" : " here play this paddle"}</>}{d.owners > 0 && ans > 0 && " · "}
+            {ans > 0 && `${ans} questions answered`}</span></div>}
       </div></div></section>
       <section className="panel" id="say"><div className="ph"><h2><span className="ic">💬</span>What players say</h2><small>{`From ${total} player opinions${d.reviewsCounted ? ` and ${d.reviewsCounted} reviews` : ""}`}</small></div>
         {d.tldr && <div className="tldr"><b>TL;DR from player posts</b>{d.tldr}</div>}
@@ -112,10 +114,9 @@ export function CommunityPaddle({ d }: { d: CommunityPaddleView }) {
         <div className="offers">{offers.map((o, i) => <a key={o.url} className={`offer${i === 0 ? " best" : ""}`} href={o.url} target="_blank" rel={o.rel}>
           <span className="who">{o.shop}{i === 0 && offers.length > 1 && <em>Lowest</em>}</span>{o.price && <b>{o.price}</b>}<span className="go">{i === 0 ? "Check price ↗" : "↗"}</span></a>)}</div>
         <small>Affiliate links. A commission never changes what players say.</small></div>}
-      <div className="panel ownbox"><h3>Play this paddle?</h3><p>Tell other players how it plays. It takes a minute and helps people at your level.</p>
-        <button type="button" className="btn n" onClick={() => go("say")}>Vote on how it plays</button><button type="button" className="btn" style={{ marginTop: 8 }} onClick={() => go("ask")}>Write a quick review</button></div>
+      {/* Owner 2026-12-02: no "Play this paddle?" box (the hero button and the vote box ask the same) and no "Latest from the
+          comments" (the discussion is right there). */}
       {d.ranked.length > 0 && <div className="panel navy"><h3>Ranked in</h3>{d.ranked.map(r => <a key={r.href} href={r.href}><b>{`#${r.rank}`}</b><span className="p">{r.label}</span>→</a>)}</div>}
-      {d.latest.length > 0 && <div className="panel"><h3>Latest from the comments</h3><div id="lc">{d.latest.map((c, i) => <div key={i} className="cm"><div className="h"><b>{c.who}</b>{` · ${c.ago}`}</div>{c.head && <><b>{c.head}</b><br/></>}{c.text}</div>)}</div></div>}
       {d.web.length > 0 && <div className="panel"><h3>New from around the web</h3>{d.web.map(w => <div key={w.url} className="web"><span className="rd">Reddit</span> <small>{w.sub}</small><br/>
         <a href={w.url} target="_blank" rel="noopener nofollow"><b>{w.title}</b></a><br/>{w.text}</div>)}</div>}
     </aside></div>
