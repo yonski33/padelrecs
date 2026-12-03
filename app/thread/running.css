@@ -19,3 +19,6 @@ body:has(.th) .th.th-rn .lvp :is(h1, h2, h3) { letter-spacing: -0.02em; }
   --head: 'Familjen Grotesk', 'Arial Narrow', sans-serif; }
 body:has(.th-rn .cv), body:has(.th-rn .cv) .th { background: #f1f0e8; }
 .th.th-rn .cv.cv .hero h1 { color: #0b3d39; } .th.th-rn .cv .hero { border-color: #0b3d39; }
+
+/* The running shoe mark in place of the dot (public/niches/running/icon.svg has padding, so it runs a little larger). */
+.th.th-rn .th-logo-icon { width: 32px; height: 32px; margin: -4px -2px -4px -4px; }
