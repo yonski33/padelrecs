@@ -27,7 +27,8 @@ export const THREAD_MOVED: { from: string; to: string }[] = [
 // KeyboardRecs (owner 2026-12-03, the redesign port): needs 0028 + 0030 on keyboardrecs first.
 // MonitorRecs (owner 2026-12-03, the redesign port): the same; needs 0028 + 0030 on monitorrecs first.
 // CameraRecs (owner 2026-12-04, the redesign port): the same; needs 0028 + 0030 on camerarecs first.
-export const ACCOUNT_SITES = ["padel", "pickleball", "skin", "discgolf", "running", "keyboard", "monitor", "camera"];
+// CoffeeRecs (owner 2026-12-04, the community port): the same; needs 0028 + 0030 on coffeerecs first.
+export const ACCOUNT_SITES = ["padel", "pickleball", "skin", "discgolf", "running", "keyboard", "monitor", "coffee", "camera"];
 /** Member stories (owner 2026-11-20): a PadelRecs pilot. */
 export const storiesSite = (nicheId: string) => nicheId === "padel";
 /** Following a racket page with a daily email (drizzle/0034, owner 2026-11-21): PadelRecs first. Another site needs 0034 on
@@ -51,7 +52,8 @@ export const accountSite = (nicheId: string) => ACCOUNT_SITES.includes(nicheId);
 // TennisRecs (owner 2026-12-03): the same; needs 0038, 0042-0046 on tennisrecs (0028-0035 already there).
 // MonitorRecs (owner 2026-12-03): Discussions as on KeyboardRecs; needs 0025, 0031-0033, 0035, 0038, 0042-0046 on monitorrecs.
 // CameraRecs (owner 2026-12-04): the same; needs 0025, 0031-0033, 0035, 0038, 0042-0046 on camerarecs.
-export const FORUM_SITES = ["pickleball", "skin", "discgolf", "audio", "running", "keyboard", "simracing", "tennis", "monitor", "camera"];
+// CoffeeRecs (owner 2026-12-04): Discussions as on MonitorRecs; see the migration list in the PR.
+export const FORUM_SITES = ["pickleball", "skin", "discgolf", "audio", "running", "keyboard", "simracing", "tennis", "monitor", "coffee", "camera"];
 export const forumSite = (nicheId: string) => FORUM_SITES.includes(nicheId);
 /** Each Thread site's quick match, as its home shows it: "engine" = level · style · arm (app/thread/live/lists.tsx MatchBox,
  *  with the site's own styles and arm words), "skin" = skin type · goal · sensitive (live/skin-match.tsx). A site not listed
@@ -103,7 +105,7 @@ export const questionWords = (nicheId: string) => QUESTION_WORDS[nicheId] ?? QUE
 /** The sites whose schema has comments.post_type (drizzle/0035): they save a post's Question or Tip and show it as its flair
  *  (owner OK 2026-11-22). Add a site here once 0035 has run on its schema; until then it keeps the words rule (sim racing,
  *  skin and audio for now). */
-const POST_TYPE_SITES = ["padel", "pickleball", "tennis", "discgolf", "skin", "keyboard", "monitor", "camera"];
+const POST_TYPE_SITES = ["padel", "pickleball", "tennis", "discgolf", "skin", "keyboard", "monitor", "coffee", "camera"];
 export const postTypeSite = (nicheId: string) => POST_TYPE_SITES.includes(nicheId);
 
 /** "From around the web" v2 on the racket page (owner mock 2026-11-22, app/thread/live/web-v2.tsx): source tabs, video
