@@ -76,7 +76,7 @@ const SKIN_HOME: HomeSite = { community: true, title: "The skincare community", 
     <path d="M57 9 l3 -5 M62 18 l6 -2 M62 29 l6 2"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="3" width="12" height="5" rx="1.5"/><path d="M7 10h16v14a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"/><path d="M11 16h8"/></svg> };
 /** CoffeeRecs (2026-11-28, the v3 port): a cup on its saucer, steam above, in the same line style; Category in place of Shape. */
-const COFFEE_HOME: HomeSite = { title: "Every coffee gear review, summed up", one: "product", many: "coffee gear", groups: [["shape", "Category", ["Espresso machine", "Grinder", "Brewer", "Kettle", "Scale"]]],
+const COFFEE_HOME: HomeSite = { community: true, title: "Find your coffee gear", line: "Real opinions, votes, and comments on popular espresso machines, grinders and brewers.", one: "product", many: "coffee gear", groups: [["shape", "Category", ["Espresso machine", "Grinder", "Brewer", "Kettle", "Scale"]]],
   art: <svg className="tch-art" width="80" height="76" viewBox="0 0 80 76" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M12 34h44v12a20 20 0 0 1-20 20h-4a20 20 0 0 1-20-20z" fill="#fff"/><path d="M56 38h6a7 7 0 0 1 0 14h-7"/><path d="M6 70h64"/>
     <path d="M26 26c-3-4 3-7 0-12M36 26c-3-4 3-7 0-12M46 26c-3-4 3-7 0-12"/><path d="M66 8 l3 -5 M71 17 l6 -2"/></svg>,
