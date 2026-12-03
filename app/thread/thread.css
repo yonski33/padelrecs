@@ -2585,3 +2585,14 @@ body:has(.th) .th.th-kb .lvp { --ink: #17181c; --navy: #17181c; --yel: oklch(0.7
 .th.th-mn .cv { --ink: #0f172a; --navy: #0f172a; --navy2: #1e293b; --hlb: oklch(0.62 0.2 290); --hlb2: oklch(0.56 0.22 288); --hvb: oklch(0.95 0.04 290); }
 .th.th-mn .cv.cv .hero h1 { color: #0f172a; } .th.th-mn .cv .hero { border-color: #0f172a; }
 body:has(.th) .th.th-mn .lvp { --ink: #0f172a; --navy: #0f172a; --yel: oklch(0.62 0.2 290); }
+/* CameraRecs (2026-12-04, the redesign port): MonitorRecs' setup (.th-mn above) with the site's own charcoal ink and a
+   saturated cobalt blue accent (as light as monitor's violet, so dark text on it still reads), a hue no other site uses (padel lime, pickleball yellow, keyboard red-orange, audio cyan,
+   skin pink, monitor violet, coffee amber; the pale YouTube chip blue is far lighter). Scoped to .th-ca (app/thread/shell.tsx). */
+.th.th-pk.th-ca { --ink: #18181b; --ink2: #3f3f46; --body: #27272a; --muted: #71717a; --site-ink: #18181b;
+  --lime: oklch(0.6 0.2 262); --lime-box: oklch(0.97 0.025 262); --lime-bar: oklch(0.66 0.17 262); --lime-chip: oklch(0.92 0.06 262);
+  --blog: oklch(0.93 0.05 262); --sticker: oklch(0.6 0.2 262); --hover: #1e40af; }
+.th.th-ca .tch { --ink: #18181b; --acc: oklch(0.6 0.2 262); }
+.th.th-ca .cv { --ink: #18181b; --navy: #18181b; --navy2: #27272a; --hlb: oklch(0.6 0.2 262); --hlb2: oklch(0.54 0.21 264); --hvb: oklch(0.95 0.04 262); }
+.th.th-ca .cv.cv .hero h1 { color: #18181b; } .th.th-ca .cv .hero { border-color: #18181b; }
+body:has(.th) .th.th-ca .lvp { --ink: #18181b; --navy: #18181b; --yel: oklch(0.6 0.2 262); }
+.th.th-ca .rk5-explore .strip.lime { background: oklch(0.92 0.06 262); }

@@ -72,6 +72,11 @@ const SITES: Record<string, Words> = {
     reviews: "owner reviews", Reviews: "Owner reviews", traitsTitle: "How does it look to you?", fitTitle: "Is it right for me?", opinions: "owner opinions",
     lovers: "Owners", triedIt: "Own one?", played: "used", item: "monitor", items: "monitors", usedIt: "Own one?", community: "The monitor community",
     tagline: "Real opinions, votes, and comments on popular monitors." },
+  // CameraRecs on the v3 pages (2026-12-04): "photographers" (lib/niche/camera.ts people), cameras as the items.
+  camera: { person: "photographer", people: "photographers", People: "Photographers", Person: "Photographer", score: "photographer score", Score: "Photographer score",
+    reviews: "photographer reviews", Reviews: "Photographer reviews", traitsTitle: "How does it shoot for you?", fitTitle: "Is it right for me?", opinions: "photographer opinions",
+    lovers: "Photographers", triedIt: "Shot with it?", played: "shot with", item: "camera", items: "cameras", usedIt: "Own one?", community: "The camera community",
+    tagline: "Real opinions, votes, and comments on popular cameras." },
   // RunningRecs on the v3 pages (2026-12-03): "runners" (lib/niche/running.ts people), "Run in it?".
   running: { person: "runner", people: "runners", People: "Runners", Person: "Runner", score: "runner score", Score: "Runner score",
     reviews: "runner reviews", Reviews: "Runner reviews", traitsTitle: "How does it run for you?", fitTitle: "Is it right for me?", opinions: "runner opinions",
