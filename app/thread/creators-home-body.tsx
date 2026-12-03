@@ -88,7 +88,7 @@ export async function CreatorsHomeBody() {
   // lib/thread/vote-pill.ts, as on DiscGolfRecs), never the creator-review praise line.
   const extra: Record<string, HomeExtra> = COMMUNITY ? Object.fromEntries(Object.entries(links).map(([id, x]) => [id, { ...x, pill: d.pills?.[id] ?? null }])) : links;
   const now = Date.now();
-  const total = home ? `${home.total.toLocaleString("en-US")} reviews ${niche.id === "pickleball" || niche.id === "skin" ? "summarized" : "summarised"}` : "";
+  const total = home?.total ? `${home.total.toLocaleString("en-US")} reviews ${niche.id === "pickleball" || niche.id === "skin" ? "summarized" : "summarised"}` : "";
   const name = (slug: string) => { const r = bySlug.get(slug); return r ? withoutYear(r.name) : slug; };
 
   // Top picks: the site's vote boards (threadTopPicks, the same lists the other homes show), six at most.
