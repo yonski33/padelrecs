@@ -20,6 +20,7 @@ import { popPaddle, type PdReview } from "./pop-paddle-data";
 import { forumThreads } from "./forum-data";
 import { expertPicks } from "../../lib/thread/expert-lists";
 import { threadTitle } from "../../lib/thread/web-sources";
+import { writtenTldr } from "../../lib/thread/written-tldr";
 import { creatorVoteGroups } from "../../lib/thread/creator-votes";
 import { audioCreatorGroupsFor, traitGroupsForType } from "../../lib/thread/traits";
 import { traitSeed } from "../../lib/thread/trait-seed";
@@ -50,7 +51,11 @@ const linkTitle = (u: string) => { const t = threadTitle(u); return t && t.lengt
  *  already written and shown on its old page) stand in for the video cards, newest first. Only summaries that keep the copy
  *  rules (no "praise", "verdict", prices, em dashes or "we/us"); blogs wait for runningrecs' vetted blog-domain list
  *  (db/allowed-blog-domains.json), so none show. */
-const RN_WEB_VIDEOS = niche.id === "running", RN_VIDEO_MAX = 6;
+const RN_WEB_VIDEOS = niche.id === "running" || niche.id === "simracing" || niche.id === "tennis", RN_VIDEO_MAX = 6;
+/** SimRacingRecs and TennisRecs (2026-12-03): no creator pages either, so its blog review summaries (external reviews, shown on its old
+ *  product page; banned domains are already hidden) stand in for the blog cards, and the product's written Reddit summary
+ *  (rackets.review_summary, its "In short" lead when written that way) is the TL;DR when there is no roundup. */
+const SIM_WEB = niche.id === "simracing" || niche.id === "tennis";
 const cleanSummary = (t: string) => !/prais|verdict|[$€£]\s?\d|—|\b(we|us|our)\b/i.test(t);
 const SENT_TAKE = { positive: "Loved it", mixed: "Mixed", negative: "Not for me" } as const;
 const monthYear = (d: string) => { const t = Date.parse(d.length === 7 ? `${d}-01` : d); return Number.isFinite(t) ? new Date(t).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : d; };
@@ -112,6 +117,10 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
     .sort((a, b) => (b.sourceDate ?? b.createdAt).localeCompare(a.sourceDate ?? a.createdAt))).slice(0, RN_VIDEO_MAX).map((e): PdVideo => { const id = ytId(e.sourceUrl, null);
       return { who: e.sourceName, take: SENT_TAKE[e.sentiment as keyof typeof SENT_TAKE] ?? "Mixed", date: day(e.sourceDate ?? e.createdAt), text: sentence(e.summary!.replace(/\s+/g, " ")), url: e.sourceUrl,
         video: id, len: null, pic: id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : r.pic }; });
+  if (SIM_WEB && !view.blogs.length) view.blogs = webItems(ctx.data.external.filter(e => e.racketId === r.id && e.sourcePlatform === "Blog" && e.summary && cleanSummary(e.summary))
+    .sort((a, b) => (b.sourceDate ?? b.createdAt).localeCompare(a.sourceDate ?? a.createdAt)))
+    .map(e => ({ who: e.sourceName, take: SENT_TAKE[e.sentiment as keyof typeof SENT_TAKE] ?? "Mixed", date: day(e.sourceDate ?? e.createdAt), text: sentence(e.summary!.replace(/\s+/g, " ")), url: e.sourceUrl }));
+  if (SIM_WEB && !view.tldr) { const s = (full as { reviewSummary?: string | null } | undefined)?.reviewSummary?.trim(); if (s && cleanSummary(s)) view.tldr = writtenTldr(s)?.lead ?? s.replace(/\s+/g, " "); }
   const ld = { "@context": "https://schema.org", "@graph": [crumbs([{ name: catalogLabel, path: catalogPath }, ...(brand ? [{ name: brand.name, path: `/brands/${brand.slug}` }] : []), { name: r.name, path: r.href }])] };
   return <Shell active="rackets"><CommunityFonts/><JsonLd data={ld}/><CommunityPaddle d={view}/></Shell>;
 }
