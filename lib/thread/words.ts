@@ -62,5 +62,10 @@ const SITES: Record<string, Words> = {
     reviews: "owner reviews", Reviews: "Owner reviews", traitsTitle: "How does it work for you?", fitTitle: "Is it right for me?", opinions: "owner opinions",
     lovers: "Owners", triedIt: "Own one?", played: "used", item: "product", items: "products", usedIt: "Own one?", community: "The coffee community",
     tagline: "Real opinions, votes, and comments on popular coffee gear." },
+  // KeyboardRecs on the v3 pages (2026-12-03): "owners" (owner 2026-10-30: owners, not typists), keyboards as the items.
+  keyboard: { person: "owner", people: "owners", People: "Owners", Person: "Owner", score: "owner score", Score: "Owner score",
+    reviews: "owner reviews", Reviews: "Owner reviews", traitsTitle: "How does it type for you?", fitTitle: "Is it right for me?", opinions: "owner opinions",
+    lovers: "Owners", triedIt: "Own one?", played: "used", item: "keyboard", items: "keyboards", usedIt: "Own one?", community: "The keyboard community",
+    tagline: "Real opinions, votes, and comments on popular keyboards." },
 };
 export const W: Readonly<Words> = SITES[niche.id] ?? PADEL;

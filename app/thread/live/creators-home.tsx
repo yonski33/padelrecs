@@ -21,6 +21,8 @@ import type { LaptopWire } from "../../../lib/laptop-match";
 import { useSkinListMatch } from "./skin-match";
 import { useCoffeeListMatch } from "./coffee-match";
 import type { CoffeeWire } from "../../../lib/coffee-match";
+import { useKeyboardListMatch } from "./keyboard-match";
+import type { KeyboardWire } from "../../../lib/keyboard-match";
 import type { SkinWire } from "../../skin/rank";
 
 const FIRST = 6, STEP = 10;
@@ -75,7 +77,16 @@ const COFFEE_HOME: HomeSite = { title: "Every coffee gear review, summed up", on
     <path d="M12 34h44v12a20 20 0 0 1-20 20h-4a20 20 0 0 1-20-20z" fill="#fff"/><path d="M56 38h6a7 7 0 0 1 0 14h-7"/><path d="M6 70h64"/>
     <path d="M26 26c-3-4 3-7 0-12M36 26c-3-4 3-7 0-12M46 26c-3-4 3-7 0-12"/><path d="M66 8 l3 -5 M71 17 l6 -2"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h16v5a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M21 14h2a3 3 0 0 1 0 6h-2.5"/><path d="M10 9c-1-1.5 1-2.5 0-4M15 9c-1-1.5 1-2.5 0-4"/></svg> };
-const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME };
+/** KeyboardRecs (2026-12-03, the redesign port, a community site like DiscGolfRecs): a keyboard seen from above, a row of keys, in
+ *  the same line style; Category and Layout (the catalogue's own layout column) in place of Shape and Feel. */
+const KEYBOARD_HOME: HomeSite = { community: true, title: "Find your keyboard", line: "Real opinions, votes, and comments on popular keyboards, switches and keycaps.", one: "keyboard", many: "keyboards",
+  groups: [["shape", "Category", ["Rapid trigger keyboard", "Mechanical keyboard", "Low-profile keyboard", "Keyboard kit", "Ergonomic keyboard", "Switches", "Keycaps"]],
+    ["feel", "Layout", ["Full size (100%)", "96–98%", "TKL (80%)", "75%", "65%", "60%", "Split"]]],
+  art: <svg className="tch-art" width="86" height="60" viewBox="0 0 86 60" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="4" y="14" width="72" height="38" rx="6" fill="#fff"/><path d="M14 24h6M26 24h6M38 24h6M50 24h6M62 24h4M14 33h6M26 33h6M38 33h6M50 33h12M24 42h32"/>
+    <path d="M78 6 l3 -4 M82 14 l4 -2"/></svg>,
+  rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="8" width="26" height="15" rx="2.5"/><path d="M6 13h2M11 13h2M16 13h2M21 13h3M6 18h2M10 18h11M23 18h1"/></svg> };
+const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, keyboard: KEYBOARD_HOME };
 const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 
 /** One row's extra data from the server: its praise pill, where it links, its lowest price (lib/thread/creator-home.ts). The
@@ -83,14 +94,15 @@ const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 import type { RowExtra as HomeExtra } from "../../../lib/thread/creator-home";
 export type { HomeExtra };
 
-export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, after, side, laptop, skin, coffee }: {
+export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, after, side, laptop, skin, coffee, keyboard }: {
   rows: ThreadRow[]; extra: Record<string, HomeExtra>; curated: string[]; added: Record<string, string>;
   /** "247 reviews summarised". */ total: string; brands: string[]; after: ReactNode; side: ReactNode;
   /** LaptopRecs: its quick match inputs (live/laptop-match.tsx); the bar is its own. */ laptop?: LaptopWire[];
   /** SkinRecs: its quick match inputs (live/skin-match.tsx, My skin · I want to · Sensitive skin). */ skin?: SkinWire[];
   /** CoffeeRecs: its quick match inputs (live/coffee-match.tsx, I make · I want · Quiet). */ coffee?: CoffeeWire[];
+  /** KeyboardRecs: its quick match inputs (live/keyboard-match.tsx, I use it for · Size · Wireless). */ keyboard?: KeyboardWire[];
 }) {
-  const laptopMatch = useLaptopListMatch(laptop), skinMatch = useSkinListMatch(skin), coffeeMatch = useCoffeeListMatch(coffee), match = laptopMatch ?? skinMatch ?? coffeeMatch;
+  const laptopMatch = useLaptopListMatch(laptop), skinMatch = useSkinListMatch(skin), coffeeMatch = useCoffeeListMatch(coffee), keyboardMatch = useKeyboardListMatch(keyboard), match = laptopMatch ?? skinMatch ?? coffeeMatch ?? keyboardMatch;
   const l = useRacketList({ rows, curated, added, home: true, match }), { list, pcts, mine, picks, setPicks, f, toggle, chips, clearAll, pool, pass, test } = l;
   // A site's own match has no arm box (the padel-style picks are not shown there).
   const arm = !match && picks.arm;

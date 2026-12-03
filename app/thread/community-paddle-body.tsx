@@ -72,7 +72,7 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
   const shops = amzUrl ? (hasAmz ? p.shops.map(x => x.shop === "Amazon" ? { ...x, url: amzUrl, rel: amzRel } : x)
     : [{ shop: "Amazon", price: live?.price ?? "", url: amzUrl, rel: amzRel, low: false }, ...p.shops]) : p.shops;
   const view: CommunityPaddleView = {
-    id: r.id, name, short, root: { label: niche.words.Many, href: catalogPath }, brand: brand ? { name: brand.name, href: `${catalogPath}?q=${encodeURIComponent(brand.name)}` } : null, pic: r.pic,
+    id: r.id, name, short, root: { label: niche.id === "keyboard" ? niche.navLabel ?? niche.words.Many : niche.words.Many, href: catalogPath }, brand: brand ? { name: brand.name, href: `${catalogPath}?q=${encodeURIComponent(brand.name)}` } : null, pic: r.pic,
     rank: p.ranked.length ? `#${Math.min(...p.ranked.map(x => x.rank))}` : null, pills: [me.brand, me.shape ? `${me.shape[0]!.toUpperCase()}${me.shape.slice(1)}${CW.shapeWord}` : null, me.core].filter((x): x is string => !!x),
     sum: me.line, praise: spin && /^lots/i.test(spin.label) && spin.count >= 20 ? `${spin.count} players vote “lots of spin”` : null,
     pos: me.pos, mix: me.mix, neg: me.neg, price: me.price ? { amount: me.price.amount, label: prices[r.id]?.price?.label ?? `${me.price.amount ? `from ${me.price.amount} · ` : ""}check price ↗`, url: me.price.url, rel: me.price.rel } : null,

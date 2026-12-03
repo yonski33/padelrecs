@@ -125,7 +125,16 @@ const COFFEE_CATS: PickCat[] = [
   { key: "quiet", title: "Quietest", trait: "noise", choice: "quiet", href: "/rankings/best-coffee-grinders" },
   { key: "value", title: "Best value", trait: "value", choice: "worth_it", href: "/rankings/best-budget-coffee-gear" },
 ];
-export const pickCatsFor = (nicheId: string) => nicheId === "coffee" ? COFFEE_CATS : nicheId === "laptop" ? LAPTOP_CATS : nicheId === "pickleball" ? PICKLEBALL_CATS : nicheId === "skin" ? SKIN_CATS
+/** KeyboardRecs' lists ("How owners vote them"), linking to its rankings. */
+const KEYBOARD_CATS: PickCat[] = [
+  { key: "feel", title: "Best typing feel", trait: "feel", choice: "great", href: "/rankings/best-keyboards" },
+  { key: "sound", title: "Best sound", trait: "sound", choice: "great", href: "/rankings/best-mechanical-keyboards" },
+  { key: "gaming", title: "Best for gaming", trait: "best_for", choice: "gaming", href: "/rankings/best-rapid-trigger-keyboards" },
+  { key: "build", title: "Best build", trait: "build", choice: "solid", href: "/rankings/best-keyboards" },
+  { key: "software", title: "Best software", trait: "software", choice: "great", href: "/rankings/best-rapid-trigger-keyboards" },
+  { key: "value", title: "Best value", trait: "value", choice: "worth_it", href: "/rankings/best-keyboards" },
+];
+export const pickCatsFor = (nicheId: string) => nicheId === "keyboard" ? KEYBOARD_CATS : nicheId === "coffee" ? COFFEE_CATS : nicheId === "laptop" ? LAPTOP_CATS : nicheId === "pickleball" ? PICKLEBALL_CATS : nicheId === "skin" ? SKIN_CATS
   : nicheId === "discgolf" ? DISCGOLF_CATS : nicheId === "audio" ? AUDIO_CATS : nicheId === "simracing" ? SIMRACING_CATS : nicheId === "tennis" ? TENNIS_CATS : PADEL_CATS;
 /** The running site's lists. */
 export const PICK_CATS = pickCatsFor(niche.id);
