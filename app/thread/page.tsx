@@ -26,7 +26,11 @@ import { padelListData } from "./padel-list-data";
 import { v3Site, justInSite, questionsSite } from "../../lib/thread/sites";
 import { JustIn } from "./just-in";
 import { LatestQuestions } from "./latest-questions";
-import { creatorHomeOn } from "../../lib/thread/sites";
+import { creatorHomeOn, forumSite } from "../../lib/thread/sites";
+import { HomeCommunity } from "./live/home-community";
+import { forumThreads } from "./forum-data";
+import { hubPosts } from "./hub-posts";
+import "./community-v2.css";
 import { CreatorsHomeBody } from "./creators-home-body";
 
 export const revalidate = 21600;
@@ -78,20 +82,24 @@ export default async function ThreadHome() {
   // PadelRecs v3 (Home Thread v6, owner 2026-11-21): hero + match bar + fine-tune, Top rackets (shared with the catalogue),
   // Top picks with "N votes", the latest reviews and the same sidebar, with the v3 headers. Other sites keep the page below.
   if (V3) {
-    const d = await padelListData();
+    // The community homes (owner 2026-12-03: DiscGolfRecs like PickleballRecs and SkinRecs): "From the community" first under
+    // the list, then Top picks; no Latest player reviews or Latest questions. The sidebar stays.
+    const COMMUNITY = forumSite(niche.id);
+    const [d, community] = await Promise.all([padelListData(), COMMUNITY ? forumThreads().then(f => hubPosts(f.threads, f.rackets).slice(0, 30)).catch(() => []) : []]);
     const live = total > 0 ? `${total.toLocaleString("en-US")} reviews${week > 0 ? ` · ${week.toLocaleString("en-US")} ${WEEK_SHORT}` : ""}` : null;
     return <Shell>
       <main className="th-main th-hp3">
         <PadelHomeTop rows={d.rows} brands={d.brands} pills={d.pills} added={d.added} curated={d.curated} season={d.season} live={live} {...(d.wire ? { wire: d.wire, art: <Headphones/> } : niche.id === "simracing" ? { art: <Wheel/> } : niche.id === "tennis" ? { art: <TennisRacket/> } : niche.id === "pickleball" ? { art: <Paddle/> } : DG ? { art: <Disc/> } : d.skin ? { skin: d.skin, art: <Jar/> } : {})}
           after={<div key="after" className="hp3-rest">
+            {COMMUNITY && <HomeCommunity key="fc" posts={community} v3/>}
             <div key="cm" className="hp3-rest">{sideBox(" th-only-m")}</div>
             {picks.lists.length > 0 && <TopPicks key="tp" lists={picks.lists} total={picks.total} hrefs={Object.fromEntries(all.map(r => [r.id, r.href]))} unit={["vote", "votes"]}/>}
             {/* "2027 rackets just in" (owner mock 2026-11-21): its own component, after the mini-lists. Padel only: the v3
                 home also serves AudioRecs. */}
             {justInSite(niche.id) && <JustIn key="ji"/>}
-            {cards.length > 0 && <Feed key="fd" cards={cards}/>}
+            {!COMMUNITY && cards.length > 0 && <Feed key="fd" cards={cards}/>}
             {/* "Latest questions from the community" (owner OK 2026-11-21): its own component, after the latest reviews. */}
-            {questionsSite(niche.id) && <LatestQuestions key="lq"/>}
+            {!COMMUNITY && questionsSite(niche.id) && <LatestQuestions key="lq"/>}
             <NarrowLinks key="nl" title="Rankings" links={rankLinks}/>
           </div>}
           side={<aside key="side" className="th-side hp3-side">

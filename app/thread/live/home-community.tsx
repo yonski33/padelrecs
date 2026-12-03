@@ -10,14 +10,15 @@ import type { HubPost } from "./community-hub";
 
 const SHOW = 4;
 
-export function HomeCommunity({ posts }: { posts: HubPost[] }) {
+/** `v3`: the v3 homes (DiscGolfRecs, owner 2026-12-03): the section in that home's own card and heading (th-card, th-h2). */
+export function HomeCommunity({ posts, v3 = false }: { posts: HubPost[]; v3?: boolean }) {
   const [fl, setFl] = useState<ForumKind | "">("");
   const shown = posts.filter(p => !fl || p.flair === fl).slice(0, SHOW);
   // Only the flairs that have posts, in the composer's order.
   const kinds = FLAIR_PICK.filter(k => posts.some(p => p.flair === k));
   // The heading in the home's own style (tch-sec-h); the rest in the community look (.cv).
-  return <section className="tch-card tch-sec tch-cm"><Fonts/>
-    <div className="tch-sec-h"><h2>From the community</h2><span className="cv cv-home"><a className="pill pri" href="/discussions/new">＋ New post</a></span></div>
+  return <section className={v3 ? "th-card th-sec tch-cm th-hcm" : "tch-card tch-sec tch-cm"}><Fonts/>
+    <div className={v3 ? "th-head-row" : "tch-sec-h"}>{v3 ? <h2 className="th-h2">From the community</h2> : <h2>From the community</h2>}<span className="cv cv-home"><a className="pill pri" href="/discussions/new">＋ New post</a></span></div>
     <div className="cv cv-home">
     {kinds.length > 0 && <div className="bar"><div className="flt" role="group" aria-label="Filter by flair">
       <button type="button" className="chip" aria-pressed={!fl} onClick={() => setFl("")}>All</button>
