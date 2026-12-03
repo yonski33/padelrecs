@@ -50,6 +50,7 @@ export default async function ThreadHub() {
       <section className="th-card th-hero">
         <h1 className="th-h1">{niche.id === "skin" ? "Skincare rankings" : niche.id === "discgolf" ? "Disc rankings" : niche.id === "simracing" ? "Sim racing gear rankings" : niche.id === "coffee" ? "Coffee gear rankings" : niche.id === "keyboard" ? "Keyboard rankings" : `${niche.id[0].toUpperCase()}${niche.id.slice(1)} ${niche.words.one} rankings`}</h1>
         <p className="th-lead">{rated ? `Category lists follow the ${niche.site.name} pick order; the rest are sorted by ${W.score}.`
+          : niche.id === "running" ? `Every ranking is ordered by how many ${W.people} loved each shoe, from reviews by people who ${W.played} them. The lists update as new reviews come in.`
           : `Every ranking is sorted by ${W.score}, from reviews by people who ${W.played} the ${niche.words.many}. Scores update as new reviews come in.`}</p>
       </section>
       {GROUPS.map(g => { const cards = lists.filter(l => l.group === g); if (!cards.length) return null;

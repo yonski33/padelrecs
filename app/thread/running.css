@@ -1,0 +1,24 @@
+/* RunningRecs on the v3 pages (2026-12-03, the community port): PickleballRecs' community look (.th-pb .th-pk: grey paper,
+   white cards in the ink frame, Familjen Grotesk headings) in running's own colours from lib/niche/running.ts: a deep
+   track-side teal for the ink and the amber accent in place of pickleball's navy and yellow. Scoped to .th-rn
+   (app/thread/shell.tsx), so no other site changes. Hand-written, not generated (sr-colors.css and tn-colors.css are). */
+.th.th-rn { --th-ink: #0b3d39; --site-ink: #0b3d39; --site-text: #1f3330; --site-soft: #3b4a48; --site-acc: oklch(0.86 0.16 80); --site-top: oklch(0.975 0.04 85);
+  --lime-bar: oklch(0.9 0.13 82); --lime-chip: oklch(0.94 0.08 85); --sticker: oklch(0.86 0.16 80); }
+/* The product page (community-paddle.css .lvp) and the community pages (community-v2.css .cv), as DiscGolfRecs' overrides. */
+body:has(.th) .th.th-rn .lvp { --ink: #0b3d39; --bg: #f1f0e8; --muted: #556664; --line: #e0e2e7; --yel: oklch(0.9 0.12 85); --navy: #0b3d39;
+  --head: 'Familjen Grotesk', 'Arial Narrow', sans-serif; }
+body:has(.th-rn .lvp), body:has(.th-rn .lvp) .th { background: #f1f0e8; }
+body:has(.th) .th.th-rn .lvp .panel { border: 2px solid var(--ink); }
+body:has(.th) .th.th-rn .lvp .pimg { background: #fff; border-color: #e0e2e7; }
+body:has(.th) .th.th-rn .lvp .tldr { background: #fbfaf6; border-left-color: oklch(0.83 0.15 78); }
+body:has(.th) .th.th-rn .lvp .vo .t i { background: #f1f2f4; }
+body:has(.th) .th.th-rn .lvp .navy a:hover { background: #fbfaf6; }
+body:has(.th) .th.th-rn .lvp :is(h1, h2, h3) { letter-spacing: -0.02em; }
+.th.th-rn .cv { --ink: #0b3d39; --text: #1f3330; --meta: #556664; --navy: #0b3d39; --navy2: #1f3330; --page: #f1f0e8;
+  --hlb: oklch(0.9 0.12 85); --hlb2: oklch(0.84 0.15 78); --hvb: oklch(0.965 0.04 85); --cream: #fbfaf6;
+  --head: 'Familjen Grotesk', 'Arial Narrow', sans-serif; }
+body:has(.th-rn .cv), body:has(.th-rn .cv) .th { background: #f1f0e8; }
+.th.th-rn .cv.cv .hero h1 { color: #0b3d39; } .th.th-rn .cv .hero { border-color: #0b3d39; }
+
+/* The running shoe mark in place of the dot (public/niches/running/icon.svg has padding, so it runs a little larger). */
+.th.th-rn .th-logo-icon { width: 32px; height: 32px; margin: -4px -2px -4px -4px; }

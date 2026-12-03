@@ -36,7 +36,8 @@ export type PopPaddle = {
 const SITE = niche.id, PB = SITE === "pickleball", REDDIT_MIN = 5;
 /** Review point → its vote box (creator-page.tsx PB_POINT_VOTES / SKIN_POINT_VOTES); Resets has none. */
 const POINT_BOX: Record<string, string> = PB ? { spin: "spin", power: "pop", sweet: "sweet_spot", comfort: "arm" }
-  : SITE === "skin" ? { gentle: "irritation", makeup: "makeup" } : SITE === "discgolf" ? { glide: "glide", grip: "grip", beginner: "level" } : {};
+  : SITE === "skin" ? { gentle: "irritation", makeup: "makeup" } : SITE === "discgolf" ? { glide: "glide", grip: "grip", beginner: "level" }
+  : SITE === "audio" ? { comfort: "comfort", fit: "fit", build: "build", amp: "amp", anc: "anc", battery: "battery", calls: "calls", value: "value", detail: "detail" } : {};
 /** Boxes the table shows without a reviewer point (the mock's Arm comfort and Feel rows). */
 const EXTRA: [string, string][] = PB ? [["arm", "Arm comfort"], ["feel", "Feel"]] : [];
 /** The "good" answer per box, for the vs lines on the similar cards. */

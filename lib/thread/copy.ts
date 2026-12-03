@@ -47,9 +47,10 @@ import { SR_GUIDES, SR_GUIDE_LINK_LABELS, simracingInfo } from "./copy-simracing
 import { TN_GUIDES, TN_GUIDE_LINK_LABELS, tennisInfo } from "./copy-tennis";
 import { LT_GUIDES, LT_GUIDE_LINK_LABELS, laptopInfo } from "./copy-laptop";
 import { CF_GUIDES, CF_GUIDE_LINK_LABELS, coffeeInfo } from "./copy-coffee";
+import { RN_GUIDES, RN_GUIDE_LINK_LABELS, runningInfo } from "./copy-running";
 import { KB_GUIDES, KB_GUIDE_LINK_LABELS, keyboardInfo } from "./copy-keyboard";
 const KB = niche.id === "keyboard";
-const PICKLEBALL = niche.id === "pickleball", SKIN = niche.id === "skin", DG = niche.id === "discgolf", AUDIO = niche.id === "audio", SR = niche.id === "simracing", TN = niche.id === "tennis", LT = niche.id === "laptop", CF = niche.id === "coffee";
+const PICKLEBALL = niche.id === "pickleball", SKIN = niche.id === "skin", DG = niche.id === "discgolf", AUDIO = niche.id === "audio", SR = niche.id === "simracing", TN = niche.id === "tennis", LT = niche.id === "laptop", CF = niche.id === "coffee", RN = niche.id === "running";
 
 export type GuideStep = { title: string; body: string };
 export type GuideCopy = {
@@ -89,7 +90,7 @@ export const GUIDE_UI = {
   moreGuides: "More guides",
   footerTagline: niche.id === "skin" ? "a free, ad-light side project · built by people who love skincare"
     : niche.id === "discgolf" ? "a free, ad-light side project · built by disc golfers" : niche.id === "audio" ? "a free, ad-light side project · built by listeners"
-    : niche.id === "simracing" ? "a free, ad-light side project · built by sim racers" : niche.id === "laptop" ? "a free, ad-light side project · built by laptop owners" : niche.id === "coffee" ? "a free, ad-light side project · built by home baristas" : niche.id === "keyboard" ? "a free, ad-light side project · built by keyboard owners" : `a free, ad-light side project · built by ${niche.id} players`, // padel, pickleball
+    : niche.id === "simracing" ? "a free, ad-light side project · built by sim racers" : niche.id === "laptop" ? "a free, ad-light side project · built by laptop owners" : niche.id === "coffee" ? "a free, ad-light side project · built by home baristas" : niche.id === "running" ? "a free, ad-light side project · built by runners" : niche.id === "keyboard" ? "a free, ad-light side project · built by keyboard owners" : `a free, ad-light side project · built by ${niche.id} players`, // padel, pickleball
   footerLinks: ["About", "How the score works", "Affiliate disclosure", "Contact"],
 } as const;
 
@@ -582,9 +583,9 @@ const PADEL_INFO: InfoCopy[] = [
 ];
 
 /** The running site's guides, "More guides" labels and info pages (PickleballRecs: lib/thread/copy-pickleball.ts). */
-export const GUIDES: GuideCopy[] = KB ? KB_GUIDES : CF ? CF_GUIDES : LT ? LT_GUIDES : PICKLEBALL ? PB_GUIDES : SKIN ? SKIN_GUIDES : DG ? DG_GUIDES : AUDIO ? AUDIO_GUIDES : SR ? SR_GUIDES : TN ? TN_GUIDES : PADEL_GUIDES;
-export const GUIDE_LINK_LABELS: Record<GuideCopy["key"], string> = KB ? KB_GUIDE_LINK_LABELS : CF ? CF_GUIDE_LINK_LABELS : LT ? LT_GUIDE_LINK_LABELS : PICKLEBALL ? PB_GUIDE_LINK_LABELS : SKIN ? SKIN_GUIDE_LINK_LABELS
+export const GUIDES: GuideCopy[] = KB ? KB_GUIDES : RN ? RN_GUIDES : CF ? CF_GUIDES : LT ? LT_GUIDES : PICKLEBALL ? PB_GUIDES : SKIN ? SKIN_GUIDES : DG ? DG_GUIDES : AUDIO ? AUDIO_GUIDES : SR ? SR_GUIDES : TN ? TN_GUIDES : PADEL_GUIDES;
+export const GUIDE_LINK_LABELS: Record<GuideCopy["key"], string> = KB ? KB_GUIDE_LINK_LABELS : RN ? RN_GUIDE_LINK_LABELS : CF ? CF_GUIDE_LINK_LABELS : LT ? LT_GUIDE_LINK_LABELS : PICKLEBALL ? PB_GUIDE_LINK_LABELS : SKIN ? SKIN_GUIDE_LINK_LABELS
   : DG ? DG_GUIDE_LINK_LABELS : AUDIO ? AUDIO_GUIDE_LINK_LABELS : SR ? SR_GUIDE_LINK_LABELS : TN ? TN_GUIDE_LINK_LABELS : PADEL_GUIDE_LINK_LABELS;
-export const INFO: InfoCopy[] = KB ? keyboardInfo(PADEL_INFO) : CF ? coffeeInfo(PADEL_INFO) : LT ? laptopInfo(PADEL_INFO) : PICKLEBALL ? pickleballInfo(PADEL_INFO) : SKIN ? skinInfo(PADEL_INFO) : DG ? discgolfInfo(PADEL_INFO) : AUDIO ? audioInfo(PADEL_INFO) : SR ? simracingInfo(PADEL_INFO) : TN ? tennisInfo(PADEL_INFO) : PADEL_INFO;
+export const INFO: InfoCopy[] = KB ? keyboardInfo(PADEL_INFO) : RN ? runningInfo(PADEL_INFO) : CF ? coffeeInfo(PADEL_INFO) : LT ? laptopInfo(PADEL_INFO) : PICKLEBALL ? pickleballInfo(PADEL_INFO) : SKIN ? skinInfo(PADEL_INFO) : DG ? discgolfInfo(PADEL_INFO) : AUDIO ? audioInfo(PADEL_INFO) : SR ? simracingInfo(PADEL_INFO) : TN ? tennisInfo(PADEL_INFO) : PADEL_INFO;
 /** Padel's own copy, for tests. */
 export const PADEL_COPY = { GUIDES: PADEL_GUIDES, GUIDE_LINK_LABELS: PADEL_GUIDE_LINK_LABELS, INFO: PADEL_INFO };

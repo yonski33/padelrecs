@@ -3,7 +3,7 @@
  * which picks this file on NICHE=keyboard.
  *
  * No guides yet: KeyboardRecs has no live guide page either, so the header and the rankings leave guide links out
- * (lib/thread/look.ts NO_GUIDE_SITES). Keyboard guides are a writing job for the in-house writer and checker (owner rule
+ * (lib/thread/look.ts guidesOn). Keyboard guides are a writing job for the in-house writer and checker (owner rule
  * 2026-11-26), not copy made up here. Info pages: padel's live text with the site's words swapped in, as on CoffeeRecs.
  */
 import type { GuideCopy, InfoCopy } from "./copy";

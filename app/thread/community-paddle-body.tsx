@@ -21,6 +21,7 @@ import { forumThreads } from "./forum-data";
 import { expertPicks } from "../../lib/thread/expert-lists";
 import { threadTitle } from "../../lib/thread/web-sources";
 import { creatorVoteGroups } from "../../lib/thread/creator-votes";
+import { audioCreatorGroupsFor } from "../../lib/thread/traits";
 import { traitSeed } from "../../lib/thread/trait-seed";
 import { W } from "../../lib/thread/words";
 import { withoutYear, shortModel } from "../../lib/brand-name";
@@ -45,6 +46,13 @@ const threadOf = (u: string) => /\/comments\/([a-z0-9]+)/i.exec(u)?.[1] ?? u;
 const webItems = <T extends { sourceUrl: string }>(list: T[]) => { const seen = new Set<string>(); return list.filter(e => { const k = threadOf(e.sourceUrl); if (seen.has(k)) return false; seen.add(k); return true; }); };
 /** Reddit cuts link slugs at about 50 characters, so a title that long is likely cut: it gets "…". */
 const linkTitle = (u: string) => { const t = threadTitle(u); return t && t.length >= 44 ? `${t}…` : t; };
+/** RunningRecs (2026-12-03, the community port): no creator cards yet, so a shoe's YouTube review summaries (external reviews,
+ *  already written and shown on its old page) stand in for the video cards, newest first. Only summaries that keep the copy
+ *  rules (no "praise", "verdict", prices, em dashes or "we/us"); blogs wait for runningrecs' vetted blog-domain list
+ *  (db/allowed-blog-domains.json), so none show. */
+const RN_WEB_VIDEOS = niche.id === "running", RN_VIDEO_MAX = 6;
+const cleanSummary = (t: string) => !/prais|verdict|[$€£]\s?\d|—|\b(we|us|our)\b/i.test(t);
+const SENT_TAKE = { positive: "Loved it", mixed: "Mixed", negative: "Not for me" } as const;
 const monthYear = (d: string) => { const t = Date.parse(d.length === 7 ? `${d}-01` : d); return Number.isFinite(t) ? new Date(t).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : d; };
 
 export async function CommunityPaddleBody({ slug }: { slug: string }) {
@@ -71,13 +79,16 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
   const amzRel = "sponsored nofollow noopener", hasAmz = p.shops.some(x => x.shop === "Amazon");
   const shops = amzUrl ? (hasAmz ? p.shops.map(x => x.shop === "Amazon" ? { ...x, url: amzUrl, rel: amzRel } : x)
     : [{ shop: "Amazon", price: live?.price ?? "", url: amzUrl, rel: amzRel, low: false }, ...p.shops]) : p.shops;
+  // AudioRecs' vote boxes depend on the product (over-ear, IEM, earbuds, wireless, ANC), as on its creator page.
+  const aw = niche.id === "audio" ? (await (await import("../audio/context")).audioContext()).wire.get(r.id) : undefined;
+  const groups = niche.id === "audio" ? (aw ? audioCreatorGroupsFor(aw) : []) : creatorVoteGroups(niche.id);
   const view: CommunityPaddleView = {
     id: r.id, name, short, root: { label: niche.id === "keyboard" ? niche.navLabel ?? niche.words.Many : niche.words.Many, href: catalogPath }, brand: brand ? { name: brand.name, href: `${catalogPath}?q=${encodeURIComponent(brand.name)}` } : null, pic: r.pic,
     rank: p.ranked.length ? `#${Math.min(...p.ranked.map(x => x.rank))}` : null, pills: [me.brand, me.shape ? `${me.shape[0]!.toUpperCase()}${me.shape.slice(1)}${CW.shapeWord}` : null, me.core].filter((x): x is string => !!x),
     sum: me.line, praise: spin && /^lots/i.test(spin.label) && spin.count >= 20 ? `${spin.count} players vote “lots of spin”` : null,
     pos: me.pos, mix: me.mix, neg: me.neg, price: me.price ? { amount: me.price.amount, label: prices[r.id]?.price?.label ?? `${me.price.amount ? `from ${me.price.amount} · ` : ""}check price ↗`, url: me.price.url, rel: me.price.rel } : null,
     owners: owners.size, ownerNames: [...owners].slice(0, 5), answered: mine.filter(t => t.kind === "question" && t.replies.length > 0).length,
-    tldr: p.reddit?.text ?? null, reviewsCounted: p.reviewers.total, seed: traitSeed(niche.id, r.id), groups: creatorVoteGroups(niche.id), traitsTitle: W.traitsTitle,
+    tldr: p.reddit?.text ?? null, reviewsCounted: p.reviewers.total, seed: traitSeed(niche.id, r.id), groups, traitsTitle: W.traitsTitle,
     reviews: await paddleReviews(r.id), nicknames: niche.form.quickVote?.nicknames ?? [],
     // "N community posts" goes to the community, which lists community posts only (owner 2026-12-02: start from zero).
     postsAll: { href: `/discussions?q=${encodeURIComponent(name)}`, n: mine.filter(t => t.community).length },
@@ -94,6 +105,10 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
     web: webItems(ctx.data.external.filter(e => e.racketId === r.id && e.sourcePlatform === "Reddit" && e.summary).sort((a, b) => (b.sourceDate ?? b.createdAt).localeCompare(a.sourceDate ?? a.createdAt)))
       .slice(0, 2).map(e => ({ sub: e.sourceUrl.match(/reddit\.com\/(r\/[A-Za-z0-9_]+)/)?.[1] ?? e.sourceName, title: linkTitle(e.sourceUrl) ?? e.sourceName, text: cut(e.summary!.replace(/\s+/g, " "), 140), url: e.sourceUrl })),
   };
+  if (RN_WEB_VIDEOS && !view.videos.length) view.videos = webItems(ctx.data.external.filter(e => e.racketId === r.id && e.sourcePlatform === "YouTube" && e.summary && cleanSummary(e.summary))
+    .sort((a, b) => (b.sourceDate ?? b.createdAt).localeCompare(a.sourceDate ?? a.createdAt))).slice(0, RN_VIDEO_MAX).map((e): PdVideo => { const id = ytId(e.sourceUrl, null);
+      return { who: e.sourceName, take: SENT_TAKE[e.sentiment as keyof typeof SENT_TAKE] ?? "Mixed", date: day(e.sourceDate ?? e.createdAt), text: sentence(e.summary!.replace(/\s+/g, " ")), url: e.sourceUrl,
+        video: id, len: null, pic: id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : r.pic }; });
   const ld = { "@context": "https://schema.org", "@graph": [crumbs([{ name: catalogLabel, path: catalogPath }, ...(brand ? [{ name: brand.name, path: `/brands/${brand.slug}` }] : []), { name: r.name, path: r.href }])] };
   return <Shell active="rackets"><CommunityFonts/><JsonLd data={ld}/><CommunityPaddle d={view}/></Shell>;
 }

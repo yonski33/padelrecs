@@ -33,16 +33,19 @@ const SKIN = niche.id === "skin";
 const LT = niche.id === "laptop";
 /** CoffeeRecs (2026-11-28): as LaptopRecs, Category in place of Shape, no Feel, its own quick match (live/coffee-match.tsx). */
 const CF = niche.id === "coffee";
+/** RunningRecs (2026-12-03): Category in place of Shape, Drop in place of Feel (the drop band, lib/running-lines.ts), its own
+ *  quick match (live/running-match.tsx). */
+const RN = niche.id === "running";
 /** KeyboardRecs (2026-12-03): Category and Layout (its rows carry the catalogue's layout as `feel`), its own quick match. */
 const KB = niche.id === "keyboard";
-export const SORTS: [Sort, string][] = AUDIO || SR || TN || DG || SKIN || LT || CF || KB ? [["loved", "Most loved"], ["new", "Newest"], ["match", "By your match"]]
+export const SORTS: [Sort, string][] = AUDIO || SR || TN || DG || SKIN || LT || CF || RN || KB ? [["loved", "Most loved"], ["new", "Newest"], ["match", "By your match"]]
   : [["picks", `${niche.site.name} picks`], ["loved", "Most loved"], ["new", "Newest"], ["match", "By your match"]];
 const BASE_SORT: Sort = SORTS[0][0];
 /** The home's menu (owner 2026-11-21: "PadelRecs picks" read as random there): Most loved (default), Most opinions, and By
  *  your match once a pick is set. The catalogue keeps SORTS. */
 export const HOME_SORTS: [Sort, string][] = [["loved", "Most loved"], ["opinions", "Most opinions"], ["match", "By your match"]];
-const FEELS = KB ? ["Full size (100%)", "96–98%", "TKL (80%)", "75%", "65%", "60%", "Split"] : LT || CF ? [] : AUDIO ? ["Warm", "Balanced", "Bright"] : DG ? ["Understable", "Stable", "Overstable"] : SR ? ["Direct drive", "Belt", "Gear"] : TN ? ["Soft", "Medium", "Crisp"] : SKIN ? ["Light", "Medium", "Rich"] : ["Soft", "Medium", "Hard"];
-const GROUP_TITLES: Record<Key, string> = KB ? { shape: "Category", feel: "Layout", brand: "Brand" } : LT || CF ? { shape: "Category", feel: "Feel", brand: "Brand" } : AUDIO ? { shape: "Type", feel: "Sound", brand: "Brand" } : DG ? { shape: "Type", feel: "Stability", brand: "Brand" } : SR ? { shape: "Type", feel: "Drive", brand: "Brand" } : TN ? { shape: "Head size", feel: "Feel", brand: "Brand" } : SKIN ? { shape: "Type", feel: "Texture", brand: "Brand" } : { shape: "Shape", feel: "Feel", brand: "Brand" };
+const FEELS = KB ? ["Full size (100%)", "96–98%", "TKL (80%)", "75%", "65%", "60%", "Split"] : LT || CF ? [] : RN ? ["Zero drop", "Low drop", "Mid drop", "High drop"] : AUDIO ? ["Warm", "Balanced", "Bright"] : DG ? ["Understable", "Stable", "Overstable"] : SR ? ["Direct drive", "Belt", "Gear"] : TN ? ["Soft", "Medium", "Crisp"] : SKIN ? ["Light", "Medium", "Rich"] : ["Soft", "Medium", "Hard"];
+const GROUP_TITLES: Record<Key, string> = KB ? { shape: "Category", feel: "Layout", brand: "Brand" } : LT || CF ? { shape: "Category", feel: "Feel", brand: "Brand" } : RN ? { shape: "Category", feel: "Drop", brand: "Brand" } : AUDIO ? { shape: "Type", feel: "Sound", brand: "Brand" } : DG ? { shape: "Type", feel: "Stability", brand: "Brand" } : SR ? { shape: "Type", feel: "Drive", brand: "Brand" } : TN ? { shape: "Head size", feel: "Feel", brand: "Brand" } : SKIN ? { shape: "Type", feel: "Texture", brand: "Brand" } : { shape: "Shape", feel: "Feel", brand: "Brand" };
 /** AudioRecs' match (lib/audio-match.ts), worked out by the page's own hook (live/audio-match.tsx) and handed to the list. */
 export type ListMatch = { mine: boolean; pcts: Map<string, number | null> | null; picks: AudioPicks; set: (p: Partial<AudioPicks>) => void; bar?: undefined }
   /** A site's own match bar in the same classes (SkinRecs, live/skin-match.tsx). */

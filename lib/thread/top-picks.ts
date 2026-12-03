@@ -134,7 +134,16 @@ const KEYBOARD_CATS: PickCat[] = [
   { key: "software", title: "Best software", trait: "software", choice: "great", href: "/rankings/best-rapid-trigger-keyboards" },
   { key: "value", title: "Best value", trait: "value", choice: "worth_it", href: "/rankings/best-keyboards" },
 ];
-export const pickCatsFor = (nicheId: string) => nicheId === "keyboard" ? KEYBOARD_CATS : nicheId === "coffee" ? COFFEE_CATS : nicheId === "laptop" ? LAPTOP_CATS : nicheId === "pickleball" ? PICKLEBALL_CATS : nicheId === "skin" ? SKIN_CATS
+/** RunningRecs' lists ("How runners vote them"), linking to its live rankings. */
+const RUNNING_CATS: PickCat[] = [
+  { key: "cushion", title: "Most cushioned", trait: "cushion", choice: "plush", href: "/rankings/best-max-cushion-running-shoes" },
+  { key: "bounce", title: "Most bounce", trait: "bounce", choice: "lots", href: "/rankings/best-tempo-running-shoes" },
+  { key: "stable", title: "Most stable", trait: "stability", choice: "very", href: "/rankings/best-running-shoes" },
+  { key: "sizing", title: "True to size", trait: "sizing", choice: "true", href: "/rankings/best-running-shoes" },
+  { key: "lasts", title: "Longest lasting", trait: "durability", choice: "lasts", href: "/rankings/best-daily-trainers" },
+  { key: "value", title: "Best value", trait: "value", choice: "worth_it", href: "/rankings/best-running-shoes" },
+];
+export const pickCatsFor = (nicheId: string) => nicheId === "running" ? RUNNING_CATS : nicheId === "keyboard" ? KEYBOARD_CATS : nicheId === "coffee" ? COFFEE_CATS : nicheId === "laptop" ? LAPTOP_CATS : nicheId === "pickleball" ? PICKLEBALL_CATS : nicheId === "skin" ? SKIN_CATS
   : nicheId === "discgolf" ? DISCGOLF_CATS : nicheId === "audio" ? AUDIO_CATS : nicheId === "simracing" ? SIMRACING_CATS : nicheId === "tennis" ? TENNIS_CATS : PADEL_CATS;
 /** The running site's lists. */
 export const PICK_CATS = pickCatsFor(niche.id);

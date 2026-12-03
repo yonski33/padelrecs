@@ -27,6 +27,8 @@ export const CREATOR_VOTE_KEYS: Record<string, string[]> = {
   coffee: ["best_for", "taste", "ease", "consistency", "build", "value"],
   // KeyboardRecs (2026-12-03): its six (lib/thread/traits.ts KEYBOARD_TRAIT_GROUPS).
   keyboard: ["best_for", "feel", "sound", "build", "software", "value"],
+  // RunningRecs (2026-12-03): six of its eight (lib/thread/traits.ts RUNNING_TRAIT_GROUPS); width and value stay off the box.
+  running: ["best_for", "cushion", "bounce", "stability", "sizing", "durability"],
 };
 /** The box titles the creator page uses where they differ from the site's own (paddle page v3 mockup, PickleballRecs). The
  *  stored keys and options stay the same; other pages keep their titles. */

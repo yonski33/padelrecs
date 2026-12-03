@@ -5,6 +5,8 @@ import "./sr-colors.css";
 import "./tn-colors.css";
 // SkinRecs' own soft look on the v3 pages (scoped to .th-skin; padel untouched).
 import "./skin-v3.css";
+// RunningRecs' colours on the community look (scoped to .th-rn).
+import "./running.css";
 import { niche } from "../../lib/niche";
 
 // Indexable: Thread serves the live addresses (lib/thread/look.ts THREAD_DEFAULT); each page reuses the live page's metadata.
@@ -28,6 +30,8 @@ SITE_FONTS.tennis = SITE_FONTS.padel;
 /** PickleballRecs too (owner 2026-11-22: padel's fonts, its own colours). */
 SITE_FONTS.pickleball = [...SITE_FONTS.padel!,
   /** The community home in DiscGolfRecs' look (owner 2026-12-03): Familjen Grotesk headings. */ SITE_FONTS.discgolf![0]!];
+/** RunningRecs in PickleballRecs' community look (2026-12-03): its fonts and Familjen Grotesk headings, as DiscGolfRecs. */
+SITE_FONTS.running = SITE_FONTS.pickleball;
 /** CoffeeRecs on PickleballRecs' look (2026-11-28, the v3 port). */
 SITE_FONTS.coffee = SITE_FONTS.padel;
 /** KeyboardRecs on PickleballRecs' look (2026-12-03, the redesign port). */

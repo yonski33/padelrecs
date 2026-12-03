@@ -67,5 +67,10 @@ const SITES: Record<string, Words> = {
     reviews: "owner reviews", Reviews: "Owner reviews", traitsTitle: "How does it type for you?", fitTitle: "Is it right for me?", opinions: "owner opinions",
     lovers: "Owners", triedIt: "Own one?", played: "used", item: "keyboard", items: "keyboards", usedIt: "Own one?", community: "The keyboard community",
     tagline: "Real opinions, votes, and comments on popular keyboards." },
+  // RunningRecs on the v3 pages (2026-12-03): "runners" (lib/niche/running.ts people), "Run in it?".
+  running: { person: "runner", people: "runners", People: "Runners", Person: "Runner", score: "runner score", Score: "Runner score",
+    reviews: "runner reviews", Reviews: "Runner reviews", traitsTitle: "How does it run for you?", fitTitle: "Is it right for me?", opinions: "runner opinions",
+    lovers: "Runners", triedIt: "Run in it?", played: "run in", item: "shoe", items: "shoes", usedIt: "Run in it?", community: "The running community",
+    tagline: "Real runner opinions, votes, and comments on the top running shoes." },
 };
 export const W: Readonly<Words> = SITES[niche.id] ?? PADEL;

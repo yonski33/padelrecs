@@ -112,3 +112,13 @@ body:has(.th) .th.th-dg .lvp .tldr { background: #fbfaf6; border-left-color: okl
 body:has(.th) .th.th-dg .lvp .vo .t i { background: #f1f2f4; }
 body:has(.th) .th.th-dg .lvp .navy a:hover { background: #fbfaf6; }
 body:has(.th) .th.th-dg .lvp :is(h1, h2, h3) { letter-spacing: -0.02em; }
+/* AudioRecs product page in the community layout (owner 2026-12-03): its own look (thread.css .th-audio), the same frames. */
+body:has(.th) .th.th-audio .lvp { --ink: #14161b; --bg: #eeefeb; --muted: #6a6d76; --line: #e1e2dc; --yel: oklch(0.84 0.11 215); --navy: #14161b;
+  --head: 'Archivo Narrow', 'Arial Narrow', sans-serif; }
+body:has(.th-audio .lvp), body:has(.th-audio .lvp) .th { background: #eeefeb; }
+body:has(.th) .th.th-audio .lvp .panel { border: 2px solid var(--ink); }
+body:has(.th) .th.th-audio .lvp .pimg { background: #fff; border-color: #e1e2dc; }
+body:has(.th) .th.th-audio .lvp .tldr { background: #fafaf7; border-left-color: oklch(0.84 0.11 215); }
+body:has(.th) .th.th-audio .lvp .vo .t i { background: #f1f2ee; }
+body:has(.th) .th.th-audio .lvp .navy a:hover { background: #fafaf7; }
+body:has(.th) .th.th-audio .lvp :is(h1, h2, h3) { letter-spacing: -0.02em; }
