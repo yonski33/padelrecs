@@ -2,12 +2,14 @@
 // staged creator reviews say per paddle (takes, the attribute most praised, words per attribute) and the latest YouTube
 // summaries, from a static demo fixture (db/creators/<site>-home.json, built by the sweep's home-fixture.py). Pure, so the
 // tests see what the page shows. No scores: a paddle is described by its reviews' words and takes only.
-import { ATTRS, lowestOffer, reviewLists, stanceCounts, type AttrKey, type CreatorPage, type Stance } from "./creators";
+import { ATTRS, lowestOffer, reviewLists, stanceCounts, type AttrKey, type CreatorPage, type Offer, type Stance } from "./creators";
 
 export type HomePaddle = { pos: number; mix: number; neg: number; reviews: number;
   /** The attribute most reviews call Excellent or Great, with that count; null under 2. */ praise: { key: AttrKey; words: string; n: number } | null;
   /** Per attribute, how many reviews call it Excellent or Great (the Top picks boards). */ high: Record<AttrKey, number>;
-  /** The lowest in-stock price from the price sweep (USD), or null. */ price: { usd: number; shop: string; url: string; affiliate: boolean } | null };
+  /** The lowest in-stock price from the price sweep (USD), or null. */ price: { usd: number; shop: string; url: string; affiliate: boolean } | null;
+  /** The in-stock Amazon offer (list rows link here first, owner 2026-12-03); `usd` null when its price can't be shown. */
+  amazon?: { usd: number | null; url: string } | null };
 export type HomeSummary = { slug: string; creator: string; stance: Stance; date: string; url: string; text: string };
 export type CreatorHome = { generated: string; pricesChecked: string; total: number; paddles: Record<string, HomePaddle>; latest: HomeSummary[] };
 
@@ -54,23 +56,41 @@ export const usd = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 const PRAISE: Partial<Record<AttrKey, string>> = { power: "power", control: "control", spin: "spin", pop: "pop", sweet: "its sweet spot", comfort: "arm comfort", durability: "durability" };
 /** One product's home summary from its creator page: counts one per reviewer, every attribute's Excellent-or-Great count, the
  *  most praised one (2+ reviews), the lowest in-stock price. The paddle page's praise line uses it too. */
+/** A listing's size in ml ("100 ml", "8.1 Fl Oz", "3.38 oz"), or null. */
+export const sizeMl = (t: string | null | undefined) => { const m = /(\d+(?:\.\d+)?)\s*(ml|fl\.?\s*oz|oz)\b/i.exec(t ?? ""); if (!m) return null;
+  const n = Number(m[1]); return /ml/i.test(m[2]!) ? n : n * 29.57; };
+/** Read under 24 hours ago. */
+const fresh = (at: string | null | undefined, now: number) => { const t = at ? Date.parse(at) : NaN; return Number.isFinite(t) && now - t < 24 * 3600e3; };
+/** The in-stock Amazon offer and whether its price may show: under a day old (Amazon's rule) and for the same size as the
+ *  other shops' within 10% (owner 2026-12-03: an 8.1 oz Amazon listing at $13.50 next to $9 for 100 ml). */
+export function amazonOffer(offers: Offer[], now = Date.now()): { offer: Offer; priced: boolean } | null {
+  const live = offers.filter(x => x.inStock), amz = live.find(x => x.shop === "Amazon");
+  if (!amz) return null;
+  const ref = live.filter(x => x !== amz).map(x => sizeMl(x.edition ?? x.title)).find(v => v != null) ?? null, ml = sizeMl(amz.edition ?? amz.title);
+  return { offer: amz, priced: fresh(amz.checkedAt, now) && (ref == null || ml == null || Math.abs(ml - ref) <= ref * 0.1) };
+}
 export function homePaddle(page: CreatorPage): HomePaddle {
   const { counted } = reviewLists(page);
   const high = Object.fromEntries(ATTRS.map(([k]) => [k, counted.filter(r => r.attrs[k] === "Excellent" || r.attrs[k] === "Great").length])) as Record<AttrKey, number>;
   const top = ATTRS.map(([k]) => k).reduce((a, k) => high[k] > high[a] ? k : a, ATTRS[0]![0]);
-  const low = page.prices ? lowestOffer(page.prices.offers) : null, shop = low?.shops[0];
+  const low = page.prices ? lowestOffer(page.prices.offers) : null, shop = low?.shops[0], amz = page.prices ? amazonOffer(page.prices.offers) : null;
   return { ...stanceCounts(counted), reviews: counted.length, high,
     praise: high[top] >= 2 ? { key: top, words: PRAISE[top] ?? (ATTRS.find(a => a[0] === top)?.[1] ?? top).toLowerCase(), n: high[top] } : null,
-    price: low && shop ? { usd: low.price, shop: shop.shop, url: shop.url, affiliate: shop.affiliate } : null };
+    price: low && shop ? { usd: low.price, shop: shop.shop, url: shop.url, affiliate: shop.affiliate } : null,
+    amazon: amz ? { usd: amz.priced ? amz.offer.price : null, url: amz.offer.url } : null };
 }
 /** The home list's extras per row (owner 2026-11-22): the rows keep the site's own vote counts and order; a product with
  *  creator reviews adds its praise line and lowest price, never its creator stance counts. */
-export type RowExtra = { pill: string | null; href: string; reviews: number; price: { label: string; url: string; rel: string } | null };
+export type RowExtra = { pill: string | null; href: string; reviews: number; price: { label: string; url: string; rel: string; amazon?: boolean } | null };
+/** A list row's Amazon link words: its price when it may show, else the plain "check price on Amazon". */
+export const amazonLabel = (n: number | null | undefined) => n != null ? `${usd(n)} · check price on Amazon ↗` : "check price on Amazon ↗";
 export function rowExtras<R extends { id: string; slug: string; href: string }>(rows: R[], creator: Record<string, HomePaddle>,
   pills: Record<string, string>, hrefOf: (slug: string, href: string) => string): Record<string, RowExtra> {
   return Object.fromEntries(rows.map(r => { const p = creator[r.slug];
     return [r.id, { pill: (p ? praiseLine(p) : null) ?? pills[r.id] ?? null, href: hrefOf(r.slug, r.href), reviews: p?.reviews ?? 0,
-      price: p?.price ? { label: `from ${usd(p.price.usd)} · check price ↗`, url: p.price.url, rel: p.price.affiliate ? "sponsored nofollow noopener" : "nofollow noopener" } : null }]; }));
+      // Amazon first when it has the product (owner 2026-12-03), else the lowest other shop.
+      price: p?.amazon ? { label: amazonLabel(p.amazon.usd), url: p.amazon.url, rel: "sponsored nofollow noopener", amazon: true }
+        : p?.price ? { label: `from ${usd(p.price.usd)} · check price ↗`, url: p.price.url, rel: p.price.affiliate ? "sponsored nofollow noopener" : "nofollow noopener" } : null }]; }));
 }
 export function homeFromPages(pages: Map<string, CreatorPage>, latestN = 12): CreatorHome {
   const paddles: Record<string, HomePaddle> = {}, yt: HomeSummary[] = [];
