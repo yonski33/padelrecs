@@ -46,7 +46,8 @@ export const accountSite = (nicheId: string) => ACCOUNT_SITES.includes(nicheId);
 // RunningRecs (owner 2026-12-03, the community port): needs 0025, 0031-0033, 0035, 0038 and 0042-0046 on runningrecs first.
 // KeyboardRecs (owner 2026-12-03): Discussions as on DiscGolfRecs; needs 0025, 0031-0033, 0035, 0038, 0042-0046 on keyboardrecs.
 // SimRacingRecs (owner 2026-12-03): the same; needs 0035, 0038, 0042-0046 on simracingrecs (0028-0034 were applied 2026-11-21).
-export const FORUM_SITES = ["pickleball", "skin", "discgolf", "audio", "running", "keyboard", "simracing"];
+// TennisRecs (owner 2026-12-03): the same; needs 0038, 0042-0046 on tennisrecs (0028-0035 already there).
+export const FORUM_SITES = ["pickleball", "skin", "discgolf", "audio", "running", "keyboard", "simracing", "tennis"];
 export const forumSite = (nicheId: string) => FORUM_SITES.includes(nicheId);
 /** Each Thread site's quick match, as its home shows it: "engine" = level · style · arm (app/thread/live/lists.tsx MatchBox,
  *  with the site's own styles and arm words), "skin" = skin type · goal · sensitive (live/skin-match.tsx). A site not listed

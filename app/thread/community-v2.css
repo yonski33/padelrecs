@@ -360,28 +360,28 @@ body:has(.th-skin .cv), body:has(.th-skin .cv) .th { background: #f6f1ec; }
 .tch-cm .cv-home .more .pill { height: 42px; padding: 0 22px; border: 2px solid var(--ink); font-weight: 600; }
 /* PickleballRecs in DiscGolfRecs' look (owner 2026-12-03, .th-pk in thread.css): the community's cream lines, hovers and the
    composer/reply fill were left from the old cream site; neutral greys here, the same as the paddle and ranking comment boxes. */
-:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv { --line: #e0e2e7; --soft: #f1f2f4; --hv: #fbfaf6; --cream: #fbfaf6; }
-:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv :is(.composer, .reply) { background: #fbfaf6; border-color: #cfd2da; }
+:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv { --line: #e0e2e7; --soft: #f1f2f4; --hv: #fbfaf6; --cream: #fbfaf6; }
+:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv :is(.composer, .reply) { background: #fbfaf6; border-color: #cfd2da; }
 /* The community header in the home's calmer look (owner 2026-12-03): Familjen at the home's size, no boxed word, 17px line. */
-:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv.cv .hero h1 { font-family: 'Familjen Grotesk', 'Arial Narrow', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--th-ink, #17203a); }
-:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv .hero .hl { background: none; border: 0; padding: 0; transform: none; display: inline; }
-:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv .hero .sub { margin-top: 10px; font-family: 'Barlow', 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.4; color: #4a5068; }
-@media (max-width: 700px) { :is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv.cv .hero h1 { font-size: 38px; } }
+:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv.cv .hero h1 { font-family: 'Familjen Grotesk', 'Arial Narrow', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--th-ink, #17203a); }
+:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv .hero .hl { background: none; border: 0; padding: 0; transform: none; display: inline; }
+:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv .hero .sub { margin-top: 10px; font-family: 'Barlow', 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.4; color: #4a5068; }
+@media (max-width: 700px) { :is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv.cv .hero h1 { font-size: 38px; } }
 /* The header on a white card like the home's hero (.tch-hero: 2px ink frame, 14px radius, 18px 22px 16px). */
-:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv .hero { background: #fff; border: 2px solid #17203a; border-radius: 14px; padding: 18px 22px 16px; margin: 18px 0 6px; }
-@media (max-width: 700px) { :is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv .hero { padding: 14px 16px; margin-top: 12px; } }
+:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv .hero { background: #fff; border: 2px solid #17203a; border-radius: 14px; padding: 18px 22px 16px; margin: 18px 0 6px; }
+@media (max-width: 700px) { :is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv .hero { padding: 14px 16px; margin-top: 12px; } }
 /* Owner mock 2026-12-03: a smaller, quieter header (title ~26px, 15px line, tighter card). */
-:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv.cv .hero h1 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
-:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv .hero { padding: 14px 18px 14px; }
-:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv .hero .sub { margin-top: 6px; font-size: 15px; }
-@media (max-width: 700px) { :is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv.cv .hero h1 { font-size: 24px; } }
+:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv.cv .hero h1 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
+:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv .hero { padding: 14px 18px 14px; }
+:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv .hero .sub { margin-top: 6px; font-size: 15px; }
+@media (max-width: 700px) { :is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv.cv .hero h1 { font-size: 24px; } }
 /* SkinRecs in DiscGolfRecs' look (owner 2026-12-03, as PickleballRecs above): grey paper, white cards in the 2px ink frame,
    neutral lines, Familjen Grotesk headings; the hero card's frame and title in skin's espresso ink, its rose accent kept. */
-.th-skin:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv { --line: #e0e2e7; --soft: #f1f2f4; --hv: #fbfaf6; --cream: #fbfaf6; --frame: var(--ink); --fw: 2px; --page: #f1f0e8;
+.th-skin:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv { --line: #e0e2e7; --soft: #f1f2f4; --hv: #fbfaf6; --cream: #fbfaf6; --frame: var(--ink); --fw: 2px; --page: #f1f0e8;
   --head: 'Familjen Grotesk', 'Arial Narrow', sans-serif; }
-body:has(.th-skin:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv), body:has(.th-skin:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv) .th { background: #f1f0e8; }
-.th-skin:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv.cv .hero h1 { color: #2b2221; }
-.th-skin:is(.th-pk, .th-dg, .th-audio, .th-srv3) .cv .hero { border-color: #2b2221; }
+body:has(.th-skin:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv), body:has(.th-skin:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv) .th { background: #f1f0e8; }
+.th-skin:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv.cv .hero h1 { color: #2b2221; }
+.th-skin:is(.th-pk, .th-dg, .th-audio, .th-srv3, .th-tnv3) .cv .hero { border-color: #2b2221; }
 /* DiscGolfRecs community (owner 2026-12-03): the same Discussions as PickleballRecs in disc golf's own tokens (thread.css
    .th-dg): green-black ink, grey paper, the orange marker in place of pickleball's yellow. */
 .th-dg .cv { --ink: #16251d; --text: #26352c; --meta: #5f6d63; --navy: #16251d; --navy2: #26352c; --page: #f1f0e8;
@@ -401,3 +401,9 @@ body:has(.th-audio .cv), body:has(.th-audio .cv) .th { background: #eeefeb; }
   --head: 'Barlow Condensed', 'Arial Narrow', sans-serif; }
 body:has(.th-srv3 .cv), body:has(.th-srv3 .cv) .th { background: #f1f0e8; }
 .th-srv3 .cv.cv .hero h1 { color: #171717; } .th-srv3 .cv .hero { border-color: #171717; }
+/* TennisRecs community (owner 2026-12-03): near-black ink, the grey page, clay accent (thread.css .th-tnv3). */
+.th-tnv3 .cv { --ink: #171717; --text: #2b2925; --meta: #625f58; --navy: #171717; --navy2: #2b2925; --page: #f1f0e8;
+  --hlb: oklch(0.80 0.11 45); --hlb2: oklch(0.74 0.12 45); --hvb: oklch(0.97 0.02 45); --cream: #fbfaf6;
+  --head: 'Barlow Condensed', 'Arial Narrow', sans-serif; }
+body:has(.th-tnv3 .cv), body:has(.th-tnv3 .cv) .th { background: #f1f0e8; }
+.th-tnv3 .cv.cv .hero h1 { color: #171717; } .th-tnv3 .cv .hero { border-color: #171717; }
