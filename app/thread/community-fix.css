@@ -122,3 +122,12 @@ body:has(.th) .th.th-audio .lvp .tldr { background: #fafaf7; border-left-color: 
 body:has(.th) .th.th-audio .lvp .vo .t i { background: #f1f2ee; }
 body:has(.th) .th.th-audio .lvp .navy a:hover { background: #fafaf7; }
 body:has(.th) .th.th-audio .lvp :is(h1, h2, h3) { letter-spacing: -0.02em; }
+/* SimRacingRecs product page in the community layout (owner 2026-12-03): the shared grey look, coral accent (thread.css .th-srv3). */
+body:has(.th) .th.th-srv3 .lvp { --ink: #171717; --bg: #f1f0e8; --muted: #625f58; --line: #dcdfd9; --yel: oklch(0.72 0.18 32); --navy: #171717;
+  --head: 'Barlow Condensed', 'Arial Narrow', sans-serif; }
+body:has(.th-srv3 .lvp), body:has(.th-srv3 .lvp) .th { background: #f1f0e8; }
+body:has(.th) .th.th-srv3 .lvp .panel { border: 2px solid var(--ink); }
+body:has(.th) .th.th-srv3 .lvp .pimg { background: #fff; border-color: #dcdfd9; }
+body:has(.th) .th.th-srv3 .lvp .tldr { background: #fbfaf6; border-left-color: oklch(0.72 0.18 32); }
+body:has(.th) .th.th-srv3 .lvp .vo .t i { background: #eef0ea; }
+body:has(.th) .th.th-srv3 .lvp .navy a:hover { background: #fbfaf6; }

@@ -21,7 +21,7 @@ import { forumThreads } from "./forum-data";
 import { expertPicks } from "../../lib/thread/expert-lists";
 import { threadTitle } from "../../lib/thread/web-sources";
 import { creatorVoteGroups } from "../../lib/thread/creator-votes";
-import { audioCreatorGroupsFor } from "../../lib/thread/traits";
+import { audioCreatorGroupsFor, traitGroupsForType } from "../../lib/thread/traits";
 import { traitSeed } from "../../lib/thread/trait-seed";
 import { W } from "../../lib/thread/words";
 import { withoutYear, shortModel } from "../../lib/brand-name";
@@ -81,7 +81,8 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
     : [{ shop: "Amazon", price: live?.price ?? "", url: amzUrl, rel: amzRel, low: false }, ...p.shops]) : p.shops;
   // AudioRecs' vote boxes depend on the product (over-ear, IEM, earbuds, wireless, ANC), as on its creator page.
   const aw = niche.id === "audio" ? (await (await import("../audio/context")).audioContext()).wire.get(r.id) : undefined;
-  const groups = niche.id === "audio" ? (aw ? audioCreatorGroupsFor(aw) : []) : creatorVoteGroups(niche.id);
+  // SimRacingRecs' depend on the product's type (wheelbase, pedals, cockpit...), as on its old product page.
+  const groups = niche.id === "audio" ? (aw ? audioCreatorGroupsFor(aw) : []) : niche.id === "simracing" ? traitGroupsForType(niche.id, r.shape, r.id) : creatorVoteGroups(niche.id);
   const view: CommunityPaddleView = {
     id: r.id, name, short, root: { label: niche.id === "keyboard" ? niche.navLabel ?? niche.words.Many : niche.words.Many, href: catalogPath }, brand: brand ? { name: brand.name, href: `${catalogPath}?q=${encodeURIComponent(brand.name)}` } : null, pic: r.pic,
     rank: p.ranked.length ? `#${Math.min(...p.ranked.map(x => x.rank))}` : null, pills: [me.brand, me.shape ? `${me.shape[0]!.toUpperCase()}${me.shape.slice(1)}${CW.shapeWord}` : null, me.core].filter((x): x is string => !!x),
