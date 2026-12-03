@@ -139,7 +139,8 @@ export function threadPath(pathname: string, catalog = catalogPath, nicheId = ni
   if (p === "/") return "/thread";
   if (p === catalog) return "/thread/rackets";
   // KeyboardRecs (2026-12-03): its old product addresses (/products/<slug>) keep the live 301 to /<type>/<slug>.
-  if (nicheId === "keyboard" && nicheId === niche.id && niche.categoryPaths && p.startsWith(`${catalog}/`)) return null;
+  // CameraRecs (2026-12-04) the same: /cameras/<slug> keeps its 301.
+  if ((nicheId === "keyboard" || nicheId === "camera") && nicheId === niche.id && niche.categoryPaths && p.startsWith(`${catalog}/`)) return null;
   if (p.startsWith(`${catalog}/`) && /^[a-z0-9-]+$/.test(p.slice(catalog.length + 1))) return `/thread/rackets/${p.slice(catalog.length + 1)}`;
   if (p === "/rankings") return "/thread/rankings";
   const ranking = /^\/rankings\/([a-z0-9-]+)$/.exec(p);
@@ -192,7 +193,7 @@ export function threadPath(pathname: string, catalog = catalogPath, nicheId = ni
   // SkinRecs, AudioRecs, SimRacingRecs and LaptopRecs: products live under their type page (/moisturizers/<slug>,
   // /headphones/<slug>, /wheelbases/<slug>, /gaming-laptops/<slug>), and each type page is a catalogue of its own.
   // CoffeeRecs too (/espresso-machines/<slug>, /grinders/<slug>, 2026-11-28).
-  if ((nicheId === "skin" || nicheId === "audio" || nicheId === "simracing" || nicheId === "laptop" || nicheId === "coffee" || nicheId === "keyboard") && nicheId === niche.id && niche.categoryPaths) {
+  if ((nicheId === "skin" || nicheId === "audio" || nicheId === "simracing" || nicheId === "laptop" || nicheId === "coffee" || nicheId === "keyboard" || nicheId === "camera") && nicheId === niche.id && niche.categoryPaths) {
     const [, type, slug, extra] = p.split("/");
     if (type && !extra && (niche.typePages ?? []).some(t => t.slug === type) && (!slug || /^[a-z0-9-]+$/.test(slug))) return slug ? `/thread/rackets/${slug}` : `/thread/types/${type}`;
   }

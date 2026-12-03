@@ -63,8 +63,8 @@ const V7B_DISCUSSION = niche.id === "padel";
 /** The arm and shape FAQ lines, the site's own (PickleballRecs: its Rankings and Elbow Guide mocks). */
 const ARM_TIP = PICKLEBALL ? "A soft core, a lighter paddle and a relaxed grip help most." : niche.id === "tennis" ? "A flexible frame, a bit more weight and soft strings help most." : "A soft core, a lower balance and a lighter racket help most.";
 // SkinRecs has no shape question (it showed padel's until 2026-11-21).
-// RunningRecs: none yet (a drop or category answer is guide writing, not made up here).
-const SHAPE_FAQ = SKIN || niche.id === "running" ? null : niche.id === "laptop"
+// RunningRecs and CameraRecs: none yet (a drop or category answer is guide writing, not made up here).
+const SHAPE_FAQ = SKIN || niche.id === "running" || CA ? null : niche.id === "laptop"
   ? { q: "Ultrabook or gaming laptop?", a: "An ultrabook is light, quiet and lasts a work day on battery. A gaming laptop is faster with a stronger graphics chip, but heavier, louder and shorter on battery. Not sure? Ultrabook." }
   : SR
   ? { q: "Direct drive, belt or gear?", a: "Direct drive gives the most detail and the smoothest feel. Belt drive is a solid budget step. Gear driven wheels are fine to start but feel notchy." }
