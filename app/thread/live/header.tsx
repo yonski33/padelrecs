@@ -30,8 +30,9 @@ const PADEL_NAV: [Exclude<Section, null>, string, string][] = [["rackets", niche
   ...(reviewerPagesOn(niche.id) ? [["creators", "Creators", "/creators"] as [Exclude<Section, null>, string, string]] : []), ["guides", "Guides", GUIDE_PATHS.racket]];
 /** StackRecs (no guides yet): Tools and Rankings. "rackets" stays the catalogue's section key. */
 const STACK_NAV: [Exclude<Section, null>, string, string][] = [["rackets", "Tools", catalogPath], ["rankings", "Rankings", "/rankings"]];
-/** AudioRecs: Headphones, Rankings, Brands, Guides. */
-const AUDIO_NAV: [Exclude<Section, null>, string, string][] = [["rackets", niche.navLabel ?? niche.words.Many, catalogPath], ["rankings", "Rankings", "/rankings"], ["brands", "Brands", "/brands"], ["guides", "Guides", GUIDE_PATHS.racket]];
+/** AudioRecs: Headphones, Rankings, Discussions (a forum site since 2026-12-03), Brands, Guides. */
+const AUDIO_NAV: [Exclude<Section, null>, string, string][] = [["rackets", niche.navLabel ?? niche.words.Many, catalogPath], ["rankings", "Rankings", "/rankings"],
+  ...(forumSite(niche.id) ? [["community", "Discussions", "/discussions"] as [Exclude<Section, null>, string, string]] : []), ["brands", "Brands", "/brands"], ["guides", "Guides", GUIDE_PATHS.racket]];
 const SITE_NAV = niche.id === "stackrecs" ? STACK_NAV : niche.id === "audio" ? AUDIO_NAV : PADEL_NAV;
 
 // The site's own racket search (app/racket-search.tsx: the shared name index and fuzzy matching) in the Thread look: live

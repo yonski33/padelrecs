@@ -26,7 +26,7 @@ const TITLES = writtenTitles as Record<string, string>;
 /** When the community went live (#835 merged, 2026-12-01; SkinRecs from 2026-12-03). Owner 2026-12-02: the community starts from zero. Older paddle-page
  *  comments and written reviews stay on their paddle pages (and their own thread pages, noindex) but are not community posts:
  *  they are left out of the hub, the sitemap, member profiles and the community's lists. */
-export const COMMUNITY_START = ({ skin: "2026-12-03T12:00:00Z", discgolf: "2026-12-03T12:00:00Z" } as Record<string, string>)[niche.id] ?? "2026-12-01T20:39:29Z";
+export const COMMUNITY_START = ({ skin: "2026-12-03T12:00:00Z", discgolf: "2026-12-03T12:00:00Z", audio: "2026-12-03T12:00:00Z" } as Record<string, string>)[niche.id] ?? "2026-12-01T20:39:29Z";
 
 export type ForumRacket = { id: string; name: string; brand: string | null; href: string; pic: string | null; pct: number | null; pos: number; mix: number; neg: number };
 export type ForumReply = { id: string; who: string; level: string | null; at: string; body: string; score: number; parentId: string | null; playsIt: boolean };

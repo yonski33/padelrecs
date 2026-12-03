@@ -21,6 +21,7 @@ import { forumThreads } from "./forum-data";
 import { expertPicks } from "../../lib/thread/expert-lists";
 import { threadTitle } from "../../lib/thread/web-sources";
 import { creatorVoteGroups } from "../../lib/thread/creator-votes";
+import { audioCreatorGroupsFor } from "../../lib/thread/traits";
 import { traitSeed } from "../../lib/thread/trait-seed";
 import { W } from "../../lib/thread/words";
 import { withoutYear, shortModel } from "../../lib/brand-name";
@@ -71,13 +72,16 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
   const amzRel = "sponsored nofollow noopener", hasAmz = p.shops.some(x => x.shop === "Amazon");
   const shops = amzUrl ? (hasAmz ? p.shops.map(x => x.shop === "Amazon" ? { ...x, url: amzUrl, rel: amzRel } : x)
     : [{ shop: "Amazon", price: live?.price ?? "", url: amzUrl, rel: amzRel, low: false }, ...p.shops]) : p.shops;
+  // AudioRecs' vote boxes depend on the product (over-ear, IEM, earbuds, wireless, ANC), as on its creator page.
+  const aw = niche.id === "audio" ? (await (await import("../audio/context")).audioContext()).wire.get(r.id) : undefined;
+  const groups = niche.id === "audio" ? (aw ? audioCreatorGroupsFor(aw) : []) : creatorVoteGroups(niche.id);
   const view: CommunityPaddleView = {
     id: r.id, name, short, root: { label: niche.words.Many, href: catalogPath }, brand: brand ? { name: brand.name, href: `${catalogPath}?q=${encodeURIComponent(brand.name)}` } : null, pic: r.pic,
     rank: p.ranked.length ? `#${Math.min(...p.ranked.map(x => x.rank))}` : null, pills: [me.brand, me.shape ? `${me.shape[0]!.toUpperCase()}${me.shape.slice(1)}${CW.shapeWord}` : null, me.core].filter((x): x is string => !!x),
     sum: me.line, praise: spin && /^lots/i.test(spin.label) && spin.count >= 20 ? `${spin.count} players vote “lots of spin”` : null,
     pos: me.pos, mix: me.mix, neg: me.neg, price: me.price ? { amount: me.price.amount, label: prices[r.id]?.price?.label ?? `${me.price.amount ? `from ${me.price.amount} · ` : ""}check price ↗`, url: me.price.url, rel: me.price.rel } : null,
     owners: owners.size, ownerNames: [...owners].slice(0, 5), answered: mine.filter(t => t.kind === "question" && t.replies.length > 0).length,
-    tldr: p.reddit?.text ?? null, reviewsCounted: p.reviewers.total, seed: traitSeed(niche.id, r.id), groups: creatorVoteGroups(niche.id), traitsTitle: W.traitsTitle,
+    tldr: p.reddit?.text ?? null, reviewsCounted: p.reviewers.total, seed: traitSeed(niche.id, r.id), groups, traitsTitle: W.traitsTitle,
     reviews: await paddleReviews(r.id), nicknames: niche.form.quickVote?.nicknames ?? [],
     // "N community posts" goes to the community, which lists community posts only (owner 2026-12-02: start from zero).
     postsAll: { href: `/discussions?q=${encodeURIComponent(name)}`, n: mine.filter(t => t.community).length },
