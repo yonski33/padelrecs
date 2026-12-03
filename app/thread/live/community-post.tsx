@@ -101,7 +101,7 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
             <span>{d.ago} in <a href="/discussions" style={{ color: "var(--ink)", fontWeight: 600 }}>Discussions</a></span></span></div></div>
         <h1 className="pt">{ov.post?.title ?? d.title}</h1>
         {d.flair && <div className="tags" style={{ marginBottom: 12 }}><Flair k={d.flair}/></div>}
-        {d.paddle && <a className="pcard" href={d.paddle.href}>{d.paddle.pic ? <img src={d.paddle.pic} alt=""/> : <span/>}<span><b>{d.paddle.name}</b>
+        {d.paddle && <a className="pcard pin" href={d.paddle.href}>{d.paddle.pic ? <img src={d.paddle.pic} alt=""/> : <span/>}<span><b>{d.paddle.name}</b>
           {d.paddle.pos + d.paddle.mix + d.paddle.neg > 0 && <><Bar p={d.paddle}/><small>{`${plural(d.paddle.pos + d.paddle.mix + d.paddle.neg, CW.opinion)} · ${d.paddle.pos} loved`}</small></>}</span>
           <em>{`See the ${CW.item} ›`}</em></a>}
         {d.vote && <div className="voted"><i/>{`${d.who} voted “${d.vote}”`}</div>}

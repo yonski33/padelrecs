@@ -143,6 +143,8 @@
 .cv.cv h1.pt { margin: 10px 0 8px; font-size: 24px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; }
 .cv .pcard { display: flex; align-items: center; gap: 12px; background: var(--cream); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 4px 0 14px; }
 .cv .pcard:hover { background: var(--hv); }
+/* Post page: the sidebar "About this item" card shows the same product on wide screens, so the in-post card is for phones only. */
+@media (min-width: 961px) { .cv .pcard.pin { display: none; } }
 .cv .pcard img { height: 56px; width: 40px; object-fit: contain; } .cv .pcard b { display: block; font-size: 14px; font-weight: 600; } .cv .pcard small { color: var(--meta); font-size: 12px; }
 .cv .sb { display: flex; gap: 2px; height: 6px; width: 200px; max-width: 100%; margin: 6px 0 3px; border-radius: 3px; overflow: hidden; } .cv .sb i { display: block; }
 .cv .pcard em { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 600; color: var(--link); white-space: nowrap; }
