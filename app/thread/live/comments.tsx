@@ -12,6 +12,7 @@ import { savedName, saveName, grow } from "./name";
 import { ago } from "../ui";
 import { useAccount, signInHref, type Me } from "./use-account";
 import { MemberMark } from "./member-mark";
+import { editText as editReviewText, editName as editReviewName, status as reviewStatus } from "./review-admin";
 import { mentionOf, withoutMention } from "../../../lib/thread/mention";
 /** Optional accounts run on PadelRecs only for now (lib/thread/sites.ts accountSite). */
 const ACCOUNTS = accountSite(niche.id);
@@ -115,9 +116,28 @@ export function useComments(page: string) {
 /** `avatars` (the PickleballRecs paddle page, Hybrid v19 mockup): an initials circle before each poster's name. */
 export function Comments({ page, title = "Comments", prompt = "Join the conversation", placeholder = "Join the conversation", nicknames = [], avatars = false, reviews = [] }: { page: string; title?: string; prompt?: string; placeholder?: string; nicknames?: string[]; avatars?: boolean; reviews?: ReviewItem[] }) {
   const { list, open, setOpen, reply, setReply, sort, setSort, nick, setNick, note, setNote, err, admin, editing, setEditing, draft, draftName, editErr, setEditErr, own, me, post, vote, tops, replies, open_ } = useComments(page);
+  // The owner's tools on written reviews too (owner 2026-12-04: moderate from the product page): Edit (name and text) and
+  // Hide (back to pending in the admin), through the admin review routes, which check the admin session on the server.
+  const [rvEdits, setRvEdits] = useState<Record<string, { alias: string; body: string } | null>>({}), [rvEditing, setRvEditing] = useState<string | null>(null), [rvErr, setRvErr] = useState({ id: "", msg: "" });
+  const rvName = useRef(""), rvText = useRef("");
+  const shownReviews = reviews.flatMap(r => { const e = rvEdits[r.id]; return e === null ? [] : [e ? { ...r, ...e } : r]; });
+  const openReview = (r: ReviewItem) => { rvName.current = typedName(r.alias) ?? ""; rvText.current = r.body; setRvErr({ id: "", msg: "" }); setRvEditing(rvEditing === r.id ? null : r.id); };
+  async function saveReview(r: ReviewItem) {
+    const name = rvName.current.trim(), text = rvText.current.trim();
+    try {
+      if (name !== (typedName(r.alias) ?? "")) await editReviewName(r.id, name);
+      if (text !== r.body) await editReviewText(r.id, text);
+      setRvEdits(m => ({ ...m, [r.id]: { alias: name || r.alias, body: text } })); setRvEditing(null); setRvErr({ id: "", msg: "" });
+    } catch (e) { setRvErr({ id: r.id, msg: e instanceof Error ? e.message : "That didn't save." }); }
+  }
+  async function hideReview(r: ReviewItem) {
+    if (!window.confirm("Hide this review? It moves back to pending in the admin.")) return;
+    try { await reviewStatus(r.id, "pending", "approved"); setRvEdits(m => ({ ...m, [r.id]: null })); setRvEditing(null); }
+    catch (e) { setRvErr({ id: r.id, msg: e instanceof Error ? e.message : "That didn't save." }); }
+  }
   // Comments and written reviews in one list: newest first, or (Top) comments by votes with the reviews after them.
   type Row = { r: ReviewItem; at: string } | { c: C; at: string };
-  const rows: Row[] = [...tops.map(c => ({ c, at: c.at })), ...reviews.map(r => ({ r, at: r.at }))];
+  const rows: Row[] = [...tops.map(c => ({ c, at: c.at })), ...shownReviews.map(r => ({ r, at: r.at }))];
   if (sort === "new") rows.sort((a, b) => b.at.localeCompare(a.at));
   const Votes = ({ c }: { c: C }) => <span>
     <button type="button" className="arrow up" aria-label="Upvote" aria-pressed={c.mine === 1} onClick={() => vote(c, 1)}>▲</button>
@@ -147,7 +167,15 @@ export function Comments({ page, title = "Comments", prompt = "Join the conversa
     <div style={{ display: "flex", flexDirection: "column" }}>
       {rows.map(row => { if ("r" in row) { const r = row.r; return <div key={`rv-${r.id}`} className="th-cm">
         <div className="th-cm-head">{avatars && <Av name={commenterName(r.alias)}/>}<strong>{commenterName(r.alias)}</strong>{/* No Review / Loved it pills (owner 2026-12-03: too noisy and childish). */}{r.level && <span>{`· ${r.level}`}</span>}<span>{`· ${ago(r.at)}`}</span></div>
-        <p>{r.body}</p></div>; }
+        {rvEditing === r.id ? <div className="th-compose" style={{ margin: "4px 0" }}>
+          <span className="th-as"><input defaultValue={rvName.current} maxLength={NAME_MAX} placeholder="Name or nickname" aria-label="Reviewer's name" onChange={e => { rvName.current = e.target.value; setRvErr({ id: "", msg: "" }); }}/></span>
+          <textarea className="th-ta" rows={4} defaultValue={r.body} maxLength={2000} aria-label="Edit review" onChange={e => { rvText.current = e.target.value; }}/>
+
+          <div className="th-compose-foot"><button type="button" className="cancel" onClick={() => setRvEditing(null)}>Cancel</button>
+            <button type="button" className="th-btn dark" onClick={() => saveReview(r)}>Save</button></div></div> : <p>{r.body}</p>}
+        {admin && <div className="th-cm-act"><button type="button" className="reply" onClick={() => openReview(r)}>{rvEditing === r.id ? "Cancel edit" : "Edit"}</button>
+          <button type="button" className="reply" onClick={() => hideReview(r)}>Hide</button></div>}
+        {rvErr.id === r.id && <span className="th-err" role="alert">{rvErr.msg}</span>}</div>; }
         const c = row.c; return <div key={c.id} className="th-cm">
         <div className="th-cm-head">{avatars && <Av name={commenterName(c.alias)}/>}<strong>{commenterName(c.alias)}</strong>{c.member && <MemberMark/>}{c.member && profileLine(c.level, c.side) && <span>{`· ${profileLine(c.level, c.side)}`}</span>}<span>{`· ${ago(c.at)}`}</span><Rename c={c}/></div>
         {textOf(c)}
