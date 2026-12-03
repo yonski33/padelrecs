@@ -101,3 +101,14 @@ body:has(.th) .th .lvp .pd-specs > div.list dd span { padding: 2px 10px; border-
 body:has(.th) .th .lvp .pd-specs:has(> div.list) { display: flex; flex-wrap: wrap; }
 body:has(.th) .th .lvp .pd-specs:has(> div.list) > div { flex: 1 1 120px; }
 body:has(.th) .th .lvp .pd-specs:has(> div.list) > div.list { flex-basis: 100%; }
+/* DiscGolfRecs product page in the community layout (owner 2026-12-03): disc golf's own look (thread.css .th-dg), the same
+   frames as SkinRecs and PickleballRecs in it: grey paper, white cards in a 2px ink frame, Familjen headings, orange marker. */
+body:has(.th) .th.th-dg .lvp { --ink: #16251d; --bg: #f1f0e8; --muted: #5f6d63; --line: #e0e2e7; --yel: oklch(0.88 0.09 60); --navy: #16251d;
+  --head: 'Familjen Grotesk', 'Arial Narrow', sans-serif; }
+body:has(.th-dg .lvp), body:has(.th-dg .lvp) .th { background: #f1f0e8; }
+body:has(.th) .th.th-dg .lvp .panel { border: 2px solid var(--ink); }
+body:has(.th) .th.th-dg .lvp .pimg { background: #fff; border-color: #e0e2e7; }
+body:has(.th) .th.th-dg .lvp .tldr { background: #fbfaf6; border-left-color: oklch(0.83 0.11 58); }
+body:has(.th) .th.th-dg .lvp .vo .t i { background: #f1f2f4; }
+body:has(.th) .th.th-dg .lvp .navy a:hover { background: #fbfaf6; }
+body:has(.th) .th.th-dg .lvp :is(h1, h2, h3) { letter-spacing: -0.02em; }
