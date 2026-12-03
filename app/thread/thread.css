@@ -2548,13 +2548,13 @@ body:has(.th-pk .thc), body:has(.th-pk .thc) .th.th-pk { background: #f1f0e8; }
 /* In the list's column on desktop; under 1000px the columns flatten, so it goes after the side boxes, last as before. */
 @media (max-width: 999px) { .rk5-talk { order: 4; } }
 /* KeyboardRecs (2026-12-03, the redesign port): DiscGolfRecs' look (.th-pk above: grey paper, white cards, Familjen headings)
-   with graphite ink and keyboard's red-orange accent (lib/niche/keyboard.ts theme), as light tints where pickleball fills with
+   with graphite ink and a light violet accent (owner 2026-12-03: not the SkinRecs pink; no other site uses violet), as light tints where pickleball fills with
    its yellow. Scoped to .th-kb (app/thread/shell.tsx); the community pages (.cv), the product page (.lvp) and the home (.tch)
    each have their own tokens, so each gets the same values here. */
 .th.th-pk.th-kb { --ink: #17181c; --ink2: #3a3d45; --body: #2a2c33; --muted: #5b5f6a; --site-ink: #17181c;
-  --lime: oklch(0.86 0.09 35); --lime-box: oklch(0.97 0.025 35); --lime-bar: oklch(0.88 0.08 35); --lime-chip: oklch(0.93 0.05 35);
-  --blog: oklch(0.94 0.04 35); --sticker: oklch(0.86 0.09 35); --hover: #b3321f; }
-.th.th-kb .tch { --ink: #17181c; --acc: oklch(0.86 0.09 35); }
-.th.th-kb .cv { --ink: #17181c; --navy: #17181c; --navy2: #2b2d33; --hlb: oklch(0.86 0.09 35); --hlb2: oklch(0.8 0.11 33); --hvb: oklch(0.96 0.03 35); }
+  --lime: oklch(0.86 0.09 290); --lime-box: oklch(0.97 0.025 290); --lime-bar: oklch(0.88 0.08 290); --lime-chip: oklch(0.93 0.05 290);
+  --blog: oklch(0.94 0.04 290); --sticker: oklch(0.86 0.09 290); --hover: #5b3fc4; }
+.th.th-kb .tch { --ink: #17181c; --acc: oklch(0.86 0.09 290); }
+.th.th-kb .cv { --ink: #17181c; --navy: #17181c; --navy2: #2b2d33; --hlb: oklch(0.86 0.09 290); --hlb2: oklch(0.78 0.12 290); --hvb: oklch(0.96 0.03 290); }
 .th.th-kb .cv.cv .hero h1 { color: #17181c; } .th.th-kb .cv .hero { border-color: #17181c; }
-body:has(.th) .th.th-kb .lvp { --ink: #17181c; --navy: #17181c; --yel: oklch(0.88 0.08 35); }
+body:has(.th) .th.th-kb .lvp { --ink: #17181c; --navy: #17181c; --yel: oklch(0.88 0.08 290); }
