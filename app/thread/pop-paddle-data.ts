@@ -6,6 +6,7 @@ import { reviewLists, shortShop } from "../../lib/thread/creators";
 import { reviewerGrade, COVER_MIN } from "../../lib/thread/agree-grade";
 import { traitGroupsFor } from "../../lib/thread/traits";
 import { withoutYear } from "../../lib/brand-name";
+import { amazonOffer } from "../../lib/thread/creator-home";
 import { oneShape } from "../../lib/thread/shape";
 import { traitCounts, traitGroup } from "./data";
 import type { ThreadRow } from "./ui";
@@ -41,11 +42,6 @@ const EXTRA: [string, string][] = PB ? [["arm", "Arm comfort"], ["feel", "Feel"]
 /** The "good" answer per box, for the vs lines on the similar cards. */
 const GOOD: Record<string, [string, string, string]> = { spin: ["lots", "More spin", "Less spin"], pop: ["high", "More pop", "Less pop"],
   sweet_spot: ["big", "Bigger sweet spot", "Smaller sweet spot"], arm: ["very", "More arm friendly", "Less arm friendly"], feel: ["soft", "Softer feel", "Firmer feel"] };
-/** A listing's size in ml ("100 ml", "8.1 Fl Oz", "3.38 oz"), or null. */
-const sizeMl = (t: string | null | undefined) => { const m = /(\d+(?:\.\d+)?)\s*(ml|fl\.?\s*oz|oz)\b/i.exec(t ?? ""); if (!m) return null;
-  const n = Number(m[1]); return /ml/i.test(m[2]!) ? n : n * 29.57; };
-/** Read under 24 hours ago. */
-const fresh = (at: string | null | undefined) => { const t = at ? Date.parse(at) : NaN; return Number.isFinite(t) && Date.now() - t < 24 * 3600e3; };
 const head = (t: string) => (t.split(/:\s/)[0] ?? t).trim();
 const usd = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 type Point = { key: string; label: string; line: string; sentence?: string; mark?: string; reviews: { review_id: string; stance: "pos" | "mix" | "neg" }[] };
@@ -87,9 +83,7 @@ export async function popPaddle(r: ThreadRow, card: PopCard, o: { all: ThreadRow
   // Amazon's price shows only when it is under a day old (Amazon's rule) and for the same size as the other shops' (owner
   // 2026-12-03: an 8.1 oz Amazon listing at $13.50 next to $9 for 100 ml); otherwise its row says "Check price" with no price.
   const all = (page?.prices?.offers ?? []).filter(x => x.inStock).sort((a, b) => a.price - b.price);
-  const amz = all.find(x => x.shop === "Amazon"), others = all.filter(x => x !== amz);
-  const ref = others.map(x => sizeMl(x.edition ?? x.title)).find(v => v != null) ?? null, amzMl = amz ? sizeMl(amz.edition ?? amz.title) : null;
-  const amzPriced = !!amz && fresh(amz.checkedAt) && (ref == null || amzMl == null || Math.abs(amzMl - ref) <= ref * 0.1);
+  const az = amazonOffer(all), amz = az?.offer, others = all.filter(x => x !== amz), amzPriced = !!az?.priced;
   const priced = [...(amz && amzPriced ? [amz] : []), ...others].sort((a, b) => a.price - b.price), min = priced[0]?.price;
   const lowest = amz && amzPriced && amz.price === min ? amz : priced[0];
   const offers = [...(amz ? [amz] : []), ...others.slice(0, 3)]

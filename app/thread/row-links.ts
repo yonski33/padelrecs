@@ -7,13 +7,13 @@
 import { unstable_cache } from "next/cache";
 import { niche } from "../../lib/niche";
 import { creatorHome } from "../../lib/thread/creator-data";
-import { rowExtras, type RowExtra } from "../../lib/thread/creator-home";
+import { amazonLabel, rowExtras, type RowExtra } from "../../lib/thread/creator-home";
 import { padelOfferMap } from "../../lib/padel-offers";
 import { affiliateTag, amazonLink } from "../../lib/amazon";
 
 type Row = { id: string; slug: string; href: string };
 /** Ranking rows only: a product with no current price but a saved Amazon item gets a plain Amazon link with no price. */
-export const AMAZON_FALLBACK_LABEL = "check price on Amazon ↗";
+export const AMAZON_FALLBACK_LABEL = amazonLabel(null);
 
 /** Saved Amazon items (rackets.amazon_asin) by product id; kept an hour in Next's data cache. No database = none. */
 const savedAsins = unstable_cache(async (): Promise<Record<string, string>> => {
@@ -25,16 +25,18 @@ const savedAsins = unstable_cache(async (): Promise<Record<string, string>> => {
   return Object.fromEntries(rows.map(r => [String(r.id), String(r.amazon_asin)]));
 }, [`saved-asins-${niche.id}-v1`], { revalidate: 3600 });
 
-/** Pure: the Amazon fallback on rows without a price. */
+/** Pure: Amazon first (owner 2026-12-03): a row whose link isn't Amazon's but whose product has a saved Amazon item links to
+ *  that item, with no price (its price is only known from a fresh Amazon offer, which would already be the row's link). */
 export function withAmazonFallback(extra: Record<string, RowExtra>, asins: Record<string, string>, tag: string | null, marketplace?: string): Record<string, RowExtra> {
   if (!tag) return extra;
   return Object.fromEntries(Object.entries(extra).map(([id, x]) => {
-    const asin = x.price ? null : asins[id];
-    return [id, asin ? { ...x, price: { label: AMAZON_FALLBACK_LABEL, url: amazonLink(asin, tag, marketplace), rel: "sponsored nofollow noopener" } } : x];
+    const asin = x.price?.amazon ? null : asins[id];
+    return [id, asin ? { ...x, price: { label: AMAZON_FALLBACK_LABEL, url: amazonLink(asin, tag, marketplace), rel: "sponsored nofollow noopener", amazon: true } } : x];
   }));
 }
 
-/** Each row's links. `pills`: the home's praise-pill fallbacks; `amazonFallback`: the ranking lists' plain Amazon link. */
+/** Each row's links. `pills`: the home's praise-pill fallbacks; `amazonFallback`: a saved Amazon item replaces another shop's
+ *  link (PadelRecs keeps its padel shops). */
 export async function rowLinks<R extends Row>(rows: R[], { pills = {}, hrefOf = (_s: string, h: string) => h, amazonFallback = false }:
   { pills?: Record<string, string>; hrefOf?: (slug: string, href: string) => string; amazonFallback?: boolean } = {}): Promise<Record<string, RowExtra>> {
   const home = await creatorHome(niche.id);
@@ -45,7 +47,7 @@ export async function rowLinks<R extends Row>(rows: R[], { pills = {}, hrefOf = 
     extra = Object.fromEntries(rows.map(r => { const x = base[r.id]!, o = (shops[r.slug] ?? []).find(y => y.inStock);
       return [r.id, o ? { ...x, price: { label: `from ${o.price} · check price ↗`, url: o.href, rel: o.rel } } : x]; }));
   }
-  if (!amazonFallback || !niche.amazon) return extra;
+  if (!amazonFallback || !niche.amazon || niche.id === "padel") return extra;
   const tag = affiliateTag() ?? null;
   if (!tag) return extra;
   let asins: Record<string, string> = {};
