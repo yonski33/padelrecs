@@ -19,6 +19,7 @@ export type PostView = { /** the admin's tools: a community post ("story") or a 
   flair: ForumKind | null; crumbType: { label: string; href: string } | null; title: string; paras: string[]; who: string; level: string | null; ago: string;
   playsIt: boolean; vote: string | null;
   paddle: { name: string; short: string; href: string; pic: string | null; pos: number; mix: number; neg: number; ranks: string[] } | null;
+  /** other catalogue products named in the post or its replies */ mentioned: { name: string; href: string; pic: string | null }[];
   replies: PostReply[]; more: { href: string; title: string; note: string }[]; moreAll: { href: string; n: number } | null };
 
 /** profiles: the member slugs with a profile page (community posters); other names show without a link. */
@@ -131,6 +132,8 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
         {d.paddle.pos + d.paddle.mix + d.paddle.neg > 0 && <><Bar p={d.paddle}/>
           <small className="o">{`${plural(d.paddle.pos + d.paddle.mix + d.paddle.neg, CW.opinion)} · ${d.paddle.pos} loved · ${d.paddle.mix} mixed · ${d.paddle.neg} not for me`}</small></>}
         <a className="pill br" href={d.paddle.href} style={{ width: "100%", justifyContent: "center", marginTop: 4 }}>{`See the ${CW.item} page`}</a></div>}
+      {d.mentioned.length > 0 && <div className="card mnt"><h3>{`${CW.Items} mentioned`}</h3>{d.mentioned.map(m => <a key={m.href} className="lnk" href={m.href}>
+        {m.pic ? <img src={m.pic} alt="" loading="lazy"/> : <span className="ph0"/>}<span>{m.name}<br/><small>{`View ${CW.item}`}</small></span></a>)}</div>}
       {d.more.length > 0 && <div className="card rel"><h3>{`More about the ${d.paddle?.short ?? CW.item}`}</h3>{d.more.map(m => <a key={m.href} href={m.href}><b>{m.title}</b><small>{m.note}</small></a>)}
         {d.moreAll && <a className="all" href={d.moreAll.href}>{`All ${d.moreAll.n} ${d.paddle?.short ?? ""} posts →`}</a>}</div>}
       <Rules/>
