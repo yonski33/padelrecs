@@ -27,6 +27,8 @@ export const CREATOR_VOTE_KEYS: Record<string, string[]> = {
   coffee: ["best_for", "taste", "ease", "consistency", "build", "value"],
   // KeyboardRecs (2026-12-03): its six (lib/thread/traits.ts KEYBOARD_TRAIT_GROUPS).
   keyboard: ["best_for", "feel", "sound", "build", "software", "value"],
+  // MonitorRecs (2026-12-03): its six (lib/thread/traits.ts MONITOR_TRAIT_GROUPS).
+  monitor: ["best_for", "picture", "text", "motion", "build", "value"],
   // RunningRecs (2026-12-03): six of its eight (lib/thread/traits.ts RUNNING_TRAIT_GROUPS); width and value stay off the box.
   running: ["best_for", "cushion", "bounce", "stability", "sizing", "durability"],
 };

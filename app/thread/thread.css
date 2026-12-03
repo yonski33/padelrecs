@@ -2578,3 +2578,14 @@ body:has(.th-pk .thc), body:has(.th-pk .thc) .th.th-pk { background: #f1f0e8; }
 .th.th-kb .cv { --ink: #17181c; --navy: #17181c; --navy2: #2b2d33; --hlb: oklch(0.72 0.17 38); --hlb2: oklch(0.66 0.19 35); --hvb: oklch(0.95 0.04 55); }
 .th.th-kb .cv.cv .hero h1 { color: #17181c; } .th.th-kb .cv .hero { border-color: #17181c; }
 body:has(.th) .th.th-kb .lvp { --ink: #17181c; --navy: #17181c; --yel: oklch(0.72 0.17 38); }
+/* MonitorRecs (2026-12-03, the redesign port): KeyboardRecs' setup (.th-kb above: DiscGolfRecs' grey paper, white cards,
+   Familjen headings) with the site's own deep slate ink and a saturated electric violet accent, a hue no other site uses
+   (padel lime, pickleball yellow, keyboard red-orange, audio cyan, skin pink). Scoped to .th-mn (app/thread/shell.tsx); the
+   community pages (.cv), the product page (.lvp) and the home (.tch) each have their own tokens, so each gets the same values. */
+.th.th-pk.th-mn { --ink: #0f172a; --ink2: #334155; --body: #1e293b; --muted: #64748b; --site-ink: #0f172a;
+  --lime: oklch(0.62 0.2 290); --lime-box: oklch(0.97 0.025 290); --lime-bar: oklch(0.7 0.16 290); --lime-chip: oklch(0.92 0.06 290);
+  --blog: oklch(0.93 0.05 290); --sticker: oklch(0.62 0.2 290); --hover: #5b21b6; }
+.th.th-mn .tch { --ink: #0f172a; --acc: oklch(0.62 0.2 290); }
+.th.th-mn .cv { --ink: #0f172a; --navy: #0f172a; --navy2: #1e293b; --hlb: oklch(0.62 0.2 290); --hlb2: oklch(0.56 0.22 288); --hvb: oklch(0.95 0.04 290); }
+.th.th-mn .cv.cv .hero h1 { color: #0f172a; } .th.th-mn .cv .hero { border-color: #0f172a; }
+body:has(.th) .th.th-mn .lvp { --ink: #0f172a; --navy: #0f172a; --yel: oklch(0.62 0.2 290); }
