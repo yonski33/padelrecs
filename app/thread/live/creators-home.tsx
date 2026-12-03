@@ -25,6 +25,8 @@ import { useKeyboardListMatch } from "./keyboard-match";
 import type { KeyboardWire } from "../../../lib/keyboard-match";
 import { useMonitorListMatch } from "./monitor-match";
 import type { MonitorWire } from "../../../lib/monitor-match";
+import { useCameraListMatch } from "./camera-match";
+import type { CameraWire } from "../../../lib/camera-match";
 import { useRunningListMatch } from "./running-match";
 import type { RunningWire } from "../../../lib/running-match";
 import type { SkinWire } from "../../skin/rank";
@@ -107,7 +109,16 @@ const MONITOR_HOME: HomeSite = { community: true, title: "Find your monitor", li
     <rect x="6" y="6" width="68" height="38" rx="4" fill="#fff"/><path d="M14 14h22M14 21h14"/><path d="M40 44v8M28 54h24"/>
     <path d="M78 6 l3 -4 M82 14 l4 -2"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="25" height="16" rx="2"/><path d="M15 20v5M10 25.5h10"/></svg> };
-const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, running: RUNNING_HOME, keyboard: KEYBOARD_HOME, monitor: MONITOR_HOME };
+/** CameraRecs (2026-12-04, the redesign port, a community site like MonitorRecs): a camera in the same line style;
+ *  Category and Sensor (read from the catalogue's sensor column) in place of Shape and Feel. */
+const CAMERA_HOME: HomeSite = { community: true, title: "Find your camera", line: "Real opinions, votes, and comments on popular mirrorless, compact, vlogging and action cameras.", one: "camera", many: "cameras",
+  groups: [["shape", "Category", ["Mirrorless", "Compact", "Vlogging", "Action & 360"]],
+    ["feel", "Sensor", ["Medium format", "Full-frame", "APS-C", "Micro Four Thirds", "1-inch & 1.4-inch", "Smaller than 1-inch"]]],
+  art: <svg className="tch-art" width="86" height="60" viewBox="0 0 86 60" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M8 18a4 4 0 0 1 4-4h10l5-7h22l5 7h12a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z" fill="#fff"/><circle cx="38" cy="33" r="11"/><circle cx="38" cy="33" r="5"/>
+    <path d="M58 22h4M76 6 l3 -4 M80 14 l4 -2"/></svg>,
+  rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 10a2 2 0 0 1 2-2h4l2-3h8l2 3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="15" cy="16" r="4.5"/></svg> };
+const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, running: RUNNING_HOME, keyboard: KEYBOARD_HOME, monitor: MONITOR_HOME, camera: CAMERA_HOME };
 const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 
 /** One row's extra data from the server: its praise pill, where it links, its lowest price (lib/thread/creator-home.ts). The
@@ -115,7 +126,7 @@ const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 import type { RowExtra as HomeExtra } from "../../../lib/thread/creator-home";
 export type { HomeExtra };
 
-export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, after, side, laptop, skin, coffee, running, keyboard, monitor }: {
+export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, after, side, laptop, skin, coffee, running, keyboard, monitor, camera }: {
   rows: ThreadRow[]; extra: Record<string, HomeExtra>; curated: string[]; added: Record<string, string>;
   /** "247 reviews summarised". */ total: string; brands: string[]; after: ReactNode; side: ReactNode;
   /** LaptopRecs: its quick match inputs (live/laptop-match.tsx); the bar is its own. */ laptop?: LaptopWire[];
@@ -124,8 +135,9 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
   /** RunningRecs: its quick match inputs (live/running-match.tsx, I run · On · Feel · Stable). */ running?: RunningWire[];
   /** KeyboardRecs: its quick match inputs (live/keyboard-match.tsx, I use it for · Size · Wireless). */ keyboard?: KeyboardWire[];
   /** MonitorRecs: its quick match inputs (live/monitor-match.tsx, I use it for · Size · High refresh). */ monitor?: MonitorWire[];
+  /** CameraRecs: its quick match inputs (live/camera-match.tsx, I shoot · Sensor · Swap lenses). */ camera?: CameraWire[];
 }) {
-  const laptopMatch = useLaptopListMatch(laptop), skinMatch = useSkinListMatch(skin), coffeeMatch = useCoffeeListMatch(coffee), runningMatch = useRunningListMatch(running), keyboardMatch = useKeyboardListMatch(keyboard), monitorMatch = useMonitorListMatch(monitor), match = laptopMatch ?? skinMatch ?? coffeeMatch ?? runningMatch ?? keyboardMatch ?? monitorMatch;
+  const laptopMatch = useLaptopListMatch(laptop), skinMatch = useSkinListMatch(skin), coffeeMatch = useCoffeeListMatch(coffee), runningMatch = useRunningListMatch(running), keyboardMatch = useKeyboardListMatch(keyboard), monitorMatch = useMonitorListMatch(monitor), cameraMatch = useCameraListMatch(camera), match = laptopMatch ?? skinMatch ?? coffeeMatch ?? runningMatch ?? keyboardMatch ?? monitorMatch ?? cameraMatch;
   const l = useRacketList({ rows, curated, added, home: true, match }), { list, pcts, mine, picks, setPicks, f, toggle, chips, clearAll, pool, pass, test } = l;
   // A site's own match has no arm box (the padel-style picks are not shown there).
   const arm = !match && picks.arm;

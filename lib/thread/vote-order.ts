@@ -66,6 +66,9 @@ export const LIST_ORDER: Record<string, Record<string, ListOrder>> = {
   // MonitorRecs (2026-12-03, the redesign port, as KeyboardRecs): each category list and OLED by most loved. Budget keeps its tag-based order.
   monitor: Object.fromEntries(["best-gaming-monitors", "best-oled-monitors", "best-ultrawide-monitors", "best-monitors-for-mac", "best-productivity-monitors",
     "best-portable-monitors"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),
+  // CameraRecs (2026-12-04, the redesign port, as MonitorRecs): each category and sensor list by most loved. Low light and budget keep their tag-based order.
+  camera: Object.fromEntries(["best-mirrorless-cameras", "best-full-frame-cameras", "best-aps-c-cameras", "best-compact-cameras", "best-vlogging-cameras",
+    "best-action-cameras"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),
   // RunningRecs (2026-12-03, the v3 port, as CoffeeRecs): each category list by most loved, current shoes (not an older
   // numbered version, lib/running-lines.ts), each row tagged "Loved by N runners". For long runs keeps its tag-based order.
   running: Object.fromEntries(["best-running-shoes", "best-running-racing-shoes", "best-max-cushion-running-shoes", "best-tempo-running-shoes", "best-daily-trainers",

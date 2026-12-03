@@ -149,7 +149,7 @@ export const camera: Niche = {
     { slug: "best-action-cameras", label: "Action & 360", title: "Best Action Cameras", minReviews: 5,
       intro: "The action and 360° cameras owners are most consistently happy with.", filters: [{ column: "shape", include: ["Action & 360"] }] },
     { slug: "best-cameras-for-low-light", label: "Low light", title: "Best Cameras for Low Light", minReviews: 5,
-      intro: "The cameras photographers most often praise for low-light shooting.", trait: { tags: ["great low light"], minShare: 0.25, noun: "low-light performance" } },
+      intro: "The cameras photographers most often call great in low light.", trait: { tags: ["great low light"], minShare: 0.25, noun: "low-light performance" } },
     { slug: "best-budget-cameras", label: "Budget", title: "Best Budget Cameras", minReviews: 5,
       intro: "The cameras photographers most often call great value.", trait: { tags: ["great value"], minShare: 0.25, against: ["overpriced"], noun: "the value" } },
   ],
