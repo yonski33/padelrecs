@@ -2,6 +2,7 @@
 // The Thread header (README "Header"): logo, Rackets · Rankings · Guides with the current page in bold, and search. Brands is
 // off the menu (owner 2026-11-19); the brand pages stay live and are linked from racket pages and the catalog.
 // On phones a Menu button opens the same links full width, with the same search.
+import { SiteMark } from "./site-mark";
 import { useEffect, useRef, useState } from "react";
 import { th, GUIDE_PATHS, THREAD_DEFAULT, guidesOn } from "../../../lib/thread/look";
 import { RacketSearch } from "../../racket-search";
@@ -60,7 +61,7 @@ export function ThreadHeader({ active, stories = false, cta: pageCta }: { active
   }, [open]);
   return <header className="th-head">
     <div className="th-head-in">
-      <a className="th-logo" href={th("/")}>{niche.id === "stackrecs" || niche.id === "simracing" || niche.id === "running" || niche.id === "keyboard" ? <img className="th-logo-icon" src={`/niches/${niche.id}/icon.svg`} alt="" width={24} height={24}/> : <span className="th-dot" aria-hidden="true"/>}{niche.site.name}</a>
+      <a className="th-logo" href={th("/")}><SiteMark/>{niche.site.name}</a>
       <nav className="th-nav" aria-label="Main">{NAV.map(([k, label, href]) => <a key={k} href={th(href)} aria-current={active === k ? "page" : undefined}>{label}</a>)}</nav>
       <span className="th-grow"/>
       <Search id="th-q"/>

@@ -1,5 +1,6 @@
 // Thread racket page (Metalbone CTRL Thread v7). proxy.ts serves it for /rackets/<slug>. One quiet buy link with
 // a commission note (owner 2026-11-19), the live Player score, the poll, how it plays, similar rackets, the reviews and the line.
+import { SiteMark } from "../../live/site-mark";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Shell } from "../../shell";
@@ -280,7 +281,7 @@ export default async function ThreadRacket({ params }: P) {
       <div className="th-col">
         {crumbsEl}
         <article className="th-card th-post"><div className="th-post-in">
-          <div className="th-by"><span className="th-dot" aria-hidden="true"/><strong>{niche.site.name}</strong>{day && <><span>·</span><span>{`updated ${day}`}</span></>}{(judged > 0 || cards.length > 0) && <><span>·</span><span>{[judged > 0 ? `${plural(judged, W.opinions.replace(/s$/, ""), W.opinions)} analysed` : "", cards.length > 0 ? `${plural(cards.length, "review")} to read` : ""].filter(Boolean).join(" · ")}</span></>}</div>
+          <div className="th-by"><SiteMark by/><strong>{niche.site.name}</strong>{day && <><span>·</span><span>{`updated ${day}`}</span></>}{(judged > 0 || cards.length > 0) && <><span>·</span><span>{[judged > 0 ? `${plural(judged, W.opinions.replace(/s$/, ""), W.opinions)} analysed` : "", cards.length > 0 ? `${plural(cards.length, "review")} to read` : ""].filter(Boolean).join(" · ")}</span></>}</div>
           <h1 className="th-h1">{r.year && bare !== name ? `${bare} (${r.year})` : name}</h1>
           <div className="th-tags">
             {tags.map((t, i) => <span key={t} className={`th-pill${i === 0 && style ? " lime" : ""}`}>{t}</span>)}
