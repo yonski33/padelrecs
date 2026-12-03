@@ -16,6 +16,7 @@ import { withoutYear, shortModel } from "../../../../lib/brand-name";
 import { JsonLd, crumbs, base } from "../../seo";
 import { forumPostingLd, type LdReply } from "../../../../lib/thread/forum-ld";
 import { CommunityPost, type PostReply, type PostView } from "../../live/community-post";
+import { mentions } from "../../../../lib/thread/mentions";
 import "../../community-v2.css";
 
 export const revalidate = 600;
@@ -57,6 +58,11 @@ export default async function CommunityPostPage({ params }: P) {
   const ranks = rk ? lists.filter(l => !l.kids).map(l => ({ l: l.label, i: l.ids.indexOf(rk.id) })).filter(r => r.i >= 0 && r.i < 10).sort((a, b) => a.i - b.i).slice(0, 2).map(r => `#${r.i + 1} ${r.l}`) : [];
   const posts = threads.filter(o => o.community), profiles = [...new Set(posts.flatMap(o => [o.who, ...o.replies.map(r => r.who)]).map(memberSlug))];
   const same = rk ? posts.filter(o => o.id !== t.id && o.rackets.includes(rk.id)) : [];
+  // "Paddles mentioned" (owner 2026-12-03): catalogue products named in the post or its replies, linked to their pages. Same
+  // matcher as the creator pages (lib/thread/mentions.ts: full name, or a distinctive model name). The tagged product is in
+  // "About this paddle" already, so it is left out here.
+  const named = mentions([t.title + " " + t.body, ...t.replies.map(r => r.body)].map(summary => ({ summary })),
+    [...rackets.values()].map(r => ({ ...r, brand: r.brand ?? "" })), rk?.id ?? "", 1, 6);
   const paras = t.body.split(/\n{2,}|\r?\n/).map(s => s.trim()).filter(Boolean);
   // The admin's tools on the page (app/api/funtimes/forum): a community post or a comment by id; a written review opens in the admin editor.
   const mod: PostView["mod"] = t.source === "review" ? { kind: null, id: t.id, title: t.title, body: t.body } : { kind: t.source === "story" ? "story" : "comment", id: t.id, title: t.title, body: t.body };
@@ -64,6 +70,7 @@ export default async function CommunityPostPage({ params }: P) {
     title: t.title, paras: paras.length ? paras : [t.body], who: t.who, level: t.level, ago: ago(t.at, now), playsIt: t.playsIt,
     vote: t.stance ? STANCE_WORD[t.stance].charAt(0).toUpperCase() + STANCE_WORD[t.stance].slice(1) : null,
     paddle: rk ? { name: withoutYear(rk.name), short: short ?? withoutYear(rk.name), href: rk.href, pic: rk.pic, pos: rk.pos, mix: rk.mix, neg: rk.neg, ranks } : null,
+    mentioned: named.map(({ row }) => ({ name: withoutYear(row.name), href: row.href, pic: row.pic })),
     replies: tree(t, now), more: same.slice(0, 3).map(o => ({ href: `/discussions/${o.slug}`, title: o.title, note: note(o) })),
     moreAll: rk && same.length >= 1 ? { href: `/discussions?q=${encodeURIComponent(withoutYear(rk.name))}`, n: same.length + 1 } : null };
   // Search: breadcrumbs and the DiscussionForumPosting, from the same rows the page shows (lib/thread/forum-ld.ts).
