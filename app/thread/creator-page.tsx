@@ -27,6 +27,7 @@ import { STANCE_LABEL, lowestOffer, shortShop, usd, reviewLists, cardList, agree
 import { LaptopFitCard } from "./live/laptop-match";
 import { CoffeeFitCard } from "./live/coffee-match";
 import { KeyboardFitCard } from "./live/keyboard-match";
+import { MonitorFitCard } from "./live/monitor-match";
 import { NewerVersion } from "./newer-version";
 import { padelListData } from "./padel-list-data";
 import { configAxisFor, configCell, configSite, textSlugs } from "../../lib/thread/creator-config";
@@ -107,6 +108,8 @@ const LT = niche.id === "laptop";
 const CF = niche.id === "coffee";
 /** KeyboardRecs (2026-12-03, the redesign port): its own fit check (live/keyboard-match.tsx), its category as the tag. */
 const KB = niche.id === "keyboard";
+/** MonitorRecs (2026-12-03, the redesign port): KeyboardRecs' rules, with its own quick match (live/monitor-match.tsx). */
+const MN = niche.id === "monitor";
 /** AudioRecs on the creator page (2026-11-28): no fit card yet (its quick match lives on the home), its category as the tag. */
 const AU = niche.id === "audio";
 const CONFIGS = configSite(niche.id);
@@ -204,6 +207,10 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   const kbAll = KB ? ((await padelListData()).keyboard ?? []).filter(w => w.category === r.shape && (w.id === r.id || rowMap.get(w.id)?.current !== false)) : [];
   const kbWire = kbAll.some(w => w.id === r.id) ? kbAll : [];
   const kbLinks = Object.fromEntries(kbWire.flatMap(w => { const t = rowMap.get(w.id); return t ? [[w.id, { name: t.name, href: t.href }]] : []; }));
+  // MonitorRecs' fit check: the same, with the monitors of this one's category.
+  const mnAll = MN ? ((await padelListData()).monitor ?? []).filter(w => w.category === r.shape && (w.id === r.id || rowMap.get(w.id)?.current !== false)) : [];
+  const mnWire = mnAll.some(w => w.id === r.id) ? mnAll : [];
+  const mnLinks = Object.fromEntries(mnWire.flatMap(w => { const t = rowMap.get(w.id); return t ? [[w.id, { name: t.name, href: t.href }]] : []; }));
   const sims = sim.filter(x => x.id !== r.id && x.current !== false);
   for (const s of Object.keys(staged).sort((a, b) => Number(bySlug.get(b)?.shape === r.shape) - Number(bySlug.get(a)?.shape === r.shape))) {
     if (sims.length >= 4) break;
@@ -286,7 +293,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
     voteLean(traitGroup(await traitCounts(), r.id, "plays_like"))) : style;
   const level = PB ? levelTag(row?.best) : row?.best?.split(",")[0]?.replace(/\s*(→|->)\s*/g, " to ").trim() ?? null;
   const tags = (SKIN ? [r.shape, skinAttrs?.facts.fragrance_free === "free" ? "Fragrance free" : null, skinTex ? `${skinTex} texture` : null]
-    : PLAIN || LT || CF || KB || AU ? [r.shape]
+    : PLAIN || LT || CF || KB || MN || AU ? [r.shape]
     : [shownStyle ? STYLE_WORD[shownStyle] : null, row?.feel ? `${row.feel} feel` : null, level ? `${level[0]!.toUpperCase()}${level.slice(1)}` : null]).filter((x): x is string => !!x);
   // The catalogue's specs as a plain grey line under the tags (owner 2026-11-24, padel and pickleball).
   const specs = specPills(niche.id, r);
@@ -370,7 +377,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
     return { ...x, quote: x.quote && norm(x.quote) === kp ? null : x.quote, stood: x.stood && norm(x.stood) === kp ? null : x.stood,
       trade: x.trade && norm(x.trade) === kp ? null : x.trade, summary: rest.length && norm(first ?? "") === kp ? rest.join(" ") : x.summary }; }) : shownFeed;
   const voteBox = <section id="vote" className="thc-box1 thc-vote">
-    <PollCard id={r.id} reviews={real ? { positive: real.pos, mixed: real.mix, negative: real.neg } : { positive: row?.pos ?? 0, mixed: row?.mix ?? 0, negative: row?.neg ?? 0 }} question={SKIN ? "Tried it? Vote and rate it." : LT || CF || KB || AU ? `${W.usedIt} Vote and rate it.` : "Played it? Vote and rate it."} countLine/>
+    <PollCard id={r.id} reviews={real ? { positive: real.pos, mixed: real.mix, negative: real.neg } : { positive: row?.pos ?? 0, mixed: row?.mix ?? 0, negative: row?.neg ?? 0 }} question={SKIN ? "Tried it? Vote and rate it." : LT || CF || KB || MN || AU ? `${W.usedIt} Vote and rate it.` : "Played it? Vote and rate it."} countLine/>
     {voteGroups.length > 0 && <TraitVotes id={r.id} seed={traitSeed(niche.id, r.id)} groups={voteGroups} title={W.traitsTitle} tieNone {...(SKIN ? { of: d.judged } : {})}/>}
     {VOTE_SOURCE_NOTE[niche.id] && <p className="thc-vote-note">{VOTE_SOURCE_NOTE[niche.id]}</p>}
   </section>;
@@ -554,6 +561,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
         : PLAIN || AU ? null : LT ? ltWire.length > 0 && <div className="thc-fitrow"><LaptopFitCard id={r.id} wire={ltWire} links={ltLinks} compact/></div>
         : CF ? cfWire.length > 0 && <div className="thc-fitrow"><CoffeeFitCard id={r.id} wire={cfWire} links={cfLinks} compact/></div>
         : KB ? kbWire.length > 0 && <div className="thc-fitrow"><KeyboardFitCard id={r.id} wire={kbWire} links={kbLinks} compact/></div>
+        : MN ? mnWire.length > 0 && <div className="thc-fitrow"><MonitorFitCard id={r.id} wire={mnWire} links={mnLinks} compact/></div>
         : <div className="thc-fitrow"><CompactFit id={r.id} title={`Is this ${niche.words.one} right for me?`} sub="Pick your level and style" bar/></div>}
       <div className="thc-rule"/>
       {/* The quiet sticky price bar (paddle page v3): the same price and button as the head, once the head is off screen. Back on v13 too (owner 2026-11-28). */}

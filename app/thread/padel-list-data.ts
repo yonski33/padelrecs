@@ -74,6 +74,19 @@ async function coffeeWires(ctx: NonNullable<Awaited<ReturnType<typeof threadRows
 /** KeyboardRecs (2026-12-03, the redesign port): as CoffeeRecs, its category as `shape`, its layout as `feel` (keyboardRows), no
  *  curated order, no model years, and its quick match inputs (lib/keyboard-wire.ts) from tags and the catalogue's specs. */
 const KB = niche.id === "keyboard";
+/** MonitorRecs (2026-12-03, the redesign port): as KeyboardRecs, its category as `shape`, its resolution as `feel` (monitorRows),
+ *  and its quick match inputs (lib/monitor-wire.ts) from tags and the catalogue's screen column. */
+const MN = niche.id === "monitor";
+async function monitorWires(ctx: NonNullable<Awaited<ReturnType<typeof threadRows>>["ctx"]>, ids: Set<string>) {
+  const { monitorWire } = await import("../../lib/monitor-wire");
+  const ops = new Map<string, { tags: string[]; sentiment: "positive" | "mixed" | "negative" | null }[]>();
+  for (const x of [...ctx.data.reviews, ...ctx.data.external] as { racketId: string; tags?: string[] | null; sentiment?: string | null; rating?: number }[]) {
+    const sentiment = x.sentiment === "positive" || x.sentiment === "mixed" || x.sentiment === "negative" ? x.sentiment
+      : x.rating != null ? (x.rating >= 4 ? "positive" : x.rating === 3 ? "mixed" : "negative") : null;
+    const list = ops.get(x.racketId) ?? []; list.push({ tags: x.tags ?? [], sentiment }); ops.set(x.racketId, list);
+  }
+  return ctx.data.listed.filter(r => ids.has(r.id)).map(r => monitorWire({ id: r.id, category: r.shape, surface: r.surface, opinions: ops.get(r.id) ?? [] }));
+}
 async function keyboardWires(ctx: NonNullable<Awaited<ReturnType<typeof threadRows>>["ctx"]>, ids: Set<string>) {
   const { keyboardWire } = await import("../../lib/keyboard-wire");
   const ops = new Map<string, { tags: string[]; sentiment: "positive" | "mixed" | "negative" | null }[]>();
@@ -114,10 +127,10 @@ export const padelListData = cache(async () => {
   // LaptopRecs lists unreviewed current models too, so its join dates come from every visible laptop.
   const listed = new Map(((LT ? ctx?.data.rackets : ctx?.data.listed) ?? []).map(x => [x.id, x]));
   const added = Object.fromEntries(rows.map(r => [r.id, listed.get(r.id)?.createdAt ?? ""]));
-  const bySlug = new Map(rows.map(r => [r.slug, r.id])), curated = AUDIO || SR || TN || DG || SKIN || LT || CF || RN || KB ? [] : curatedOrder().flatMap(s => bySlug.get(s) ?? []);
+  const bySlug = new Map(rows.map(r => [r.slug, r.id])), curated = AUDIO || SR || TN || DG || SKIN || LT || CF || RN || KB || MN ? [] : curatedOrder().flatMap(s => bySlug.get(s) ?? []);
   // The home's pool (lib/thread/home-order.ts): this season's models with 10+ opinions, one per model.
   // AudioRecs has no model years (niche.productYears false), so its home lists every pair with reviews.
-  const season = AUDIO || DG || SKIN || LT || CF || RN || KB ? undefined : seasonIds(rows.flatMap(r => { const p = listed.get(r.id); return p ? [{ id: r.id, family: modelFamily(p), year: r.year, opinions: r.pos + r.mix + r.neg }] : []; }),
+  const season = AUDIO || DG || SKIN || LT || CF || RN || KB || MN ? undefined : seasonIds(rows.flatMap(r => { const p = listed.get(r.id); return p ? [{ id: r.id, family: modelFamily(p), year: r.year, opinions: r.pos + r.mix + r.neg }] : []; }),
     new Date().getUTCFullYear());
   const au = AUDIO && ctx ? audioOf(ctx) : null;
   const wire = au ? rows.flatMap(r => au.wire.get(r.id) ?? []) : undefined;
@@ -127,5 +140,6 @@ export const padelListData = cache(async () => {
   const coffee = CF ? ctx ? await coffeeWires(ctx, ids) : [] : undefined;
   const running = RN ? ctx ? await runningWires(ctx, ids) : [] : undefined;
   const keyboard = KB ? ctx ? await keyboardWires(ctx, ids) : [] : undefined;
-  return { rows, brands, pills, added, curated, season, ...(wire ? { wire } : {}), ...(skin ? { skin } : {}), ...(laptop ? { laptop } : {}), ...(coffee ? { coffee } : {}), ...(running ? { running } : {}), ...(keyboard ? { keyboard } : {}) };
+  const monitor = MN ? ctx ? await monitorWires(ctx, ids) : [] : undefined;
+  return { rows, brands, pills, added, curated, season, ...(wire ? { wire } : {}), ...(skin ? { skin } : {}), ...(laptop ? { laptop } : {}), ...(coffee ? { coffee } : {}), ...(running ? { running } : {}), ...(keyboard ? { keyboard } : {}), ...(monitor ? { monitor } : {}) };
 });

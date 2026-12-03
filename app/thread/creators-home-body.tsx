@@ -110,7 +110,7 @@ export async function CreatorsHomeBody() {
 
   return <Shell>
     <main className="tch">
-      <CreatorsHomeTop rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.running ? { running: d.running } : {})} {...(d.keyboard ? { keyboard: d.keyboard } : {})}
+      <CreatorsHomeTop rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.running ? { running: d.running } : {})} {...(d.keyboard ? { keyboard: d.keyboard } : {})} {...(d.monitor ? { monitor: d.monitor } : {})}
         after={<>
           {COMMUNITY && <HomeCommunity key="fc" posts={community}/>}
           {bd.length > 0 && <section key="tp" className="tch-card tch-sec">
@@ -131,7 +131,7 @@ export async function CreatorsHomeBody() {
               return <a key={r.id} className="tch-new-c" href={th(r.href)}>
                 <span className="tch-new-ph">{at && <span className="tch-when"><Ago at={at} initial={ago(at, now)}/></span>}{r.pic ? <img src={r.pic} alt="" loading="lazy"/> : <span className="tch-noimg"/>}</span>
                 <strong>{withoutYear(r.name)}</strong>
-                <span className="tch-new-chips">{shape && <span style={{ background: TYPE_BG[shape] ?? "#fff" }}>{shape}</span>}{r.feel && <span>{niche.id === "keyboard" ? r.feel : `${r.feel} feel`}</span>}</span>
+                <span className="tch-new-chips">{shape && <span style={{ background: TYPE_BG[shape] ?? "#fff" }}>{shape}</span>}{r.feel && <span>{niche.id === "keyboard" || niche.id === "monitor" ? r.feel : `${r.feel} feel`}</span>}</span>
                 {t > 0 && <span className="tch-new-s"><span className="tch-bar" aria-hidden="true"><i className="p" style={{ flex: r.pos }}/><i className="m" style={{ flex: r.mix }}/><i className="n" style={{ flex: r.neg }}/></span>
                   <span>{`${r.pos} loved · ${r.mix} mixed · ${r.neg} not for me`}</span></span>}
                 <span className="tch-new-f"><span>See reviews ›</span></span>

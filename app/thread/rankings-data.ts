@@ -35,9 +35,11 @@ const CF = niche.id === "coffee";
 const RN = niche.id === "running";
 /** KeyboardRecs (2026-12-03, the redesign port): the same rules as CoffeeRecs (its lists by most loved, 5+ reviews, each list
  *  honouring all its filters) plus a Thread-only "Best keyboards" over the keyboard categories (no switches or keycaps). */
-const KB = niche.id === "keyboard", GEAR = CF || KB;
+/** MonitorRecs (2026-12-03, the redesign port): the same rules, with a Thread-only "Best monitors" over every category. */
+const MN = niche.id === "monitor";
+const KB = niche.id === "keyboard", GEAR = CF || KB || MN;
 /** The hub's blurbs (Rankings Hub Thread copy), by list. */
-const BLURB: Record<string, string> = KB ? { "best-keyboards": "The most loved keyboards right now." } : GEAR ? { "best-coffee-gear": "The most loved coffee gear right now." } : LT ? {
+const BLURB: Record<string, string> = MN ? { "best-monitors": "The most loved monitors right now." } : KB ? { "best-keyboards": "The most loved keyboards right now." } : GEAR ? { "best-coffee-gear": "The most loved coffee gear right now." } : LT ? {
   "best-laptops": "The most loved laptops right now.", "best-ultrabooks": "Thin, light and easy to live with.",
   "best-gaming-laptops": "Frame rates without the jet engine.", "best-business-laptops": "Keyboards, ports and support for work.",
   "best-creator-laptops": "Colour-accurate screens and power for big files.", "best-2-in-1-laptops": "Touch and pen without giving up the keyboard.",
@@ -132,7 +134,7 @@ export const threadRankings = cache(async (): Promise<ThreadRanking[]> => {
   // The site's own lists keep their live rule (5+); a Thread-only list is a new page, so it needs a full 10 (owner 2026-11-19).
   const skin = SKIN ? await skinLists(ctx, new Set(all.filter(r => r.current).map(r => r.id)), new Map(all.map(r => [r.id, r.pos]))) : [];
   // DiscGolfRecs' "Best overall" (its hub mock): the highest thrower scores, current discs with 10+ reviews.
-  const [oSlug, oTitle] = SR ? ["best-sim-racing-gear", "Best sim racing gear"] : LT ? ["best-laptops", "Best laptops"] : KB ? ["best-keyboards", "Best keyboards"] : GEAR ? ["best-coffee-gear", "Best coffee gear"] : ["best-disc-golf-discs", "Best disc golf discs"];
+  const [oSlug, oTitle] = SR ? ["best-sim-racing-gear", "Best sim racing gear"] : LT ? ["best-laptops", "Best laptops"] : KB ? ["best-keyboards", "Best keyboards"] : MN ? ["best-monitors", "Best monitors"] : GEAR ? ["best-coffee-gear", "Best coffee gear"] : ["best-disc-golf-discs", "Best disc golf discs"];
   const overall = DG || SR || LT || GEAR ? [{ slug: oSlug, href: `/rankings/${oSlug}`, label: "Best overall", title: `${oTitle} ${YEAR()}`,
     blurb: BLURB[oSlug], own: false, group: "Most popular",
     // DiscGolfRecs on v3 (no score): by how many players loved each disc, as padel's Best overall (#600).
