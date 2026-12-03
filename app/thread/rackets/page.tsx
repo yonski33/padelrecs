@@ -39,6 +39,8 @@ const skinRankLinks = (lists: { slug: string; group: string; kids?: string[] }[]
   [...lists.filter(l => l.kids), ...lists.filter(l => l.group === "By product type")].slice(0, 6).map(l => l.slug);
 /** CoffeeRecs: overall, then one list per category. */
 const CF_RANK_LINKS = ["best-coffee-gear", "best-espresso-machines", "best-coffee-grinders", "best-pour-over-coffee-makers", "best-coffee-kettles", "best-coffee-scales"];
+/** KeyboardRecs: one list per keyboard category, then switches. */
+const KB_RANK_LINKS = ["best-keyboards", "best-rapid-trigger-keyboards", "best-mechanical-keyboards", "best-low-profile-keyboards", "best-keyboard-kits", "best-keyboard-switches"];
 /** RunningRecs: overall, then one list per category, then long runs. */
 const RN_RANK_LINKS = ["best-running-shoes", "best-daily-trainers", "best-max-cushion-running-shoes", "best-tempo-running-shoes", "best-running-racing-shoes", "best-trail-running-shoes"];
 const LT_RANK_LINKS = ["best-laptops", "best-ultrabooks", "best-gaming-laptops", "best-business-laptops", "best-macbooks", "best-battery-life-laptops"];
@@ -54,7 +56,7 @@ export default async function ThreadCatalog() {
     const brands = [...count].filter(([b, n]) => b && n >= 5).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([b]) => b);
     return <Shell active="rackets">{ld}<Catalog rows={rows} brands={brands}/></Shell>;
   }
-  const { brands, pills, added, curated, wire, skin, laptop, coffee, running, rows: listRows } = await padelListData();
+  const { brands, pills, added, curated, wire, skin, laptop, coffee, running, keyboard, rows: listRows } = await padelListData();
   const lists = await threadRankings(), rankings = (niche.id === "audio" ? lists.map(l => l.slug).slice(0, 6) : niche.id === "simracing" ? SR_RANK_LINKS : niche.id === "tennis" ? TN_RANK_LINKS : niche.id === "pickleball" ? PB_RANK_LINKS : niche.id === "discgolf" ? DG_RANK_LINKS : niche.id === "skin" ? skinRankLinks(lists) : niche.id === "laptop" ? LT_RANK_LINKS : niche.id === "running" ? RN_RANK_LINKS : RANK_LINKS).flatMap(s => { const l = lists.find(x => x.slug === s); return l ? [{ label: l.label, href: l.href }] : []; });
   // Latest reviews: the 3 newest approved player reviews with a typed name and a line to show.
   const byId = new Map(rows.map(r => [r.id, r]));
@@ -74,6 +76,8 @@ export default async function ThreadCatalog() {
     // CoffeeRecs: its category as the Category filter and its own quick match (live/coffee-match.tsx).
     : niche.id === "coffee" ? { rows: listRows, ...(coffee ? { coffee } : {}), title: "All coffee gear", crumb: "Gear" }
     // RunningRecs: Category and Drop as the filters and its own quick match (live/running-match.tsx).
-    : niche.id === "running" ? { rows: listRows, ...(running ? { running } : {}), title: "All running shoes", crumb: "Shoes" } : { rows };
+    : niche.id === "running" ? { rows: listRows, ...(running ? { running } : {}), title: "All running shoes", crumb: "Shoes" }
+    // KeyboardRecs: Category and Layout filters and its own quick match (live/keyboard-match.tsx).
+    : niche.id === "keyboard" ? { rows: listRows, ...(keyboard ? { keyboard } : {}), title: "All keyboards, switches and keycaps", crumb: "Keyboards" } : { rows };
   return <Shell active="rackets">{ld}<PadelCatalog brands={brands} pills={pills} added={added} curated={curated} rankings={rankings} latest={latest} {...audio}/></Shell>;
 }

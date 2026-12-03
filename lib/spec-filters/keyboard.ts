@@ -6,7 +6,7 @@ import { has, text } from "./parse";
 
 // Layout size classes as RTINGS and Corsair name them; 96% and 98% share the "compact full" group. Split is a layout
 // rather than a size but buyers look for it, so it keeps its own group.
-const layout: SpecFilter = {
+export const layout: SpecFilter = {
   id: "layout", label: "Layout",
   groups: [{ key: "full", label: "Full size (100%)" }, { key: "96", label: "96–98%" }, { key: "tkl", label: "TKL (80%)" }, { key: "75", label: "75%" }, { key: "65", label: "65%" }, { key: "60", label: "60%" }, { key: "split", label: "Split" }],
   classify: p => {
@@ -24,7 +24,7 @@ const layout: SpecFilter = {
 
 // Wired only, a 2.4 GHz receiver (LIGHTSPEED, HyperSpeed, SLIPSTREAM, Logi Bolt, Unifying) and Bluetooth. Tri-mode boards
 // sit in both wireless groups; "Wireless (Bluetooth) + wired" is Bluetooth only.
-const connection: SpecFilter = {
+export const connection: SpecFilter = {
   id: "conn", label: "Connection",
   groups: [{ key: "wired", label: "Wired only" }, { key: "24", label: "2.4 GHz receiver" }, { key: "bt", label: "Bluetooth" }],
   classify: p => {

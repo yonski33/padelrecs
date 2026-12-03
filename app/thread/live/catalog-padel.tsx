@@ -20,6 +20,8 @@ import type { AudioWire } from "../../../lib/audio-match";
 import { useLaptopListMatch } from "./laptop-match";
 import { useCoffeeListMatch } from "./coffee-match";
 import type { CoffeeWire } from "../../../lib/coffee-match";
+import { useKeyboardListMatch } from "./keyboard-match";
+import type { KeyboardWire } from "../../../lib/keyboard-match";
 import { useRunningListMatch } from "./running-match";
 import type { RunningWire } from "../../../lib/running-match";
 import type { LaptopWire } from "../../../lib/laptop-match";
@@ -27,7 +29,7 @@ import type { LaptopWire } from "../../../lib/laptop-match";
 export type SideReview = { id: string; who: string; at: string; racket: string; href: string; text: string };
 const STEP = 24, NEW_N = 3;
 
-export function PadelCatalog({ rows, brands, pills, added, curated, rankings, latest, wire, skin, laptop, coffee, running, title = "All padel rackets", crumb = "Rackets" }: {
+export function PadelCatalog({ rows, brands, pills, added, curated, rankings, latest, wire, skin, laptop, coffee, running, keyboard, title = "All padel rackets", crumb = "Rackets" }: {
   rows: ThreadRow[]; brands: string[];
   /** A row's vote pill ("Most picked for power · 22 players"), when it has one. */ pills: Record<string, string>;
   /** When each racket joined the catalogue (Newest, New rackets). */ added: Record<string, string>;
@@ -38,9 +40,10 @@ export function PadelCatalog({ rows, brands, pills, added, curated, rankings, la
   /** LaptopRecs: its quick match inputs (live/laptop-match.tsx). */ laptop?: LaptopWire[];
   /** CoffeeRecs: its quick match inputs (live/coffee-match.tsx). */ coffee?: CoffeeWire[];
   /** RunningRecs: its quick match inputs (live/running-match.tsx). */ running?: RunningWire[];
+  /** KeyboardRecs: its quick match inputs (live/keyboard-match.tsx). */ keyboard?: KeyboardWire[];
 }) {
-  const audio = useAudioListMatch(wire), skinMatch = useSkinListMatch(skin), laptopMatch = useLaptopListMatch(laptop), coffeeMatch = useCoffeeListMatch(coffee), runningMatch = useRunningListMatch(running);
-  const l = useRacketList({ rows, curated, added, search: true, match: audio ?? skinMatch ?? laptopMatch ?? coffeeMatch ?? runningMatch }), { q, setQ, list, pcts, older, setOlder, olderN, words, clearAll } = l;
+  const audio = useAudioListMatch(wire), skinMatch = useSkinListMatch(skin), laptopMatch = useLaptopListMatch(laptop), coffeeMatch = useCoffeeListMatch(coffee), runningMatch = useRunningListMatch(running), keyboardMatch = useKeyboardListMatch(keyboard);
+  const l = useRacketList({ rows, curated, added, search: true, match: audio ?? skinMatch ?? laptopMatch ?? coffeeMatch ?? runningMatch ?? keyboardMatch }), { q, setQ, list, pcts, older, setOlder, olderN, words, clearAll } = l;
   const [ft, setFt] = useState(false), [n, setN] = useState(STEP);
   const newest = useMemo(() => rows.filter(r => r.current !== false).sort((a, b) => b.year - a.year || (added[b.id] ?? "").localeCompare(added[a.id] ?? "")).slice(0, NEW_N), [rows, added]);
   const isNew = useMemo(() => new Set(newest.map(r => r.id)), [newest]);

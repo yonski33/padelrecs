@@ -2547,3 +2547,14 @@ body:has(.th-pk .thc), body:has(.th-pk .thc) .th.th-pk { background: #f1f0e8; }
 .th-pk .rk5-talk .th-cm-head { font-size: 13px; }
 /* In the list's column on desktop; under 1000px the columns flatten, so it goes after the side boxes, last as before. */
 @media (max-width: 999px) { .rk5-talk { order: 4; } }
+/* KeyboardRecs (2026-12-03, the redesign port): DiscGolfRecs' look (.th-pk above: grey paper, white cards, Familjen headings)
+   with graphite ink and a saturated red-orange accent matching its keycap icon (owner 2026-12-03; light, low-chroma tints read as SkinRecs pink, so keep it saturated), as light tints where pickleball fills with
+   its yellow. Scoped to .th-kb (app/thread/shell.tsx); the community pages (.cv), the product page (.lvp) and the home (.tch)
+   each have their own tokens, so each gets the same values here. */
+.th.th-pk.th-kb { --ink: #17181c; --ink2: #3a3d45; --body: #2a2c33; --muted: #5b5f6a; --site-ink: #17181c;
+  --lime: oklch(0.72 0.17 38); --lime-box: oklch(0.97 0.025 55); --lime-bar: oklch(0.76 0.15 40); --lime-chip: oklch(0.92 0.06 50);
+  --blog: oklch(0.93 0.05 52); --sticker: oklch(0.72 0.17 38); --hover: #b3321f; }
+.th.th-kb .tch { --ink: #17181c; --acc: oklch(0.72 0.17 38); }
+.th.th-kb .cv { --ink: #17181c; --navy: #17181c; --navy2: #2b2d33; --hlb: oklch(0.72 0.17 38); --hlb2: oklch(0.66 0.19 35); --hvb: oklch(0.95 0.04 55); }
+.th.th-kb .cv.cv .hero h1 { color: #17181c; } .th.th-kb .cv .hero { border-color: #17181c; }
+body:has(.th) .th.th-kb .lvp { --ink: #17181c; --navy: #17181c; --yel: oklch(0.72 0.17 38); }

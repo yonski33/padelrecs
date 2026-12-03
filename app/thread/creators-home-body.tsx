@@ -59,7 +59,9 @@ const BOARD_ICON: Record<string, keyof typeof ICON> = { sweet: "target", arm: "a
   // CoffeeRecs' boards (lib/thread/top-picks.ts COFFEE_CATS).
   taste: "target", easy: "shield", consistent: "spin", build: "ctrl", quiet: "shield",
   // RunningRecs' boards (lib/thread/top-picks.ts RUNNING_CATS).
-  cushion: "shield", bounce: "bolt", stable: "ctrl", sizing: "target", lasts: "spin" };
+  cushion: "shield", bounce: "bolt", stable: "ctrl", sizing: "target", lasts: "spin",
+  // KeyboardRecs' boards (lib/thread/top-picks.ts KEYBOARD_CATS).
+  feel: "target", sound: "spin", gaming: "bolt", software: "ctrl" };
 const PILL_BG = { pos: "oklch(0.93 0.08 145)", mix: "oklch(0.95 0.08 95)", neg: "oklch(0.93 0.05 35)" } as const;
 const TYPE_BG: Record<string, string> = { Widebody: "oklch(0.94 0.06 125)", Standard: "oklch(0.94 0.04 250)", Elongated: "oklch(0.93 0.05 35)", Hybrid: "oklch(0.94 0.04 250)",
   // PadelRecs' shapes.
@@ -108,7 +110,7 @@ export async function CreatorsHomeBody() {
 
   return <Shell>
     <main className="tch">
-      <CreatorsHomeTop rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.running ? { running: d.running } : {})}
+      <CreatorsHomeTop rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.running ? { running: d.running } : {})} {...(d.keyboard ? { keyboard: d.keyboard } : {})}
         after={<>
           {COMMUNITY && <HomeCommunity key="fc" posts={community}/>}
           {bd.length > 0 && <section key="tp" className="tch-card tch-sec">
@@ -129,7 +131,7 @@ export async function CreatorsHomeBody() {
               return <a key={r.id} className="tch-new-c" href={th(r.href)}>
                 <span className="tch-new-ph">{at && <span className="tch-when"><Ago at={at} initial={ago(at, now)}/></span>}{r.pic ? <img src={r.pic} alt="" loading="lazy"/> : <span className="tch-noimg"/>}</span>
                 <strong>{withoutYear(r.name)}</strong>
-                <span className="tch-new-chips">{shape && <span style={{ background: TYPE_BG[shape] ?? "#fff" }}>{shape}</span>}{r.feel && <span>{`${r.feel} feel`}</span>}</span>
+                <span className="tch-new-chips">{shape && <span style={{ background: TYPE_BG[shape] ?? "#fff" }}>{shape}</span>}{r.feel && <span>{niche.id === "keyboard" ? r.feel : `${r.feel} feel`}</span>}</span>
                 {t > 0 && <span className="tch-new-s"><span className="tch-bar" aria-hidden="true"><i className="p" style={{ flex: r.pos }}/><i className="m" style={{ flex: r.mix }}/><i className="n" style={{ flex: r.neg }}/></span>
                   <span>{`${r.pos} loved · ${r.mix} mixed · ${r.neg} not for me`}</span></span>}
                 <span className="tch-new-f"><span>See reviews ›</span></span>

@@ -66,6 +66,17 @@ export const COFFEE_TRAIT_GROUPS: TraitGroup[] = [
   { key: "noise", title: "Noise", options: [["quiet", "Quiet"], ["ok", "OK"], ["loud", "Loud"]] },
   { key: "value", title: "Value", options: [["worth_it", "Worth it"], ["ok", "OK"], ["overpriced", "Overpriced"]] },
 ];
+/** KeyboardRecs' six ("How does it type for you?", proposed 2026-12-03 with the redesign port, owner to confirm): what it suits,
+ *  then the parts owners review it on (lib/niche/keyboard.ts ratings: typing feel, sound, build, software, value). Its own
+ *  schema (needs drizzle/0024 there). */
+export const KEYBOARD_TRAIT_GROUPS: TraitGroup[] = [
+  { key: "best_for", title: "Best for", options: [["gaming", "Gaming"], ["work", "Typing and work"], ["both", "Both"]] },
+  { key: "feel", title: "Typing feel", options: [["great", "Great"], ["good", "Good"], ["meh", "Meh"]] },
+  { key: "sound", title: "Sound", options: [["great", "Great"], ["ok", "OK"], ["rattly", "Rattly"]] },
+  { key: "build", title: "Build", options: [["solid", "Solid"], ["average", "Average"], ["flimsy", "Flimsy"]] },
+  { key: "software", title: "Software", options: [["great", "Great"], ["ok", "OK"], ["poor", "Poor"]] },
+  { key: "value", title: "Value", options: [["worth_it", "Worth it"], ["ok", "OK"], ["overpriced", "Overpriced"]] },
+];
 export const LAPTOP_TRAIT_GROUPS: TraitGroup[] = [
   { key: "best_for", title: "Best for", options: [["gaming", "Gaming"], ["work", "Work and school"], ["creative", "Creative work"]] },
   { key: "performance", title: "Performance", options: [["fast", "Fast"], ["fine", "Fine"], ["slow", "Slow"]] },
@@ -220,6 +231,7 @@ export function traitGroupsFor(nicheId: string): TraitGroup[] {
   if (nicheId === "audio") return AUDIO_TRAIT_GROUPS;
   if (nicheId === "laptop") return LAPTOP_TRAIT_GROUPS;
   if (nicheId === "coffee") return COFFEE_TRAIT_GROUPS;
+  if (nicheId === "keyboard") return KEYBOARD_TRAIT_GROUPS;
   if (nicheId === "running") return RUNNING_TRAIT_GROUPS;
   return PADEL_TRAIT_GROUPS;
 }
@@ -283,12 +295,18 @@ const COFFEE_BOARDS: VoteBoard[] = [
   { title: "Most consistent", trait: "consistency", choice: "very" }, { title: "Best build", trait: "build", choice: "solid" },
   { title: "Quietest", trait: "noise", choice: "quiet" }, { title: "Best value", trait: "value", choice: "worth_it" },
 ];
+/** KeyboardRecs' ("How owners vote them"). */
+const KEYBOARD_BOARDS: VoteBoard[] = [
+  { title: "Best typing feel", trait: "feel", choice: "great" }, { title: "Best sound", trait: "sound", choice: "great" },
+  { title: "Best for gaming", trait: "best_for", choice: "gaming" }, { title: "Best build", trait: "build", choice: "solid" },
+  { title: "Best software", trait: "software", choice: "great" }, { title: "Best value", trait: "value", choice: "worth_it" },
+];
 /** RunningRecs' ("How runners vote them"). */
 const RUNNING_BOARDS: VoteBoard[] = [
   { title: "Most cushioned", trait: "cushion", choice: "plush" }, { title: "Most bounce", trait: "bounce", choice: "lots" },
   { title: "Most stable", trait: "stability", choice: "very" }, { title: "True to size", trait: "sizing", choice: "true" },
   { title: "Longest lasting", trait: "durability", choice: "lasts" }, { title: "Best value", trait: "value", choice: "worth_it" },
 ];
-export const voteBoardsFor = (nicheId: string) => nicheId === "running" ? RUNNING_BOARDS : nicheId === "coffee" ? COFFEE_BOARDS : nicheId === "laptop" ? LAPTOP_BOARDS : nicheId === "pickleball" ? PICKLEBALL_BOARDS : nicheId === "skin" ? SKIN_BOARDS
+export const voteBoardsFor = (nicheId: string) => nicheId === "running" ? RUNNING_BOARDS : nicheId === "keyboard" ? KEYBOARD_BOARDS : nicheId === "coffee" ? COFFEE_BOARDS : nicheId === "laptop" ? LAPTOP_BOARDS : nicheId === "pickleball" ? PICKLEBALL_BOARDS : nicheId === "skin" ? SKIN_BOARDS
   : nicheId === "discgolf" ? DISCGOLF_BOARDS : nicheId === "audio" ? AUDIO_BOARDS : nicheId === "simracing" ? SIMRACING_BOARDS : nicheId === "tennis" ? TENNIS_BOARDS : PADEL_BOARDS;
 export const VOTE_BOARDS = voteBoardsFor(niche.id);

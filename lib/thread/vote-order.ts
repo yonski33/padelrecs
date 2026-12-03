@@ -60,6 +60,9 @@ export const LIST_ORDER: Record<string, Record<string, ListOrder>> = {
   // maker specs (db/specs/coffee.json), each row tagged "Loved by N owners". Budget keeps its tag-based order.
   coffee: Object.fromEntries(["best-espresso-machines", "best-dual-boiler-espresso-machines", "best-coffee-grinders", "best-hand-coffee-grinders",
     "best-pour-over-coffee-makers", "best-drip-coffee-makers", "best-coffee-kettles", "best-coffee-scales"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),
+  // KeyboardRecs (2026-12-03, the redesign port, as CoffeeRecs): each category list by most loved, "Loved by N owners".
+  keyboard: Object.fromEntries(["best-rapid-trigger-keyboards", "best-mechanical-keyboards", "best-low-profile-keyboards", "best-keyboard-kits",
+    "best-ergonomic-keyboards", "best-keyboard-switches"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),
   // RunningRecs (2026-12-03, the v3 port, as CoffeeRecs): each category list by most loved, current shoes (not an older
   // numbered version, lib/running-lines.ts), each row tagged "Loved by N runners". For long runs keeps its tag-based order.
   running: Object.fromEntries(["best-running-shoes", "best-running-racing-shoes", "best-max-cushion-running-shoes", "best-tempo-running-shoes", "best-daily-trainers",
