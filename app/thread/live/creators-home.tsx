@@ -21,6 +21,8 @@ import type { LaptopWire } from "../../../lib/laptop-match";
 import { useSkinListMatch } from "./skin-match";
 import { useCoffeeListMatch } from "./coffee-match";
 import type { CoffeeWire } from "../../../lib/coffee-match";
+import { useRunningListMatch } from "./running-match";
+import type { RunningWire } from "../../../lib/running-match";
 import type { SkinWire } from "../../skin/rank";
 
 const FIRST = 6, STEP = 10;
@@ -75,7 +77,15 @@ const COFFEE_HOME: HomeSite = { title: "Every coffee gear review, summed up", on
     <path d="M12 34h44v12a20 20 0 0 1-20 20h-4a20 20 0 0 1-20-20z" fill="#fff"/><path d="M56 38h6a7 7 0 0 1 0 14h-7"/><path d="M6 70h64"/>
     <path d="M26 26c-3-4 3-7 0-12M36 26c-3-4 3-7 0-12M46 26c-3-4 3-7 0-12"/><path d="M66 8 l3 -5 M71 17 l6 -2"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h16v5a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M21 14h2a3 3 0 0 1 0 6h-2.5"/><path d="M10 9c-1-1.5 1-2.5 0-4M15 9c-1-1.5 1-2.5 0-4"/></svg> };
-const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME };
+/** RunningRecs (2026-12-03, the community port): a running shoe in the same line style; Category and Drop (the drop band,
+ *  lib/running-lines.ts) in place of Shape and Feel. A community site like PickleballRecs and SkinRecs, in their hero words. */
+const RUNNING_HOME: HomeSite = { community: true, title: "The running community", line: "Real runner opinions, votes, and comments on the top running shoes.", one: "shoe", many: "running shoes",
+  groups: [["shape", "Category", ["Daily trainer", "Max cushion", "Stability", "Tempo", "Racing", "Trail"]], ["feel", "Drop", ["Zero drop", "Low drop", "Mid drop", "High drop"]]],
+  art: <svg className="tch-art" width="84" height="70" viewBox="0 0 84 70" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M8 50V28c0-6 5-9 10-6l9 6c6 4 12 6 19 7l14 3c7 2 12 6 12 12z" fill="#fff"/><path d="M6 50h68v5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#fff"/>
+    <path d="M26 30l4 -4M33 34l4 -4M40 37l4 -4"/><path d="M74 14 l3 -5 M78 24 l5 -2"/></svg>,
+  rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 20v-8c0-2 2-3 4-2l3 2c2 1.5 4 2 6 2.5l5 1c3 .8 5 2.5 5 4.5z"/><path d="M2 20h25v2a1.5 1.5 0 0 1-1.5 1.5h-22A1.5 1.5 0 0 1 2 22z"/></svg> };
+const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, running: RUNNING_HOME };
 const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 
 /** One row's extra data from the server: its praise pill, where it links, its lowest price (lib/thread/creator-home.ts). The
@@ -83,14 +93,15 @@ const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 import type { RowExtra as HomeExtra } from "../../../lib/thread/creator-home";
 export type { HomeExtra };
 
-export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, after, side, laptop, skin, coffee }: {
+export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, after, side, laptop, skin, coffee, running }: {
   rows: ThreadRow[]; extra: Record<string, HomeExtra>; curated: string[]; added: Record<string, string>;
   /** "247 reviews summarised". */ total: string; brands: string[]; after: ReactNode; side: ReactNode;
   /** LaptopRecs: its quick match inputs (live/laptop-match.tsx); the bar is its own. */ laptop?: LaptopWire[];
   /** SkinRecs: its quick match inputs (live/skin-match.tsx, My skin · I want to · Sensitive skin). */ skin?: SkinWire[];
   /** CoffeeRecs: its quick match inputs (live/coffee-match.tsx, I make · I want · Quiet). */ coffee?: CoffeeWire[];
+  /** RunningRecs: its quick match inputs (live/running-match.tsx, I run · On · Feel · Stable). */ running?: RunningWire[];
 }) {
-  const laptopMatch = useLaptopListMatch(laptop), skinMatch = useSkinListMatch(skin), coffeeMatch = useCoffeeListMatch(coffee), match = laptopMatch ?? skinMatch ?? coffeeMatch;
+  const laptopMatch = useLaptopListMatch(laptop), skinMatch = useSkinListMatch(skin), coffeeMatch = useCoffeeListMatch(coffee), runningMatch = useRunningListMatch(running), match = laptopMatch ?? skinMatch ?? coffeeMatch ?? runningMatch;
   const l = useRacketList({ rows, curated, added, home: true, match }), { list, pcts, mine, picks, setPicks, f, toggle, chips, clearAll, pool, pass, test } = l;
   // A site's own match has no arm box (the padel-style picks are not shown there).
   const arm = !match && picks.arm;

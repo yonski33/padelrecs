@@ -3,7 +3,7 @@
 // off the menu (owner 2026-11-19); the brand pages stay live and are linked from racket pages and the catalog.
 // On phones a Menu button opens the same links full width, with the same search.
 import { useEffect, useRef, useState } from "react";
-import { th, GUIDE_PATHS, THREAD_DEFAULT } from "../../../lib/thread/look";
+import { th, GUIDE_PATHS, THREAD_DEFAULT, guidesOn } from "../../../lib/thread/look";
 import { RacketSearch } from "../../racket-search";
 import { niche, catalogPath } from "../../../lib/niche";
 import { accountSite, reviewerPagesOn, forumSite } from "../../../lib/thread/sites";
@@ -27,7 +27,7 @@ export type Section = "rackets" | "rankings" | "community" | "creators" | "brand
 const PADEL_NAV: [Exclude<Section, null>, string, string][] = [["rackets", niche.words.Many, catalogPath], ["rankings", "Rankings", "/rankings"],
   // The community (owner mocks 2026-12-02: Paddles · Rankings · Community · Creators · Guides) on the forum sites.
   ...(forumSite(niche.id) ? [["community", "Discussions", "/discussions"] as [Exclude<Section, null>, string, string]] : []),
-  ...(reviewerPagesOn(niche.id) ? [["creators", "Creators", "/creators"] as [Exclude<Section, null>, string, string]] : []), ["guides", "Guides", GUIDE_PATHS.racket]];
+  ...(reviewerPagesOn(niche.id) ? [["creators", "Creators", "/creators"] as [Exclude<Section, null>, string, string]] : []), ...(guidesOn() ? [["guides", "Guides", GUIDE_PATHS.racket] as [Exclude<Section, null>, string, string]] : [])];
 /** StackRecs (no guides yet): Tools and Rankings. "rackets" stays the catalogue's section key. */
 const STACK_NAV: [Exclude<Section, null>, string, string][] = [["rackets", "Tools", catalogPath], ["rankings", "Rankings", "/rankings"]];
 /** AudioRecs: Headphones, Rankings, Discussions (a forum site since 2026-12-03), Brands, Guides. */
@@ -38,7 +38,7 @@ const SITE_NAV = niche.id === "stackrecs" ? STACK_NAV : niche.id === "audio" ? A
 // The site's own racket search (app/racket-search.tsx: the shared name index and fuzzy matching) in the Thread look: live
 // suggestions as you type, current models first, keyboard up/down/enter; Enter with no pick filters the catalogue.
 function Search({ id, shortcut = true }: { id: string; shortcut?: boolean }) {
-  return <RacketSearch thread id={id} shortcut={shortcut} placeholder={niche.id === "audio" ? "Search headphones" : niche.id === "coffee" ? "Search coffee gear" : `Search ${niche.words.many}`} hidden={THREAD_DEFAULT ? {} : { look: "thread" }}/>;
+  return <RacketSearch thread id={id} shortcut={shortcut} placeholder={niche.id === "audio" ? "Search headphones" : niche.id === "coffee" ? "Search coffee gear" : niche.id === "running" ? "Search running shoes" : `Search ${niche.words.many}`} hidden={THREAD_DEFAULT ? {} : { look: "thread" }}/>;
 }
 
 /** cta: the header's button in place of "Add a review" (the community pages: "+ New post", owner mocks 2026-12-02). */
@@ -60,7 +60,7 @@ export function ThreadHeader({ active, stories = false, cta: pageCta }: { active
   }, [open]);
   return <header className="th-head">
     <div className="th-head-in">
-      <a className="th-logo" href={th("/")}>{niche.id === "stackrecs" || niche.id === "simracing" ? <img className="th-logo-icon" src={`/niches/${niche.id}/icon.svg`} alt="" width={24} height={24}/> : <span className="th-dot" aria-hidden="true"/>}{niche.site.name}</a>
+      <a className="th-logo" href={th("/")}>{niche.id === "stackrecs" || niche.id === "simracing" || niche.id === "running" ? <img className="th-logo-icon" src={`/niches/${niche.id}/icon.svg`} alt="" width={24} height={24}/> : <span className="th-dot" aria-hidden="true"/>}{niche.site.name}</a>
       <nav className="th-nav" aria-label="Main">{NAV.map(([k, label, href]) => <a key={k} href={th(href)} aria-current={active === k ? "page" : undefined}>{label}</a>)}</nav>
       <span className="th-grow"/>
       <Search id="th-q"/>

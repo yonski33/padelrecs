@@ -196,6 +196,19 @@ export const traitGroupsForType = (nicheId: string, shape: string | null | undef
   const hide = id ? hiddenTraits(nicheId, id) : [];
   return hide.length ? all.filter(g => !hide.includes(g.key)) : all;
 };
+/** RunningRecs' eight ("How does it run for you?", 2026-12-03 with the community port, owner to confirm): what it suits, then
+ *  the parts runners talk about (lib/niche/running.ts categories and tags) in runners' words, plus sizing and width. Its own
+ *  schema (needs drizzle/0024 there). */
+export const RUNNING_TRAIT_GROUPS: TraitGroup[] = [
+  { key: "best_for", title: "Best for", options: [["easy", "Easy miles"], ["long", "Long runs"], ["speed", "Workouts"], ["race", "Race day"]] },
+  { key: "cushion", title: "Cushioning", options: [["plush", "Plush"], ["balanced", "Balanced"], ["firm", "Firm"]] },
+  { key: "bounce", title: "Bounce", options: [["lots", "Lots"], ["some", "Some"], ["flat", "Flat"]] },
+  { key: "stability", title: "Stability", options: [["very", "Very stable"], ["ok", "OK"], ["unstable", "Wobbly"]] },
+  { key: "sizing", title: "Sizing", options: [["true", "True to size"], ["small", "Runs small"], ["big", "Runs big"]] },
+  { key: "width", title: "Width", options: [["wide", "Roomy"], ["normal", "Normal"], ["narrow", "Narrow"]] },
+  { key: "durability", title: "Durability", options: [["lasts", "Lasts"], ["average", "Average"], ["wears", "Wears fast"]] },
+  { key: "value", title: "Value", options: [["worth_it", "Worth it"], ["ok", "OK"], ["overpriced", "Overpriced"]] },
+];
 /** The vote groups a site's pages, API and admin use. */
 export function traitGroupsFor(nicheId: string): TraitGroup[] {
   if (nicheId === "simracing") return SIMRACING_ALL;
@@ -207,6 +220,7 @@ export function traitGroupsFor(nicheId: string): TraitGroup[] {
   if (nicheId === "audio") return AUDIO_TRAIT_GROUPS;
   if (nicheId === "laptop") return LAPTOP_TRAIT_GROUPS;
   if (nicheId === "coffee") return COFFEE_TRAIT_GROUPS;
+  if (nicheId === "running") return RUNNING_TRAIT_GROUPS;
   return PADEL_TRAIT_GROUPS;
 }
 /** The running site's groups. */
@@ -269,6 +283,12 @@ const COFFEE_BOARDS: VoteBoard[] = [
   { title: "Most consistent", trait: "consistency", choice: "very" }, { title: "Best build", trait: "build", choice: "solid" },
   { title: "Quietest", trait: "noise", choice: "quiet" }, { title: "Best value", trait: "value", choice: "worth_it" },
 ];
-export const voteBoardsFor = (nicheId: string) => nicheId === "coffee" ? COFFEE_BOARDS : nicheId === "laptop" ? LAPTOP_BOARDS : nicheId === "pickleball" ? PICKLEBALL_BOARDS : nicheId === "skin" ? SKIN_BOARDS
+/** RunningRecs' ("How runners vote them"). */
+const RUNNING_BOARDS: VoteBoard[] = [
+  { title: "Most cushioned", trait: "cushion", choice: "plush" }, { title: "Most bounce", trait: "bounce", choice: "lots" },
+  { title: "Most stable", trait: "stability", choice: "very" }, { title: "True to size", trait: "sizing", choice: "true" },
+  { title: "Longest lasting", trait: "durability", choice: "lasts" }, { title: "Best value", trait: "value", choice: "worth_it" },
+];
+export const voteBoardsFor = (nicheId: string) => nicheId === "running" ? RUNNING_BOARDS : nicheId === "coffee" ? COFFEE_BOARDS : nicheId === "laptop" ? LAPTOP_BOARDS : nicheId === "pickleball" ? PICKLEBALL_BOARDS : nicheId === "skin" ? SKIN_BOARDS
   : nicheId === "discgolf" ? DISCGOLF_BOARDS : nicheId === "audio" ? AUDIO_BOARDS : nicheId === "simracing" ? SIMRACING_BOARDS : nicheId === "tennis" ? TENNIS_BOARDS : PADEL_BOARDS;
 export const VOTE_BOARDS = voteBoardsFor(niche.id);
