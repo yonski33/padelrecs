@@ -759,6 +759,9 @@ body:has(.th-stack) .th-stack :is(h1, h2, h3), .th-stack :is(.th-logo, .th-rank,
   font-weight: 700; letter-spacing: -0.02em; }
 /* The header logo: the site's >_ tile (public/niches/stackrecs/icon.svg), as the admin header shows it. */
 .th-logo-icon { flex: none; width: 24px; height: 24px; display: block; }
+/* The site's own header icon (live/site-mark.tsx, owner 2026-12-03): ink outline like the ball dot, filled with the site colour. */
+.th-mark { flex: none; display: block; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.th-mark .f { fill: var(--lime); } .th-mark .i { fill: var(--ink); } .th-mark .w { fill: #fff; }
 /* Tool logos sit whole inside their tile (uploaded logos are not photos to crop). */
 .th-stack img[src^="/product-photo/"] { object-fit: contain; background: #fff; }
 /* The literal padel colours, in StackRecs'. */
