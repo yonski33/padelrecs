@@ -57,7 +57,9 @@ const BOARD_ICON: Record<string, keyof typeof ICON> = { sweet: "target", arm: "a
   // SkinRecs' boards (lib/thread/top-picks.ts SKIN_CATS).
   gentle: "shield", dry: "target", oily: "target", rich: "ctrl", light: "ctrl", dewy: "spin", matte: "spin", makeup: "target", value: "bolt",
   // CoffeeRecs' boards (lib/thread/top-picks.ts COFFEE_CATS).
-  taste: "target", easy: "shield", consistent: "spin", build: "ctrl", quiet: "shield" };
+  taste: "target", easy: "shield", consistent: "spin", build: "ctrl", quiet: "shield",
+  // RunningRecs' boards (lib/thread/top-picks.ts RUNNING_CATS).
+  cushion: "shield", bounce: "bolt", stable: "ctrl", sizing: "target", lasts: "spin" };
 const PILL_BG = { pos: "oklch(0.93 0.08 145)", mix: "oklch(0.95 0.08 95)", neg: "oklch(0.93 0.05 35)" } as const;
 const TYPE_BG: Record<string, string> = { Widebody: "oklch(0.94 0.06 125)", Standard: "oklch(0.94 0.04 250)", Elongated: "oklch(0.93 0.05 35)", Hybrid: "oklch(0.94 0.04 250)",
   // PadelRecs' shapes.
@@ -106,7 +108,7 @@ export async function CreatorsHomeBody() {
 
   return <Shell>
     <main className="tch">
-      <CreatorsHomeTop rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})}
+      <CreatorsHomeTop rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.running ? { running: d.running } : {})}
         after={<>
           {COMMUNITY && <HomeCommunity key="fc" posts={community}/>}
           {bd.length > 0 && <section key="tp" className="tch-card tch-sec">

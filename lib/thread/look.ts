@@ -112,16 +112,21 @@ const LAPTOP_GUIDES: Record<GuideKey, string> = {
  *  which keeps its own page (THREAD_GUIDES_OFF). */
 const COFFEE_GUIDES: Record<GuideKey, string> = { racket: "/guide", beginner: "/guide", shape: "/guide", side: "/guide", elbow: "/guide" };
 /** Sites whose guide addresses stay on the live pages (no Thread guide copy yet). */
-const THREAD_GUIDES_OFF = new Set(["coffee"]);
-export const guidePathsFor = (nicheId: string): Record<GuideKey, string> => nicheId === "coffee" ? COFFEE_GUIDES : nicheId === "laptop" ? LAPTOP_GUIDES : nicheId === "pickleball" ? PICKLEBALL_GUIDES : nicheId === "skin" ? SKIN_GUIDES
+/** RunningRecs (2026-12-03): the same, every slot is its live /guide page (lib/niche/running.ts guide). */
+const RUNNING_GUIDES: Record<GuideKey, string> = { racket: "/guide", beginner: "/guide", shape: "/guide", side: "/guide", elbow: "/guide" };
+const THREAD_GUIDES_OFF = new Set(["coffee", "running"]);
+export const guidePathsFor = (nicheId: string): Record<GuideKey, string> => nicheId === "coffee" ? COFFEE_GUIDES : nicheId === "running" ? RUNNING_GUIDES : nicheId === "laptop" ? LAPTOP_GUIDES : nicheId === "pickleball" ? PICKLEBALL_GUIDES : nicheId === "skin" ? SKIN_GUIDES
   : nicheId === "discgolf" ? DISCGOLF_GUIDES : nicheId === "audio" ? AUDIO_GUIDES : nicheId === "simracing" ? SIMRACING_GUIDES : nicheId === "tennis" ? TENNIS_GUIDES : PADEL_GUIDES;
 /** The running site's guide addresses. */
 export const GUIDE_PATHS = guidePathsFor(niche.id);
 export const GUIDE_KEYS = Object.keys(PADEL_GUIDES) as GuideKey[];
+/** Whether the site has any guide page to link: its Thread guides, or else its live /guide (niche.guide). RunningRecs has
+ *  neither yet (2026-12-03), so its header and ranking pages leave the guide links out rather than link a missing page. */
+export const guidesOn = (nicheId = niche.id) => !THREAD_GUIDES_OFF.has(nicheId) || (nicheId === niche.id && !!niche.guide);
 export const guideKeyOf = (path: string, nicheId = niche.id): GuideKey | null => THREAD_GUIDES_OFF.has(nicheId) ? null : GUIDE_KEYS.find(k => guidePathsFor(nicheId)[k] === path) ?? null;
 
 /** The sites whose add-review page is the design-v2 form, which has a Thread page (StackRecs keeps its own full form). */
-export const ADD_REVIEW_SITES = new Set(["padel", "pickleball", "skin", "discgolf", "simracing", "tennis", "laptop", "coffee"]);
+export const ADD_REVIEW_SITES = new Set(["padel", "pickleball", "skin", "discgolf", "simracing", "tennis", "laptop", "coffee", "running"]);
 /** The Thread page an address shows with ?look=thread, or null when the Thread look has no page for it (compare and
  *  add-review keep their live page). `catalog` is the niche's catalogue path ("/rackets" on padel, "/paddles" on pickleball). */
 export function threadPath(pathname: string, catalog = catalogPath, nicheId = niche.id): string | null {
@@ -176,7 +181,8 @@ export function threadPath(pathname: string, catalog = catalogPath, nicheId = ni
   const brand = /^\/brands\/([a-z0-9-]+)$/.exec(p);
   if (brand) return `/thread/brands/${brand[1]}`;
   // DiscGolfRecs: each type page (/putters) is a catalogue of its own; its discs stay under /discs.
-  if (nicheId === "discgolf" && nicheId === niche.id && (niche.typePages ?? []).some(t => t.slug === p.slice(1))) return `/thread/types${p}`;
+  // RunningRecs the same (/daily-trainers, /trail): its shoes stay under /shoes (2026-12-03).
+  if ((nicheId === "discgolf" || nicheId === "running") && nicheId === niche.id && (niche.typePages ?? []).some(t => t.slug === p.slice(1))) return `/thread/types${p}`;
   // SkinRecs, AudioRecs, SimRacingRecs and LaptopRecs: products live under their type page (/moisturizers/<slug>,
   // /headphones/<slug>, /wheelbases/<slug>, /gaming-laptops/<slug>), and each type page is a catalogue of its own.
   // CoffeeRecs too (/espresso-machines/<slug>, /grinders/<slug>, 2026-11-28).
