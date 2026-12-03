@@ -51,11 +51,11 @@ const linkTitle = (u: string) => { const t = threadTitle(u); return t && t.lengt
  *  already written and shown on its old page) stand in for the video cards, newest first. Only summaries that keep the copy
  *  rules (no "praise", "verdict", prices, em dashes or "we/us"); blogs wait for runningrecs' vetted blog-domain list
  *  (db/allowed-blog-domains.json), so none show. */
-const RN_WEB_VIDEOS = niche.id === "running" || niche.id === "simracing", RN_VIDEO_MAX = 6;
-/** SimRacingRecs (2026-12-03): no creator pages either, so its blog review summaries (external reviews, shown on its old
+const RN_WEB_VIDEOS = niche.id === "running" || niche.id === "simracing" || niche.id === "tennis", RN_VIDEO_MAX = 6;
+/** SimRacingRecs and TennisRecs (2026-12-03): no creator pages either, so its blog review summaries (external reviews, shown on its old
  *  product page; banned domains are already hidden) stand in for the blog cards, and the product's written Reddit summary
  *  (rackets.review_summary, its "In short" lead when written that way) is the TL;DR when there is no roundup. */
-const SIM_WEB = niche.id === "simracing";
+const SIM_WEB = niche.id === "simracing" || niche.id === "tennis";
 const cleanSummary = (t: string) => !/prais|verdict|[$€£]\s?\d|—|\b(we|us|our)\b/i.test(t);
 const SENT_TAKE = { positive: "Loved it", mixed: "Mixed", negative: "Not for me" } as const;
 const monthYear = (d: string) => { const t = Date.parse(d.length === 7 ? `${d}-01` : d); return Number.isFinite(t) ? new Date(t).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : d; };
