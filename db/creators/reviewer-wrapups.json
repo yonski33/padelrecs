@@ -27514,5 +27514,939 @@
     }
    ]
   }
+ },
+ "running": {
+  "adidas-adizero-evo-sl": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the bouncy, responsive Light Strike Pro midsole, which works from easy jogs to tempo and threshold pace, and say it feels best when run fast."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Reviewers dislike the short tongue and cheap or thin laces, and several doubt it for long runs or a full marathon. Sizing views differ, with one reviewer suggesting half a size up."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits runners wanting a lively shoe for easy runs, tempo work and races up to half marathon. Less suited to those wanting one shoe for long runs, or with very narrow or wide feet."
+    }
+   ],
+   "paras": [
+    "Reviewers like the EVO SL as a lively trainer for easy runs, tempo work and short fast sessions, with Ben Parkes and EDDBUD both finding the Light Strike Pro midsole responsive across paces. Opinions split on distance and fit: Ben Is Running says it runs slightly small and compresses too much for long runs, while Ben Parkes and Run It Mak find it true to size, and several reviewers doubt it as a marathon shoe. Durability is also mixed, with Ben Is Running expecting at least 400 miles and Ben Parkes doubting the thin outsole will last."
+   ],
+   "highlights": [
+    {
+     "text": "midsole responsive across paces",
+     "tone": "pos"
+    },
+    {
+     "text": "doubt it as a marathon shoe",
+     "tone": "neg"
+    },
+    {
+     "text": "compresses too much for long runs",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asics-megablast": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree the foam is bouncy and responsive, holds up well over 250 to 300 miles, and handles long runs, tempo work and marathons without needing a plate."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The toe box is shallow or narrow and caused toe pain or pinching for several reviewers, and some find the upper rigid. Two reviewers would not race 5K in it."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Heavier and marathon-focused runners wanting a non-plated shoe for long runs and faster work. Less suited to 5K racing, and wider feet should try it on first."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it for long runs, tempo work and marathons, and Ben Parkes calls it the fastest non-plated shoe they have tested after more than 250 miles. Mixed takes centre on the upper and toe box, where Jason Jogs finds the upper plasticky and rigid with a pinching left toe box and The FOD Runner cut a slit in the shallow toe box. Comparisons with the ASICS Superblast 2 and ASICS Superblast 3 cast it as the lighter, bouncier option for faster work rather than the easy day shoe."
+   ],
+   "highlights": [
+    {
+     "text": "fastest non-plated shoe they have tested",
+     "tone": "pos"
+    },
+    {
+     "text": "plasticky and rigid",
+     "tone": "neg"
+    },
+    {
+     "text": "shallow toe box",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nike-vomero-plus": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "The full ZoomX midsole is soft and bouncy, comfortable from early on, and keeps a fair amount of bounce after several hundred miles of easy and daily running."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It is bulky and heavy, and reviewers say it is not for fast paces. The outsole wears down with mileage, and grip can fade, especially on cold, frosty roads."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners wanting easy, recovery and daily miles. It suits them less for intervals, races or fast sessions, where lighter, firmer shoes do better."
+    }
+   ],
+   "paras": [
+    "Reviewers like it most as an easy and daily trainer, with a soft, bouncy full ZoomX midsole that stays comfortable over hundreds of miles. Disagreement is mostly about pace and wear: Ben Parkes and Fresh Brew Run Club both rate the ASICS Superblast 2 as the faster shoe, while Craic & Kilometres found grip poor on frosty roads and Fresh Brew Run Club saw the heel rubber break through near 200 miles. Ben Parkes and Craic & Kilometres also set the full ZoomX midsole apart from the Nike Vomero 18, and Ben Parkes warns that 45 mm of soft foam needs care on corners."
+   ],
+   "highlights": [
+    {
+     "text": "soft, bouncy full ZoomX midsole",
+     "tone": "pos"
+    },
+    {
+     "text": "grip poor on frosty roads",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asics-superblast-3": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the soft, bouncy foam that looks after tired legs on long runs and recovery days, and two note it is lighter than the ASICS Superblast 2."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Some reviewers find it weak for speed work and awkward at higher paces. Outsole wear is mixed, with some seeing it wear faster than expected and another seeing it hold up."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners who want a soft shoe for long runs and daily miles, including those who found the ASICS Superblast 2 too firm. Less suited to speed work."
+    }
+   ],
+   "paras": [
+    "All four reviewers love it as a soft, light shoe for long runs and daily miles, with Believe in the Run calling it a do-it-all option from recovery runs to races. Pace is where takes split: Jack Runs finds it works at tempo effort, while Ben Parkes and Bertram say it falls short at higher paces. Durability is also mixed, with Ben Parkes seeing the outsole and lower foam wear faster than expected and Jack Runs seeing the outsole hold up over 600 km."
+   ],
+   "highlights": [
+    {
+     "text": "soft, light shoe for long runs",
+     "tone": "pos"
+    },
+    {
+     "text": "falls short at higher paces",
+     "tone": "neg"
+    },
+    {
+     "text": "outsole and lower foam wear faster than expected",
+     "tone": "neg"
+    }
+   ]
+  },
+  "adidas-adizero-sl2": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the soft but lively ride from the Lightstrike Pro foam, the light weight and the grippy outsole, and find it handles easy days through to faster running."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find the fit narrow or tight and suggest sizing up. Others report little stability, and the shoe is best kept to runs of roughly 12 miles or half marathon distance."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Neutral runners with narrow or average feet who want one trainer for easy runs, long runs up to about 12 miles and some workouts. Wide feet and runners needing stability should look elsewhere."
+    }
+   ],
+   "paras": [
+    "The adidas Adizero SL2 suits runners wanting one light daily trainer for easy miles, long runs and some faster work, and Ben Parkes, Believe in the Run and Joshua Hubbard all like the bounce of the Lightstrike Pro foam. Mixed takes come from fit and range: three reviewers describe a narrow or snug fit and three suggest going up in size, while Believe in the Run found it true to size. The Run Testers call it versatile but not a race pick, and Ben Parkes wants more stability for long marathon runs."
+   ],
+   "highlights": [
+    {
+     "text": "Lightstrike Pro foam",
+     "tone": "pos"
+    },
+    {
+     "text": "narrow or snug fit",
+     "tone": "neg"
+    },
+    {
+     "text": "not a race pick",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nike-invincible-3": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Soft, protective ZoomX foam that suits easy, recovery and long runs, plus outsoles that show little wear and a wide base that feels stable for such soft foam."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Heel slip on early runs, fixed by a runner's knot or extra eyelet for these reviewers. It is also heavy and bulky, and firmer than earlier versions, though one reviewer found it too big for faster running."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners who want a mileage workhorse for easy, recovery and long runs. Less suited to those wanting a light shoe for faster paces, though two reviewers found it versatile enough for tempo or faster runs."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Nike Invincible 3 as a soft ZoomX workhorse for easy, recovery and long runs, with outsoles that show little wear after 100 to 316 miles. Fresh Brew Run Club and Ben Is Running find it firmer and more versatile than earlier versions, while Running With Dusty finds it less lively than the Nike Invincible 1 and too bulky for faster running. All three report heel slip at first, which a runner's knot or extra eyelet fixed for them."
+   ],
+   "highlights": [
+    {
+     "text": "soft ZoomX workhorse",
+     "tone": "pos"
+    },
+    {
+     "text": "outsoles that show little wear",
+     "tone": "pos"
+    },
+    {
+     "text": "heel slip at first",
+     "tone": "neg"
+    },
+    {
+     "text": "too bulky for faster running",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dynafish-xiaonian": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers find the foam responsive and springy, the rocker smooth at any pace, and the weight low at roughly 220 to 227 g. Durability looks strong too, with two reviewers seeing only slight outsole wear after 200 km or more."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Two reviewers complain about the laces, calling them cheap or long and thin, and a third swapped them for better lockdown. Opinion on easy running is split: one finds it too eager for recovery jogs, another liked it for recovery shuffles."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners wanting a light, lively trainer for long runs, daily mileage and faster sessions. Those who want a snugger fit may need to size down, since reviewers describe a roomy forefoot."
+    }
+   ],
+   "paras": [
+    "Reviewers like it for long runs and daily mileage, with Ben Parkes and The Old Ultra Runner both finding the foam lively with a smooth rocker, and Sagasu Running calling it one of the most durable performance trainers of the year. Easy running splits opinion, as Ben Parkes finds it too eager for gentle recovery jogs while Sagasu Running used it for easy recovery shuffles, and Ben Parkes and The Old Ultra Runner both dislike the stock laces. Ben Parkes finds it firmer, lighter and more stable than the ASICS Superblast 3 and more stable than the Adidas Adizero EVO SL, though the EVO SL is poppier for 5K and 10K."
+   ],
+   "highlights": [
+    {
+     "text": "most durable performance trainers",
+     "tone": "pos"
+    },
+    {
+     "text": "smooth rocker",
+     "tone": "pos"
+    },
+    {
+     "text": "too eager for gentle recovery jogs",
+     "tone": "neg"
+    },
+    {
+     "text": "dislike the stock laces",
+     "tone": "neg"
+    }
+   ]
+  },
+  "saucony-endorphin-azura": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the stable, versatile ride that covers easy runs, long runs and faster sessions, and the foam and outsole held up well over hundreds of kilometres."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The laces drew complaints for fraying or being too long. It is not a plush shoe, and one reviewer would pick a softer one for the slowest days."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners wanting one stable shoe for most of their running, including those with wider feet. Less suited to anyone wanting a very soft, plush ride."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a stable, versatile daily trainer that handles easy runs through to faster sessions. Ben Parkes and Light it Up both find it more stable than the Adidas Adizero Evo SL, though Ben Parkes adds that the Evo SL is softer, lighter and more responsive. Running With Dusty says it leans firm and is not for a plush ride, while Every Run Counts prefers the Nike Vomero Plus for really easy runs."
+   ],
+   "highlights": [
+    {
+     "text": "stable, versatile daily trainer",
+     "tone": "pos"
+    },
+    {
+     "text": "leans firm",
+     "tone": "neg"
+    },
+    {
+     "text": "not for a plush ride",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nike-zoom-fly-6": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the soft, bouncy foam and the comfortable upper, and say it feels fast for the effort on long runs, tempo work and marathon training."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It is less nimble and fast than lighter super shoes at race pace. Durability is disputed: one reviewer saw little upper wear at 100 miles, another found the foam flat and the outsole worn by 400 km."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners who want a plated shoe for training, long runs and marathon prep, ideally next to a lighter shoe for race day. Less suited to runners wanting nimble race-day speed."
+    }
+   ],
+   "paras": [
+    "The Nike Zoom Fly 6 suits runners who want a bouncy, comfortable plated trainer for long runs and marathon training, and both Road Running Reviews and The Run Testers loved it. The Run Testers find the Saucony Endorphin Speed 4 and HOKA Mach X 2 lighter, nimbler and faster, though the Zoom Fly 6 gives more foam and comfort. Jimmy Runs is the mixed voice, finding the bounce gone and the outsole nearly worn through by 400 km."
+   ],
+   "highlights": [
+    {
+     "text": "bouncy, comfortable plated trainer",
+     "tone": "pos"
+    },
+    {
+     "text": "more foam and comfort",
+     "tone": "pos"
+    },
+    {
+     "text": "outsole nearly worn through",
+     "tone": "neg"
+    }
+   ]
+  },
+  "adidas-adizero-boston-13": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the stable, controlled ride that turns snappy at faster paces, along with the padded heel collar and secure upper. Some also rate the outsole rubber as durable."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Three reviewers found the ride firm, blocky or brick-like at slow paces, so it is not plush for recovery runs, while one found it very soft after a less cushioned shoe."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits runners, including heavier ones, who want a firm, stable one-shoe option for long runs and sessions. Less suited to those wanting plush recovery runs or a softer, lighter tempo shoe."
+    }
+   ],
+   "paras": [
+    "Reviewers who want a stable, controlled trainer for high mileage and speed work like it, and three reviewers like the padded heel collar and secure upper. Opinions split on feel: Daniel A found it very soft after the Nike Pegasus 41, while The Run Testers found it firm and blocky at slow paces and Sagasu Running called it a brick. Ben Parkes rates it the more stable, robust choice next to the adidas Adizero Evo SL, which is softer and lighter."
+   ],
+   "highlights": [
+    {
+     "text": "stable, controlled trainer",
+     "tone": "pos"
+    },
+    {
+     "text": "firm and blocky at slow paces",
+     "tone": "neg"
+    },
+    {
+     "text": "called it a brick",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nike-zegama-2": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the Vibram outsole, which grips well in mud and wet, and the soft cushioning that muffles rocks and bumps. Two reviewers also report little wear after muddy or long use."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Reviewers find it heavy, and short laces make a heel lock hard. Two reviewers find the front or toe cap narrow or small, which caused small blisters for one."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits long, cruisy trail days in mixed conditions for runners without wide feet, and those upgrading from the original Nike Zegama. It is less suited to anyone wanting a light shoe or an easy lockdown."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Vibram outsole and the soft cushioning, and Ben Parkes and Running on the mind both call the grip night and day better than the original Nike Zegama. Mixed takes come from fit and weight: Ben Parkes found the front narrow enough to cause small blisters, while TheGingerRunner rates width as okay but finds the laces and ankle collar a challenge and the soft midsole less stable on technical terrain. Running on the mind recommends upgrading from the original Nike Zegama but finds it hard to suggest to anyone not tied to Nike, since it feels expensive for what it offers."
+   ],
+   "highlights": [
+    {
+     "text": "night and day better",
+     "tone": "pos"
+    },
+    {
+     "text": "soft cushioning",
+     "tone": "pos"
+    },
+    {
+     "text": "laces and ankle collar a challenge",
+     "tone": "neg"
+    }
+   ]
+  },
+  "salomon-genesis": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the tough, breathable upper and the durable build. They also like the stable, protective ride on rough trails and the confident grip on dirt and mud."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The foam is firm, with little bounce or energy return, which feels dull on groomed trails. Cushioning is minimal, so runners wanting a soft ride may not get on with it."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Trail runners and hikers who want a durable do-it-all shoe for rugged, muddy or technical ground. It suits runners wanting soft cushioning or a fast, bouncy ride less."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a tough, breathable trail shoe with a firm, stable ride for rugged, muddy or technical ground. Mixed takes come from terrain and taste: Human Gear finds the lugs slip on hardpack and granite and offers little energy return, while Conversational Pace calls the outsole sticky and durable but the foam dull on groomed trails. Conversational Pace also finds the Salomon S/Lab Genesis lighter, softer and bouncier but less durable, and Kyle Jenkins likes the snug narrow fit that wider feet may not get on with."
+   ],
+   "highlights": [
+    {
+     "text": "tough, breathable trail shoe",
+     "tone": "pos"
+    },
+    {
+     "text": "firm, stable ride",
+     "tone": "pos"
+    },
+    {
+     "text": "little energy return",
+     "tone": "neg"
+    },
+    {
+     "text": "dull on groomed trails",
+     "tone": "neg"
+    }
+   ]
+  },
+  "saucony-endorphin-speed-5": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews agree the upper, outsole and lockdown hold up well over long mileage, and two reviewers use it for easy runs, tempo work and intervals."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The midsole is firm and loses pop with miles, and one reviewer found it dead from the first run. Wet grip is poor for two reviewers, though a third finds grip fine."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners wanting one durable, secure shoe for easy days, tempos and intervals. It fits less well for anyone wanting a lively or plush ride, or a race-day shoe."
+    }
+   ],
+   "paras": [
+    "What Matters to Matt and Tyson Arellano like it as a durable, do-it-all shoe for easy runs, workouts and long runs, with Matt getting more than 750 miles from one pair and Tyson still hitting 6:00 mile pace at 450 miles. Randolph Running Club disagrees, calling the ride dead from the first run and like cardboard at faster paces, even while saying the outsole wears like iron. Lost liveliness comes up in all three, and Tyson would pick the Saucony Endorphin Elite 2 or Nike Alphafly 3 for a race."
+   ],
+   "highlights": [
+    {
+     "text": "a durable, do-it-all shoe",
+     "tone": "pos"
+    },
+    {
+     "text": "dead from the first run",
+     "tone": "neg"
+    },
+    {
+     "text": "Lost liveliness comes up",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nike-pegasus-trail-5": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the breathable, durable mesh upper and a comfortable ride on roads and for easy runs. It works as a road to trail shoe."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Grip slips on wet, muddy or loose ground, and some reviewers find it harsh on rocky trails or at faster paces."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits easy daily running and road to trail miles on roads, gravel and light trails. It does not suit technical terrain or runners wanting rock protection."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a comfortable, light road to trail shoe with a durable upper, and Aaron Jarvis recommends it to beginners and road to trail runners. Opinions split on how far it goes: Running Around found it uncomfortable at faster paces and on rocky trails, and Mountaineer Journey found it narrow and firm and points to the Altra Olympus 6 or HOKA Speedgoat 6 for more protection. Aaron Jarvis notes the grip is not Vibram like the Nike Ultrafly, which keeps it off technical ground."
+   ],
+   "highlights": [
+    {
+     "text": "a durable upper",
+     "tone": "pos"
+    },
+    {
+     "text": "uncomfortable at faster paces",
+     "tone": "neg"
+    },
+    {
+     "text": "narrow and firm",
+     "tone": "neg"
+    }
+   ]
+  },
+  "puma-fast-r-nitro-elite-3": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers describe a bouncy, propulsive ride that improves as pace rises, plus grip that holds up in wet weather. Two of them also point to the low weight."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Stability is not a strength, especially for heel strikers, and the ride feels choppy or unrewarding at slow paces. Two reviewers find the fit narrow, though another found a roomier toebox."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Fast runners racing from the 5K up to the half marathon or marathon pace. It is a poor fit for slow runs and heel strikers, and two reviewers point to the PUMA Deviate Nitro Elite 3 instead."
+    }
+   ],
+   "paras": [
+    "Reviewers like it for fast racing, where the ride feels propulsive and the foam bouncy once pace reaches marathon effort or quicker. Yowana finds the toebox roomier than expected, while jogoncrago and The Run Testers call the upper narrow. jogoncrago prefers it to the PUMA Deviate Nitro Elite 3 up to the half marathon but picks that shoe for the marathon, and The Run Testers find the Nike Alphafly 3 softer but prefer the PUMA at fast speeds."
+   ],
+   "highlights": [
+    {
+     "text": "ride feels propulsive",
+     "tone": "pos"
+    },
+    {
+     "text": "prefer the PUMA at fast speeds",
+     "tone": "pos"
+    },
+    {
+     "text": "call the upper narrow",
+     "tone": "neg"
+    }
+   ]
+  },
+  "adidas-hyperboost-edge": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "The foam feels lively yet firm enough for long distances, and it works on long runs and easy miles. Reviewers also found it lighter than its tall build suggests."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The upper is the main complaint: hard, with a stiff heel cup or collar that dug in or rubbed. Two reviewers found it less suited to faster repeats, though a third handled threshold work in it."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners after a durable shoe for long runs and easy miles who can tolerate a hard heel. Runners prone to heel irritation, or wanting a softer ride, were pointed to other shoes."
+    }
+   ],
+   "paras": [
+    "Reviewers like the foam for long runs and easy miles: it is lively and firm without feeling mushy, and kofuzi saw little outsole wear after 100 miles. Ben Parkes and Marathon Handbook both struggled with the hard upper and heel area, and Marathon Handbook got a blister, so fit is where the takes split. Comparisons point elsewhere for comfort, with Marathon Handbook giving the ASICS Megablast the edge and Ben Parkes preferring the ASICS Superblast 3 and Nike Vomero Plus."
+   ],
+   "highlights": [
+    {
+     "text": "lively and firm without feeling mushy",
+     "tone": "pos"
+    },
+    {
+     "text": "hard upper and heel area",
+     "tone": "neg"
+    }
+   ]
+  },
+  "puma-deviate-pure-nitro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the low weight and the versatility as a daily trainer, with a stable ride and wear that holds up well over 100 miles or more."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Early miles feel stiff or firm, and the ride is less bouncy and less fun than plusher daily trainers. Reviewers say it improves with miles."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners wanting a simple, versatile daily trainer who will wait out a short break-in. Those after a bouncier, more fun ride should look elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a light, versatile daily trainer, and Doctors of Running and kofuzi both logged 100 miles or more with wear holding up well. Takes on the ride differ: Doctors of Running found the first miles stiff and not very bouncy before it smoothed out around 50 to 60 miles, RUN SDJ found it firmer and less fun than the Asics Superblast 3, and kofuzi called it energetic and comfortable. kofuzi still reaches for the New Balance SC Rebel on tempo sessions."
+   ],
+   "highlights": [
+    {
+     "text": "light, versatile daily trainer",
+     "tone": "pos"
+    },
+    {
+     "text": "stiff and not very bouncy",
+     "tone": "neg"
+    },
+    {
+     "text": "firmer and less fun",
+     "tone": "neg"
+    }
+   ]
+  },
+  "new-balance-fresh-foam-x-hierro-v9": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews agree the outsole grips well in mud, snow and ice, and that the cushioning is protective over rough ground. They also like it for mixed trail and road routes."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Weight and fit draw the criticism: some reviewers find it heavy and big, and the toe box runs snug, so two suggest sizing up. One reviewer found the fit perfect."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits easy trail and road-to-trail runs on mud and hard-pack, including long days. Less suited to fast racing, steep technical ground, or runners who want ground feel."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Hierro v9 as a grippy, protective trail shoe for mud, snow and mixed road and trail routes, and all three rate the outsole well. Fit and weight are where takes split: Colin Swift went up half a size for a snug toe box and calls the weight the main negative, The Run Testers advise going half a size up, while Time To Run found the fit perfect in a size 12. On comparisons, Colin Swift says the New Balance Fresh Foam X Hierro v8 has a roomier toe box, and The Run Testers rate the Merrell Agility Peak 5 as slightly more capable on technical trails."
+   ],
+   "highlights": [
+    {
+     "text": "grippy, protective trail shoe",
+     "tone": "pos"
+    },
+    {
+     "text": "calls the weight the main negative",
+     "tone": "neg"
+    },
+    {
+     "text": "found the fit perfect",
+     "tone": "pos"
+    }
+   ]
+  },
+  "li-ning-red-hare-9-ultra": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "The reviews agree the ride is soft and bouncy and works well for easy, recovery and long steady runs, and the shoe holds up well over long mileage."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Reviewers say it is not suited to intervals or fast track work. The toe box feels narrow or shallow at first, and one reviewer finds the bounce tiring on longer runs."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners who want a cushioned daily or long-run trainer for easy and steady mileage. It fits less well for track sessions, or for those who prefer a lighter, quicker or more natural rolling ride."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Red Hare 9 Ultra for easy, recovery and long steady running, where the soft, bouncy midsole returns plenty of energy. They disagree on how it stacks up against the ASICS Megablast: The Run Testers find the Megablast a bit more versatile for picking up speed, while The FOD Runner finds the Red Hare 9 Ultra the better easy and steady shoe despite the extra weight. Fit and hold draw mixed notes too, with a narrow feel at first, early toe box pressure and some heel slippage, and Long Runner finds the bounce tiring after about 90 minutes."
+   ],
+   "highlights": [
+    {
+     "text": "soft, bouncy midsole",
+     "tone": "pos"
+    },
+    {
+     "text": "returns plenty of energy",
+     "tone": "pos"
+    },
+    {
+     "text": "finds the bounce tiring",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nike-pegasus-premium": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the well-fitting upper and the cushioned ride from the Air Zoom unit, and two of them find it bouncy and fun at easy paces."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Weight is the common complaint, from 311 g to 345 g in the reviewed pairs. Two reviewers find the narrow build unstable, while another calls it surprisingly stable, though not for weak ankles."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits easy, relaxed daily running for runners who like a bouncy, cushioned ride. Less suited to runners who need a wide, stable platform or who want a light shoe."
+    }
+   ],
+   "paras": [
+    "Reviewers like the comfortable, well-fitting upper and the cushioned Air Zoom ride, with Believe in the Run loving a bouncy ride that makes runs fun and Sagasu Running loving a near ideal fit and a traditional ride. The Run Testers were more mixed, finding it the bounciest Pegasus but heavy and unstable at the narrow midfoot, and rating the Nike Pegasus 41 and Nike Pegasus Plus better all round. Weight runs from 311 g to 345 g across the reviewed pairs, and Sagasu Running saw the right forefoot outsole wear nearly through."
+   ],
+   "highlights": [
+    {
+     "text": "bouncy ride that makes runs fun",
+     "tone": "pos"
+    },
+    {
+     "text": "near ideal fit",
+     "tone": "pos"
+    },
+    {
+     "text": "heavy and unstable at the narrow midfoot",
+     "tone": "neg"
+    }
+   ]
+  },
+  "hoka-speedgoat-7": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the secure heel and lockdown, the Vibram Megagrip traction on wet and technical ground, and a supercritical EVA midsole that stays protective and responsive over long days."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Midsole softness is not agreed on: some find it firmer than earlier versions, others softer than the HOKA Speedgoat 6. Toe room and tongue comfort also vary between reviewers."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners who want a stable, protective traditional trail shoe for long days and technical ground. Those after a very soft, plush ride may find it less cushy than some earlier versions."
+    }
+   ],
+   "paras": [
+    "Reviewers like the HOKA Speedgoat 7 for a secure heel and lockdown, strong Vibram Megagrip traction and a supercritical EVA midsole that suits long trail days. Midsole feel is where takes split: Colin Swift finds it softer and bouncier than the HOKA Speedgoat 6, Humble Running finds it firmer and more responsive than earlier versions, and Run Free and Strong calls it lively and protective. Fit details also vary, with Colin Swift noting a narrow toe front and a tongue that can bite, while Humble Running finds the toe box roomy."
+   ],
+   "highlights": [
+    {
+     "text": "secure heel and lockdown",
+     "tone": "pos"
+    },
+    {
+     "text": "strong Vibram Megagrip traction",
+     "tone": "pos"
+    },
+    {
+     "text": "a tongue that can bite",
+     "tone": "neg"
+    }
+   ]
+  },
+  "new-balance-fuelcell-rebel-v5": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the very soft, protective foam in a shoe with no plate, and two say the upper fits well, with a roomy toe box or no heel slippage."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The early bounce fades quickly, and two reviewers say the shoe gives little back at pace. One found the midsole flat and mushy by 100 miles, while another logged 500 miles including tempos."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits easy, daily and recovery runs for runners who want a soft, protective ride. Less suited to runners who prefer a firm midsole or want the shoe to help at pace."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Rebel v5 as a soft daily trainer, and all three describe the foam as very soft or squishy. The split is over how long it stays lively and how much it can do at pace: The FOD Runner found the midsole mush by 100 miles and kept it to easy days, What Matters to Matt says the early bounce fades but it still protects on daily miles, and Kyle Runs used it for tempos and intervals over 500 miles. Kyle Runs and What Matters to Matt both say the fit fixes complaints about the New Balance FuelCell Rebel v4."
+   ],
+   "highlights": [
+    {
+     "text": "soft daily trainer",
+     "tone": "pos"
+    },
+    {
+     "text": "mush by 100 miles",
+     "tone": "neg"
+    }
+   ]
+  },
+  "hoka-tecton-x-3": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the soft, bouncy carbon-plated ride, dependable grip on trails, and an ankle gaiter or sleeve that keeps stones and dirt out."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Two reviewers find it less stable than other HOKA trail shoes, and one calls it wobbly on tired legs and steep descents, though another says it settles after 50 to 80 miles. Two also call it pricey."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Trail runners using it for races and key sessions, especially long ones. It is less suited to technical ground or to runners who want a very stable ride."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Tecton X 3 as a soft, bouncy carbon-plated shoe for long trail races, with grip that held up and a gaiter or sleeve that keeps debris out. Mixed takes come from stability: Conversational Pace calls it stable enough after 50 to 80 miles, while The Run Testers find it wobbly on tired legs, steep descents and cambers and suggest the HOKA Speed Goat 6 for technical ground. Lee Runs Ultras raced a 100 km ultra in them with no grip issues, but found them hard to get on and a little narrow."
+   ],
+   "highlights": [
+    {
+     "text": "soft, bouncy carbon-plated shoe",
+     "tone": "pos"
+    },
+    {
+     "text": "wobbly on tired legs",
+     "tone": "neg"
+    },
+    {
+     "text": "no grip issues",
+     "tone": "pos"
+    }
+   ]
+  },
+  "saucony-kinvara-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the soft, smooth roll and the stable base, helped by wide sidewalls or a wide heel. The fit comes across as comfortable and true to size."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Reviewers find it less convincing at faster paces, and some would choose other shoes for specific jobs. The exposed outsole is a durability worry for some, and one reviewer found it heavy and dull."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits long runs, marathon training and easy miles at relaxed paces. Runners who want a light, lively shoe for speed, or who are rough on outsoles, may be better served elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers who like it point to the soft, smooth roll and stable base for long and easy miles. Doctors of Running and TheGingerRunner both like the ride, but Doctors of Running saw the exposed outsole wear through in about 50 to 60 miles, and TheGingerRunner found it needs a long break-in and might pick the Saucony Endorphin Speed instead. The Run Testers found it heavy and dull, with little help from the plate, and preferred the Saucony Endorphin Speed 3, HOKA Mach X and Saucony Triumph 21 for their own jobs."
+   ],
+   "highlights": [
+    {
+     "text": "soft, smooth roll",
+     "tone": "pos"
+    },
+    {
+     "text": "stable base",
+     "tone": "pos"
+    },
+    {
+     "text": "heavy and dull",
+     "tone": "neg"
+    },
+    {
+     "text": "exposed outsole wear through",
+     "tone": "neg"
+    }
+   ]
+  },
+  "puma-deviate-nitro-elite-4": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers describe a light, springy carbon racer with a natural ride and a comfortable fit, including a secure heel and enough toe room. All three pick it for racing or marathons."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Outsole complaints came up across reviews, from slipping on icy ground to a torn heel rubber piece and quicker wear than the previous version. Some also noted wobble or an odd plate feel."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners chasing fast half and full marathons who want carbon energy without an all or nothing shoe. It is less suited to runners who want a very stable platform."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a light, lively carbon racer for fast half and full marathons, with a comfortable fit and a natural ride rather than an all or nothing feel. Believe in the Run and The Run Testers both pick it over the PUMA Fast-R Nitro Elite 3 for a marathon and both call it an improvement on the PUMA Deviate Nitro Elite 3. Käse is more mixed, reporting faster outsole wear than the PUMA Deviate Nitro Elite 3 and an odd marble-like plate feel in the left forefoot."
+   ],
+   "highlights": [
+    {
+     "text": "light, lively carbon racer",
+     "tone": "pos"
+    },
+    {
+     "text": "comfortable fit",
+     "tone": "pos"
+    },
+    {
+     "text": "faster outsole wear",
+     "tone": "neg"
+    }
+   ]
+  },
+  "new-balance-fuelcell-supercomp-trainer-v3": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews agree it is a stable shoe with a wide base that suits long runs, and the upper is breathable."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Weight is the common complaint. Opinions on the foam range from firm and unremarkable to soft and bouncy, and the outsole is judged mediocre by one reviewer and hardwearing by two."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners wanting a sturdy shoe for long, easy and steady runs up to tempo. It is less suited to fast racing or anyone wanting a light, lively feel."
+    }
+   ],
+   "paras": [
+    "Reviewers like it most for long, steady miles, with a stable wide base and a breathable upper. Opinions on the foam split: Michael Ottesen calls it soft and bouncy, Yowana finds it unremarkable with a speed limit around a 6:40 pace, and Seeking Ultra finds it firm at first but responsive when the pace picks up. Seeking Ultra thinks the ASICS Superblast 2 is better value, while Yowana says the ASICS Novablast 4 does nearly the same job at a lighter weight."
+   ],
+   "highlights": [
+    {
+     "text": "long, steady miles",
+     "tone": "pos"
+    },
+    {
+     "text": "stable wide base",
+     "tone": "pos"
+    },
+    {
+     "text": "speed limit around a 6:40 pace",
+     "tone": "neg"
+    }
+   ]
+  },
+  "puma-deviate-nitro-4": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the grip on wet and varied roads and the versatility across tempo, steady and daily runs, with comfortable, responsive foam. Some also find more room in the upper."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The ride can feel firm at slower paces, and the fit suits standard widths rather than wide feet. Reviewers split on fast running, with one finding it flat and another finding the rebound decisive."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Runners wanting one versatile shoe for tempo, steady and daily running on wet or varied roads. It fits less well for wide feet, plush recovery days or slow shuffling."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as one versatile shoe for tempo, steady and daily running, with solid grip on wet or varied roads. Mixed takes come from the ride: jogoncrago loves the smooth, forgiving midsole, while What Matters to Matt finds it flat at fast paces and firm at slow ones, and The Shoe In With Cody loves it but saw the foam stiffen in single digit cold. Against the Deviate Nitro 3, jogoncrago finds the roomier upper and softer midsole a clear step up, though 275 g is heavy for the market."
+   ],
+   "highlights": [
+    {
+     "text": "solid grip on wet or varied roads",
+     "tone": "pos"
+    },
+    {
+     "text": "smooth, forgiving midsole",
+     "tone": "pos"
+    },
+    {
+     "text": "flat at fast paces",
+     "tone": "neg"
+    },
+    {
+     "text": "firm at slow ones",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asics-metaspeed-edge-tokyo": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the light weight and the soft, springy foam, which handles workouts and race pace running well. The outsole has held up well so far in more than one review."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Stability in turns is the main complaint, and the upper can rub toes or cause blisters. Fit varies: one reviewer finds the forefoot roomy, while others find it snug or narrow."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits runners who want a light carbon racer for workouts and race days on predictable surfaces. Less suited to twisty courses or runners who need a very stable shoe."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a light, springy race and workout shoe, and The Run Testers find the ride consistent from 5k to marathon pace. Mixed takes come from stability and fit: Chris Runs Around rates it the weakest for stability in their test and gets toe rubbing, while Doctors of Running got blisters and needed 40 to 50 miles before the foam woke up. Doctors of Running prefers it to the ASICS Metaspeed Sky Tokyo, Chris Runs Around likes its plate more, and one Run Testers tester still prefers the ASICS Metaspeed Sky Tokyo for a livelier forefoot."
+   ],
+   "highlights": [
+    {
+     "text": "light, springy race and workout shoe",
+     "tone": "pos"
+    },
+    {
+     "text": "weakest for stability",
+     "tone": "neg"
+    },
+    {
+     "text": "needed 40 to 50 miles",
+     "tone": "neg"
+    }
+   ]
+  }
  }
 }

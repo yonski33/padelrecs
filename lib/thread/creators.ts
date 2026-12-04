@@ -34,22 +34,27 @@ const COFFEE_ATTRS = [["taste", "Taste"], ["consistency", "Consistency"], ["ease
  *  cancelling" covers ANC and, on wired pairs, passive isolation; battery and mic apply to wireless pairs only. */
 const AUDIO_ATTRS = [["bass", "Bass"], ["mids", "Mids"], ["treble", "Treble"], ["soundstage", "Soundstage"], ["comfort", "Comfort"],
   ["anc", "Noise cancelling"], ["build", "Build"], ["battery", "Battery"], ["mic", "Mic"], ["value", "Value"]] as const;
+/** RunningRecs' words (the running batch profile, scripts/batch-niche.ts, 2026-12-04): how the reviewer rated the ride and
+ *  the shoe in use. "Energy" is bounce and responsiveness; "Grip" is outsole traction on road or trail. */
+const RUNNING_ATTRS = [["cushion", "Cushion"], ["energy", "Energy"], ["stability", "Stability"], ["fit", "Fit"], ["traction", "Grip"],
+  ["weight", "Weight"], ["durability", "Durability"], ["value", "Value"]] as const;
 export type AttrKey = (typeof PICKLEBALL_ATTRS)[number][0] | (typeof SKIN_ATTRS)[number][0] | (typeof PADEL_ATTRS)[number][0]
-  | (typeof LAPTOP_ATTRS)[number][0] | (typeof DISCGOLF_ATTRS)[number][0] | (typeof COFFEE_ATTRS)[number][0] | (typeof AUDIO_ATTRS)[number][0];
+  | (typeof LAPTOP_ATTRS)[number][0] | (typeof DISCGOLF_ATTRS)[number][0] | (typeof COFFEE_ATTRS)[number][0] | (typeof AUDIO_ATTRS)[number][0]
+  | (typeof RUNNING_ATTRS)[number][0];
 /** Each site's attribute set (pickleball's paddle words unless a site has its own). */
 const SITE_ATTRS: Record<string, readonly (readonly [AttrKey, string])[]> = { skin: SKIN_ATTRS, padel: PADEL_ATTRS, laptop: LAPTOP_ATTRS,
-  discgolf: DISCGOLF_ATTRS, coffee: COFFEE_ATTRS, audio: AUDIO_ATTRS };
+  discgolf: DISCGOLF_ATTRS, coffee: COFFEE_ATTRS, audio: AUDIO_ATTRS, running: RUNNING_ATTRS };
 export const attrsFor = (site: string): readonly (readonly [AttrKey, string])[] => SITE_ATTRS[site] ?? PICKLEBALL_ATTRS;
 /** The site's own set: NICHE is inlined at build (next.config env), so the browser cards get the same list (padel when unset,
  *  the niche default). */
 export const ATTRS: readonly (readonly [AttrKey, string])[] = attrsFor(process.env.NICHE || "padel");
 /** The heading over the per-attribute words ("How it plays"), per site. */
 const HOW_TITLE: Record<string, string> = { skin: "How it works", laptop: "How it holds up", discgolf: "How it flies", coffee: "How it works",
-  audio: "How it sounds" };
+  audio: "How it sounds", running: "How it runs" };
 export const howTitleFor = (site: string) => HOW_TITLE[site] ?? "How it plays";
 /** The fewest rated traits a page needs before the row shows (owner 2026-11-27: disc golf shows it only with 3 or more, so
  *  thin one- or two-word rows stay off). */
-const HOW_MIN: Record<string, number> = { discgolf: 3, coffee: 3, audio: 3 };
+const HOW_MIN: Record<string, number> = { discgolf: 3, coffee: 3, audio: 3, running: 3 };
 export const howMinFor = (site: string) => HOW_MIN[site] ?? 1;
 export type Stance = "pos" | "mix" | "neg";
 export const STANCE_LABEL: Record<Stance, string> = { pos: "Loved it", mix: "Mixed", neg: "Not for me" };
@@ -299,7 +304,9 @@ const LIKE: Record<AttrKey, string> = { power: "Strong power", control: "Strong 
   glide: "Lots of glide", distance: "Goes far", grip: "Good grip", accuracy: "Hits its lines",
   taste: "Great in the cup", consistency: "Consistent", ease: "Easy to use", steam: "Strong steaming", noise: "Quiet",
   bass: "Strong bass", mids: "Clear mids", treble: "Smooth treble", soundstage: "Wide soundstage", anc: "Strong noise cancelling",
-  mic: "Clear mic" };
+  mic: "Clear mic",
+  cushion: "Well cushioned", energy: "Bouncy and lively", stability: "Stable underfoot", fit: "Comfortable fit", traction: "Grips well",
+  weight: "Light on foot" };
 const CONCERN: Record<AttrKey, string> = { power: "Low on power for some", control: "Harder to control for some", spin: "Less spin than some rivals",
   pop: "Muted pop for some", sweet: "Smaller sweet spot for some", comfort: "Firm on the arm for some", durability: "Durability doubts",
   maneuver: "Heavy or slow to move for some",
@@ -312,7 +319,9 @@ const CONCERN: Record<AttrKey, string> = { power: "Low on power for some", contr
   accuracy: "Hard to place for some",
   taste: "Taste doubts for some", consistency: "Inconsistent for some", ease: "Fiddly for some", steam: "Weak steaming for some", noise: "Loud for some",
   bass: "Bass gripes for some", mids: "Mids gripes for some", treble: "Harsh or dull treble for some", soundstage: "Narrow soundstage for some",
-  anc: "Weaker noise cancelling for some", mic: "Weak mic for some" };
+  anc: "Weaker noise cancelling for some", mic: "Weak mic for some",
+  cushion: "Too firm or too soft for some", energy: "Flat ride for some", stability: "Unstable for some", fit: "Fit issues for some",
+  traction: "Slippery for some", weight: "Heavy for some" };
 /** Site wording where the shared phrase reads wrong (padel's "Easy on the arm" on a headphone). */
 const SITE_LIKE: Record<string, Partial<Record<AttrKey, string>>> = { audio: { comfort: "Comfortable", durability: "Built to last" } };
 const SITE_CONCERN: Record<string, Partial<Record<AttrKey, string>>> = { audio: { comfort: "Uncomfortable for some" } };
