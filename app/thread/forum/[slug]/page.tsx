@@ -9,9 +9,10 @@ import { niche } from "../../../../lib/niche";
 import { forumSite } from "../../../../lib/thread/sites";
 import { Shell } from "../../shell";
 import { Fonts, FLAIR } from "../../live/community-ui";
+import { flairMany } from "../../../../lib/thread/community-words";
 import { threadRankings } from "../../rankings-data";
 import { forumThread, type ForumReply, type ForumThread } from "../../forum-data";
-import { ago, KIND, STANCE_WORD, memberSlug } from "../../../../lib/thread/forum";
+import { ago, STANCE_WORD, memberSlug } from "../../../../lib/thread/forum";
 import { withoutYear, shortModel } from "../../../../lib/brand-name";
 import { JsonLd, crumbs, base } from "../../seo";
 import { forumPostingLd, type LdReply } from "../../../../lib/thread/forum-ld";
@@ -66,7 +67,7 @@ export default async function CommunityPostPage({ params }: P) {
   const paras = t.body.split(/\n{2,}|\r?\n/).map(s => s.trim()).filter(Boolean);
   // The admin's tools on the page (app/api/funtimes/forum): a community post or a comment by id; a written review opens in the admin editor.
   const mod: PostView["mod"] = t.source === "review" ? { kind: null, id: t.id, title: t.title, body: t.body } : { kind: t.source === "story" ? "story" : "comment", id: t.id, title: t.title, body: t.body };
-  const d: PostView = { mod, page: t.page, parentId: t.parentId, childReplies: t.source !== "comment", flair: t.flair, crumbType: t.flair ? { label: KIND[t.flair].chip, href: `/discussions?type=${t.flair}` } : null,
+  const d: PostView = { mod, page: t.page, parentId: t.parentId, childReplies: t.source !== "comment", flair: t.flair, crumbType: t.flair ? { label: flairMany(t.flair), href: `/discussions?type=${t.flair}` } : null,
     title: t.title, paras: paras.length ? paras : [t.body], who: t.who, level: t.level, ago: ago(t.at, now), playsIt: t.playsIt,
     vote: t.stance ? STANCE_WORD[t.stance].charAt(0).toUpperCase() + STANCE_WORD[t.stance].slice(1) : null,
     paddle: rk ? { name: withoutYear(rk.name), short: short ?? withoutYear(rk.name), href: rk.href, pic: rk.pic, pos: rk.pos, mix: rk.mix, neg: rk.neg, ranks } : null,
