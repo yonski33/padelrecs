@@ -55,6 +55,10 @@ export const accountSite = (nicheId: string) => ACCOUNT_SITES.includes(nicheId);
 // CoffeeRecs (owner 2026-12-04): Discussions as on MonitorRecs; see the migration list in the PR.
 export const FORUM_SITES = ["pickleball", "skin", "discgolf", "audio", "running", "keyboard", "simracing", "tennis", "monitor", "coffee", "camera"];
 export const forumSite = (nicheId: string) => FORUM_SITES.includes(nicheId);
+/** Forum sites whose product pages use the community page (app/thread/community-paddle-body.tsx). PickleballRecs went back
+ *  to the PadelRecs-style v13 page on 2026-12-04 (owner), keeping its discussion: re-add it here to bring the community page back. */
+export const COMMUNITY_PAGE_OFF = ["pickleball"];
+export const communityPageOn = (nicheId: string) => forumSite(nicheId) && !COMMUNITY_PAGE_OFF.includes(nicheId);
 /** Each Thread site's quick match, as its home shows it: "engine" = level · style · arm (app/thread/live/lists.tsx MatchBox,
  *  with the site's own styles and arm words), "skin" = skin type · goal · sensitive (live/skin-match.tsx). A site not listed
  *  has none, so its ranking pages show no "See how you match" card (owner report 2026-11-21: SkinRecs showed padel's). */
@@ -167,13 +171,15 @@ export const paddleV13On = (nicheId: string, reviews: number) => (PADDLE_V13[nic
 /** The "energy" paddle page pilot (owner 2026-11-29, app/thread/energy-page.tsx): these slugs get the bolder layout, the
  *  rest stay on v13, so engagement can be compared at the December check. The 20 paddles with the most reviews on
  *  2026-11-29. An empty list (or removing the site) brings v13 back everywhere. */
-export const ENERGY_PILOT: Record<string, string[]> = { pickleball: ["honolulu-j6cr", "selkirk-omni", "mark-unmarked", "luzz-cannon",
+// Key renamed from "pickleball" on 2026-12-04 so no paddle gets the energy page; rename it back to restore the pilot.
+export const ENERGY_PILOT: Record<string, string[]> = { pickleball_off: ["honolulu-j6cr", "selkirk-omni", "mark-unmarked", "luzz-cannon",
   "vatic-pro-v-sol-pro", "honolulu-j2cr", "11six24-vapor-power-2", "luzz-pro-4-inferno", "joola-perseus-pro-iv", "luzz-cannon-xpp-m1",
   "luzz-glider-2026-hybrid", "pickleball-apes-charm", "six-zero-coral-pro-16mm", "11six24-ultre-power-2", "vatic-pro-saga",
   "enhance-mpp-turbo", "selkirk-slk-era-power", "six-zero-black-opal-14mm", "honolulu-j2nf", "pickleball-apes-pulse"] };
 /** Sites where EVERY paddle on the v13 page gets the energy layout (owner 2026-11-29: "roll it for the whole site"; the sites
  *  are two weeks old, so there is no traffic to compare a pilot against). False falls back to the ENERGY_PILOT list. */
-export const ENERGY_ALL: Record<string, boolean> = { pickleball: true };
+// Off since 2026-12-04 (owner: PickleballRecs back on the PadelRecs-style v13 page, with its discussion).
+export const ENERGY_ALL: Record<string, boolean> = { pickleball: false };
 export const energyOn = (nicheId: string, slug: string) => (ENERGY_ALL[nicheId] ?? false) || (ENERGY_PILOT[nicheId] ?? []).includes(slug);
 /** Sites where every live product uses the creator page design, also under CREATOR_MIN_REVIEWS reviews (PickleballRecs, owner
  *  2026-11-27 via PM: "yes same for pickaball"; PadelRecs, owner

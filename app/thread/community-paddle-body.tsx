@@ -5,7 +5,7 @@
 //  - the discussion and "Latest from the comments": the community feed for this paddle (forum-data.ts);
 //  - expert picks (lib/thread/expert-lists.ts) and the newest Reddit threads with a summary (external reviews).
 import { niche, catalogPath, catalogLabel } from "../../lib/niche";
-import { forumSite } from "../../lib/thread/sites";
+import { communityPageOn } from "../../lib/thread/sites";
 import { CW } from "../../lib/thread/community-words";
 import { Shell } from "./shell";
 import { CommunityFonts } from "./community-fonts";
@@ -63,7 +63,7 @@ const monthYear = (d: string) => { const t = Date.parse(d.length === 7 ? `${d}-0
 export async function CommunityPaddleBody({ slug }: { slug: string }) {
   // The community sites (PickleballRecs, SkinRecs since 2026-12-03 in its own words and soft look: community-words.ts,
   // community-fix.css .th-skin .lvp).
-  if (!forumSite(niche.id)) return null;
+  if (!communityPageOn(niche.id)) return null;
   const [{ all, ctx }, d, lists, forum] = await Promise.all([threadRows(), padelListData(), threadRankings(), forumThreads()]);
   const r = all.find(x => x.slug === slug); if (!r) return null;
   const current = d.rows.filter(x => x.current !== false), rows = current.some(x => x.id === r.id) ? current : [r, ...current];

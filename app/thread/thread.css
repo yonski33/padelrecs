@@ -2596,3 +2596,5 @@ body:has(.th) .th.th-mn .lvp { --ink: #0f172a; --navy: #0f172a; --yel: oklch(0.6
 .th.th-ca .cv.cv .hero h1 { color: #18181b; } .th.th-ca .cv .hero { border-color: #18181b; }
 body:has(.th) .th.th-ca .lvp { --ink: #18181b; --navy: #18181b; --yel: oklch(0.6 0.2 262); }
 .th.th-ca .rk5-explore .strip.lime { background: oklch(0.92 0.06 262); }
+/* Creator/v13 page discussion: the link to the Discussions posts about this product (forum sites, 2026-12-04). */
+.thc-comments .thc-seeall { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 14px; text-decoration: underline; }
