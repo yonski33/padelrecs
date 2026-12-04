@@ -30,7 +30,9 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
 .th-v4:not(#_) .th-acct { font-family: var(--v4-font); font-size: 14px; font-weight: 600; color: var(--v4-ink); text-decoration: none; }
 .th-v4:not(#_) .th-add { background: var(--v4-ink); color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; font-family: var(--v4-font); font-size: 14px; font-weight: 600; box-shadow: none; text-decoration: none; }
 .th-v4:not(#_) .th-add:hover { background: #2e3a34; }
-.th-v4:not(#_) .th-add-plus { background: var(--v4-ink); color: #fff; border: 0; border-radius: 10px; box-shadow: none; width: 38px; height: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; font-size: 20px; }
+.th-v4:not(#_) .th-add-plus { background: var(--v4-ink); color: #fff; border: 0; border-radius: 10px; box-shadow: none; width: 38px; height: 38px; padding: 0; display: none; align-items: center; justify-content: center; flex: none; font-size: 20px; }
+/* The "+" stands in for "New post" on phones only (it showed next to "New post" on desktop, owner 2026-12-05). */
+@media (max-width: 639px) { .th-v4:not(#_) .th-add-plus { display: inline-flex; } .th-v4:not(#_) .th-add { display: none; } }
 .th-v4:not(#_) .th-menu-btn { border: 1px solid var(--v4-line); border-radius: 10px; background: #fff; box-shadow: none; font-family: var(--v4-font); }
 @media (max-width: 760px) { .th-v4:not(#_) .th-head-in { padding: 8px 16px; min-height: 56px; } }
 
@@ -233,6 +235,11 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
 .th-v4:not(#_) .v4-bar1 { display: block; height: 4px; border-radius: 2px; background: #eeece5; overflow: hidden; }
 .th-v4:not(#_) .v4-bar1 i { display: block; height: 100%; }
 .th-v4:not(#_) .v4-dot { display: none; }
+.th-v4:not(#_) .v4-tbar { display: flex; gap: 2px; height: 4px; border-radius: 2px; overflow: hidden; }
+.th-v4:not(#_) .v4-tbar .p { background: var(--v4-pos); } .th-v4:not(#_) .v4-tbar .m { background: var(--v4-mix); } .th-v4:not(#_) .v4-tbar .n { background: var(--v4-neg); }
+.th-v4:not(#_) .v4-tbar.pos .p { flex: 72; } .th-v4:not(#_) .v4-tbar.pos .m { flex: 18; } .th-v4:not(#_) .v4-tbar.pos .n { flex: 10; }
+.th-v4:not(#_) .v4-tbar.mix .p { flex: 40; } .th-v4:not(#_) .v4-tbar.mix .m { flex: 35; } .th-v4:not(#_) .v4-tbar.mix .n { flex: 25; }
+.th-v4:not(#_) .v4-tbar.neg .p { flex: 15; } .th-v4:not(#_) .v4-tbar.neg .m { flex: 25; } .th-v4:not(#_) .v4-tbar.neg .n { flex: 60; }
 /* What each source found. */
 .th-v4:not(#_) .v4p-srcs { padding: 24px 28px 20px; }
 .th-v4:not(#_) .v4p-srcs > .thc-h { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 0 0 12px; margin: 0; border: 0; }

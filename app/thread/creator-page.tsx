@@ -483,7 +483,9 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
           {(pros.length > 0 || cons.length > 0) && <div className="v4p-chips">{pros.map(t => <span key={t} className="pos">{`+ ${t}`}</span>)}{cons.map(t => <span key={t} className="neg">{`− ${t}`}</span>)}</div>}
           <div className="v4p-stats">
             {stat(`Reviewers · ${rs.length}`, `${n.pos} of ${rs.length} loved`, srcLine, one(n.pos, rs.length))}
-            {rdTone && stat("Reddit & forums", rdTone.word, `Summary of ${W.person} posts`, <span className={`v4-dot ${rdTone.k}`} aria-hidden="true"/>)}
+            {/* Reddit & forums has no counts on the page (owner rule), so its bar is illustrative (owner 2026-12-05): a fixed
+                green / yellow / red split for the tone word, mostly green for "mostly positive". */}
+            {rdTone && stat("Reddit & forums", rdTone.word, `Summary of ${W.person} posts`, <span className={`v4-tbar ${rdTone.k}`} aria-hidden="true"><i className="p"/><i className="m"/><i className="n"/></span>)}
             {pick4 && stat(`${W.People} pick it for`, pick4.label, `${pick4.n.toLocaleString("en-US")} of ${pick4.total.toLocaleString("en-US")} votes`, one(pick4.n, pick4.total))}
             {lvl4 && lvlWord && stat("Most popular with", lvlWord, `${lvl4.n.toLocaleString("en-US")} of ${lvl4.total.toLocaleString("en-US")} level votes`, one(lvl4.n, lvl4.total))}
           </div>
