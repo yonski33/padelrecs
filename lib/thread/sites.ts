@@ -56,8 +56,8 @@ export const accountSite = (nicheId: string) => ACCOUNT_SITES.includes(nicheId);
 export const FORUM_SITES = ["pickleball", "skin", "discgolf", "audio", "running", "keyboard", "simracing", "tennis", "monitor", "coffee", "camera"];
 export const forumSite = (nicheId: string) => FORUM_SITES.includes(nicheId);
 /** Forum sites whose product pages use the community page (app/thread/community-paddle-body.tsx). PickleballRecs went back
- *  to the PadelRecs-style v13 page on 2026-12-04 (owner), SkinRecs and DiscGolfRecs the same day, all keeping their discussion: re-add it here to bring the community page back. */
-export const COMMUNITY_PAGE_OFF = ["pickleball", "skin", "discgolf"];
+ *  to the PadelRecs-style v13 page on 2026-12-04 (owner), SkinRecs, DiscGolfRecs and AudioRecs the same day, all keeping their discussion: re-add it here to bring the community page back. */
+export const COMMUNITY_PAGE_OFF = ["pickleball", "skin", "discgolf", "audio"];
 export const communityPageOn = (nicheId: string) => forumSite(nicheId) && !COMMUNITY_PAGE_OFF.includes(nicheId);
 /** Each Thread site's quick match, as its home shows it: "engine" = level · style · arm (app/thread/live/lists.tsx MatchBox,
  *  with the site's own styles and arm words), "skin" = skin type · goal · sensitive (live/skin-match.tsx). A site not listed
