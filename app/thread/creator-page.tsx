@@ -117,6 +117,10 @@ const MN = niche.id === "monitor";
 const CA = niche.id === "camera";
 /** AudioRecs on the creator page (2026-11-28): no fit card yet (its quick match lives on the home), its category as the tag. */
 const AU = niche.id === "audio";
+/** RunningRecs on this page (2026-12-04): like AudioRecs, its rows' pos/mix/neg come from the Reddit and web sweeps, so only real
+ *  site votes are counted (SWEPT below) and the padel fit check stays off (it asks for padel styles). */
+const RN = niche.id === "running";
+const SWEPT = AU || RN;
 const CONFIGS = configSite(niche.id);
 /** PadelRecs (2026-11-24, onto this page from its v7b racket page): the padel shops' own prices in the price box (lib/padel-offers.ts, from
  *  padelrecs.creator_prices since 2026-11-26), the Follow button in the head and the member stories that name the racket. */
@@ -190,10 +194,10 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   // keep their cards and a praise line ("Praised for spin in 13 reviews").
   // AudioRecs (owner 2026-11-29): its rows' pos/mix/neg come from Reddit and web review sentiment, so the votes bar counts
   // real site votes only (realVotes) and shows from PLAYERS_MIN; under that, the sentiment is said in words, no counts.
-  const real = AU ? await realVotes(r.id) : null;
+  const real = SWEPT ? await realVotes(r.id) : null;
   const votes = siteSentiment(real ?? row);
-  const auSentiment = AU && row && row.pos + row.mix + row.neg > 0 ? toneOf(row.pos, row.neg, row.pos + row.mix + row.neg) : null;
-  const showVotes = !AU || votes.total >= PLAYERS_MIN;
+  const auSentiment = SWEPT && row && row.pos + row.mix + row.neg > 0 ? toneOf(row.pos, row.neg, row.pos + row.mix + row.neg) : null;
+  const showVotes = !SWEPT || votes.total >= PLAYERS_MIN;
   // AudioRecs: six boxes for this product's kind (wired, IEM, wireless, earbuds), seeded in db/thread/audio-traits.json.
   const aw = AU ? (await (await import("../audio/context")).audioContext()).wire.get(r.id) : undefined;
   const voteGroups = AU ? (aw ? audioCreatorGroupsFor(aw) : []) : creatorVoteGroups(niche.id);
@@ -241,7 +245,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   const simRows = [...menRows, ...sims.filter(x => !menN.has(x.id))];
   const toSim = (x: (typeof simRows)[number]) => { const p = staged[x.slug];
     return { x, href: !creatorPageOn(niche.id) && creatorPageFor(niche.id, x.slug) ? `${x.href}?view=${CREATOR_VIEW}` : x.href,
-      pos: x.pos, mix: x.mix, neg: x.neg, unit: W.people, men: menN.get(x.id) ?? 0,
+      pos: SWEPT ? 0 : x.pos, mix: SWEPT ? 0 : x.mix, neg: SWEPT ? 0 : x.neg, unit: W.people, men: menN.get(x.id) ?? 0,
       price: p?.price ? { label: `from ${usd(p.price.usd)} · check price ↗`, url: p.price.url, rel: p.price.affiliate ? "sponsored nofollow noopener" : "nofollow noopener" } : null }; };
   const similar = simRows.slice(0, 4).map(toSim);
   // "Players on Reddit and forums" (the mock's roundup card): the live page's Reddit summaries for this paddle, as one card in
@@ -335,7 +339,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   const mxIndex = mxAll.filter(k => k.id === r.id || mxIds.includes(k.id));
   const mxTargets: Record<string, MentionTarget> = Object.fromEntries(mxIds.flatMap(id => { const x = allRows.find(y => y.id === id); if (!x) return [];
     const votes = x.pos + x.mix + x.neg;
-    return [[id, { id, slug: x.slug, name: shown(x.name, x.year), href: th(x.href), pic: x.pic ?? null, loved: !AU && votes ? Math.round(100 * x.pos / votes) : null, votes: AU ? 0 : votes,
+    return [[id, { id, slug: x.slug, name: shown(x.name, x.year), href: th(x.href), pic: x.pic ?? null, loved: !SWEPT && votes ? Math.round(100 * x.pos / votes) : null, votes: SWEPT ? 0 : votes,
       price: staged[x.slug]?.price?.usd ?? null }]]; }));
   const mxProps = { index: mxIndex, targets: mxTargets, selfId: r.id, selfSlug: slug, unit: W.people, noun: niche.words.one };
 
@@ -574,7 +578,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
       {/* SkinRecs with store prices (owner 2026-11-23): the price list fills the right column, so its fit check moves to
           this full-width row, as on PickleballRecs; Amazon-only products keep it under the button. */}
       {SKIN ? low && <div className="thc-fitrow"><SkinCompactFit id={r.id} wire={skinWire} links={skinLinks}/></div>
-        : PLAIN || AU ? null : LT ? ltWire.length > 0 && <div className="thc-fitrow"><LaptopFitCard id={r.id} wire={ltWire} links={ltLinks} compact/></div>
+        : PLAIN || AU || RN ? null : LT ? ltWire.length > 0 && <div className="thc-fitrow"><LaptopFitCard id={r.id} wire={ltWire} links={ltLinks} compact/></div>
         : CF ? cfWire.length > 0 && <div className="thc-fitrow"><CoffeeFitCard id={r.id} wire={cfWire} links={cfLinks} compact/></div>
         : KB ? kbWire.length > 0 && <div className="thc-fitrow"><KeyboardFitCard id={r.id} wire={kbWire} links={kbLinks} compact/></div>
         : MN ? mnWire.length > 0 && <div className="thc-fitrow"><MonitorFitCard id={r.id} wire={mnWire} links={mnLinks} compact/></div>
