@@ -487,3 +487,16 @@ body:has(.th-tnv3 .cv), body:has(.th-tnv3 .cv) .th { background: #f1f0e8; }
   .cv .fd-post > .av { width: 32px; height: 32px; font-size: 11px; }
   .cv.cv .fd-post h2 { font-size: 17px; }
 }
+/* Discussions feed as the owner mockup (2026-12-04): a 1240px page with 40px sides (800px feed + 320px sidebar), Schibsted
+   Grotesk, the near-white page and quiet lines on every forum site; PickleballRecs (and the sites in its look) also take the
+   mockup's green-black ink in place of navy. Only the feed page: posts, members and the rest keep the site's look. */
+.th .cv:has(> .page.fd) { --font: 'Schibsted Grotesk', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif; --page: #fbfaf6; --line: #e2e1da; --soft: #f4f3ee; --hv: #fcfbf7; }
+body:has(.cv > .page.fd), body:has(.cv > .page.fd) .th { background: #fbfaf6; }
+.cv .page.fd { max-width: 1240px; padding: 36px 40px 56px; }
+/* The site's tabular numbers give Schibsted full-width colons and commas ("tip : keep"). */
+.cv .page.fd, .cv .page.fd * { font-feature-settings: normal; font-variant-numeric: normal; }
+.cv .fd-list .post.fd-post { border-bottom-color: #eeede7; } .cv .fd-box .fd-talk { border-bottom-color: #eeede7; }
+.cv .fd-rk a { border-color: #d6d3c7; }
+.th-pk:not(.th-skin) .cv:has(> .page.fd) { --ink: #1c2420; --text: #3d4641; --meta: #5b625d; --navy: #1c2b25; --navy2: #2e3f37; }
+@media (max-width: 960px) { .cv .page.fd { padding: 24px 22px 48px; } }
+@media (max-width: 520px) { .cv .page.fd { padding: 18px 14px 40px; } }

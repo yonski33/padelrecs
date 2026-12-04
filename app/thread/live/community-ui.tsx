@@ -20,8 +20,9 @@ export const RULES = CW.rules;
 
 export const Av = ({ n, md = false }: { n: string; md?: boolean }) => <span className={`av${md ? " md" : ""}`} style={{ background: avOf(n) }} aria-hidden="true">{ini(n)}</span>;
 export const Flair = ({ k }: { k: ForumKind | null }) => k ? <span className={`flair f-${k}`}>{FLAIR[k]}</span> : null;
-/** The text font: Noto Sans on PickleballRecs, Barlow on SkinRecs (its soft look; headings use the site's Bricolage). */
-const FONT_CSS = niche.id === "skin" ? "family=Barlow:wght@400;500;600;700" : "family=Noto+Sans:wght@400;500;600;700;800";
+/** The text font: Noto Sans on PickleballRecs, Barlow on SkinRecs (its soft look; headings use the site's Bricolage).
+ *  Schibsted Grotesk for the Discussions feed on every site (owner mockup 2026-12-04). */
+const FONT_CSS = `${niche.id === "skin" ? "family=Barlow:wght@400;500;600;700" : "family=Noto+Sans:wght@400;500;600;700;800"}&family=Schibsted+Grotesk:wght@400;500;600;700;800`;
 export const Fonts = () => <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?${FONT_CSS}&display=swap`} precedence="default"/>;
 export const Rules = () => <div className="card"><h3>House rules</h3><ol className="rules">{RULES.map(r => <li key={r}>{r}</li>)}</ol></div>;
 export const Bar = ({ p }: { p: { pos: number; mix: number; neg: number } }) => <span className="sb" aria-hidden="true">
