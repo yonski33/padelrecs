@@ -43,6 +43,37 @@ export function Avatar({ name, kind, size, src }: { name: string; kind: CreatorR
 }
 
 /** `configs`: the site's reviews carry the config they tested (LaptopRecs), shown as a "Reviewed: ..." line. */
+/** PickleballRecs v4 (owner 2026-12-04, "copy the RedRecs card"): the full summary inside a What each source found row.
+ *  The quote, Stood out and The trade-off boxes, the summary, a Best for line, Watch the quoted moment and the source link;
+ *  the video on the right. No chapters, tags or chips (the row above has the name, date and take). */
+export function SourceCard({ x }: { x: ReviewEntry }) {
+  const [open, setOpen] = useState(false);
+  const play = usePlay(), tt = x.kind === "tiktok", yt = x.kind === "youtube";
+  const thumb = yt ? thumbOf(x.url) : tt ? x.cover ?? null : null;
+  const mx = useMentions(), seen = new Set<string>(), link = (t: string) => mentionNodes(mx, t, seen);
+  const text = (t: string, hl: string[]) => marks(t, hl).map((m, i) => m.on ? <mark key={i}>{link(m.t)}</mark> : <Fragment key={i}>{link(m.t)}</Fragment>);
+  const hl = x.highlights.filter(h => x.summary.includes(h)).slice(0, 2);
+  const hlMore = x.more ? x.highlights.filter(h => !hl.includes(h) && x.more!.includes(h)).slice(0, 2) : [];
+  const at = yt && x.quoteAt != null ? x.quoteAt : undefined, clip = clipOf(x, at);
+  return <div id={`cr-${x.id}`} className="v4-rv">
+    <div className="v4-rv-main">
+      {x.quote && <span className="v4-rv-q">{`“${x.quote}”`}</span>}
+      {(x.stood || x.trade) && <div className="v4-rv-boxes">
+        {x.stood && <div><span className="pos">+ Stood out</span><span>{x.stood}</span></div>}
+        {x.trade && <div><span className="neg">– The trade-off</span><span>{x.trade}</span></div>}</div>}
+      <p className="v4-rv-p">{text(x.summary, hl)}{x.more && !open && <>{" "}<button type="button" className="v4-rv-more" onClick={() => setOpen(true)}>Read more</button></>}</p>
+      {open && x.more && <p className="v4-rv-p">{text(x.more, hlMore)}</p>}
+      {x.bestFor?.who && <span className="v4-rv-best"><strong>Best for:</strong>{` ${x.bestFor.who}`}</span>}
+      <div className="v4-rv-links">
+        {clip && <a className="v4-rv-watch" href={at != null ? atSecond(x.url, at) : x.url} {...OUT} onClick={playClick(play, clip)}><span className="yt" aria-hidden="true"/>{at != null ? "Watch the quoted moment" : "Watch the video"}</a>}
+        <a href={x.url} {...OUT}>{yt ? "Open on YouTube ↗" : tt ? "Open on TikTok ↗" : "Read the full review ↗"}</a>
+      </div>
+    </div>
+    {thumb && <a className="v4-rv-thumb" href={x.url} {...OUT} onClick={playClick(play, clipOf(x))} aria-label={`Play ${x.creator}'s video`}>
+      <img src={thumb} alt="" loading="lazy"/><i aria-hidden="true"/>{x.len ? <span>{clock(x.len)}</span> : null}</a>}
+  </div>;
+}
+
 export function Card({ x, lit, configs }: { x: ReviewEntry; lit: boolean; configs?: boolean }) {
   const [open, setOpen] = useState(false);
   const tt = x.kind === "tiktok", measured = measuredLine(x.measured);

@@ -42,7 +42,8 @@ import aliases from "../../db/creators/aliases.json";
 import bestFor from "../../db/creators/best-for.json";
 import { expertPicks, outletKey, placeText, badgeOf, picksSummary, type ShownPick } from "../../lib/thread/expert-lists";
 import { creatorPageFor, CREATOR_VIEW, CREATOR_MIN_REVIEWS, creatorPageOn, creatorPlainSite, thinCreatorPageOn } from "../../lib/thread/sites";
-import { Avatar, Card, CreatorReviews } from "./live/creator-reviews";
+import { Avatar, SourceCard, CreatorReviews } from "./live/creator-reviews";
+import { VideoProvider } from "./live/video-overlay";
 import { reviewerGrade, splitText, playersLean, disagreement, pickLine, PLAYERS_MIN } from "../../lib/thread/agree-grade";
 import { MentionsProvider, MentionText, type MentionTarget } from "./live/mention-links";
 import padelMentions from "../../db/creators/padel-mentions.json";
@@ -441,7 +442,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
       ...rs.map((x, i) => { const pic = profiles.get(x.creator)?.avatar ?? null, card = byId.get(x.id);
         return row4(x.id, pic ? <img className="av" src={pic} alt="" width={32} height={32} loading="lazy"/>
           : <span className={`av ${i === 0 && x.stance === "pos" ? "y" : x.stance}`} aria-hidden="true">{ini(x.creator)}</span>,
-          x.creator, [platform(x), dayLabel(x.date)].filter(Boolean).join(" · "), STANCE_LABEL[x.stance], x.stance, keyPoint(x), card ? <Card x={card} lit={false}/> : null); })];
+          x.creator, [platform(x), dayLabel(x.date)].filter(Boolean).join(" · "), STANCE_LABEL[x.stance], x.stance, keyPoint(x), card ? <SourceCard x={card}/> : null); })];
     const stat = (cap: string, big: string, sub: string | null, bar: ReactNode) => <div className="v4-stat"><span className="cap">{cap}</span><strong>{big}</strong>{bar}{sub && <span className="sub">{sub}</span>}</div>;
     const one = (n0: number, t: number, tone = "pos") => <span className="v4-bar1" aria-hidden="true"><i className={tone} style={{ width: `${Math.round((100 * n0) / Math.max(1, t))}%` }}/></span>;
     return <Shell active="rackets">
@@ -487,8 +488,8 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
         </section>
 
         <MentionsProvider {...mxProps}>
-          <GlanceTable className="v4p-card v4p-srcs" title="What each source found"
-            sub={`${plural(rs.length, "reviewer")}${rdTone && redditCard ? " and Reddit & forum posts" : ""} · tap a row for the full summary`} head={null} rows={rows4} first={4}/>
+          <VideoProvider><GlanceTable className="v4p-card v4p-srcs" title="What each source found"
+            sub={`${plural(rs.length, "reviewer")}${rdTone && redditCard ? " and Reddit & forum posts" : ""} · tap a row for the full summary`} head={null} rows={rows4} first={4}/></VideoProvider>
         </MentionsProvider>
 
         {/* How players say it plays (design 03): the three takes as chips, then the vote boxes in a grid. */}
