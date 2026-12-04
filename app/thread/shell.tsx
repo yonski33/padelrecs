@@ -1,5 +1,5 @@
 // Every Thread page: the header, the page, the footer (README "Footer": "How the score works", never "How we score").
-import { v3Site } from "../../lib/thread/sites";
+import { v3Site, v4Site } from "../../lib/thread/sites";
 import type { ReactNode } from "react";
 import { ThreadHeader, type Section, type HeaderCta } from "./live/header";
 import { th } from "../../lib/thread/look";
@@ -20,7 +20,7 @@ export async function Shell({ active = null, cta, children }: { active?: Section
   // PickleballRecs has its own colours and fonts (owner 2026-11-19: the handoff README tokens), scoped by th-pb in thread.css;
   // th-pk is DiscGolfRecs' look (owner 2026-12-03): PickleballRecs, then SkinRecs the same day; LaptopRecs and CoffeeRecs share th-pb;
   // KeyboardRecs (2026-12-03) takes DiscGolfRecs' look too, with its own red-orange accent (th-kb).
-  return <div className={niche.id === "pickleball" ? "th th-pb th-pk" : niche.id === "laptop" ? "th th-pb th-lt" : niche.id === "coffee" ? "th th-pb th-pk th-cf" : niche.id === "running" ? "th th-pb th-pk th-rn" : niche.id === "keyboard" ? "th th-pb th-pk th-kb" : niche.id === "monitor" ? "th th-pb th-pk th-mn" : niche.id === "camera" ? "th th-pb th-pk th-ca" : niche.id === "skin" ? "th th-skin th-pk" : niche.id === "stackrecs" ? "th th-stack"
+  return <div className={niche.id === "pickleball" ? `th th-pb th-pk${v4Site(niche.id) ? " th-v4" : ""}` : niche.id === "laptop" ? "th th-pb th-lt" : niche.id === "coffee" ? "th th-pb th-pk th-cf" : niche.id === "running" ? "th th-pb th-pk th-rn" : niche.id === "keyboard" ? "th th-pb th-pk th-kb" : niche.id === "monitor" ? "th th-pb th-pk th-mn" : niche.id === "camera" ? "th th-pb th-pk th-ca" : niche.id === "skin" ? "th th-skin th-pk" : niche.id === "stackrecs" ? "th th-stack"
     : niche.id === "discgolf" ? "th th-dg" : niche.id === "padel" ? "th th-pr" : niche.id === "audio" ? "th th-audio" : niche.id === "simracing" ? "th th-pr th-srv3" : niche.id === "tennis" ? "th th-pr th-tnv3" : "th"}>
     <ThreadHeader active={active} {...(stories ? { stories } : {})} {...(cta ? { cta } : {})}/>
     {children}

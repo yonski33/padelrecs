@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { th, GUIDE_PATHS, THREAD_DEFAULT, guidesOn } from "../../../lib/thread/look";
 import { RacketSearch } from "../../racket-search";
 import { niche, catalogPath } from "../../../lib/niche";
-import { accountSite, reviewerPagesOn, forumSite } from "../../../lib/thread/sites";
+import { accountSite, reviewerPagesOn, forumSite, v4Site } from "../../../lib/thread/sites";
 import { useAccountState, signInHref } from "./use-account";
 
 /** The member zone's way in (PadelRecs accounts): "Sign in" for guests, the member's name when signed in, to /account. Read in
@@ -46,6 +46,9 @@ function Search({ id, shortcut = true }: { id: string; shortcut?: boolean }) {
 export type HeaderCta = { label: string; href: string };
 /** The community sites (owner 2026-12-03: PickleballRecs, then SkinRecs): "+ New post" in place of "Add a review" on every page. */
 const SITE_CTA: HeaderCta | undefined = forumSite(niche.id) ? { label: "+ New post", href: "/discussions/new" } : undefined;
+/** The v4 look (owner handoff 2026-12-04): the lowercase name with "recs" on the yellow marker, and "New post" without the plus. */
+const V4 = v4Site(niche.id);
+const V4_NAME = niche.site.name.replace(/Recs$/, "").toLowerCase();
 export function ThreadHeader({ active, stories = false, cta: pageCta }: { active: Section; /** Member stories are live (PadelRecs). */ stories?: boolean; cta?: HeaderCta }) {
   const cta = pageCta ?? SITE_CTA;
   const NAV = stories ? [...SITE_NAV, ["stories", "Stories", "/stories"] as [Exclude<Section, null>, string, string]] : SITE_NAV;
@@ -61,12 +64,13 @@ export function ThreadHeader({ active, stories = false, cta: pageCta }: { active
   }, [open]);
   return <header className="th-head">
     <div className="th-head-in">
-      <a className="th-logo" href={th("/")}><SiteMark/>{niche.site.name}</a>
+      {V4 ? <a className="th-logo th-logo4" href={th("/")} aria-label={niche.site.name}>{V4_NAME}<span>recs</span></a>
+        : <a className="th-logo" href={th("/")}><SiteMark/>{niche.site.name}</a>}
       <nav className="th-nav" aria-label="Main">{NAV.map(([k, label, href]) => <a key={k} href={th(href)} aria-current={active === k ? "page" : undefined}>{label}</a>)}</nav>
       <span className="th-grow"/>
       <Search id="th-q"/>
       {ACCOUNTS && <AccountLink className="th-acct"/>}
-      <a className="th-add" href={cta?.href ?? ADD}>{cta?.label ?? "Add a review"}</a>
+      <a className="th-add" href={cta?.href ?? ADD}>{V4 && cta ? cta.label.replace(/^\+\s*/, "") : cta?.label ?? "Add a review"}</a>
       <a className="th-add-plus" href={cta?.href ?? ADD} aria-label={cta?.label.replace(/^\+\s*/, "") ?? "Add a review"}>+</a>
       <button type="button" className="th-menu-btn" aria-expanded={open} aria-controls="th-menu" onClick={() => setOpen(o => !o)}>
         <span className="th-burger" aria-hidden="true"><i/><i/><i/></span>{open ? "Close" : "Menu"}

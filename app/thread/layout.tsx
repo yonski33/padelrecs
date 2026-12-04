@@ -7,6 +7,7 @@ import "./tn-colors.css";
 import "./skin-v3.css";
 // RunningRecs' colours on the community look (scoped to .th-rn).
 import "./running.css";
+import "./v4.css";
 import { niche } from "../../lib/niche";
 
 // Indexable: Thread serves the live addresses (lib/thread/look.ts THREAD_DEFAULT); each page reuses the live page's metadata.
@@ -42,6 +43,8 @@ SITE_FONTS.monitor = SITE_FONTS.padel;
 SITE_FONTS.camera = SITE_FONTS.padel;
 /** LaptopRecs on PickleballRecs' look (owner 2026-11-24: pickleball is the default copy for every site). */
 SITE_FONTS.laptop = SITE_FONTS.padel;
+/** The v4 look (lib/thread/sites.ts V4_SITES): Schibsted Grotesk everywhere. */
+SITE_FONTS.pickleball = [...SITE_FONTS.pickleball, "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"];
 /** SkinRecs in DiscGolfRecs' look too (owner 2026-12-03): Familjen Grotesk headings. */
 SITE_FONTS.skin = [SITE_FONTS.discgolf![0]!];
 

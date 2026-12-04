@@ -15,6 +15,9 @@ import { LEVEL_OPTS, type Level, type Style } from "./picks";
 import { countsLine, opinionsLabel, siteSentiment } from "../../../lib/thread/site-sentiment";
 import { W } from "../../../lib/thread/words";
 import { niche } from "../../../lib/niche";
+import { v4Site } from "../../../lib/thread/sites";
+/** The v4 look (owner handoff 2026-12-04): plain rank numbers, "N opinions", no level icons, "Fine-tune". */
+const V4 = v4Site(niche.id);
 import { LAPTOP_CATEGORIES } from "../../../lib/niche/laptop";
 import { useLaptopListMatch } from "./laptop-match";
 import type { LaptopWire } from "../../../lib/laptop-match";
@@ -169,7 +172,7 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
           <span>{mine ? "your match" : "quick match"}</span></span> })
       : <div className="tch-qm" role="group" aria-label="Quick match">
         <span className="tch-qm-l">{"I'm"}</span>
-        {LEVEL_OPTS.map(v => <button key={v} type="button" className="tch-chip" aria-pressed={picks.level === v} onClick={() => setPicks({ level: picks.level === v ? null : v })}>{LEVEL_ICON[v]}{LEVEL_WORD[v]}</button>)}
+        {LEVEL_OPTS.map(v => <button key={v} type="button" className="tch-chip" aria-pressed={picks.level === v} onClick={() => setPicks({ level: picks.level === v ? null : v })}>{V4 ? null : LEVEL_ICON[v]}{LEVEL_WORD[v]}</button>)}
         <span className="tch-qm-sep" aria-hidden="true"/>
         <span className="tch-qm-l">I want</span>
         {STYLES.map(([v, t]) => <button key={v} type="button" className="tch-chip" aria-pressed={picks.style === v} onClick={() => setPicks({ style: picks.style === v ? null : v })}>{t}</button>)}
@@ -177,7 +180,7 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
         <span className="tch-sticker" aria-hidden="true"><svg width="58" height="26" viewBox="0 0 58 26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M55 20C44 24 30 23 20 16 15 12.5 11 10 5 10"/><path d="M11 4.5L4.5 10l6.5 5"/></svg>
           <span>{mine ? "your match" : "quick match"}</span></span>
         {(mine || picks.arm) && <button type="button" className="tch-reset" onClick={() => setPicks({ level: null, style: null, arm: false })}>Reset</button>}
-        <button type="button" className="tch-ft" aria-expanded={ft} onClick={() => setFt(!ft)}>Not sure yet? <u>fine-tune</u> {ft ? "▴" : "▾"}</button>
+        <button type="button" className="tch-ft" aria-expanded={ft} onClick={() => setFt(!ft)}>{V4 ? <u>Fine-tune</u> : <>Not sure yet? <u>fine-tune</u> {ft ? "▴" : "▾"}</>}</button>
       </div>}
       {ft && <div className="tch-panel"><strong>Only show:</strong>
         {groups.map(g => <div key={g.k} className="tch-fg"><span className="tch-fg-h">{g.title}</span>
@@ -201,7 +204,7 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
           </div>
           {shown.map((r, i) => { const x = extra[r.id], m = pcts?.get(r.id) ?? null, t = r.pos + r.mix + r.neg;
             return <div key={r.id} className="tch-row">
-              <span className="tch-rank">{`#${i + 1}`}</span>
+              <span className="tch-rank">{V4 ? `${i + 1}` : `#${i + 1}`}</span>
               <a className="tch-ph" href={th(x?.href ?? r.href)} tabIndex={-1} aria-hidden="true">{r.pic ? <img src={r.pic} alt="" loading="lazy"/> : <span className="tch-noimg"/>}</a>
               <div className="tch-txt">
                 <span className="tch-name"><a href={th(x?.href ?? r.href)}>{named(r)}</a>{oneShape(r.shape) && <span className="tch-type">{oneShape(r.shape)}</span>}</span>
@@ -210,10 +213,10 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
               </div>
               <div className="tch-stat">
                 {mine && m != null ? <span className={`tch-match ${m >= 85 ? "g" : m >= 70 ? "y" : ""}`}>{`${m}% your match`}</span>
-                  : <span className="tch-n">{opinionsLabel(t, W.person)}</span>}
+                  : <span className="tch-n">{V4 ? `${t} ${t === 1 ? "opinion" : "opinions"}` : opinionsLabel(t, W.person)}</span>}
                 <span className="tch-bar" aria-hidden="true"><i className="p" style={{ flex: r.pos }}/><i className="m" style={{ flex: r.mix }}/><i className="n" style={{ flex: r.neg }}/></span>
                 <span className="tch-counts">{countsLine(siteSentiment(r))}</span>
-                <RowLinks href={r.href} x={x} {...(HS.community ? { label: `${HS.one[0]!.toUpperCase()}${HS.one.slice(1)} page ›`, price: false } : {})}/>
+                <RowLinks href={r.href} x={x} {...(HS.community ? { label: `${HS.one[0]!.toUpperCase()}${HS.one.slice(1)} page${V4 ? "" : " ›"}`, price: false } : {})}/>
               </div>
             </div>; })}
           {list.length === 0 && <div className="tch-none">{`No ${HS.many} match. `}<button type="button" onClick={clearAll}>Clear all</button></div>}
