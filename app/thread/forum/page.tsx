@@ -7,10 +7,11 @@ import { niche } from "../../../lib/niche";
 import { forumSite } from "../../../lib/thread/sites";
 import { Shell } from "../shell";
 import { Fonts } from "../live/community-ui";
+import { CW } from "../../../lib/thread/community-words";
 import { forumThreads } from "../forum-data";
 import { threadRows } from "../data";
 import { threadRankings } from "../rankings-data";
-import { ago, KIND } from "../../../lib/thread/forum";
+import { ago } from "../../../lib/thread/forum";
 import { withoutYear } from "../../../lib/brand-name";
 import { JsonLd, crumbs, base } from "../seo";
 import { forumListLd } from "../../../lib/thread/forum-ld";
@@ -31,7 +32,7 @@ export default async function CommunityPage() {
   const short = (id: string) => { const r = rackets.get(id); return r ? withoutYear(r.name) : null; };
   const posts: HubPost[] = hubPosts(threads, rackets, now);
   // Most talked-about: the paddles with the newest activity (a post or a reply), what it was and when.
-  const events = threads.flatMap(t => t.rackets[0] ? [{ id: t.rackets[0], at: t.at, what: t.flair ? `New ${KIND[t.flair].label.toLowerCase()}` : "New post" },
+  const events = threads.flatMap(t => t.rackets[0] ? [{ id: t.rackets[0], at: t.at, what: t.flair ? `New ${CW.flair[t.flair].toLowerCase()}` : "New post" },
     ...t.replies.map(r => ({ id: t.rackets[0]!, at: r.at, what: "New reply" }))] : []).sort((a, b) => b.at.localeCompare(a.at));
   const seen = new Set<string>(), talked: HubSide["talked"] = [];
   for (const e of events) { if (seen.has(e.id) || talked.length >= 4) continue; const r = rackets.get(e.id); if (!r) continue; seen.add(e.id);

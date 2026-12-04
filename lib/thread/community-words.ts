@@ -255,3 +255,6 @@ const SITES: Record<string, Words> = {
       discussion: "e.g. Do you need a stability shoe if you overpronate a little?" } },
 };
 export const CW: Words = SITES[niche.id] ?? PICKLEBALL;
+/** A flair as a list name in the site's own words ("Owner reviews", "Questions"; "My setup" and "Discussion" stay as they are):
+ *  the post page's breadcrumb. */
+export const flairMany = (k: ForumKind) => ["question", "review", "tip", "deal"].includes(k) ? `${CW.flair[k]}s` : CW.flair[k];
