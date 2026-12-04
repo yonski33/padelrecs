@@ -26,6 +26,7 @@ import { audioCreatorGroupsFor, traitGroupsForType } from "../../lib/thread/trai
 import { traitSeed } from "../../lib/thread/trait-seed";
 import { W } from "../../lib/thread/words";
 import { withoutYear, shortModel } from "../../lib/brand-name";
+import { coffeeYear } from "../../lib/coffee-specs";
 import { JsonLd, crumbs } from "./seo";
 import { paddleReviews } from "./paddle-reviews";
 import { CommunityPaddle, type CommunityPaddleView, type PdVideo } from "./live/community-paddle";
@@ -107,7 +108,10 @@ export async function CommunityPaddleBody({ slug }: { slug: string }) {
     similar: p.similar.map(s => ({ href: s.c.href, name: withoutYear(`${s.c.brand} ${s.c.name}`.replace(new RegExp(`^${s.c.brand}\\s+${s.c.brand}\\s+`, "i"), `${s.c.brand} `)), pic: s.c.pic, line: s.plus ?? s.c.line, pos: s.c.pos, mix: s.c.mix, neg: s.c.neg })),
     shops, ranked: p.ranked.map(x => ({ rank: x.rank, label: x.label, href: x.href })).sort((a, b) => a.rank - b.rank),
     // The catalog's specs (owner 2026-12-02), in the site's spec order; empty ones are left out, and the shape (already a pill).
-    specs: niche.specs.filter(s => s.column !== "shape").map(s => [s.label, String((full as Record<string, unknown> | undefined)?.[s.column] ?? "").trim()] as [string, string]).filter(([, v]) => v !== ""),
+    // CoffeeRecs (owner 2026-12-04): the checked release year last (db/specs/coffee.json `released`), never the catalogue's
+    // 2026 placeholder; products with no checked year show no row.
+    specs: [...niche.specs.filter(s => s.column !== "shape").map(s => [s.label, String((full as Record<string, unknown> | undefined)?.[s.column] ?? "").trim()] as [string, string]),
+      ...(niche.id === "coffee" ? [["Released", coffeeYear(r.slug)?.toString() ?? ""] as [string, string]] : [])].filter(([, v]) => v !== ""),
     // One item per Reddit thread (owner 2026-12-02: two comments from one thread looked doubled). A title from the link
     // ends in "…" when Reddit cut the link short.
     web: webItems(ctx.data.external.filter(e => e.racketId === r.id && e.sourcePlatform === "Reddit" && e.summary).sort((a, b) => (b.sourceDate ?? b.createdAt).localeCompare(a.sourceDate ?? a.createdAt)))
