@@ -10,7 +10,7 @@ import { creatorHome } from "../../lib/thread/creator-data";
 import { amazonLabel, rowExtras, type RowExtra } from "../../lib/thread/creator-home";
 import { shortShop } from "../../lib/thread/creators";
 import { padelOfferMap } from "../../lib/padel-offers";
-import { affiliateTag, amazonLink } from "../../lib/amazon";
+import { affiliateTag, amazonLink, amazonSearchLink } from "../../lib/amazon";
 
 type Row = { id: string; slug: string; href: string };
 /** Ranking rows only: a product with no current price but a saved Amazon item gets a plain Amazon link with no price. */
@@ -59,9 +59,14 @@ export async function rowLinks<R extends Row>(rows: R[], { pills = {}, hrefOf = 
 /** The v4 pages' shop per row (catalogue cards, ranking rows): the price as a number (null when it may not show) and the
  *  link, Amazon first, from the same links as rowLinks. */
 export type V4Shop = { usd: number | null; url: string; rel: string; where: string };
-export async function v4Shops<R extends Row>(rows: R[]): Promise<Record<string, V4Shop>> {
+export async function v4Shops<R extends Row & { name?: string }>(rows: R[], { amazonOnly = false }: { amazonOnly?: boolean } = {}): Promise<Record<string, V4Shop>> {
   const [links, home] = await Promise.all([rowLinks(rows, { amazonFallback: true }), creatorHome(niche.id)]);
-  return Object.fromEntries(rows.flatMap(r => { const x = links[r.id]?.price, p = home?.paddles[r.slug]; if (!x) return [];
+  const tag = amazonOnly && niche.amazon ? affiliateTag() ?? null : null;
+  return Object.fromEntries(rows.flatMap(r => { const x = links[r.id]?.price, p = home?.paddles[r.slug];
+    // amazonOnly (the v4 ranking lists, owner 2026-12-05): Amazon links only; a row without an Amazon item gets an Amazon
+    // search for its name, with no price.
+    if (amazonOnly && !x?.amazon) return tag && r.name ? [[r.id, { usd: null, url: amazonSearchLink(r.name, tag, niche.amazon!.marketplace), rel: "sponsored nofollow noopener", where: "Amazon" }]] : [];
+    if (!x) return [];
     const usd = x.amazon ? p?.amazon?.url === x.url ? p.amazon.usd ?? null : null : p?.price?.usd ?? null;
     return [[r.id, { usd, url: x.url, rel: x.rel, where: x.amazon ? "Amazon" : p?.price?.shop ? shortShop(p.price.shop) : "Check price" }]]; }));
 }
