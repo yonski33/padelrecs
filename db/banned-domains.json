@@ -1,5 +1,5 @@
 {
- "_note": "Blog/web domains banned as review sources per site schema (AI-written, content farms, or shops that don't test). Owner-approved list 2026-11-28 from grok-share/jobs/blog-domain-vet (48 domains) plus PickleTip and Dash Pickleball (#796). scripts/hide-banned-blog-domains.mts hides their reviews; tests/banned-domains.test.ts keeps them out of the content files.",
+ "_note": "Blog/web domains banned as review sources per site schema (AI-written, content farms, or shops that don't test). Owner-approved list 2026-11-28 from grok-share/jobs/blog-domain-vet (48 domains) plus PickleTip and Dash Pickleball (#796). scripts/hide-banned-blog-domains.mts hides their reviews; tests/banned-domains.test.ts keeps them out of the content files. runningrecs: dailyrunningco.com (content farm, grok-share/jobs/running-blog-domain-vet, 2026-12-05).",
  "pickleballrecs": [
   "dashpickleball.com",
   "paddlecompare.com",
@@ -69,5 +69,8 @@
   "coffeeaffection.com",
   "espressooutlet.net",
   "majestycoffee.com"
+ ],
+ "runningrecs": [
+  "dailyrunningco.com"
  ]
 }
