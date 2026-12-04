@@ -9,7 +9,7 @@ import { KIND, memberHref, FORUM_TITLE, FORUM_BODY, type ForumKind } from "../..
 import { NAME_MAX, NAME_MIN } from "../../../lib/thread/display-name";
 import { useAccountState, signInHref } from "./use-account";
 import { savedName, saveName } from "./name";
-import { Av, Flair, FLAIR, FLAIR_FILTER, FLAIR_PICK, PaddleTags, Rules, copyLink, plural, useToast, type TagPaddle } from "./community-ui";
+import { Av, FLAIR, FLAIR_FILTER, FLAIR_PICK, PaddleTags, RULES, copyLink, plural, useToast, type TagPaddle } from "./community-ui";
 import { useOwner } from "./community-mod";
 export { avOf, ini } from "./community-ui";
 
@@ -27,37 +27,42 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
   const all = useMemo(() => [...mine, ...posts], [mine, posts]);
   const shown = useMemo(() => { const w = q.trim().toLowerCase();
     return all.filter(p => (!fl || p.flair === fl) && (!w || `${p.title} ${p.paddle?.name ?? ""}`.toLowerCase().includes(w))); }, [all, fl, q]);
+  // Feed rows in the "Discussions Feed" look (owner file 2026-12-04): avatar column, name · time · type, a bold title, two
+  // lines of the post, the tagged product, then replies and Share. One white card holds every row.
   const row = (p: HubPost, i: number) => { const href = p.slug ? `/discussions/${p.slug}` : undefined;
-    return <article key={p.slug || `new-${i}`} className="post" hidden={i >= shownN}>
-      <div className="meta"><Av n={p.who}/><b><a className="nm" href={memberHref(p.who)}>{p.who}</a></b>{p.playsIt && <span className="own">{CW.owns}</span>}<span className="dot">{p.ago}</span></div>
-      <h2>{href ? <a href={href}>{p.title}</a> : p.title}</h2>
-      {(p.flair || p.paddle) && <div className="tags"><Flair k={p.flair}/>{p.paddle && <a className="pchip" href={p.paddle.href}>{p.paddle.pic ? <img src={p.paddle.pic} alt="" loading="lazy"/> : CW.icon}{p.paddle.name}</a>}</div>}
-      {p.excerpt && <p className="ex">{p.excerpt}</p>}
-      <div className="acts"><a className="act" href={href ? `${href}#replies` : "#"}>{`${p.replies ? plural(p.replies, "reply", "replies") : "Reply"}`}</a>
-        {href && <button type="button" className="act" onClick={() => copyLink(href, toast.show)}>Share</button>}
-        {owner && href && <a className="act mod" href={`${href}#mod`}>Moderate</a>}</div>
+    return <article key={p.slug || `new-${i}`} className="post fd-post" hidden={i >= shownN}>
+      <Av n={p.who}/>
+      <div className="fd-b">
+        <div className="meta"><b><a className="nm" href={memberHref(p.who)}>{p.who}</a></b>{p.playsIt && <span className="own">{CW.owns}</span>}<span className="dot">{p.ago}</span>
+          {p.flair && <span className="dot fd-ty" style={{ color: KIND[p.flair].fg }}><i style={{ background: KIND[p.flair].fg }} aria-hidden="true"/>{FLAIR[p.flair]}</span>}</div>
+        <h2>{href ? <a href={href}>{p.title}</a> : p.title}</h2>
+        {p.excerpt && <p className="ex">{p.excerpt}</p>}
+        {p.paddle && <div className="tags"><a className="pchip" href={p.paddle.href}>{p.paddle.pic ? <img src={p.paddle.pic} alt="" loading="lazy"/> : CW.icon}{p.paddle.name}</a></div>}
+        <div className="acts"><a className="act fd-rp" href={href ? `${href}#replies` : "#"}><i aria-hidden="true"/>{`${p.replies ? plural(p.replies, "reply", "replies") : "Reply"}`}</a>
+          {href && <button type="button" className="act" onClick={() => copyLink(href, toast.show)}>Share</button>}
+          {owner && href && <a className="act mod" href={`${href}#mod`}>Moderate</a>}</div>
+      </div>
     </article>; };
-  return <div className="cv"><div className="page">
-    <section className="hero"><h1>{CW.heroTitle ?? <>{`The ${CW.sport} `}<span className="hl">community</span></>}</h1>
-      <p className="sub">{CW.heroSub}</p></section>
-    <main><div className="panel" id="hub-list">
+  const hi = CW.pinTitle.replace(/^New here\?\s*/, "");
+  return <div className="cv"><div className="page fd">
+    <main>
+      <div className="fd-head"><h1>Discussions</h1><p>{CW.heroSub}</p></div>
       <Composer paddles={paddles} toast={toast.show} onPosted={p => { setMine(m => [p, ...m]); setFl(""); setQ(""); }}/>
-      <div className="bar"><div className="flt" role="group" aria-label="Filter by flair">
-        <button type="button" className="chip" aria-pressed={!fl} onClick={() => { setFl(""); setShownN(PAGE); }}>All</button>
-        {FLAIR_FILTER.map(k => <button key={k} type="button" className="chip" aria-pressed={fl === k} onClick={() => { setFl(fl === k ? "" : k); setShownN(PAGE); }}>{FLAIR[k]}</button>)}</div></div>
-      {q && <p className="meta" style={{ margin: "10px 0 0", fontSize: 13 }}>{`Posts about “${q}”`} · <button type="button" className="act" style={{ height: 22 }} onClick={() => setQ("")}>Show all</button></p>}
-      <a className="pin" href={`/discussions/new?type=discussion&t=${encodeURIComponent(CW.hiTitle)}`}><span style={{ fontSize: 18 }} aria-hidden="true">📌</span>
-        <span><b>{CW.pinTitle}</b><small>{CW.pinSub}</small></span></a>
-      <div id="feed">{shown.length ? shown.map(row) : <div className="empty">{all.length ? "No posts here yet." : "Nothing here yet."} <a href="/discussions/new" style={{ textDecoration: "underline" }}>Start a post</a></div>}</div>
+      <div className="fd-tabs"><div className="flt" role="group" aria-label="Filter by type">
+        <button type="button" className="fd-tab" aria-pressed={!fl} onClick={() => { setFl(""); setShownN(PAGE); }}>All</button>
+        {FLAIR_FILTER.map(k => <button key={k} type="button" className="fd-tab" aria-pressed={fl === k} onClick={() => { setFl(fl === k ? "" : k); setShownN(PAGE); }}>{FLAIR[k]}</button>)}</div>
+        <span className="fd-sort">Newest first</span></div>
+      {q && <p className="meta fd-q">{`Posts about “${q}”`} · <button type="button" className="act" onClick={() => setQ("")}>Show all</button></p>}
+      <a className="fd-new" href={`/discussions/new?type=discussion&t=${encodeURIComponent(CW.hiTitle)}`}><b>New here?</b>
+        <span>{`${hi}: ${CW.pinSub.charAt(0).toLowerCase()}${CW.pinSub.slice(1)}.`}</span><u>Introduce yourself</u></a>
+      <div id="feed" className="fd-list">{shown.length ? shown.map(row) : <div className="empty">{all.length ? "No posts here yet." : "Nothing here yet."} <a href="/discussions/new" style={{ textDecoration: "underline" }}>Start a post</a></div>}</div>
       {shown.length > shownN && <div className="more"><button type="button" className="pill" onClick={() => setShownN(n => n + PAGE)}>Load more posts</button></div>}
-    </div></main>
+    </main>
     <aside><div className="side">
-      <div className="card"><h3>Got something to share?</h3><p>{CW.shareSub}</p>
-        <a className="pill br" href="/discussions/new" style={{ width: "100%", justifyContent: "center" }}>＋ New post</a></div>
-      {side.talked.length > 0 && <div className="card"><h3>{`Most talked-about ${CW.items}`}</h3>{side.talked.map(d => <a key={d.href} className="lnk" href={d.href}>
-        {d.pic ? <img src={d.pic} alt="" loading="lazy"/> : <span className="ph0"/>}<span>{d.name}<br/><small>{d.note}</small></span></a>)}</div>}
-      {side.rankings.length > 0 && <div className="card navy"><h3>Rankings</h3>{side.rankings.map(r => <a key={r.href} href={r.href}>{r.label} <span>→</span></a>)}</div>}
-      <Rules/>
+      {side.talked.length > 0 && <div className="fd-side"><h3>{`Most talked-about ${CW.items}`}</h3><div className="fd-box">{side.talked.map((d, i) => <a key={d.href} className="fd-talk" href={d.href}>
+        <span className="n">{i + 1}</span>{d.pic ? <img src={d.pic} alt="" loading="lazy"/> : <span className="ph0"/>}<span className="t">{d.name}<small>{d.note}</small></span></a>)}</div></div>}
+      {side.rankings.length > 0 && <div className="fd-side"><h3>Rankings</h3><div className="fd-rk">{side.rankings.map(r => <a key={r.href} href={r.href}>{r.label}</a>)}</div></div>}
+      <div className="fd-rules"><h3>House rules</h3><ol>{RULES.map((r, i) => <li key={r}><b>{i + 1}</b><span>{r}</span></li>)}</ol></div>
     </div></aside>
   </div>{toast.node}</div>;
 }
@@ -69,7 +74,7 @@ function Composer({ paddles, toast, onPosted }: { paddles: TagPaddle[]; toast: (
   const [kind, setKind] = useState<ForumKind | null>(null), [tags, setTags] = useState<TagPaddle[]>([]), [busy, setBusy] = useState(false), [msg, setMsg] = useState("");
   const [signIn, setSignIn] = useState("/account");
   useEffect(() => { setName(savedName()); setSignIn(signInHref()); }, []);
-  const start = () => { setOpen(true); if (!token.current) fetch("/api/forum?token=1", { cache: "no-store" }).then(r => r.ok ? r.json() : null)
+  const start = (k?: ForumKind) => { setOpen(true); if (k) setKind(k); if (!token.current) fetch("/api/forum?token=1", { cache: "no-store" }).then(r => r.ok ? r.json() : null)
     .then((b: { token?: string } | null) => { token.current = b?.token ?? ""; }).catch(() => {});
     setTimeout(() => document.getElementById(out && !name ? "cn" : "ct")?.focus(), 0); };
   const reset = () => { setTitle(""); setBody(""); setKind(null); setTags([]); setMsg(""); setOpen(false); };
@@ -93,7 +98,10 @@ function Composer({ paddles, toast, onPosted }: { paddles: TagPaddle[]; toast: (
       setMsg(b.error ?? "Could not post that. Try again?");
     } catch { setMsg("Could not post that. Try again?"); } finally { setBusy(false); }
   };
-  if (!open) return <label className="composer"><Av n="?" md/><input placeholder="Share a review, a tip or a question…" aria-label="Start a post" onFocus={start} readOnly/></label>;
+  if (!open) return <div className="composer fd-comp"><Av n={me && me !== "checking" ? me.name : name || "?"} md/>
+    <input placeholder="Share a review, a tip or a question…" aria-label="Start a post" onFocus={() => start()} readOnly/>
+    <span className="fd-ks">{(["review", "tip", "question"] as ForumKind[]).map(k => <button key={k} type="button" onClick={() => start(k)}>{KIND[k].label.replace(/^Player /, "").replace(/^./, c => c.toUpperCase())}</button>)}</span>
+    <button type="button" className="fd-post-b" onClick={() => start()}>Post</button></div>;
   return <div className="cform">
     <div className="who"><span>Posting as</span>{out ? <><input id="cn" value={name} onChange={e => setName(e.target.value)} placeholder="Your name" maxLength={NAME_MAX} aria-label="Your name" autoComplete="nickname"/>
       <small>No account needed · <a href={signIn}>Sign in</a></small></> : <b style={{ color: "var(--ink)" }}>{me === "checking" ? "…" : me.name}</b>}</div>

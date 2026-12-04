@@ -409,3 +409,81 @@ body:has(.th-srv3 .cv), body:has(.th-srv3 .cv) .th { background: #f1f0e8; }
   --head: 'Barlow Condensed', 'Arial Narrow', sans-serif; }
 body:has(.th-tnv3 .cv), body:has(.th-tnv3 .cv) .th { background: #f1f0e8; }
 .th-tnv3 .cv.cv .hero h1 { color: #171717; } .th-tnv3 .cv .hero { border-color: #171717; }
+/* Discussions feed, modern look (owner file "PickleballRecs Discussions Feed", 2026-12-04), every forum site in its own tokens:
+   a plain page title, a composer card, underline type tabs, a "New here?" strip, one white card of rows (avatar column, coloured
+   type dot, bold title, two lines), and a quiet sidebar (numbered most talked-about, ranking chips, dark house rules). Thin 1px
+   lines and 12px corners here instead of the 2px ink frames. */
+.cv .fd { --fdhl: var(--hlb, #f6df6b); gap: 40px; grid-template-columns: minmax(0, 1fr) 320px; padding-top: 28px; }
+.cv .fd > main { display: flex; flex-direction: column; gap: 18px; padding-top: 0; }
+.cv .fd aside { padding-top: 0; }
+.cv .fd-head h1:not(#_) { margin: 0; font-family: var(--font); font-size: 36px; font-weight: 800; letter-spacing: -0.035em; line-height: 1; color: var(--ink); text-transform: none; }
+.cv .fd-head p { margin: 8px 0 0; font-size: 15px; color: var(--text); }
+.cv .composer.fd-comp:not(#_) { margin: 0; border-radius: 12px; border: 1px solid var(--line); background: #fff; padding: 12px 14px; gap: 12px; cursor: default; }
+.cv .fd-comp .av.md { width: 34px; height: 34px; font-size: 12px; background: var(--navy) !important; color: #fff; }
+.cv .fd-comp input { font-size: 15px; cursor: text; }
+.cv .fd-ks { display: flex; gap: 6px; }
+.cv .fd-ks button { font-size: 13px; color: var(--text); padding: 6px 10px; border-radius: 6px; background: var(--soft); cursor: pointer; }
+.cv .fd-ks button:hover { color: var(--ink); background: var(--line); }
+.cv .fd-comp .fd-post-b { background: var(--navy); color: #fff; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 8px; cursor: pointer; }
+.cv .fd-comp .fd-post-b:hover { background: var(--navy2); }
+.cv .fd .cform { border-radius: 12px; border: 1px solid var(--line); }
+.cv .fd-tabs { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
+.cv .fd-tabs .flt { gap: 22px; }
+.cv .fd-tab { flex: none; padding: 10px 0 !important; margin-bottom: -1px; border-bottom: 2px solid transparent !important; font-size: 14px; font-weight: 500; color: var(--meta); cursor: pointer; white-space: nowrap; }
+.cv .fd-tab:hover { color: var(--ink); }
+.cv .fd-tab[aria-pressed="true"] { border-bottom-color: var(--ink) !important; color: var(--ink); font-weight: 700; }
+.cv .fd-sort { flex: none; font-size: 13px; color: var(--meta); }
+.cv .fd-q { margin: -6px 0 0; font-size: 13px; } .cv .fd-q .act { height: 22px; }
+.cv a.fd-new:not(#_) { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 12px 16px; background: color-mix(in oklab, var(--fdhl) 28%, #fff); border-radius: 10px; font-size: 14px; }
+.cv .fd-new b { font-weight: 700; } .cv .fd-new span { flex: 1; min-width: 200px; color: var(--text); }
+.cv .fd-new u { font-weight: 600; text-underline-offset: 3px; }
+.cv .fd-new:hover u { color: var(--ink); text-decoration-thickness: 2px; }
+.cv .fd-list { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cv .fd-list .empty { padding: 32px 16px; }
+.cv .post.fd-post { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; margin: 0; padding: 20px 22px; border-radius: 0; border-bottom: 1px solid var(--line); }
+.cv .post.fd-post:last-child { border-bottom: 0; }
+.cv .post.fd-post[hidden] { display: none; }
+.cv .post.fd-post::before { display: none; }
+.cv .post.fd-post:hover { background: var(--hv); }
+.cv .fd-post > .av { width: 40px; height: 40px; font-size: 13px; position: relative; z-index: 1; }
+.cv .fd-b { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cv .fd-b .meta { font-size: 13px; }
+.cv .fd-ty { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.cv .fd-ty i { width: 7px; height: 7px; border-radius: 2px; }
+.cv.cv .fd-post h2 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+.cv .fd-post .ex { margin: 0; font-size: 15px; line-height: 1.55; -webkit-line-clamp: 2; }
+.cv .fd-post .tags { margin: 2px 0 0; position: relative; z-index: 1; }
+.cv .fd-post .acts { gap: 10px; margin: 2px 0 0 -8px; }
+.cv .fd-post .act { font-size: 13px; }
+.cv a.fd-rp:not(#_) { color: var(--ink); }
+.cv .fd-rp i { width: 12px; height: 10px; border: 1.5px solid currentColor; border-radius: 3px; }
+.cv .fd-side { display: flex; flex-direction: column; gap: 10px; }
+.cv.cv .fd-side h3, .cv.cv .fd-rules h3 { margin: 0; font-family: var(--font); font-size: 13px; font-weight: 700; color: var(--meta); letter-spacing: 0; }
+.cv .fd-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cv .fd-talk { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.cv .fd-talk:last-child { border-bottom: 0; } .cv .fd-talk:hover { background: var(--hv); }
+.cv .fd-talk .n { width: 12px; font-size: 13px; font-weight: 700; color: var(--meta); }
+.cv .fd-talk img, .cv .fd-talk .ph0 { flex: none; width: 36px; height: 44px; border-radius: 6px; background: var(--soft); object-fit: contain; padding: 2px; }
+.cv .fd-talk .t { display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: 14px; font-weight: 600; }
+.cv .fd-talk small { font-size: 12px; font-weight: 400; color: var(--meta); }
+.cv .fd-rk { display: flex; flex-wrap: wrap; gap: 6px; }
+.cv .fd-rk a { font-size: 13px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.cv .fd-rk a:hover { border-color: var(--ink); }
+.cv .fd-rules { display: flex; flex-direction: column; gap: 10px; padding: 18px; background: var(--navy); border-radius: 12px; }
+.cv.cv .fd-rules h3 { font-size: 15px; color: #fff; }
+.cv .fd-rules ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.cv .fd-rules li { display: flex; gap: 10px; font-size: 14px; line-height: 1.4; color: #f4f3ee; }
+.cv .fd-rules li b { color: var(--fdhl); font-weight: 700; }
+/* PickleballRecs and SkinRecs leave --hlb unset in .cv: pickleball's yellow by default above, skin's rose here. */
+.th-skin .cv .fd { --fdhl: oklch(0.86 0.06 20); }
+@media (max-width: 960px) {
+  .cv .fd { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 18px; }
+  .cv .fd-ks { display: none; }
+}
+@media (max-width: 700px) { .cv .fd-sort { display: none; } }
+@media (max-width: 520px) {
+  .cv .fd-head h1:not(#_) { font-size: 30px; }
+  .cv .post.fd-post { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; padding: 16px 14px; }
+  .cv .fd-post > .av { width: 32px; height: 32px; font-size: 11px; }
+  .cv.cv .fd-post h2 { font-size: 17px; }
+}
