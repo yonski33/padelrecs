@@ -256,21 +256,8 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
 .th-v4:not(#_) .v4-src .ln { font-size: 14.5px; line-height: 1.45; color: var(--v4-ink); }
 .th-v4:not(#_) .v4-src .pm::before { content: "›"; display: block; font-size: 20px; line-height: 1; color: var(--v4-mute); text-align: center; transition: transform .15s; }
 .th-v4:not(#_) .v4-src[open] .pm::before { transform: rotate(90deg); }
-.th-v4:not(#_) .v4-src-b { padding: 4px 4px 20px 46px; }
+.th-v4:not(#_) .v4-src-b { padding: 4px 4px 22px 46px; }
 /* The full summary inside a row: no card frame and no repeated name line; the video on the right. */
-.th-v4:not(#_) .v4-src-b :is(.thc-card, .en-xp, .thc-xp, .thc-box1) { border: 0; box-shadow: none; padding: 0; margin: 0; background: none; border-radius: 0; }
-.th-v4:not(#_) .v4-src-b .thc-card { display: flex; flex-direction: row-reverse; gap: 24px; align-items: flex-start; }
-.th-v4:not(#_) .v4-src-b .thc-card-b { flex: 1; min-width: 0; }
-.th-v4:not(#_) .v4-src-b .thc-media { flex: none; width: 220px; }
-.th-v4:not(#_) .v4-src-b .thc-card-top { display: none; }
-.th-v4:not(#_) .v4-src-b .thc-q { font-family: var(--v4-font); font-size: 18px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 12px; }
-.th-v4:not(#_) .v4-src-b .thc-q a { color: inherit; }
-.th-v4:not(#_) .v4-src-b .thc-boxes { gap: 10px; }
-.th-v4:not(#_) .v4-src-b .thc-box { background: #f8f7f2; border: 1px solid var(--v4-div); border-radius: 10px; box-shadow: none; }
-.th-v4:not(#_) .v4-src-b .thc-sum { font-family: var(--v4-font); font-size: 15px; line-height: 1.6; color: var(--v4-ink2); }
-.th-v4:not(#_) .v4-src-b .thc-sum mark { background: linear-gradient(transparent 55%, var(--v4-mark) 55%); color: inherit; }
-.th-v4:not(#_) .v4-src-b .thc-pm { border: 0; border-radius: 999px; font-size: 12px; padding: 3px 9px; background: #e8f3ec; color: #2e6b4f; box-shadow: none; }
-.th-v4:not(#_) .v4-src-b .thc-pm.neg { background: #fbe9e5; color: #a3463a; }
 .th-v4:not(#_) .v4p-srcs .thc-g-tog { display: block; margin: 14px auto 0; font-family: var(--v4-font); font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 10px; border: 0; background: var(--v4-track); color: var(--v4-ink); box-shadow: none; cursor: pointer; }
 /* Votes, compared, discussion. */
 .th-v4:not(#_) .v4p-vote > section { border: 0; padding: 0; margin: 0; box-shadow: none; background: none; }
@@ -310,8 +297,6 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
   .th-v4:not(#_) .v4-src .ln { grid-column: 1 / -1; grid-row: 2; font-size: 14px; }
   .th-v4:not(#_) .v4-src .pm { grid-column: 3; grid-row: 1; }
   .th-v4:not(#_) .v4-src-b { padding: 4px 0 18px; }
-  .th-v4:not(#_) .v4-src-b .thc-card { flex-direction: column; }
-  .th-v4:not(#_) .v4-src-b .thc-media { width: 100%; }
 }
 /* Fixes after the first look. */
 .th-v4:not(#_) .v4p-buy .note { display: block; }
@@ -375,3 +360,30 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
 .th-v4:not(#_) .v4f-out { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; line-height: 21px; color: #6b706a; }
 .th-v4:not(#_) .v4f-hint b { font-weight: 600; }
 .th-v4:not(#_) .v4f-out .thc-fit-txt { color: #1c2420; }
+
+/* A source's full summary (owner 2026-12-04: RedRecs' review card, its own values). */
+.th-v4:not(#_) .v4-rv { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; font-family: var(--v4-font); color: #1c2420; }
+.th-v4:not(#_) .v4-rv-main { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.th-v4:not(#_) .v4-rv-q { font-size: 16px; font-weight: 600; line-height: 1.45; }
+.th-v4:not(#_) .v4-rv-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.th-v4:not(#_) .v4-rv-boxes > div { background: #fff; border: 1px solid #e9e8e1; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.45; }
+.th-v4:not(#_) .v4-rv-boxes :is(.pos, .neg) { font-size: 12px; font-weight: 700; }
+.th-v4:not(#_) .v4-rv-boxes .pos { color: #2e6b4f; }
+.th-v4:not(#_) .v4-rv-boxes .neg { color: #a53f26; }
+.th-v4:not(#_) .v4-rv-p { margin: 0; font-size: 14px; line-height: 1.6; color: #3d4641; }
+.th-v4:not(#_) .v4-rv-p mark { background: linear-gradient(transparent 55%, oklch(0.92 0.14 100) 0); color: inherit; font-weight: 600; padding: 0 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.th-v4:not(#_) .v4-rv-more { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: #1c2420; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; box-shadow: none; height: auto; }
+.th-v4:not(#_) .v4-rv-best { font-size: 14px; color: #3d4641; }
+.th-v4:not(#_) .v4-rv-best strong { font-weight: 700; }
+.th-v4:not(#_) .v4-rv-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-size: 13px; }
+.th-v4:not(#_) .v4-rv-links a { color: #2e6b4f; font-weight: 600; text-decoration: none; }
+.th-v4:not(#_) .v4-rv-links a.v4-rv-watch { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 6px; background: #1c2b25; color: #fff; font-size: 13px; font-weight: 600; }
+.th-v4:not(#_) .v4-rv-watch .yt { width: 0; height: 0; border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.th-v4:not(#_) .v4-rv-thumb { position: relative; flex: 0 0 200px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #1c2420; display: block; }
+.th-v4:not(#_) .v4-rv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.th-v4:not(#_) .v4-rv-thumb i { position: absolute; left: 50%; top: 50%; width: 48px; height: 34px; margin: -17px 0 0 -24px; border-radius: 9px; background: rgba(23, 23, 23, .82); transition: background .15s; }
+.th-v4:not(#_) .v4-rv-thumb i::after { content: ""; position: absolute; left: 19px; top: 10px; border-left: 13px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.th-v4:not(#_) .v4-rv-thumb:hover i { background: #e62117; }
+.th-v4:not(#_) .v4-rv-thumb span { position: absolute; right: 6px; bottom: 6px; background: rgba(0, 0, 0, .75); color: #fff; font-size: 11px; padding: 1px 5px; border-radius: 3px; }
+@media (max-width: 760px) { .th-v4:not(#_) .v4-rv-thumb { flex: 1 1 100%; } }
+.th-v4:not(#_) .v4-src-b :is(.en-xp, .thc-xp, .thc-box1) { border: 0; box-shadow: none; padding: 0; margin: 0; background: none; border-radius: 0; }
