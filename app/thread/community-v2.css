@@ -489,14 +489,34 @@ body:has(.th-tnv3 .cv), body:has(.th-tnv3 .cv) .th { background: #f1f0e8; }
 }
 /* Discussions feed as the owner mockup (2026-12-04): a 1240px page with 40px sides (800px feed + 320px sidebar), Schibsted
    Grotesk, the near-white page and quiet lines on every forum site; PickleballRecs (and the sites in its look) also take the
-   mockup's green-black ink in place of navy. Only the feed page: posts, members and the rest keep the site's look. */
-.th .cv:has(> .page.fd) { --font: 'Schibsted Grotesk', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif; --page: #fbfaf6; --line: #e2e1da; --soft: #f4f3ee; --hv: #fcfbf7; }
-body:has(.cv > .page.fd), body:has(.cv > .page.fd) .th { background: #fbfaf6; }
-.cv .page.fd { max-width: 1240px; padding: 36px 40px 56px; }
+   mockup's green-black ink in place of navy. The single post page (.page.pg) too since 2026-12-04; members and the rest keep the site's look. */
+.th .cv:has(> :is(.page.fd, .page.pg)) { --font: 'Schibsted Grotesk', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif; --page: #fbfaf6; --line: #e2e1da; --soft: #f4f3ee; --hv: #fcfbf7; }
+body:has(.cv > :is(.page.fd, .page.pg)), body:has(.cv > :is(.page.fd, .page.pg)) .th { background: #fbfaf6; }
+.cv :is(.page.fd, .page.pg) { max-width: 1240px; padding: 36px 40px 56px; }
 /* The site's tabular numbers give Schibsted full-width colons and commas ("tip : keep"). */
-.cv .page.fd, .cv .page.fd * { font-feature-settings: normal; font-variant-numeric: normal; }
+.cv :is(.page.fd, .page.pg), .cv :is(.page.fd, .page.pg) * { font-feature-settings: normal; font-variant-numeric: normal; }
 .cv .fd-list .post.fd-post { border-bottom-color: #eeede7; } .cv .fd-box .fd-talk { border-bottom-color: #eeede7; }
 .cv .fd-rk a { border-color: #d6d3c7; }
-.th-pk:not(.th-skin) .cv:has(> .page.fd) { --ink: #1c2420; --text: #3d4641; --meta: #5b625d; --navy: #1c2b25; --navy2: #2e3f37; }
-@media (max-width: 960px) { .cv .page.fd { padding: 24px 22px 48px; } }
-@media (max-width: 520px) { .cv .page.fd { padding: 18px 14px 40px; } }
+.th-pk:not(.th-skin) .cv:has(> :is(.page.fd, .page.pg)) { --ink: #1c2420; --text: #3d4641; --meta: #5b625d; --navy: #1c2b25; --navy2: #2e3f37; }
+@media (max-width: 960px) { .cv :is(.page.fd, .page.pg) { padding: 24px 22px 48px; } }
+@media (max-width: 520px) { .cv :is(.page.fd, .page.pg) { padding: 18px 14px 40px; } }
+/* The post page in the feed's look (owner 2026-12-04): its 800px column + 320px sidebar, white cards in 1px lines and 12px
+   corners instead of the 2px ink frames, text-font headings, and house rules as the feed's dark card. */
+.cv .page.pg { grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; }
+.cv .page.pg > main { padding-top: 0; }
+.cv .pg :is(.panel, .card) { border: 1px solid var(--line); border-radius: 12px; }
+.cv .pg .panel { padding: 22px 24px; margin-bottom: 20px; }
+.cv .pg .crumbs { padding: 0 0 14px; }
+.cv.cv .pg h1.pt { margin: 14px 0 10px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+.cv .pg .body p { color: var(--text); line-height: 1.6; }
+.cv.cv .pg .sh { font-family: var(--font); font-size: 20px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 14px; }
+.cv.cv .pg .card h3 { font-family: var(--font); font-size: 15px; font-weight: 700; letter-spacing: 0; }
+.cv .pg .reply { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; }
+.cv .pg .reply:hover { border-color: #cfccc0; }
+.cv .pg .side { gap: 20px; }
+.cv .pg .card:has(> .rules) { background: var(--navy); border-color: var(--navy); padding: 18px; }
+.cv.cv .pg .card:has(> .rules) h3 { color: #fff; }
+.cv .pg .card .rules li { border-top: 0; padding: 5px 0; color: #f4f3ee; line-height: 1.4; }
+.cv .pg .card .rules li::before { color: var(--fdhl, #f6df6b); font-weight: 700; }
+.cv .pg { --fdhl: var(--hlb, #f6df6b); } .th-skin .cv .pg { --fdhl: oklch(0.86 0.06 20); }
+@media (max-width: 960px) { .cv .page.pg { grid-template-columns: minmax(0, 1fr); } .cv.cv .pg h1.pt { font-size: 24px; } .cv .pg .panel { padding: 18px; } }
