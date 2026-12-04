@@ -151,7 +151,12 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   const FORUM = forumSite(niche.id);
   const [talkReviews, forum] = FORUM ? await Promise.all([paddleReviews(d.r.id), forumThreads()]) : [undefined, null];
   const postsN = forum ? forum.threads.filter(t => t.community && t.rackets.includes(d.r.id)).length : 0, talkName = withoutYear(d.r.name);
-  const talk = <section className="thc-sec2 thc-comments"><Comments page={`racket:${d.r.id}`} title="Discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []} reviews={talkReviews}/>
+  // Forum sites (owner file "PickleballRecs Product Comments", 2026-12-04): the comments in the modern look, titled for the site's
+  // people ("Player discussion"; plain "Discussion" where the word is "owner" or "community") with a product-named prompt.
+  const talkTitle = FORUM && !["owner", "community"].includes(W.person) ? `${W.Person} discussion` : "Discussion";
+  const talkPrompt = `${W.person === "player" ? "Played with" : "Tried"} the ${talkName}? Share how it went`;
+  const talk = <section className={`thc-sec2 thc-comments${FORUM ? " thc-cm2" : ""}`}><Comments page={`racket:${d.r.id}`} title={talkTitle} avatars nicknames={niche.form.quickVote?.nicknames ?? []} reviews={talkReviews}
+    {...(FORUM ? { modern: true, prompt: talkPrompt, placeholder: talkPrompt } : {})}/>
     {postsN > 0 && <a className="thc-seeall" href={`/discussions?q=${encodeURIComponent(talkName)}`}>{`${postsN} community ${postsN === 1 ? "post" : "posts"} about the ${talkName} →`}</a>}</section>;
   // Reviews include the TikTok takes (owner 2026-11-22): `rs` counts one per reviewer, `feed` holds every card.
   // Paddle page v3 (owner handoff 2026-11-26: every review count on the page agrees): one card per counted review, a TikTok
