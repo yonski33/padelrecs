@@ -160,7 +160,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   // people ("Player discussion"; plain "Discussion" where the word is "owner" or "community") with a product-named prompt.
   const talkTitle = FORUM && !["owner", "community"].includes(W.person) ? `${W.Person} discussion` : "Discussion";
   const talkPrompt = `${W.person === "player" ? "Played with" : "Tried"} the ${talkName}? Share how it went`;
-  const talk = <section className={`thc-sec2 thc-comments${FORUM ? " thc-cm2" : ""}`}><Comments page={`racket:${d.r.id}`} title={talkTitle} avatars nicknames={niche.form.quickVote?.nicknames ?? []} reviews={talkReviews}
+  const talk = <section className={`thc-sec2 thc-comments${FORUM ? " thc-cm2" : ""}`}><Comments page={`racket:${d.r.id}`} title={talkTitle} all={v4Site(niche.id)} avatars nicknames={niche.form.quickVote?.nicknames ?? []} reviews={talkReviews}
     {...(FORUM ? { modern: true, prompt: talkPrompt, placeholder: talkPrompt } : {})}/>
     {postsN > 0 && <a className="thc-seeall" href={`/discussions?q=${encodeURIComponent(talkName)}`}>{`${postsN} community ${postsN === 1 ? "post" : "posts"} about the ${talkName} →`}</a>}</section>;
   // Reviews include the TikTok takes (owner 2026-11-22): `rs` counts one per reviewer, `feed` holds every card.
