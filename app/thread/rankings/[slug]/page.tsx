@@ -4,7 +4,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Shell } from "../../shell";
 import { threadRows, threadBoards, skinOf, audioOf } from "../../data";
-import { v3Site } from "../../../../lib/thread/sites";
+import { v3Site, v4Site } from "../../../../lib/thread/sites";
+import { V4RankList, type V4RankRow } from "../../live/ranking-v4";
+import { v4Shops } from "../../row-links";
 import { votePill, AUDIO_PILL_LABELS, SIMRACING_PILL_WORDS, SIMRACING_PILL_LABELS, PICKLEBALL_PILL_WORDS, PICKLEBALL_PILL_LABELS, DISCGOLF_PILL_LABELS, SKIN_PILL_WORDS, SKIN_PILL_LABELS } from "../../../../lib/thread/vote-pill";
 import { traitGroupsForType } from "../../../../lib/thread/traits";
 import { TRAIT_GROUPS } from "../../../../lib/thread/traits";
@@ -157,6 +159,7 @@ export default async function ThreadRanking({ params }: P) {
       itemListElement: list.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.name, url: `${base()}${r.href}` })) },
     crumbs([{ name: "Rankings", path: "/rankings" }, ...(hub ? [{ name: hub.label, path: hub.href }] : []), { name: l.label, path: l.href }]),
   ] };
+  if (v4Site(niche.id)) return <RankingV4 l={l} lists={lists} list={list} faqs={faqs} ld={ld}/>;
   if (V3) return <RankingV5 l={l} lists={lists} list={list} rated={rated} label={cat?.label ?? null} faqs={faqs} ld={ld} picOf={id => rows.get(id)?.pic ?? null}/>;
   return <Shell active="rankings">
     <JsonLd data={ld}/>
@@ -380,6 +383,62 @@ async function RankingV5({ l, lists, list, rated, label, faqs, ld, picOf }: { l:
         <div>{explore.map(e => <a key={e.href} className="th-card" href={th(e.href)}><span className={`strip ${e.tone}`}>{e.imgs.map(src => <img key={src} src={src} alt="" loading="lazy"/>)}<span className="tag">{e.tag}</span></span><strong>{e.title}</strong><span className="desc">{e.desc}</span><span className="cta">{`${e.cta} →`}</span></a>)}</div>
       </section>
       <section className="th-card th-sec rk5-faq"><h2 className="th-h2">{`Questions ${W.people} ask`}</h2><Faq items={faqs}/></section>
+    </main>
+  </Shell>;
+}
+
+/** The words a v4 list highlights in its title (the mock's yellow marker). */
+const MARK = /\b(spin|power|control|tennis elbow|beginners|hybrid|elongated)\b/i;
+/** The v4 ranking page (owner handoff "pickleballrecs-handoff 2", design 04, 2026-12-05), PickleballRecs only: the title with
+ *  three stat boxes, the list (live/ranking-v4.tsx) with each row's own count for this list, the player discussion and the
+ *  questions; How this list works and Other rankings on the side. The order is the list's own (rankings-data.ts). */
+async function RankingV4({ l, lists, list, faqs, ld }: { l: Lists[number]; lists: Lists; list: import("../../ui").ThreadRow[]; faqs: { q: string; a: string }[]; ld: object }) {
+  const [t, shops] = await Promise.all([traitCounts(), v4Shops(list)]);
+  const vo = listOrder(niche.id, l.slug), byVotes = !!vo?.option && vo.order !== "loved", word = vo?.word ?? PLAYS[vo?.option ?? ""] ?? null;
+  const rows: V4RankRow[] = list.map(r => { const o = r.pos + r.mix + r.neg;
+    const g = byVotes ? traitGroup(t, r.id, vo!.trait ?? "plays_like") : null, n = g ? g[vo!.option!] ?? 0 : r.pos, voters = g ? Object.values(g).reduce((a, b) => a + b, 0) : o;
+    const share = !voters ? null : g ? `${Math.round((100 * n) / voters)}% of voters picked ${word}` : `${Math.round((100 * n) / voters)}% of ${plural(o, "opinion", "opinions")}`;
+    return { id: r.id, name: r.name, href: r.href, pic: r.pic, shape: oneShape(r.shape) ? cap(oneShape(r.shape)!) : null, line: r.line ?? (r.best ? `Best for ${r.best}.` : null),
+      pos: r.pos, mix: r.mix, neg: r.neg, levels: r.levels, count: n, share, shop: shops[r.id] ?? null }; });
+  const unit = byVotes ? `${vo!.trait === "level" ? "beginner" : word} votes` : "loved it";
+  const total = rows.reduce((a, r) => a + r.count, 0), said = rows.reduce((a, r) => a + r.pos + r.mix + r.neg, 0);
+  const sorted = vo?.order === "votes" ? `Sorted by ${unit}` : vo?.order === "loved" ? "Sorted by most loved" : `${niche.site.name} picks, checked by votes`;
+  const blurb = vo?.order === "votes" ? `Ranked by ${W.person} votes. Every ${W.person} who reviews a ${W.item} can tag what it does best. These ${rows.length} got the most ${word} votes.`
+    : vo?.order === "loved" ? `Ranked by how many ${W.people} loved them. ${l.blurb}` : `${l.blurb} Each row shows how many ${W.people} called it good for ${word ?? "this"}.`;
+  const steps = vo?.order === "votes" ? [`${W.People} review a ${W.item} and tag what it does best: spin, power, control and more.`,
+    `${cap(W.items)} are ordered by how many ${unit} they got. Each needs 10+ reviews and 10+ ${W.people}.`, `The % shows how many of its voters picked ${word}, so smaller ${W.items} get a fair read.`]
+    : vo?.order === "loved" ? [`${W.People} review a ${W.item} and say if they loved it, felt mixed or it wasn't for them.`, `${cap(W.items)} are ordered by how many ${W.people} loved them.`,
+      `Current models with 10+ reviews. The % shows the share of opinions that loved it.`]
+    : [`${niche.site.name} picks the ${W.items} ${W.people} call easiest to learn with.`, `Each row shows how many ${W.people} voted it good for ${word ?? "this"}.`, `The order is checked against what ${W.people} report, not brand claims.`];
+  const m = l.title.match(MARK), title = m && m.index != null ? <>{l.title.slice(0, m.index)}<span className="mk">{m[0]}</span>{l.title.slice(m.index + m[0].length)}</> : l.title;
+  const others = lists.filter(x => x.slug !== l.slug && !x.kids);
+  return <Shell active="rankings">
+    <JsonLd data={ld}/>
+    <main className="th-main v4r">
+      <section className="v4r-top">
+        <div className="v4r-hd"><span className="v4r-crumbs"><a href={th("/rankings")}>Rankings</a>{" / "}{l.label}</span>
+          <h1>{title}</h1><p>{blurb}</p></div>
+        <div className="v4r-stats">
+          <div><strong>{total.toLocaleString("en-US")}</strong><span>{unit}</span></div>
+          <div><strong>{said.toLocaleString("en-US")}</strong><span>{`${W.person} opinions`}</span></div>
+          <div><strong>{rows.length}</strong><span>{`${W.items} ranked`}</span></div>
+        </div>
+      </section>
+      <div className="v4r-cols">
+        <div className="v4r-main">
+          <V4RankList rows={rows} unit={unit} sorted={sorted} people={W.people} item={W.item}/>
+          <div className="v4p-card v4p-talk v4r-talk"><section className="thc-sec2 thc-comments thc-cm2"><Comments page={`ranking:${l.slug}`} title={`${W.Person} discussion`} avatars nicknames={niche.form.quickVote?.nicknames ?? []}
+            prompt={`Agree with the order? Tell other ${W.people} what works for you`} placeholder="What do you think of this list?"/></section></div>
+          <section className="v4r-card v4r-faq"><h2>{`Questions ${W.people} ask`}</h2><Faq items={faqs}/></section>
+        </div>
+        <aside className="v4r-side">
+          <section className="v4r-card v4r-box"><h3>How this list works</h3>
+            {steps.map((x, i) => <div key={i} className="v4r-step"><span className="n">{i + 1}</span><span>{x}</span></div>)}
+            <span className="v4r-note">{`No brand pays for a spot. Shop links may earn ${niche.site.name} a commission and never change the order.`} <a href={th("/how-rankings-work")}>How rankings work</a></span></section>
+          {others.length > 0 && <section className="v4r-card v4r-box v4r-other"><h3>Other rankings</h3>
+            {others.map(x => <a key={x.slug} href={th(x.href)}><span>{x.label}</span><span aria-hidden="true">→</span></a>)}</section>}
+        </aside>
+      </div>
     </main>
   </Shell>;
 }

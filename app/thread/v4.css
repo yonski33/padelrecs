@@ -484,3 +484,93 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
   .th-v4:not(#_) .v4c-lr .o { display: none; }
   .th-v4:not(#_) .v4c-buy strong { font-size: 15px; }
 }
+
+/* ---- Ranking (design 04 "Ranking - Best for spin", app/thread/live/ranking-v4.tsx): exact values from the mock ---- */
+.th-v4:not(#_) .v4r { box-sizing: border-box; width: 100%; max-width: 1304px; margin: 0 auto; padding: 36px 32px 72px; display: flex; flex-direction: column; gap: 28px; font-family: var(--v4-font); color: var(--v4-ink); }
+.th-v4:not(#_) .v4r button { font-family: inherit; cursor: pointer; }
+.th-v4:not(#_) .v4r-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; }
+.th-v4:not(#_) .v4r-hd { flex: 1 1 520px; display: flex; flex-direction: column; gap: 10px; }
+.th-v4:not(#_) .v4r-crumbs { font-size: 13px; color: #6b706a; }
+.th-v4:not(#_) .v4r-crumbs a { color: inherit; text-decoration: none; }
+.th-v4:not(#_) .v4r-crumbs a:hover { text-decoration: underline; }
+.th-v4:not(#_) .v4r-hd h1 { margin: 0; font-size: 44px; font-weight: 700; line-height: 1.02; letter-spacing: -0.04em; color: var(--v4-ink); }
+.th-v4:not(#_) .v4r-hd h1 .mk { background: linear-gradient(transparent 58%, #f6df6b 58%, #f6df6b 92%, transparent 92%); }
+.th-v4:not(#_) .v4r-hd p { margin: 0; max-width: 620px; font-size: 17px; line-height: 1.55; color: #4a514c; }
+.th-v4:not(#_) .v4r-stats { display: flex; gap: 10px; }
+.th-v4:not(#_) .v4r-stats > div { display: flex; flex-direction: column; min-width: 110px; padding: 12px 16px; border: 1px solid #e6e4dc; border-radius: 12px; background: #fff; }
+.th-v4:not(#_) .v4r-stats strong { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
+.th-v4:not(#_) .v4r-stats span { font-size: 12px; color: #6b706a; }
+.th-v4:not(#_) .v4r-cols { display: flex; gap: 28px; align-items: flex-start; }
+.th-v4:not(#_) .v4r-main { flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+.th-v4:not(#_) .v4r-side { flex: 1 1 300px; max-width: 456px; display: flex; flex-direction: column; gap: 20px; }
+.th-v4:not(#_) .v4r-card { box-sizing: border-box; border: 1px solid #e6e4dc; border-radius: 16px; background: #fff; margin: 0; }
+.th-v4:not(#_) .v4r-list { display: flex; flex-direction: column; padding: 20px 24px 8px; }
+.th-v4:not(#_) .v4r-lh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 20px; }
+.th-v4:not(#_) .v4r-seg { display: flex; padding: 3px; border-radius: 9px; background: #f3f1ea; }
+.th-v4:not(#_) .v4r-seg button { padding: 5px 12px; border: 0; border-radius: 7px; background: transparent; font-size: 13px; font-weight: 500; line-height: normal; color: var(--v4-ink); }
+.th-v4:not(#_) .v4r-seg button[aria-pressed="true"] { background: #fff; font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.th-v4:not(#_) .v4r-sorted { font-size: 13px; color: #6b706a; }
+.th-v4:not(#_) .v4r-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 20px 0; border-top: 1px solid #efede6; }
+.th-v4:not(#_) .v4r-rk { flex: 0 0 auto; width: 22px; font-size: 17px; font-weight: 700; color: #8a8f8a; }
+.th-v4:not(#_) .v4r-row.first .v4r-rk { color: var(--v4-ink); }
+.th-v4:not(#_) .v4r-ph { flex: 0 0 auto; width: 96px; height: 112px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #f6f5f0; overflow: hidden; }
+.th-v4:not(#_) .v4r-ph img { max-width: 86%; height: 92%; object-fit: contain; }
+.th-v4:not(#_) .v4r-ph .th-ph { width: 60%; height: 80%; }
+.th-v4:not(#_) .v4r-tx { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.th-v4:not(#_) .v4r-nm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.th-v4:not(#_) .v4r-nm a { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--v4-ink); text-decoration: none; }
+.th-v4:not(#_) .v4r-nm a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.th-v4:not(#_) .v4r-tag { padding: 2px 7px; border-radius: 5px; background: #f1efe8; font-size: 12px; color: #4a514c; }
+.th-v4:not(#_) .v4r-ln { font-size: 15px; line-height: 1.5; color: #4a514c; }
+.th-v4:not(#_) .v4r-meta { font-size: 13px; color: #6b706a; }
+.th-v4:not(#_) .v4r-meta a { color: #4a514c; text-decoration: underline; text-underline-offset: 3px; }
+.th-v4:not(#_) .v4r-n { flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; }
+.th-v4:not(#_) .v4r-big { display: flex; align-items: baseline; gap: 6px; }
+.th-v4:not(#_) .v4r-big strong { font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+.th-v4:not(#_) .v4r-big span { font-size: 13px; color: #4a514c; }
+.th-v4:not(#_) .v4r-bar { height: 8px; border-radius: 4px; background: #f1efe8; }
+.th-v4:not(#_) .v4r-bar i { display: block; height: 8px; border-radius: 4px; background: #8fc3a1; }
+.th-v4:not(#_) .v4r-row.first .v4r-bar i { background: #2e8a55; }
+.th-v4:not(#_) .v4r-share { font-size: 12px; color: #6b706a; }
+.th-v4:not(#_) .v4r-buy { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 6px; padding-top: 10px; border-top: 1px solid #efede6; }
+.th-v4:not(#_) .v4r-buy strong { font-size: 17px; font-weight: 700; }
+.th-v4:not(#_) .v4r-buy a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #4a514c; text-decoration: underline; text-underline-offset: 3px; }
+.th-v4:not(#_) .v4r-none { margin: 0; padding: 20px 0 24px; border-top: 1px solid #efede6; font-size: 14px; color: #6b706a; }
+.th-v4:not(#_) .v4r-faq { padding: 24px; }
+.th-v4:not(#_) .v4r-faq h2 { margin: 0 0 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.th-v4:not(#_) .v4r-box { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+.th-v4:not(#_) .v4r-box h3 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+.th-v4:not(#_) .v4r-step { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #3d4641; }
+.th-v4:not(#_) .v4r-step .n { flex: 0 0 auto; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #f3f1ea; font-size: 11px; font-weight: 700; color: var(--v4-ink); }
+.th-v4:not(#_) .v4r-note { padding-top: 8px; border-top: 1px solid #efede6; font-size: 12px; line-height: 1.5; color: #6b706a; }
+.th-v4:not(#_) .v4r-note a { color: #4a514c; text-decoration: underline; text-underline-offset: 3px; }
+.th-v4:not(#_) .v4r-other { gap: 0; }
+.th-v4:not(#_) .v4r-other h3 { margin-bottom: 12px; }
+.th-v4:not(#_) .v4r-other a { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid #efede6; font-size: 14px; color: var(--v4-ink); text-decoration: none; }
+.th-v4:not(#_) .v4r-other a:hover span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.th-v4:not(#_) .v4r-other a span:last-child { color: #8a8f8a; }
+@media (max-width: 999px) {
+  .th-v4:not(#_) .v4r-cols { flex-direction: column; align-items: stretch; }
+  .th-v4:not(#_) .v4r-main, .th-v4:not(#_) .v4r-side { flex: none; max-width: none; }
+}
+@media (max-width: 700px) {
+  .th-v4:not(#_) .v4r { padding: 20px 16px 56px; gap: 18px; }
+  .th-v4:not(#_) .v4r-hd { flex-basis: auto; }
+  .th-v4:not(#_) .v4r-hd h1 { font-size: 32px; }
+  .th-v4:not(#_) .v4r-hd p { font-size: 15px; }
+  .th-v4:not(#_) .v4r-stats { width: 100%; }
+  .th-v4:not(#_) .v4r-stats > div { flex: 1; min-width: 0; padding: 10px 12px; }
+  .th-v4:not(#_) .v4r-stats strong { font-size: 20px; }
+  .th-v4:not(#_) .v4r-list { padding: 14px 14px 4px; border-radius: 14px; }
+  .th-v4:not(#_) .v4r-seg { width: 100%; }
+  .th-v4:not(#_) .v4r-seg button { flex: 1; padding: 6px 4px; }
+  .th-v4:not(#_) .v4r-row { gap: 10px 12px; padding: 16px 0; align-items: flex-start; }
+  .th-v4:not(#_) .v4r-rk { width: 16px; font-size: 15px; }
+  .th-v4:not(#_) .v4r-ph { width: 72px; height: 84px; }
+  .th-v4:not(#_) .v4r-tx { flex: 1 1 0; }
+  .th-v4:not(#_) .v4r-nm a { font-size: 17px; }
+  .th-v4:not(#_) .v4r-ln { font-size: 14px; }
+  .th-v4:not(#_) .v4r-n { flex: 1 1 100%; }
+  .th-v4:not(#_) .v4r-big strong { font-size: 24px; }
+  .th-v4:not(#_) .v4r-faq { padding: 18px 16px; }
+}

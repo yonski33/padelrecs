@@ -8,6 +8,7 @@ import { unstable_cache } from "next/cache";
 import { niche } from "../../lib/niche";
 import { creatorHome } from "../../lib/thread/creator-data";
 import { amazonLabel, rowExtras, type RowExtra } from "../../lib/thread/creator-home";
+import { shortShop } from "../../lib/thread/creators";
 import { padelOfferMap } from "../../lib/padel-offers";
 import { affiliateTag, amazonLink } from "../../lib/amazon";
 
@@ -53,4 +54,14 @@ export async function rowLinks<R extends Row>(rows: R[], { pills = {}, hrefOf = 
   let asins: Record<string, string> = {};
   try { asins = await savedAsins(); } catch (e) { console.error("[row-links] saved Amazon items read failed; no fallback links", e); }
   return withAmazonFallback(extra, asins, tag, niche.amazon.marketplace);
+}
+
+/** The v4 pages' shop per row (catalogue cards, ranking rows): the price as a number (null when it may not show) and the
+ *  link, Amazon first, from the same links as rowLinks. */
+export type V4Shop = { usd: number | null; url: string; rel: string; where: string };
+export async function v4Shops<R extends Row>(rows: R[]): Promise<Record<string, V4Shop>> {
+  const [links, home] = await Promise.all([rowLinks(rows, { amazonFallback: true }), creatorHome(niche.id)]);
+  return Object.fromEntries(rows.flatMap(r => { const x = links[r.id]?.price, p = home?.paddles[r.slug]; if (!x) return [];
+    const usd = x.amazon ? p?.amazon?.url === x.url ? p.amazon.usd ?? null : null : p?.price?.usd ?? null;
+    return [[r.id, { usd, url: x.url, rel: x.rel, where: x.amazon ? "Amazon" : p?.price?.shop ? shortShop(p.price.shop) : "Check price" }]]; }));
 }
