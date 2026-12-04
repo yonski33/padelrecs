@@ -117,7 +117,8 @@ export function useComments(page: string) {
 /** `modern` (owner file "PickleballRecs Product Comments", 2026-12-04; forum sites' product pages): the title with a comment
  *  count and a Newest/Top switch, a composer card, avatar-column rows, one Helpful thumb in place of ▲ ▼, replies under a
  *  line, the owner's tools behind "···", and "Show more comments" after the first five threads. */
-export function Comments({ page, title = "Comments", prompt = "Join the conversation", placeholder = "Join the conversation", nicknames = [], avatars = false, reviews = [], modern = false }: { page: string; title?: string; prompt?: string; placeholder?: string; nicknames?: string[]; avatars?: boolean; reviews?: ReviewItem[]; modern?: boolean }) {
+export function Comments({ page, title = "Comments", prompt = "Join the conversation", placeholder = "Join the conversation", nicknames = [], avatars = false, reviews = [], modern = false, all = false }: { page: string; title?: string; prompt?: string; placeholder?: string; nicknames?: string[]; avatars?: boolean; reviews?: ReviewItem[]; modern?: boolean;
+  /** Every thread shown at once, no "Show more comments" (PickleballRecs v4 paddle page, owner 2026-12-05). */ all?: boolean }) {
   const { list, open, setOpen, reply, setReply, sort, setSort, nick, setNick, note, setNote, err, admin, editing, setEditing, draft, draftName, editErr, setEditErr, own, me, post, vote, tops, replies, open_ } = useComments(page);
   // The owner's tools on written reviews too (owner 2026-12-04: moderate from the product page): Edit (name and text) and
   // Hide (back to pending in the admin), through the admin review routes, which check the admin session on the server.
@@ -142,7 +143,7 @@ export function Comments({ page, title = "Comments", prompt = "Join the conversa
   type Row = { r: ReviewItem; at: string } | { c: C; at: string };
   const rows: Row[] = [...tops.map(c => ({ c, at: c.at })), ...shownReviews.map(r => ({ r, at: r.at }))];
   if (sort === "new") rows.sort((a, b) => b.at.localeCompare(a.at));
-  const [more, setMore] = useState(false), [menu, setMenu] = useState<string | null>(null);
+  const [more, setMore] = useState(all), [menu, setMenu] = useState<string | null>(null);
   const Votes = ({ c }: { c: C }) => modern ? <button type="button" className="cm2-help" title="Helpful" aria-label="Helpful" aria-pressed={c.mine === 1} onClick={() => vote(c, 1)}>
     <svg width="15" height="15" viewBox="0 0 24 24" fill={c.mine === 1 ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d="M7 10v11H3V10h4z"/><path d="M7 10l4-8c1.7 0 3 1.3 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>
     {c.score > 0 ? c.score : ""}</button> : <span>
