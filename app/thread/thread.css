@@ -2598,3 +2598,56 @@ body:has(.th) .th.th-ca .lvp { --ink: #18181b; --navy: #18181b; --yel: oklch(0.6
 .th.th-ca .rk5-explore .strip.lime { background: oklch(0.92 0.06 262); }
 /* Creator/v13 page discussion: the link to the Discussions posts about this product (forum sites, 2026-12-04). */
 .thc-comments .thc-seeall { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 14px; text-decoration: underline; }
+/* Product page comments, modern look (owner file "PickleballRecs Product Comments", 2026-12-04; live/comments.tsx `modern`, forum
+   sites): a white card, the title with its comment count and a Newest/Top switch, a composer card, avatar-column rows with one
+   Helpful thumb, replies under a soft line, the owner's tools behind "···", "Show more comments". Each site's own ink and lines. */
+.cm2 { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 28px 30px 30px; display: flex; flex-direction: column; gap: 18px; }
+.cm2 button { all: unset; cursor: pointer; box-sizing: border-box; }
+.cm2-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 20px; }
+.cm2-t { display: flex; align-items: baseline; gap: 10px; }
+.th .cm2-t h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); text-transform: none; font-style: normal; }
+.cm2-t span { font-size: 15px; color: var(--muted); }
+.cm2-seg { display: flex; gap: 2px; padding: 3px; background: color-mix(in oklab, var(--line) 60%, #fff); border-radius: 8px; font-size: 13px; }
+.cm2-seg button { padding: 5px 12px; border-radius: 6px; font-weight: 500; color: var(--muted); }
+.cm2-seg button[aria-pressed="true"] { background: #fff; font-weight: 700; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.cm2-comp { display: flex; gap: 12px; align-items: center; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: text; }
+.cm2-comp:hover { border-color: var(--chip); }
+.th .cm2 .cm2-comp .th-cm-av { flex: 0 0 34px; width: 34px; height: 34px; font-size: 12px; background: var(--ink) !important; color: #fff; }
+.cm2-ph { flex: 1; min-width: 0; font-size: 15px; color: var(--muted); }
+.cm2-post { flex: none; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; }
+.cm2-list { display: flex; flex-direction: column; }
+.cm2-th { padding: 20px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.cm2-row { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+.cm2-row.sm { grid-template-columns: 28px minmax(0, 1fr); gap: 10px; }
+.th .cm2 .th-cm-av { flex: 0 0 36px; width: 36px; height: 36px; border: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--ink); }
+.th .cm2 .th-cm-av.sm { flex-basis: 28px; width: 28px; height: 28px; font-size: 11px; }
+.cm2-b { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cm2-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.cm2-meta strong { font-size: 14px; font-weight: 700; color: var(--ink); }
+.cm2-tag { font-size: 12px; font-weight: 600; color: #2e6b4f; background: #e6f2ea; padding: 2px 7px; border-radius: 5px; }
+.th .cm2-x { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink); max-width: 680px; text-wrap: pretty; white-space: pre-line; }
+.cm2-row.sm .cm2-x { font-size: 15px; max-width: 640px; }
+.cm2-act { display: flex; gap: 16px; align-items: center; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.cm2-help { display: inline-flex; gap: 5px; align-items: center; font-weight: 600; color: var(--muted); }
+.cm2-help:hover { color: var(--ink); } .cm2-help[aria-pressed="true"] { color: #2e6b4f; }
+.cm2-reply { font-weight: 600; color: var(--ink); }
+.cm2-reply:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cm2-more { margin-left: auto; position: relative; }
+.cm2-dots { letter-spacing: 1px; padding: 0 4px; color: var(--muted); }
+.cm2-menu { position: absolute; right: 0; top: 22px; z-index: 5; display: flex; flex-direction: column; min-width: 120px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.08); padding: 4px; }
+.cm2-menu button { padding: 7px 10px; border-radius: 6px; font-size: 13px; color: var(--ink); }
+.cm2-menu button:hover { background: var(--soft); }
+.cm2-reps { margin-left: 17px; padding-left: 29px; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 16px; }
+.cm2 .th-compose { margin: 2px 0 0; }
+.cm2-none { margin: 0; padding: 18px 0 4px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.cm2-foot { display: flex; justify-content: center; border-top: 1px solid var(--line); padding-top: 18px; }
+.cm2-foot button { border: 1px solid var(--ink); border-radius: 8px; padding: 9px 18px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.cm2-foot button:hover { background: var(--soft); }
+.thc-cm2 { padding: 0 !important; border: 0 !important; background: none !important; }
+.thc-cm2 .thc-seeall { margin: 14px 0 0 4px; }
+@media (max-width: 640px) {
+  .cm2 { padding: 20px 16px 22px; border-radius: 12px; }
+  .th .cm2-t h2 { font-size: 22px; }
+  .cm2-reps { margin-left: 8px; padding-left: 14px; }
+  .th .cm2-x { font-size: 15px; }
+}

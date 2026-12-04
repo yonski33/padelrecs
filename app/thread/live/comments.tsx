@@ -114,7 +114,10 @@ export function useComments(page: string) {
 }
 
 /** `avatars` (the PickleballRecs paddle page, Hybrid v19 mockup): an initials circle before each poster's name. */
-export function Comments({ page, title = "Comments", prompt = "Join the conversation", placeholder = "Join the conversation", nicknames = [], avatars = false, reviews = [] }: { page: string; title?: string; prompt?: string; placeholder?: string; nicknames?: string[]; avatars?: boolean; reviews?: ReviewItem[] }) {
+/** `modern` (owner file "PickleballRecs Product Comments", 2026-12-04; forum sites' product pages): the title with a comment
+ *  count and a Newest/Top switch, a composer card, avatar-column rows, one Helpful thumb in place of ▲ ▼, replies under a
+ *  line, the owner's tools behind "···", and "Show more comments" after the first five threads. */
+export function Comments({ page, title = "Comments", prompt = "Join the conversation", placeholder = "Join the conversation", nicknames = [], avatars = false, reviews = [], modern = false }: { page: string; title?: string; prompt?: string; placeholder?: string; nicknames?: string[]; avatars?: boolean; reviews?: ReviewItem[]; modern?: boolean }) {
   const { list, open, setOpen, reply, setReply, sort, setSort, nick, setNick, note, setNote, err, admin, editing, setEditing, draft, draftName, editErr, setEditErr, own, me, post, vote, tops, replies, open_ } = useComments(page);
   // The owner's tools on written reviews too (owner 2026-12-04: moderate from the product page): Edit (name and text) and
   // Hide (back to pending in the admin), through the admin review routes, which check the admin session on the server.
@@ -139,16 +142,22 @@ export function Comments({ page, title = "Comments", prompt = "Join the conversa
   type Row = { r: ReviewItem; at: string } | { c: C; at: string };
   const rows: Row[] = [...tops.map(c => ({ c, at: c.at })), ...shownReviews.map(r => ({ r, at: r.at }))];
   if (sort === "new") rows.sort((a, b) => b.at.localeCompare(a.at));
-  const Votes = ({ c }: { c: C }) => <span>
+  const [more, setMore] = useState(false), [menu, setMenu] = useState<string | null>(null);
+  const Votes = ({ c }: { c: C }) => modern ? <button type="button" className="cm2-help" title="Helpful" aria-label="Helpful" aria-pressed={c.mine === 1} onClick={() => vote(c, 1)}>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill={c.mine === 1 ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d="M7 10v11H3V10h4z"/><path d="M7 10l4-8c1.7 0 3 1.3 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>
+    {c.score > 0 ? c.score : ""}</button> : <span>
     <button type="button" className="arrow up" aria-label="Upvote" aria-pressed={c.mine === 1} onClick={() => vote(c, 1)}>▲</button>
     <span className="n">{c.score}</span>
     <button type="button" className="arrow down" aria-label="Downvote" aria-pressed={c.mine === -1} onClick={() => vote(c, -1)}>▼</button></span>;
-  const Own = ({ c }: { c: C }) => admin && !c.id.startsWith("temp-") ? <>
+  const Own = ({ c }: { c: C }) => modern ? admin && !c.id.startsWith("temp-") ? <span className="cm2-more"><button type="button" className="cm2-dots" title="Edit, delete, hide, rename" aria-label="Moderate" aria-expanded={menu === c.id} onClick={() => setMenu(menu === c.id ? null : c.id)}>···</button>
+    {menu === c.id && <span className="cm2-menu" role="menu"><button type="button" onClick={() => { setMenu(null); open_(c, false); }}>Edit</button><button type="button" onClick={() => { setMenu(null); open_(c, true); }}>Rename</button>
+      <button type="button" onClick={() => { setMenu(null); own(c, "delete"); }}>Delete</button><button type="button" onClick={() => { setMenu(null); own(c, "hide"); }}>Hide</button></span>}</span> : null
+    : admin && !c.id.startsWith("temp-") ? <>
     <button type="button" className="reply" onClick={() => open_(c, false)}>{editing?.id === c.id && !editing.nameOnly ? "Cancel edit" : "Edit"}</button>
     <button type="button" className="reply" onClick={() => own(c, "delete")}>Delete</button>
     <button type="button" className="reply" onClick={() => own(c, "hide")}>Hide</button></> : null;
   /** "Rename" next to the poster's name, for the owner only. */
-  const Rename = ({ c }: { c: C }) => admin && !c.id.startsWith("temp-") && c.alias !== "[removed]" ? <button type="button" className="th-mini-btn" style={{ fontSize: 12 }} onClick={() => open_(c, true)}>Rename</button> : null;
+  const Rename = ({ c }: { c: C }) => !modern && admin && !c.id.startsWith("temp-") && c.alias !== "[removed]" ? <button type="button" className="th-mini-btn" style={{ fontSize: 12 }} onClick={() => open_(c, true)}>Rename</button> : null;
   // Called as a function, not a component, so the edit box keeps its input (and focus) across re-renders.
   const textOf = (c: C) => editing?.id === c.id ? <div className="th-compose" style={{ margin: "4px 0" }}>
     <span className="th-as"><input defaultValue={draftName.current} maxLength={NAME_MAX} placeholder="Name or nickname" aria-label="Poster's name" autoFocus={editing.nameOnly} onChange={e => { draftName.current = e.target.value; setEditErr(""); }}/></span>
@@ -157,6 +166,49 @@ export function Comments({ page, title = "Comments", prompt = "Join the conversa
     <div className="th-compose-foot"><button type="button" className="cancel" onClick={() => setEditing(null)}>Cancel</button>
       <button type="button" className="th-btn dark" onClick={() => own(c, "edit", editing.nameOnly ? undefined : draft.current, draftName.current)}>{editing.nameOnly ? "Save name" : "Save"}</button></div></div>
     : <p>{c.body}</p>;
+  if (modern) {
+    const total = rows.length + tops.reduce((n, c) => n + replies(c.id).length, 0);
+    const head = (who: string, member: boolean | undefined, tag: string | null, at: string) => <div className="cm2-meta"><strong>{who}</strong>{member && <MemberMark/>}
+      {tag && <span className="cm2-tag">{tag}</span>}<span>{ago(at)}</span></div>;
+    const shownRows = more ? rows : rows.slice(0, 5);
+    return <section id="comments" className="cm2" style={{ scrollMarginTop: 70 }}>
+      <div className="cm2-top"><div className="cm2-t"><h2>{title}</h2>{total > 0 && <span>{`${total} ${total === 1 ? "comment" : "comments"}`}</span>}</div>
+        {tops.length > 1 && <div className="cm2-seg" role="group" aria-label="Sort comments">{([["new", "Newest"], ["top", "Top"]] as const).map(([k, l]) =>
+          <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}</div>}</div>
+      {open ? <Box me={me} nick={nick} setNick={setNick} nicknames={nicknames} placeholder={placeholder} cta="Post" onPost={t => post(t, null)} onCancel={() => setOpen(false)}/>
+        : <div className="cm2-comp" role="button" tabIndex={0} onClick={() => { setOpen(true); setNote(""); }} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(true); setNote(""); } }}>
+          <Av name={me?.name || nick || "?"}/><span className="cm2-ph">{prompt}</span><span className="cm2-post">Post</span></div>}
+      {note && <p className="th-ok" role="status">{note}</p>}
+      {err && <span className="th-err" role="alert">{err}</span>}
+      <div className="cm2-list">
+        {shownRows.map(row => { if ("r" in row) { const r = row.r; const who = commenterName(r.alias);
+          return <div key={`rv-${r.id}`} className="cm2-th"><div className="cm2-row"><Av name={who}/><div className="cm2-b">{head(who, false, r.level ?? null, r.at)}
+            {rvEditing === r.id ? <div className="th-compose" style={{ margin: "4px 0" }}>
+              <span className="th-as"><input defaultValue={rvName.current} maxLength={NAME_MAX} placeholder="Name or nickname" aria-label="Reviewer's name" onChange={e => { rvName.current = e.target.value; setRvErr({ id: "", msg: "" }); }}/></span>
+              <textarea className="th-ta" rows={4} defaultValue={r.body} maxLength={2000} aria-label="Edit review" onChange={e => { rvText.current = e.target.value; }}/>
+              <div className="th-compose-foot"><button type="button" className="cancel" onClick={() => setRvEditing(null)}>Cancel</button>
+                <button type="button" className="th-btn dark" onClick={() => saveReview(r)}>Save</button></div></div> : <p className="cm2-x">{r.body}</p>}
+            {admin && <div className="cm2-act"><span className="cm2-more"><button type="button" className="cm2-dots" aria-label="Moderate" aria-expanded={menu === `rv-${r.id}`} onClick={() => setMenu(menu === `rv-${r.id}` ? null : `rv-${r.id}`)}>···</button>
+              {menu === `rv-${r.id}` && <span className="cm2-menu" role="menu"><button type="button" onClick={() => { setMenu(null); openReview(r); }}>Edit</button><button type="button" onClick={() => { setMenu(null); hideReview(r); }}>Hide</button></span>}</span></div>}
+            {rvErr.id === r.id && <span className="th-err" role="alert">{rvErr.msg}</span>}</div></div></div>; }
+          const c = row.c, who = commenterName(c.alias), rs = replies(c.id);
+          return <div key={c.id} className="cm2-th">
+            <div className="cm2-row"><Av name={who}/><div className="cm2-b">{head(who, c.member, c.member ? profileLine(c.level, c.side) || null : null, c.at)}
+              {editing?.id === c.id ? textOf(c) : <p className="cm2-x">{c.body}</p>}
+              <div className="cm2-act"><Votes c={c}/><button type="button" className="cm2-reply" onClick={() => setReply(reply === c.id ? null : c.id)}>{reply === c.id ? "Cancel" : "Reply"}</button><Own c={c}/></div>
+              {reply === c.id && <Box me={me} nick={nick} setNick={setNick} nicknames={nicknames} placeholder={`Reply to ${who}`} cta="Reply" onPost={t => post(t, c.id)} onCancel={() => setReply(null)}/>}</div></div>
+            {rs.length > 0 && <div className="cm2-reps">{rs.map(r => { const rw = commenterName(r.alias);
+              return <div key={r.id} className="cm2-row sm"><Av name={rw} sm/><div className="cm2-b">{head(rw, r.member, r.member ? profileLine(r.level, r.side) || null : null, r.at)}
+                {editing?.id === r.id ? textOf(r) : <p className="cm2-x">{r.body}</p>}
+                <div className="cm2-act"><Votes c={r}/><button type="button" className="cm2-reply" onClick={() => setReply(reply === r.id ? null : r.id)}>{reply === r.id ? "Cancel" : "Reply"}</button><Own c={r}/></div>
+                {reply === r.id && <Box me={me} nick={nick} setNick={setNick} nicknames={nicknames} placeholder={`Reply to ${rw}`} cta="Reply"
+                  mention={mentionOf(rw)} onPost={t => post(t, c.id)} onCancel={() => setReply(null)}/>}</div></div>; })}</div>}
+          </div>; })}
+        {list && rows.length === 0 && !open && <p className="cm2-none">No comments yet. Start the conversation.</p>}
+      </div>
+      {rows.length > 5 && !more && <div className="cm2-foot"><button type="button" onClick={() => setMore(true)}>Show more comments</button></div>}
+    </section>;
+  }
   return <section id="comments" className="th-card th-sec" style={{ paddingBottom: 8, scrollMarginTop: 70 }}>
     <div className="th-head-row"><h2 className="th-h2">{title}</h2>{tops.length > 1 && <div className="th-seg" role="group" aria-label="Sort comments"><span className="lbl">Sort</span>
       {([["new", "Newest"], ["top", "Top"]] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}</div>}</div>
