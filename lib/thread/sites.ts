@@ -56,8 +56,8 @@ export const accountSite = (nicheId: string) => ACCOUNT_SITES.includes(nicheId);
 export const FORUM_SITES = ["pickleball", "skin", "discgolf", "audio", "running", "keyboard", "simracing", "tennis", "monitor", "coffee", "camera"];
 export const forumSite = (nicheId: string) => FORUM_SITES.includes(nicheId);
 /** Forum sites whose product pages use the community page (app/thread/community-paddle-body.tsx). PickleballRecs went back
- *  to the PadelRecs-style v13 page on 2026-12-04 (owner), SkinRecs, DiscGolfRecs and AudioRecs the same day, RunningRecs once its creator reviews landed (#886), all keeping their discussion: re-add it here to bring the community page back. */
-export const COMMUNITY_PAGE_OFF = ["pickleball", "skin", "discgolf", "audio", "running"];
+ *  to the PadelRecs-style v13 page on 2026-12-04 (owner), SkinRecs, DiscGolfRecs and AudioRecs the same day, RunningRecs once its creator reviews landed (#886), CoffeeRecs on 2026-12-05 once its creator cards (#900) and page text (#903) landed, all keeping their discussion: re-add it here to bring the community page back. */
+export const COMMUNITY_PAGE_OFF = ["pickleball", "skin", "discgolf", "audio", "running", "coffee"];
 export const communityPageOn = (nicheId: string) => forumSite(nicheId) && !COMMUNITY_PAGE_OFF.includes(nicheId);
 /** Each Thread site's quick match, as its home shows it: "engine" = level · style · arm (app/thread/live/lists.tsx MatchBox,
  *  with the site's own styles and arm words), "skin" = skin type · goal · sensitive (live/skin-match.tsx). A site not listed
@@ -165,7 +165,7 @@ export const consensusBlocksOn = (nicheId: string) => CONSENSUS_BLOCKS[nicheId] 
 /** Paddle page v13 (owner handoff 2026-11-28, "yes lets do it on pickaball"): one "What everyone says" card (the short
  *  version, what they agree on, often compared to, at a glance), then "One by one" and "Community". Only products with
  *  PADDLE_V13_MIN or more reviews; thinner ones keep the current layout. false brings the current layout back everywhere. */
-export const PADDLE_V13: Record<string, boolean> = { pickleball: true, padel: true, skin: true, audio: true, discgolf: true, running: true };
+export const PADDLE_V13: Record<string, boolean> = { pickleball: true, padel: true, skin: true, audio: true, discgolf: true, running: true, coffee: true };
 export const PADDLE_V13_MIN = 5;
 export const paddleV13On = (nicheId: string, reviews: number) => (PADDLE_V13[nicheId] ?? false) && reviews >= PADDLE_V13_MIN;
 /** The "energy" paddle page pilot (owner 2026-11-29, app/thread/energy-page.tsx): these slugs get the bolder layout, the

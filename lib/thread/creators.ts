@@ -27,9 +27,9 @@ const DISCGOLF_ATTRS = [["glide", "Glide"], ["distance", "Distance"], ["grip", "
   ["durability", "Durability"]] as const;
 /** CoffeeRecs' words (proposed 2026-11-28 with the v3 port, owner to confirm): how the reviewer rated the gear in use. Each
  *  applies where it fits (steaming on machines, noise on grinders and machines); a card rates only what the reviewer covered.
- *  "Ease of use" takes in the workflow (mess, retention, cleaning, learning curve); "Quiet" reads Great = quiet, Weak = loud. */
+ *  "Ease of use" takes in the workflow (mess, retention, cleaning, learning curve); "Noise level" reads Great = quiet, Weak = loud. */
 const COFFEE_ATTRS = [["taste", "Taste"], ["consistency", "Consistency"], ["ease", "Ease of use"], ["steam", "Milk steaming"],
-  ["build", "Build"], ["noise", "Quiet"], ["value", "Value"]] as const;
+  ["build", "Build"], ["noise", "Noise level"], ["value", "Value"]] as const;
 /** AudioRecs' words (the audio card brief, 2026-11-28): how the reviewer rated the sound and the pair in use. "Noise
  *  cancelling" covers ANC and, on wired pairs, passive isolation; battery and mic apply to wireless pairs only. */
 const AUDIO_ATTRS = [["bass", "Bass"], ["mids", "Mids"], ["treble", "Treble"], ["soundstage", "Soundstage"], ["comfort", "Comfort"],

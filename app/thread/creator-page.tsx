@@ -121,7 +121,9 @@ const AU = niche.id === "audio";
 /** RunningRecs on this page (2026-12-04): like AudioRecs, its rows' pos/mix/neg come from the Reddit and web sweeps, so only real
  *  site votes are counted (SWEPT below) and the padel fit check stays off (it asks for padel styles). */
 const RN = niche.id === "running";
-const SWEPT = AU || RN;
+/** CoffeeRecs on this page (2026-12-05): its rows' pos/mix/neg also come from the Reddit and web sweeps, so it counts real site
+ *  votes only, like AudioRecs and RunningRecs; it keeps its own coffee fit card in the fit row. */
+const SWEPT = AU || RN || CF;
 const CONFIGS = configSite(niche.id);
 /** PadelRecs (2026-11-24, onto this page from its v7b racket page): the padel shops' own prices in the price box (lib/padel-offers.ts, from
  *  padelrecs.creator_prices since 2026-11-26), the Follow button in the head and the member stories that name the racket. */
