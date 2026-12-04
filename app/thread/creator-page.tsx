@@ -42,7 +42,7 @@ import aliases from "../../db/creators/aliases.json";
 import bestFor from "../../db/creators/best-for.json";
 import { expertPicks, outletKey, placeText, badgeOf, picksSummary, type ShownPick } from "../../lib/thread/expert-lists";
 import { creatorPageFor, CREATOR_VIEW, CREATOR_MIN_REVIEWS, creatorPageOn, creatorPlainSite, thinCreatorPageOn } from "../../lib/thread/sites";
-import { Avatar, CreatorReviews } from "./live/creator-reviews";
+import { Avatar, Card, CreatorReviews } from "./live/creator-reviews";
 import { reviewerGrade, splitText, playersLean, disagreement, pickLine, PLAYERS_MIN } from "../../lib/thread/agree-grade";
 import { MentionsProvider, MentionText, type MentionTarget } from "./live/mention-links";
 import padelMentions from "../../db/creators/padel-mentions.json";
@@ -53,7 +53,7 @@ import { th } from "../../lib/thread/look";
 import { PollCard } from "./live/racket-v7b";
 import { CompactFit } from "./live/creator-fit";
 import { SkinCompactFit } from "./live/skin-match";
-import { playersWord } from "../../lib/thread/web-sources";
+import { playersWord, dayLabel } from "../../lib/thread/web-sources";
 import { StickyPrice } from "./live/sticky-price";
 import { GlanceTable } from "./live/glance-table";
 import { TraitVotes } from "./live/trait-votes";
@@ -64,7 +64,7 @@ import { siteSentiment } from "../../lib/thread/site-sentiment";
 import { W } from "../../lib/thread/words";
 import { mentions } from "../../lib/thread/mentions";
 import { padelOffers, newestCheck, type ShopOffer } from "../../lib/padel-offers";
-import { storiesSite, VOTE_SOURCE_NOTE, consensusBlocksOn, paddleV13On, energyOn, forumSite } from "../../lib/thread/sites";
+import { storiesSite, VOTE_SOURCE_NOTE, consensusBlocksOn, paddleV13On, energyOn, forumSite, v4Site } from "../../lib/thread/sites";
 import { forumThreads } from "./forum-data";
 import { paddleReviews } from "./paddle-reviews";
 import { EnergyPage, ExpertBox, type EnergyRow, type EnergyPick } from "./energy-page";
@@ -412,6 +412,107 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   // The energy page pilot (owner 2026-11-29, app/thread/energy-page.tsx): the pilot paddles only, the same data laid out bolder.
   // No header line where the black Short version bar has a headline, and the vote total only in the header and the built-on
   // box (owner OK 2026-11-29: the same takeaway and the same 409 showed too many times).
+  // PickleballRecs v4 (owner handoff "pickleballrecs-handoff 2", 03 Paddle page, 2026-12-04): one calm column of white cards.
+  // The head with the price box, Is it right for me?, The bottom line (the written wrap-up, the agreed +/- points, four
+  // stat boxes), What each source found (one row per source that opens to its full summary), the vote boxes, Often
+  // compared to, the discussion. The same data as v13; only the layout changes. Sites in lib/thread/sites.ts V4_SITES.
+  if (v13 && v4Site(niche.id)) {
+    const tc4 = await traitCounts(), groups4 = traitGroupsFor(niche.id);
+    // "Players pick it for" and "Most popular with": the top option of the style and level votes, from PLAYERS_MIN votes.
+    const topOf = (key: string) => { const g = traitGroup(tc4, r.id, key), opts = groups4.find(x => x.key === key)?.options ?? [];
+      const total = Object.values(g).reduce((a, b) => a + b, 0); if (total < PLAYERS_MIN) return null;
+      const [k, v] = Object.entries(g).sort((a, b) => b[1] - a[1])[0] ?? [];
+      const label = opts.find(([o]) => o === k)?.[1]; return k && label && v ? { label, n: v, total } : null; };
+    const pick4 = topOf("plays_like"), lvl4 = topOf("level");
+    const lvlWord = lvl4 ? (lvl4.label === "Beginner" ? "Beginners" : `${lvl4.label} ${W.people}`) : null;
+    // The bottom line: the written wrap-up with its first highlight as the one yellow marker, else the TL;DR.
+    const bl = wrap?.paras?.[0] ?? (wrap?.blocks?.length ? wrap.blocks.map(b => b.text).join(" ") : tldr);
+    const blMark = wrap?.highlights?.find(h => h.tone === "pos")?.text ?? wrap?.highlights?.[0]?.text ?? null;
+    const pros = agree.likes.slice(0, 4), cons = agree.concerns.slice(0, 3);
+    const srcLine = [srcN.youtube ? plural(srcN.youtube, "video") : null, srcN.tiktok ? plural(srcN.tiktok, "TikTok") : null, srcN.blog ? plural(srcN.blog, "blog") : null].filter(Boolean).join(" · ");
+    const byId = new Map(v13Feed.map(x => [x.id, x]));
+    const row4 = (key: string, av: ReactNode, nm: string, sub: string, take: string, tone: string, line: string | null, body: ReactNode) =>
+      <details key={key} className="v4-src"><summary><span className="who">{av}<span className="nm"><strong>{nm}</strong><span>{sub}</span></span></span>
+        <span className={`tk ${tone}`}>{take}</span><span className="ln">{line}</span><span className="pm" aria-hidden="true"/></summary>
+        <div className="v4-src-b">{body}</div></details>;
+    const rows4 = [
+      ...(listPicks.length > 0 ? [row4("xp", <span className="av xp" aria-hidden="true">★</span>, "Expert lists", plural(listPicks.length, "list"), xpTake, "pos", xpLine, <ExpertPicks picks={listPicks}/>)] : []),
+      ...(rdTone && redditCard ? [row4("rd", <span className="av rd" aria-hidden="true">r/</span>, "Reddit and forums", `Summary of ${W.person} posts`, rdTone.word, rdTone.k, rdLine, redditCard)] : []),
+      ...rs.map((x, i) => { const pic = profiles.get(x.creator)?.avatar ?? null, card = byId.get(x.id);
+        return row4(x.id, pic ? <img className="av" src={pic} alt="" width={32} height={32} loading="lazy"/>
+          : <span className={`av ${i === 0 && x.stance === "pos" ? "y" : x.stance}`} aria-hidden="true">{ini(x.creator)}</span>,
+          x.creator, [platform(x), dayLabel(x.date)].filter(Boolean).join(" · "), STANCE_LABEL[x.stance], x.stance, keyPoint(x), card ? <Card x={card} lit={false}/> : null); })];
+    const stat = (cap: string, big: string, sub: string | null, bar: ReactNode) => <div className="v4-stat"><span className="cap">{cap}</span><strong>{big}</strong>{bar}{sub && <span className="sub">{sub}</span>}</div>;
+    const one = (n0: number, t: number, tone = "pos") => <span className="v4-bar1" aria-hidden="true"><i className={tone} style={{ width: `${Math.round((100 * n0) / Math.max(1, t))}%` }}/></span>;
+    return <Shell active="rackets">
+      <JsonLd data={ld}/>
+      <div className="thc v4p">
+        <nav className="v4p-crumbs" aria-label="Breadcrumb"><a href={th(catalogPath)}>{catalogLabel}</a>{brand && <>{" / "}<a href={th(`/brands/${brand.slug}`)}>{brand.name}</a></>}{" / "}<span>{stripBrand(name, brand?.name)}</span></nav>
+        <header id="thc-top" className="v4p-card v4p-head">
+          <div className="v4p-photo">{pic ? <img src={pic} alt={name}/> : <span className="th-ph" aria-hidden="true"/>}</div>
+          <div className="v4p-main">
+            <span className="v4p-meta">{[brand?.name, shownStyle ? STYLE_WORD[shownStyle] : null, ...specs.slice(0, 2)].filter(Boolean).join(" · ")}</span>
+            <h1>{name}</h1>
+            {tldr && <p className="v4p-tldr">{tldr.split(/(?<=[.!?])\s+(?=[A-Z])/)[0]}</p>}
+            {row?.newer && <span className="v4p-newer">{"Previous model. Replaced by the "}<a href={th(row.newer.href)}>{withoutYear(row.newer.name)}</a>{"."}</span>}
+            {showVotes && <div className="v4p-votes">
+              <span className="h">{votes.total > 0 ? <><strong>{`${votes.pos.toLocaleString("en-US")} loved`}</strong>{` · ${votes.total.toLocaleString("en-US")} ${W.person} ${votes.total === 1 ? "vote" : "votes"}`}</> : <strong>No votes yet</strong>}<a href="#vote">Vote</a></span>
+              {votes.total > 0 && <span className="bar" aria-hidden="true">{KEYS.map(k => votes[k] > 0 && <i key={k} className={k} style={{ flex: votes[k] }}/>)}</span>}
+              <span className="cnt">{[votes.total > 0 ? `${votes.mix.toLocaleString("en-US")} mixed · ${votes.neg.toLocaleString("en-US")} not for me` : null, `plus ${rs.length} video and blog ${rs.length === 1 ? "review" : "reviews"}`].filter(Boolean).join(" · ")}</span>
+            </div>}
+          </div>
+          {(cta || buy.length > 0) && <section id="buy" className="v4p-buy">
+            {low && <span className="p"><strong>{usd(low.price)}</strong><span>{`lowest of ${plural(buy.length, "shop")}`}</span></span>}
+            {cta && <a className="v4p-cta" href={cta.url} target="_blank" rel={cta.rel}>{`Check price on ${top ? shortShop(top.shop) : shop?.where ?? "the shop"} ↗`}</a>}
+            {(cta?.rel.includes("sponsored") || buy.some(o => o.affiliate || o.shop === "Amazon")) && <span className="note">{`Affiliate link. ${niche.site.name} may earn a small commission; it never changes what ${W.people} say. `}<a href={th("/affiliate-disclosure")}>Learn more</a></span>}
+            {listed.length > 0 && <details className="v4p-shops"><summary>{`Show ${plural(listed.length, "other shop")}`}</summary>
+              {listed.map(o => <span key={o.shop} className="row"><span className="nm" title={o.shop}>{shortShop(o.shop)}</span><strong>{usd(o.price)}</strong>
+                <a href={o.url} target="_blank" rel={relOf(o.affiliate)}>check ↗</a></span>)}
+              {page.prices && <span className="note">{`Checked ${shortDay(page.prices.checked)}.${amazonAsOf ? ` Amazon price as of ${amazonAsOf} UTC.` : ""}`}</span>}</details>}
+          </section>}
+        </header>
+        <CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want." v4/>
+        {stick && <StickyPrice name={name} pic={pic} price={stick.price} priceWord={stick.word} cta={stick.cta}/>}
+
+        <section className="v4p-card v4p-bl" aria-label="The bottom line">
+          <span className="v4p-cap">The bottom line</span>
+          {bl && <p className="v4p-bl-t">{blMark ? markAll(bl, [blMark]) : bl}</p>}
+          {(pros.length > 0 || cons.length > 0) && <div className="v4p-chips">{pros.map(t => <span key={t} className="pos">{`+ ${t}`}</span>)}{cons.map(t => <span key={t} className="neg">{`− ${t}`}</span>)}</div>}
+          <div className="v4p-stats">
+            {stat(`Reviewers · ${rs.length}`, `${n.pos} of ${rs.length} loved`, srcLine, one(n.pos, rs.length))}
+            {rdTone && stat("Reddit & forums", rdTone.word, `Summary of ${W.person} posts`, <span className={`v4-dot ${rdTone.k}`} aria-hidden="true"/>)}
+            {pick4 && stat(`${W.People} pick it for`, pick4.label, `${pick4.n.toLocaleString("en-US")} of ${pick4.total.toLocaleString("en-US")} votes`, one(pick4.n, pick4.total))}
+            {lvl4 && lvlWord && stat("Most popular with", lvlWord, `${lvl4.n.toLocaleString("en-US")} of ${lvl4.total.toLocaleString("en-US")} level votes`, one(lvl4.n, lvl4.total))}
+          </div>
+        </section>
+
+        <MentionsProvider {...mxProps}>
+          <GlanceTable className="v4p-card v4p-srcs" title="What each source found"
+            sub={`${plural(rs.length, "reviewer")}${rdTone && redditCard ? " and Reddit & forum posts" : ""} · tap a row for the full summary`} head={null} rows={rows4} first={4}/>
+        </MentionsProvider>
+
+        {/* How players say it plays (design 03): the three takes as chips, then the vote boxes in a grid. */}
+        <section id="vote" className="v4p-card v4p-vote">
+          <PollCard id={r.id} reviews={real ? { positive: real.pos, mixed: real.mix, negative: real.neg } : { positive: row?.pos ?? 0, mixed: row?.mix ?? 0, negative: row?.neg ?? 0 }} question={`How ${W.people} say it plays`} countLine/>
+          {voteGroups.length > 0 && <TraitVotes id={r.id} seed={traitSeed(niche.id, r.id)} groups={voteGroups} title={W.traitsTitle} tieNone/>}
+          <span className="v4p-vote-tip">Played it? Tap any option to add your vote.</span>
+        </section>
+
+        {compared.length > 0 && <section className="v4p-card v4p-cmp">
+          <div className="v4p-h"><h2>Often compared to</h2><span>{`${niche.words.Many} reviewers held up against this one`}</span></div>
+          <div className="v4p-cmp-g">{compared.map(({ x, href, line, plus: pl, minus: mi }) => <a key={x.id} className="v4p-cc" href={th(href)}>
+            <span className="pic">{x.pic ? <img src={x.pic} alt="" loading="lazy"/> : null}</span>
+            <span className="b"><strong>{shown(x.name, x.year)}</strong>
+              {pl && <span className="pos">{`+ ${pl}`}</span>}{mi && <span className="neg">{`− ${mi}`}</span>}
+              {!pl && !mi && line && <span className="ln">{line}</span>}</span>
+          </a>)}</div>
+        </section>}
+
+        <div className="v4p-card v4p-talk">{talk}</div>
+      </div>
+    </Shell>;
+  }
+
   if (v13 && energyOn(niche.id, slug)) {
     const vgs = traitGroupsFor(niche.id);
     const eRows: EnergyRow[] = points.flatMap(p => {
