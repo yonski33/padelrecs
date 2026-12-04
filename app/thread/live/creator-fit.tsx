@@ -20,7 +20,9 @@ const BAR_TONE = { good: " g", maybe: " y", no: " r", thin: " r" } as const;
 const BETTER = 3;
 
 /** `bar`: one row across the page under the head (owner mock 2026-11-23), the chips in joined groups, the result below. */
-export function CompactFit({ id, title, sub, bar = false, energy = false }: { id: string; title: string; sub: string; bar?: boolean;
+export function CompactFit({ id, title, sub, bar = false, energy = false, v4 = false }: { id: string; title: string; sub: string; bar?: boolean;
+  /** PickleballRecs v4 paddle page (handoff 2 design 03, owner 2026-12-04: "use the exact mockup css"): the title, a
+   *  segmented level track, the style chips with Arm comfort as a chip, the hint or result on a line below. */ v4?: boolean;
   /** The energy paddle page pilot (owner 2026-11-29: "copy the design of the mockup, use our text for the result"): chips on the
    *  left, the result in a tilted white card on the right. Same picks, engine and words as the bar. */ energy?: boolean }) {
   const [picks, set] = usePicks();
@@ -49,6 +51,23 @@ export function CompactFit({ id, title, sub, bar = false, energy = false }: { id
       {reset}
       {better.length > 0 && <span className="thc-fit-better">{"Better matches: "}{better.map((b, i) => <span key={b.id}>{i > 0 && " · "}
         <a className="thc-fit-alt" href={th(b.href)}>{b.name}</a>{` ${b.pct}%`}</span>)}</span>}</>}</span>;
+  if (v4) {
+    const seg = (sel: boolean, label: string, click: () => void) => <button key={label} type="button" className="v4f-seg" aria-pressed={sel} onClick={click}>{label}</button>;
+    const pill = (sel: boolean, label: string, click: () => void) => <button key={label} type="button" className="v4f-pill" aria-pressed={sel} onClick={click}>{label}</button>;
+    return <section className="v4f">
+      <span className="v4f-t">{title}</span>
+      <div className="v4f-track" role="group" aria-label="Your level">{LEVEL_OPTS.map(v => seg(picks.level === v, LEVEL_WORD[v], () => set({ level: picks.level === v ? null : v })))}</div>
+      <div className="v4f-pills" role="group" aria-label="What you want">{STYLE_OPTS.map(v => pill(picks.style === v, styleLabel(v), () => set({ style: picks.style === v ? null : v })))}
+        {pill(picks.arm, "Arm comfort", () => set({ arm: !picks.arm }))}</div>
+      <span className="v4f-out" aria-live="polite">{!on ? <span className="v4f-hint"><b>Pick your level and</b>{" what you want."}</span>
+        : !fit ? <span className="v4f-hint">Working out your match…</span> : <>
+          {fit.pct != null && <span className={`thc-fit-pct${BAR_TONE[kind]}`}>{`${fit.pct}% match`}</span>}
+          <span className="thc-fit-txt"><strong>{`${fit.pct == null ? BAR_HEAD.thin : BAR_HEAD[kind]}.`}</strong>{reason && <>{" "}<span>{reason}</span></>}</span>
+          {reset}
+          {better.length > 0 && <span className="thc-fit-better">{"Better matches: "}{better.map((b2, i) => <span key={b2.id}>{i > 0 && " · "}
+            <a className="thc-fit-alt" href={th(b2.href)}>{b2.name}</a>{` ${b2.pct}%`}</span>)}</span>}</>}</span>
+    </section>;
+  }
   if (energy) {
     const chip = (on: boolean, label: string, click: () => void) => <button key={label} type="button" className="en-chip" aria-pressed={on} onClick={click}>{label}</button>;
     const mark = { good: "✓", maybe: "~", no: "✕", thin: "?" } as const;

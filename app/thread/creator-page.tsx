@@ -471,7 +471,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
               {page.prices && <span className="note">{`Checked ${shortDay(page.prices.checked)}.${amazonAsOf ? ` Amazon price as of ${amazonAsOf} UTC.` : ""}`}</span>}</details>}
           </section>}
         </header>
-        <div className="v4p-card v4p-fit"><CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want." bar/></div>
+        <CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want." v4/>
         {stick && <StickyPrice name={name} pic={pic} price={stick.price} priceWord={stick.word} cta={stick.cta}/>}
 
         <section className="v4p-card v4p-bl" aria-label="The bottom line">

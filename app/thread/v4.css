@@ -217,7 +217,6 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
 .th-v4:not(#_) .v4p-shops .row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 6px 0; font-size: 13px; border-top: 1px solid var(--v4-div); }
 .th-v4:not(#_) .v4p-shops .row a { color: var(--v4-ink2); }
 /* Is it right for me? */
-.th-v4:not(#_) .v4p-fit { padding: 16px 24px; }
 /* The bottom line. */
 .th-v4:not(#_) .v4p-bl-t { font-size: 17px; line-height: 1.65; color: var(--v4-ink); margin: 0 0 14px; max-width: 780px; }
 .th-v4:not(#_) .v4p-bl-t mark { background: linear-gradient(transparent 55%, var(--v4-mark) 55%); color: inherit; font-weight: 600; padding: 0 1px; }
@@ -316,8 +315,6 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
 }
 /* Fixes after the first look. */
 .th-v4:not(#_) .v4p-buy .note { display: block; }
-.th-v4:not(#_) .v4p-fit > .thc-fit { border: 0; box-shadow: none; padding: 0; margin: 0; background: none; border-radius: 0; }
-.th-v4:not(#_) .v4p-fit .thc-fit :is(button, .chip) { font-family: var(--v4-font); box-shadow: none; }
 /* How players say it plays. */
 .th-v4:not(#_) .v4p-vote { display: flex; flex-direction: column; gap: 18px; position: relative; }
 .th-v4:not(#_) .v4p-vote > section { border: 0; padding: 0; margin: 0; box-shadow: none; background: none; border-radius: 0; }
@@ -360,29 +357,21 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
 @media (max-width: 700px) {
   .th-v4:not(#_) .v4p-bl-t { font-size: 15.5px; line-height: 1.6; }
   .th-v4:not(#_) .v4-stat strong { font-size: 17px; }
-  .th-v4:not(#_) .v4p-fit { padding: 14px 16px; }
 }
 /* Is it right for me?: the Home's quick match look (segmented level track, outlined chips). */
-.th-v4:not(#_) .v4p-fit .thc-fit { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
-.th-v4:not(#_) .v4p-fit .thc-fit h2 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
-.th-v4:not(#_) .v4p-fit .thc-fit-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 0; }
-.th-v4:not(#_) .v4p-fit .thc-fit-line > b { font-size: 13px; font-weight: 600; color: var(--v4-ink2); margin: 0 4px 0 0; }
-.th-v4:not(#_) .v4p-fit .thc-chip svg { display: none; }
-.th-v4:not(#_) .v4p-fit .thc-chip { height: auto; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--v4-line); background: #fff; color: var(--v4-ink); font-family: var(--v4-font); font-size: 13.5px; font-weight: 400; box-shadow: none; gap: 0; }
-.th-v4:not(#_) .v4p-fit .thc-chip[aria-pressed="true"] { background: var(--v4-ink); border-color: var(--v4-ink); color: #fff; font-weight: 600; }
-.th-v4:not(#_) .v4p-fit .thc-chip:has(~ .thc-fit-sep) { margin: 0 -6px 0 0; border: 0; border-radius: 0; background: var(--v4-track); padding: 8px 14px; }
-.th-v4:not(#_) .v4p-fit b + .thc-chip:has(~ .thc-fit-sep) { border-radius: 9px 0 0 9px; }
-.th-v4:not(#_) .v4p-fit .thc-chip:has(+ .thc-fit-sep) { border-radius: 0 9px 9px 0; margin-right: 0; }
-.th-v4:not(#_) .v4p-fit .thc-chip:has(~ .thc-fit-sep)[aria-pressed="true"] { background: #fff; color: var(--v4-ink); border-radius: 7px; box-shadow: 0 0 0 3px var(--v4-track), 0 1px 3px rgba(28, 36, 32, .12); position: relative; z-index: 1; }
-.th-v4:not(#_) .v4p-fit .thc-fit-sep { width: 0; height: 0; border: 0; margin: 0 8px; background: none; }
-.th-v4:not(#_) .v4p-fit .thc-arm { font-size: 13.5px; color: var(--v4-ink2); gap: 6px; }
-.th-v4:not(#_) .v4p-fit .thc-fit-res { font-size: 13px; color: var(--v4-mute); }
 @media (max-width: 700px) {
-  .th-v4:not(#_) .v4p-fit .thc-fit-sep { flex-basis: 100%; margin: 0; }
-  .th-v4:not(#_) .v4p-fit .thc-chip:has(~ .thc-fit-sep) { padding: 8px 10px; font-size: 13px; }
 }
-.th-v4:not(#_) .v4p-fit .thc-fit { flex-wrap: nowrap; flex-direction: row; align-items: center; justify-content: flex-start; }
-.th-v4:not(#_) .v4p-fit .thc-fit h2 { flex: none; width: auto; text-align: left; padding: 0; border: 0; }
-.th-v4:not(#_) .v4p-fit .thc-fit-line { flex: 1; min-width: 0; }
-@media (max-width: 999px) { .th-v4:not(#_) .v4p-fit .thc-fit { flex-wrap: wrap; } .th-v4:not(#_) .v4p-fit .thc-fit h2 { flex-basis: 100%; } }
-@media (max-width: 999px) { .th-v4:not(#_) .v4p-fit .thc-fit { align-items: flex-start; } }
+
+/* Is it right for me? (design 03, the mockup's own values). */
+.th-v4:not(#_) .v4f { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 18px 20px; background: #fff; border: 1px solid #e6e4dc; border-radius: 16px; margin: 0; box-shadow: none; font-family: var(--v4-font); color: #1c2420; }
+.th-v4:not(#_) .v4f-t { font-size: 15px; font-weight: 700; color: #1c2420; }
+.th-v4:not(#_) .v4f-track { display: flex; padding: 3px; border-radius: 9px; background: #f3f1ea; }
+.th-v4:not(#_) .v4f-seg { display: block; padding: 6px 13px; border: 0; border-radius: 7px; background: transparent; font-family: var(--v4-font); font-size: 14px; font-weight: 500; line-height: 17px; color: #1c2420; box-shadow: none; height: auto; cursor: pointer; }
+.th-v4:not(#_) .v4f-seg[aria-pressed="true"] { background: #fff; font-weight: 600; box-shadow: 0 1px 3px rgba(28, 36, 32, .12); }
+.th-v4:not(#_) .v4f-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.th-v4:not(#_) .v4f-pill { display: block; padding: 6px 12px; border: 1px solid #e0ded5; border-radius: 999px; background: #fff; font-family: var(--v4-font); font-size: 14px; font-weight: 500; line-height: 17px; color: #1c2420; box-shadow: none; height: auto; cursor: pointer; }
+.th-v4:not(#_) .v4f-pill:hover { border-color: #cfccc0; }
+.th-v4:not(#_) .v4f-pill[aria-pressed="true"] { background: #1c2420; border-color: #1c2420; color: #fff; }
+.th-v4:not(#_) .v4f-out { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; line-height: 21px; color: #6b706a; }
+.th-v4:not(#_) .v4f-hint b { font-weight: 600; }
+.th-v4:not(#_) .v4f-out .thc-fit-txt { color: #1c2420; }
