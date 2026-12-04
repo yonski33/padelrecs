@@ -40,11 +40,24 @@ test("wire: tags become smoothed parts; loved needs 2+ voices", () => {
   assert.equal(runningWire({ id: "b", category: null, opinions: [{ tags: [], sentiment: "positive" }] }).loved, null);
 });
 
-test("older versions: a higher number with the same brand and name wins; other names stay apart", () => {
+test("older versions: a higher number with the same brand and model wins; other names stay apart", () => {
   const old = olderShoes([{ id: "41", name: "Nike Pegasus 41", brandId: "n" }, { id: "42", name: "Nike Pegasus 42", brandId: "n" },
     { id: "az", name: "Nike Air Zoom Pegasus 39", brandId: "n" }, { id: "p", name: "Nike Pegasus Plus", brandId: "n" }, { id: "p2", name: "Nike Pegasus Plus 2", brandId: "n" },
     { id: "x", name: "Other Pegasus 40", brandId: "o" }]);
-  assert.deepEqual([...old].sort(), ["41", "p"]);
+  assert.deepEqual([...old].sort(), ["41", "az", "p"]);
+});
+
+test("older versions: v-numbers, attached numbers, hyphens, maker prefixes and renamed lines (2026-12-04)", () => {
+  const old = olderShoes([
+    { id: "r4", name: "New Balance FuelCell Rebel v4", brandId: "nb" }, { id: "r5", name: "New Balance FuelCell Rebel v5", brandId: "nb" },
+    { id: "f14", name: "New Balance Fresh Foam X 1080 v14", brandId: "nb" }, { id: "f15", name: "New Balance 1080 v15", brandId: "nb" },
+    { id: "sl", name: "adidas Adizero SL", brandId: "a" }, { id: "sl2", name: "adidas Adizero SL2", brandId: "a" },
+    { id: "n25", name: "ASICS Gel-Nimbus 25", brandId: "as" }, { id: "n28", name: "ASICS Gel Nimbus 28", brandId: "as" },
+    { id: "ht", name: "Brooks Hyperion Tempo", brandId: "b" }, { id: "h3", name: "Brooks Hyperion 3", brandId: "b" },
+    { id: "hm", name: "Brooks Hyperion Max 4", brandId: "b" }, { id: "mp", name: "ASICS Metaspeed Edge Paris", brandId: "as" },
+    { id: "lp", name: "Altra Lone Peak 9+", brandId: "al" }, { id: "lp9", name: "Altra Lone Peak 9", brandId: "al" }]);
+  // Metaspeed Edge Paris stays: its successor (Edge Tokyo) is not in this list. Lone Peak 9+ is its own shoe.
+  assert.deepEqual([...old].sort(), ["f14", "ht", "n25", "r4", "sl"]);
 });
 
 test("drop band from the catalogue's drop column", () => {
