@@ -123,7 +123,8 @@ export default async function ThreadRanking({ params }: P) {
   const l = lists.find(x => x.slug === slug);
   if (!l) notFound();
   if (l.kids) return V3 ? <NeedHubV3 l={l} lists={lists}/> : <NeedHub l={l} lists={lists}/>;
-  const list = l.ids.map(id => rows.get(id)!).filter(Boolean);
+  // v4 lists show the top 5 only (owner 2026-12-05); the stats, questions and structured data follow the same 5.
+  const list = l.ids.map(id => rows.get(id)!).filter(Boolean).slice(0, v4Site(niche.id) ? 5 : undefined);
   // Padel category lists (owner 2026-11-21): a curated rating as the big number, the Player score small on each row. Never in
   // the structured data below, which carries no rating at all.
   // PadelRecs (owner 2026-11-21): no rating on its lists any more; the "Most picked for" pill and the opinions carry each row.
@@ -393,7 +394,7 @@ const MARK = /\b(spin|power|control|tennis elbow|beginners|hybrid|elongated)\b/i
  *  three stat boxes, the list (live/ranking-v4.tsx) with each row's own count for this list, the player discussion and the
  *  questions; How this list works and Other rankings on the side. The order is the list's own (rankings-data.ts). */
 async function RankingV4({ l, lists, list, faqs, ld }: { l: Lists[number]; lists: Lists; list: import("../../ui").ThreadRow[]; faqs: { q: string; a: string }[]; ld: object }) {
-  const [t, shops] = await Promise.all([traitCounts(), v4Shops(list)]);
+  const [t, shops] = await Promise.all([traitCounts(), v4Shops(list, { amazonOnly: true })]);
   const vo = listOrder(niche.id, l.slug), byVotes = !!vo?.option && vo.order !== "loved", word = vo?.word ?? PLAYS[vo?.option ?? ""] ?? null;
   const rows: V4RankRow[] = list.map(r => { const o = r.pos + r.mix + r.neg;
     const g = byVotes ? traitGroup(t, r.id, vo!.trait ?? "plays_like") : null, n = g ? g[vo!.option!] ?? 0 : r.pos, voters = g ? Object.values(g).reduce((a, b) => a + b, 0) : o;
