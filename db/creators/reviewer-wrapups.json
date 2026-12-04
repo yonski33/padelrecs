@@ -29122,5 +29122,1319 @@
     }
    ]
   }
+ },
+ "coffee": {
+  "breville-bambino-plus": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the heat-up of about three seconds, the automatic milk steaming with its auto purge, and how little setup shots need with the included pressurized baskets."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The drip tray is tiny and fills fast, and the build feels light and shifts when locking in the portafilter. Some find shots sour on lighter roasts, with medium to dark suiting it best."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners and milk drink fans who want quick, hands-off steaming and have a separate grinder. Less suited to anyone wanting a solid build or deep control, since the base Breville Bambino pulls similar shots."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly see it as an easy first machine, with near-instant heat-up and automatic milk steaming that Alternative Brewing, Coffee Kev and Seattle Coffee Gear like. Mixed takes come from the espresso and the price gap: Men's Journal and Craft Coffee Spot find shots close to the cheaper Breville Bambino, while James Hoffmann notes a sour edge on lighter roasts and Riley McDonald finds shots hard to repeat. Build and mess draw complaints too, with Lance Hedrick citing a cheap build and a tiny drip tray."
+   ],
+   "highlights": [
+    {
+     "text": "near-instant heat-up",
+     "tone": "pos"
+    },
+    {
+     "text": "automatic milk steaming",
+     "tone": "pos"
+    },
+    {
+     "text": "sour edge on lighter roasts",
+     "tone": "neg"
+    },
+    {
+     "text": "a tiny drip tray",
+     "tone": "neg"
+    }
+   ]
+  },
+  "breville-smart-grinder-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the wide grind range, the programmable timed dosing, and the removable top burr and catch tray that make adjusting and cleaning simple. Several also like the stainless steel look."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Retention is high and grounds can be uneven or clumpy, so dialling in wastes beans and espresso can taste muddier than from flat burr grinders. Some also flag plastic parts and durability worries."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners and anyone wanting one budget grinder for both espresso and filter brewing. Serious espresso fans and single dosers are better served by flat burr or higher end grinders."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as an affordable first grinder for home espresso and filter brewing, with 60 grind settings, timed dosing and a removable top burr that makes cleaning and adjusting simple. Mixed takes come from comparisons: Beans & Banter, James Hoffmann and NJS Instructional find muddier cups, heavy retention and plastic parts next to the Turin DF64 Gen 2 or a Mazzer Mini D, while Alternative Brewing found its shots close to a Niche Zero and Seattle Coffee Gear found fine espresso grinds nearly identical to the Solis Scala. Retention is the sharpest split, since The French Review measured heavy retention while Smalltown Coffee Roasters called about 2.5 grams pretty decent."
+   ],
+   "highlights": [
+    {
+     "text": "60 grind settings",
+     "tone": "pos"
+    },
+    {
+     "text": "removable top burr",
+     "tone": "pos"
+    },
+    {
+     "text": "muddier cups, heavy retention",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fellow-ode-gen-2": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews agree on clean, sweet, clear filter cups from the Gen 2 burrs, fairly quiet grinding, and little static thanks to the ionizer and anti-static design."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Some reviewers found the catch cup and lid fit fiddly or messy, and some retention remains. It is not built for espresso, and flat-burr cups can taste brighter and lighter than conical ones."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits filter, pour-over and AeroPress drinkers who want a quiet, compact electric grinder. Less suited to espresso, or to anyone who wants a heavier body in the cup."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a filter grinder, with clean, sweet cups, quiet grinding and little static, and Lance Hedrick calls it the best filter grinder at its price. Mixed takes come from comparisons: Hoon's Coffee saw a family member pick the 1Zpresso ZP6 Special in a blind tasting, and Aaron Meyers found the Fellow Opus heavier and more textured, with the Fellow Ode Gen 2 giving more plum and clarity. ARAMSE found it rattly with a messy catch cup, and James Hoffmann still saw some retention."
+   ],
+   "highlights": [
+    {
+     "text": "clean, sweet cups",
+     "tone": "pos"
+    },
+    {
+     "text": "best filter grinder at its price",
+     "tone": "pos"
+    },
+    {
+     "text": "rattly with a messy catch cup",
+     "tone": "neg"
+    }
+   ]
+  },
+  "baratza-encore": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the simple on-off operation, the wide 40-step grind range, easy cleaning, and a durable build with replaceable parts that suits everyday filter brewing."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Espresso is the weak spot, since the steps are too large to dial in well. Reviewers also mention loud operation, no timer, and an inconsistent coarse end."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits home brewers using drip, pour over, French press or AeroPress, including first-time grinder buyers. It fits poorly for anyone who mainly pulls espresso."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Baratza Encore as a simple, durable grinder for drip, pour over and French press, with Workshop Coffee and Eamonn Reviews pointing to replaceable parts and good support. Espresso is where takes split: Just A Dad Approved likes the fine end for dialling in, while ECS COFFEE Espresso & Coffee Gear says it lacks the fine adjustment for espresso, and Workshop Coffee and Home Insider also advise against it for espresso. Noise and build also draw complaints, with James Hoffmann finding it a little louder and lighter than the Wilfa Svart."
+   ],
+   "highlights": [
+    {
+     "text": "simple, durable grinder",
+     "tone": "pos"
+    },
+    {
+     "text": "replaceable parts and good support",
+     "tone": "pos"
+    },
+    {
+     "text": "lacks the fine adjustment for espresso",
+     "tone": "neg"
+    }
+   ]
+  },
+  "breville-bambino": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Many reviews like the roughly 3 second heat-up, the compact metal body, the simple controls and a steam wand that can make good microfoam. Shots taste good once a decent grinder is paired."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The stock tamper and portafilter handle are plastic, and the light body can shift when the portafilter is locked in. Brew temperature is fixed, and some reviews find the single-hole steam wand slow, though others disagree."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners and milk drink fans who will add a decent grinder and a better tamper. Less suited to buyers wanting temperature control, automatic frothing or a built-in grinder, or who dislike plastic parts."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a compact, fast-heating first espresso machine for beginners who will add a decent grinder, with Lance Hedrick and Morgan Eckroth rating the espresso and steam wand highly. Mixed takes come from the single-hole steam wand, which The Bean Radar finds slow at about a minute while Lifestyle Lab found it faster than the Breville Barista Express, and from the plastic parts, where Teo's Take calls the plastic group head a no-go. Men's Journal and Seattle Coffee Gear set it against the Breville Bambino Plus, noting the base adds a hot water spout but lacks automatic frothing and shot temperature levels."
+   ],
+   "highlights": [
+    {
+     "text": "compact, fast-heating first espresso machine",
+     "tone": "pos"
+    },
+    {
+     "text": "rating the espresso and steam wand highly",
+     "tone": "pos"
+    },
+    {
+     "text": "plastic group head a no-go",
+     "tone": "neg"
+    }
+   ]
+  },
+  "baratza-encore-esp": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the simple 40-step dial-in, with the first 20 steps for espresso. They say it makes sweet, full-bodied espresso and decent filter coffee for the money."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Noise is the most common complaint. Several reviewers also report retention and clumpy grounds at espresso settings, and some find the body plasticky and the hopper loose."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners and home baristas who want espresso and filter from one grinder and can live with the noise. Serious espresso fans may outgrow it."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Baratza Encore ESP as an easy, good-value home grinder for espresso and filter, and Lance Hedrick and Lifestyle Lab single out the simple stepped dial-in. Mixed takes come from comparisons: James Hoffmann puts its espresso just behind the Turin DF54 and The Coffee Chronicler also finds the Turin DF54 ahead once both are dialed in, Tom's Coffee Corner gives the Fellow Opus the edge on grind quality, and Lance Hedrick finds the Baratza Encore ESP less astringent than the Fellow Opus. Noise is the most common complaint, with retention and clumping at fine espresso settings also coming up."
+   ],
+   "highlights": [
+    {
+     "text": "simple stepped dial-in",
+     "tone": "pos"
+    },
+    {
+     "text": "Noise is the most common complaint",
+     "tone": "neg"
+    }
+   ]
+  },
+  "breville-barista-express": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Many reviewers like the espresso once the grind is dialled in, the built-in grinder that saves space and a separate purchase, and the complete kit, with good value for a home machine."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The built-in grinder draws criticism for inconsistency and retention, steaming is slow, and the single boiler cannot pull a shot and steam at once. Beginners face a learning curve and wasted shots."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Learners and first-time home espresso drinkers who enjoy dialling in shots and making a few milk drinks a day. It suits less those wanting full automation, heavy latte output or room to upgrade the grinder."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a first home machine for people who want to learn espresso and milk drinks, with the grinder, steam wand and tools in one unit. Mixed takes center on the grinder: Craft Coffee Spot finds the built-in grinder somewhat lacking and Belinda Chen calls it a weak part, while Tech Dregs expects a separate grinder to add only a small taste gain. Cafelista points to a Breville Bambino Plus with a Baratza Encore ESP for better cups, and Lifestyle Lab and Coffee Kev compare it with the Breville Barista Pro, which steams faster."
+   ],
+   "highlights": [
+    {
+     "text": "first home machine",
+     "tone": "pos"
+    },
+    {
+     "text": "built-in grinder somewhat lacking",
+     "tone": "neg"
+    }
+   ]
+  },
+  "rancilio-silvia": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Strong, fast steaming, a heavy commercial-style build with a brass group and 58 mm portafilter, and espresso that reviewers call good once the grinder and routine are dialled in."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The single boiler means waiting between steaming and brewing, stock units have no PID so temperature needs surfing, and the drip tray is small or shallow. Some reviewers find it hard to justify against cheaper machines."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Home users who will learn a routine, pair it with a good grinder and want a durable machine for a couple of drinks at a time. It does not suit anyone wanting to brew and steam together or plug and play."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Rancilio Silvia for its heavy, commercial-style build, strong steaming and good espresso once the grinder is dialled in, and several who have used it for years report few problems. Mixed takes come from the single boiler, which means waiting between steaming and brewing, and from temperature drift on units without a PID, which calls for surfing. Cabeen's Coffee Corner and Lance Hedrick find it hard to justify against cheaper machines, with Lance Hedrick tasting no difference from the Gaggia Classic Pro E24, while Red Stone Coffee finds its single-hole steam harder to control than on the Rancilio Silvia Pro X."
+   ],
+   "highlights": [
+    {
+     "text": "heavy, commercial-style build",
+     "tone": "pos"
+    },
+    {
+     "text": "strong steaming",
+     "tone": "pos"
+    },
+    {
+     "text": "waiting between steaming and brewing",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fellow-opus-2": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Very low retention, fast grinding and a stepless dial that makes dialling in easier than on the original Fellow Opus. Many reviewers also like the sweet, clean cups and the magnetic catch cup."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The body is plastic, with some wobble when turning the dial, and durability and repair parts are open questions. Some reviewers find it loud, and some found filter cups lacking in clarity or nuance."
+    },
+    {
+     "label": "Who it suits",
+     "text": "First-time buyers and upgraders from hand or entry-level grinders who want one grinder for espresso and filter. Less suited to anyone wanting a quiet, premium all-metal build."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a compact, fast grinder for espresso and filter, with very low retention and a stepless dial that is easier to use than the original Fellow Opus. Mixed takes come from filter cups and build: The Coffee Chronicler found the pour-over lacking sweetness, Lance Hedrick found less clarity than another grinder, and 暮らしと珈琲の動画 and several others worry about the plastic build and noise. On comparisons, Kurasu コーヒートーク points filter-only drinkers to the Fellow Ode Gen 2, while Riley Westbrook says the Baratza Encore ESP may edge it on espresso."
+   ],
+   "highlights": [
+    {
+     "text": "very low retention",
+     "tone": "pos"
+    },
+    {
+     "text": "stepless dial",
+     "tone": "pos"
+    },
+    {
+     "text": "plastic build and noise",
+     "tone": "neg"
+    }
+   ]
+  },
+  "baratza-virtuoso": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like its consistent grounds for pour over and drip, a broad range of settings, and a timer that doses on demand."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Espresso is the weak point, since the stepped settings are too far apart for fine dialling. In side by side comparisons it came out slightly behind the Fellow Ode and the Eureka Mignon Filtro."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits households brewing pour over, drip or AeroPress, including larger batches. It does not suit anyone who mainly pulls espresso or wants fine, stepless dialling."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly place the Virtuoso+ with pour over, drip and AeroPress brewing, where Clive Coffee likes the consistent grounds and Seattle Coffee Gear finds it well suited. Espresso is where takes turn: Doug Wollman got a good-tasting shot near setting 4 but found the range narrow, while Clive Coffee says the steps are too large and Seattle Coffee Gear puts espresso only at the edge of its range. Prima Coffee Equipment's team preferred the Fellow Ode in blind tastings, though gaps were small, and Seattle Coffee Gear rated it slightly less consistent than the Eureka Mignon Filtro."
+   ],
+   "highlights": [
+    {
+     "text": "consistent grounds",
+     "tone": "pos"
+    }
+   ]
+  },
+  "1zpresso-q-air": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Small, light and easy to pack, with pourover cups that reviewers describe as sweet, bright or tasty for a budget grinder."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The plastic body feels flimsy or toy-like and builds static. Espresso is hard to dial in, and grinding effort is disputed: some find it hard going, one calls 15 g extremely easy."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Travellers and budget buyers who brew filter coffee and want something small and light. Not a fit for espresso, or for anyone wanting a sturdy body."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly suit it to travellers and budget filter drinkers, and Ember & Steel and Lance Hedrick are the most enthusiastic. Mixed takes come from comparisons: Hoon's Coffee found the cup sweeter and juicier than another grinder at a similar price but the 1Zpresso ZP6 slightly better in the aftertaste, while Daryl Bueno found it brighter but thinner than the Kingrinder P2. My Coffee Show and Dmitriy Yurchenko both struggled with espresso, and Rogue Wave Coffee Co said the plastic feels toy-like."
+   ],
+   "highlights": [
+    {
+     "text": "most enthusiastic",
+     "tone": "pos"
+    },
+    {
+     "text": "sweeter and juicier",
+     "tone": "pos"
+    },
+    {
+     "text": "struggled with espresso",
+     "tone": "pos"
+    },
+    {
+     "text": "plastic feels toy-like",
+     "tone": "pos"
+    }
+   ]
+  },
+  "1zpresso-k-ultra": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the heavy, well-made build, the external dial with 100 clicks per rotation, the magnetic catch cup and the folding handle, along with fast grinding and clean, balanced cups across pour over and espresso."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Some reviewers find it heavy and hard work on fine espresso settings, and a few note the top section loosening, fiddly reassembly after cleaning, and a price that is hard to justify next to cheaper grinders."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits people who want one hand grinder for pour over and espresso and enjoy a hands-on routine. Value seekers, and anyone wanting bright, high-clarity filter cups, may prefer another grinder."
+    }
+   ],
+   "paras": [
+    "Reviewers like the build, the external dial, the magnetic catch cup and fast grinding, and most call it a good single grinder for pour over and espresso. Cup character is where takes split: Caffeine Stone finds it rounder and softer than the 1Zpresso K-Pro, while Daryl Bueno finds it cleaner but thinner-bodied than the Comandante C40. Cost is the other sticking point, with My Coffee Show and 吃豆星人 47Film saying it is pricey for the gain over cheaper options."
+   ],
+   "highlights": [
+    {
+     "text": "fast grinding",
+     "tone": "pos"
+    }
+   ]
+  },
+  "breville-barista-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Heat-up takes about three seconds, and the built-in grinder, dosing funnel and hot water outlet keep everything in one unit. Many reviewers also like the screen controls and the cafe-style drinks it makes at home."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Shot-to-shot consistency can vary, and the portafilter needs a dummy shot or purge to avoid cool or sour shots. Views on the steam wand split, and a couple of reviewers report grinder problems."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners to intermediate home users who enjoy learning espresso and want quick heat-up with a grinder built in. Enthusiasts may outgrow it, and those wanting fully automatic dosing may prefer another machine."
+    }
+   ],
+   "paras": [
+    "Reviewers like the roughly three-second heat-up and built-in grinder, and many see it as a fit for home users who want to learn espresso. Mixed takes come from consistency and steaming: Hoon's Coffee finds about six of ten shots pretty good and MahrukhMallik reports shots varying with identical settings, and while Tom's Coffee Corner calls the milk steaming really excellent, MahrukhMallik calls the wand weak. Lifestyle Lab says it suits experienced users or those willing to learn, and Coffee Kev says beginners may prefer the Breville Barista Express."
+   ],
+   "highlights": [
+    {
+     "text": "roughly three-second heat-up",
+     "tone": "pos"
+    },
+    {
+     "text": "milk steaming really excellent",
+     "tone": "pos"
+    },
+    {
+     "text": "shots varying with identical settings",
+     "tone": "neg"
+    }
+   ]
+  },
+  "comandante-c40-mk4": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Cups are described as clean, sweet and balanced, with low fines at finer settings. Several reviewers also found the heavy metal body robust and well finished."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Grinding is slow for a full dose, the bottom adjustment forces re-zeroing and click counting, and the wide body can feel slippery and tiring. Several reviewers found the price hard to justify against cheaper grinders."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits filter and pour-over drinkers who want a clean, sweet cup and accept slow hand grinding. Espresso-first buyers are often pointed elsewhere, or toward the Red Clix kit for finer steps."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Comandante C40 MK4 for filter coffee, where cups come out clean, sweet and balanced, and it suits people who value that cup and a solid metal build over speed. Mixed takes come from comparisons: OKB Coffee and Nif Coffee found the taste gain over the Timemore C2 and Timemore C2MAX small for the price, while Lifestyle Lab and Alternative Brewing preferred the 1Zpresso K-Max and 1Zpresso K-Plus overall. Espresso is a split, with Alternative Brewing liking the texture while Daddy Got Coffee and Lifestyle Lab note the large steps without the Red Clix kit."
+   ],
+   "highlights": [
+    {
+     "text": "clean, sweet and balanced",
+     "tone": "pos"
+    },
+    {
+     "text": "solid metal build",
+     "tone": "pos"
+    }
+   ]
+  },
+  "turin-df54": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Very low retention, a solid aluminum or steel build, stepless adjustment and good value for espresso, with several reviews finding cup quality close to the Turin DF64 Gen 2."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Static and mess without a spritz of water, slow grinding and a stiff dial. Clogging came up with oily beans."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Home espresso drinkers wanting a first flat burr grinder for single dosing, and small kitchens. Less suited to large batches, buyers who want many burr options, or set-and-forget users."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly recommend the Turin DF54 as a low-cost first flat burr grinder for single dosing espresso, citing very low retention, a solid build and stepless adjustment. Mixed takes come from handling: Daddy Got Coffee found the dial stiff and dialing in fussy, and HenryandJeanMD had clogs with oily roasts that needed a full teardown, while ECS COFFEE Espresso & Coffee Gear also flagged clogging. In comparisons, The Real Sprometheus found cup quality close to the Turin DF64 Gen 2 though a bit slower, and The Coffee Chronicler preferred the Baratza Encore ESP for espresso."
+   ],
+   "highlights": [
+    {
+     "text": "very low retention",
+     "tone": "pos"
+    },
+    {
+     "text": "stepless adjustment",
+     "tone": "pos"
+    },
+    {
+     "text": "clogs with oily roasts",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fellow-espresso-series-1": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "The steam wand is the most common favorite, with auto stop at a set milk temperature and easy microfoam. Reviewers also like the heat-up of about two minutes, the guided dial-in and the programmable pressure profiles."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Shot consistency is the main complaint, with short or long volumetric shots and pressure that overshoots. Several reviewers also note it cannot brew and steam at once, the build is mostly plastic and long-term reliability is unknown."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners who want guided dial-in and milk drinks, and home enthusiasts who like tweaking profiles. It fits less well for high volume milk drinks, buyers who want precise pressure control or anyone wanting a quick plug-and-play cup."
+    }
+   ],
+   "paras": [
+    "Reviewers who like it, including Clive Coffee, Daddy Got Coffee and Ben Coffee Story, point to the guided workflow, programmable pressure profiles and a steam wand that stops at a set milk temperature, and say it suits beginners and home enthusiasts. Mixed takes come from consistency: Espresso Your Heart, ECS COFFEE and Joe Varacalli report inconsistent shots or unreliable volumetric dosing, while Our Coffee Shelter found volumetric dosing surprisingly accurate. James Hoffmann and Lance Hedrick add concerns about long-term reliability of a first generation machine, and Lance Hedrick also notes the plastic build."
+   ],
+   "highlights": [
+    {
+     "text": "stops at a set milk temperature",
+     "tone": "pos"
+    },
+    {
+     "text": "inconsistent shots or unreliable volumetric dosing",
+     "tone": "neg"
+    },
+    {
+     "text": "concerns about long-term reliability",
+     "tone": "neg"
+    }
+   ]
+  },
+  "eureka-mignon-specialita": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers repeatedly like how quiet it runs, its heavy solid build, the stepless dial with simple timed dosing, and fluffy grounds with little clumping."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Retention results differ between reviewers, and the hopper and other plastic parts feel cheap to some. Switching from espresso to filter takes several turns of the dial, and some clumping or popcorning shows up."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Home users who brew mostly espresso and rarely change the grind setting. It fits less well for people who switch often between espresso and filter, or for busy cafes."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a quiet, heavy home espresso grinder with stepless adjustment, simple timed dosing and few clumps. Retention is where takes split: The Wired Gourmet measured very low retention, while Bens Coffee Rants found it held more than the Baratza Vario. Others point to plastic parts such as the hopper, and to filter use, where coarser settings need several full turns of the dial."
+   ],
+   "highlights": [
+    {
+     "text": "quiet, heavy home espresso grinder",
+     "tone": "pos"
+    },
+    {
+     "text": "held more than the Baratza Vario",
+     "tone": "neg"
+    },
+    {
+     "text": "several full turns of the dial",
+     "tone": "neg"
+    }
+   ]
+  },
+  "turin-df64-gen-2": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the solid metal build, very low retention and an ionizer or plasma generator that cuts static, plus good espresso shots and burr carriers that accept other 64 mm burrs for later upgrades."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Noise is the main complaint, described as loud and high pitched. Some units arrive with burr alignment out, and some reviewers report chaff mess or a catch cup that rattles, while others found alignment perfect."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits espresso drinkers and all-round home users who want a sturdy grinder with low retention and an upgrade path. It fits less well anyone sensitive to noise."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly recommend it to espresso drinkers and all-round home users who want low retention, little static and room to upgrade the burrs later. Mixed takes come mainly from noise and fit: Luke Makes Coffee measured about 85 dB against 72 dB for the Niche Zero, Aaron Meyers measured up to 94 dB, and Clive Coffee found the Eureka Mignon Zero 65 Espresso quieter and easier to adjust. Burr alignment also splits reviews, with Clive Coffee and ARAMSE needing to adjust it while Daddy Got Coffee found the burrs perfectly aligned."
+   ],
+   "highlights": [
+    {
+     "text": "low retention, little static",
+     "tone": "pos"
+    }
+   ]
+  },
+  "niche-zero": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Near-zero retention, a simple single-dose workflow, quiet running and a solid build come up repeatedly, along with sweet, full-bodied espresso that suits medium to dark roasts and milk drinks."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Fines make filter coffee and light roasts muddy or bitter, and some find the cup lacks clarity next to flat burrs. Static, a cheap-feeling lid and a tricky dosing cup also come up, and some call it pricey now."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Home espresso and milk drink fans who like medium to dark roasts and single dosing. It fits less well for light roast fans, filter-focused drinkers, or busy cafe and shared use."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a quiet, easy single-dose grinder for espresso and milk drinks from medium to dark roasts, with near-zero retention and a simple weigh-and-grind routine. Mixed takes come from filter and light roast use, where Lance Hedrick, Morning Coffee and Steve Howkins find the fines muddy or bitter, while HomeGrounds Coffee and Kyle Rowsell are happy using it for both espresso and filter. Comparisons also divide opinion: Toms Grinder Lab saw it lose a blind espresso round to the Mazzer Philos i189D, and Cabeen's Coffee Corner thinks the Turin DF64 Gen 2 gives better results now."
+   ],
+   "highlights": [
+    {
+     "text": "quiet, easy single-dose grinder",
+     "tone": "pos"
+    },
+    {
+     "text": "near-zero retention",
+     "tone": "pos"
+    },
+    {
+     "text": "find the fines muddy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "breville-oracle-jet": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the automatic grinding, dosing and tamping, the guided touchscreen, and the milk steaming. Several also like the quick heat-up and how easy the workflow is from the first use."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The built-in grinder keeps doses around 20 to 23 g with little control, and light roasts can be hard to extract. It cannot steam and brew at once, and oat milk results vary."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners, busy households and anyone who wants convenience over control. It fits less well for enthusiasts who want to control dose and ratios, or for light roast fans."
+    }
+   ],
+   "paras": [
+    "Reviewers like it most as a low-effort machine for beginners and busy households, with automatic grinding, tamping and guided on-screen steps. Takes split on temperature and milk: Lance Hedrick calls temperature control insane, while Kaffeemacher English finds the temperature climbs too slowly for light roasts, and Seattle Coffee Gear rates the oat milk latte as good while Coffee Kev finds oat frothing poor. Lifestyle Lab calls the Breville Barista Touch Impress the better buy for most people, with the Oracle Jet suited to heavy espresso drinkers and frequent hosts."
+   ],
+   "highlights": [
+    {
+     "text": "automatic grinding, tamping",
+     "tone": "pos"
+    },
+    {
+     "text": "temperature control insane",
+     "tone": "pos"
+    },
+    {
+     "text": "climbs too slowly for light roasts",
+     "tone": "neg"
+    }
+   ]
+  },
+  "breville-dual-boiler": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the temperature stability, programmable pre-infusion and shot timer, and being able to pull a shot while steaming milk. Several also like the quality of the milk it produces."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Reviewers flag a lighter, partly plastic build, slow or soft steam for some, a noticeable pump or boiler sound, and a large footprint. Most still like it overall."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Home users who make milk drinks or want to adjust temperature and pre-infusion, and who will buy a separate grinder. It is not built for heavy shot counts, and is large for small kitchens."
+    }
+   ],
+   "paras": [
+    "Reviewers like it most as a home machine for milk drinkers and hobbyists who want PID temperature control, adjustable pre-infusion and the option to brew and steam at the same time. Mixed takes come from the build, where Lifestyle Lab and James Hoffmann find it lighter and more plastic than stainless rivals such as the Rocket Appartamento, and from the factory shot pressure, which Hoffmann finds too high. Steam splits opinion too: Tom's Coffee Corner calls it the best steamer they have used, while Steve Howkins finds the pressure softer than they would like and Artisti Coffee Roasters finds it slow."
+   ],
+   "highlights": [
+    {
+     "text": "PID temperature control",
+     "tone": "pos"
+    },
+    {
+     "text": "brew and steam at the same time",
+     "tone": "pos"
+    },
+    {
+     "text": "lighter and more plastic",
+     "tone": "neg"
+    },
+    {
+     "text": "softer than they would like",
+     "tone": "neg"
+    }
+   ]
+  },
+  "baratza-sette-270": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the fast, fluffy, low-retention grind and the two-stage adjustment that can be dialed in almost like a stepless one. Several also like the easy burr removal and cleaning."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It is loud and the plastic build feels light. Some reviewers report gearbox failures or the need to shim the burrs, and a couple found the finest setting limiting."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Home espresso users and learners on a lower budget who can live with the noise and some upkeep. Light roast purists and anyone wanting set-and-forget consistency are less well served."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the Baratza Sette 270 as a fast, low-retention grinder for home espresso, with a fluffy grind and adjustment fine enough to feel stepless. Mixed takes come from noise and build: James Hoffmann calls the noise probably a deal breaker, and Kyle Rowsell had a gearbox fail, while others accept both. LEGEND 山下翔也 found it only just fine enough for espresso, and Kyle Rowsell rated its consistency slightly behind the Niche Zero."
+   ],
+   "highlights": [
+    {
+     "text": "fast, low-retention grinder",
+     "tone": "pos"
+    },
+    {
+     "text": "probably a deal breaker",
+     "tone": "neg"
+    },
+    {
+     "text": "only just fine enough for espresso",
+     "tone": "neg"
+    }
+   ]
+  },
+  "baratza-encore-esp-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the stepless digital dial, which makes grind settings easy to repeat, and the auto-stop single dose mode. Several also find it makes good espresso and filter from one grinder."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Plastic parts, lingering static and timed doses that vary come up in several reviews. Some call it loud, others quieter than past Encores, and the cup may not beat the Baratza Encore ESP."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Newer and experienced home baristas who want one simple grinder for espresso and filter. Less suited to buyers who put pourover first or want very low retention."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly recommend it to home baristas who want one simple grinder for espresso and filter, and they like the stepless digital dial and auto-stop single dosing. Mixed takes come from Tom's Coffee Corner, who finds the plastic build and noise a drawback, and from both them and The Real Sprometheus questioning whether a cup that tastes much like the Baratza Encore ESP justifies the step up. Whole Latte Love finds it less precise than the Eureka Mignon Facile, with more retention than the Varia VS3 and Varia VS4, and Lance Hedrick finds timed doses less predictable."
+   ],
+   "highlights": [
+    {
+     "text": "stepless digital dial",
+     "tone": "pos"
+    },
+    {
+     "text": "auto-stop single dosing",
+     "tone": "pos"
+    },
+    {
+     "text": "plastic build",
+     "tone": "neg"
+    },
+    {
+     "text": "less precise than the Eureka Mignon Facile",
+     "tone": "neg"
+    }
+   ]
+  },
+  "1zpresso-zp6-special": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews agree it makes clean, clear filter cups with distinct flavor separation. Several reviewers also find hand grinding easy and like the solid all-metal build."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Cups run light on body and sweetness, and it cannot do espresso. Some reviewers dislike the threaded catch cup, and one reviewer found their unit muted."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Filter brewers who want clarity, especially with light washed coffees, and do not mind hand cranking. It fits less well anyone wanting body, sweetness or one grinder that also does espresso."
+    }
+   ],
+   "paras": [
+    "Reviewers like the ZP6 Special most for filter brewing, where Daddy Got Coffee, Wide Awake PH and Daryl Bueno describe clean, clear cups with strong flavor separation. Mixed takes come from body and sweetness: My Coffee Show finds the 1Zpresso K-Ultra adds a little more body, Daddy Got Coffee finds the Fiorenzato Pietro still wins on vibrance and mouthfeel, and Hoon's Coffee found the flavor muted, like cold brew, on a borrowed unit. Espresso is ruled out by several reviewers, and the threaded catch cup that can rattle or come loose comes up too."
+   ],
+   "highlights": [
+    {
+     "text": "clean, clear cups",
+     "tone": "pos"
+    },
+    {
+     "text": "strong flavor separation",
+     "tone": "pos"
+    },
+    {
+     "text": "found the flavor muted",
+     "tone": "neg"
+    },
+    {
+     "text": "Espresso is ruled out",
+     "tone": "neg"
+    }
+   ]
+  },
+  "1zpresso-j-ultra": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the 8 micron step per click for fine espresso tuning, the metal build and magnetic catch cup, very low retention, and shots with good body."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Hand grinding takes about 30 seconds to a minute or more per dose and real effort. Reviewers also say it is mainly an espresso grinder, with pour over less clear."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Espresso drinkers who want fine control and accept hand grinding. People who switch daily to pour over, or mostly brew filter, are pointed toward the 1Zpresso K-Ultra."
+    }
+   ],
+   "paras": [
+    "Reviewers like the J-Ultra as a hand grinder for espresso, with 8 micron steps per click, very low retention and a solid metal build, and Daddy Got Coffee and Guccio Saltarelli both like the body in the cup. Mixed takes come from scope: 9 Bar Benchmark says daily switchers between pour over and espresso may feel lost and that the Kingrinder K6 gives more value, while Daddy Got Coffee and The Coffee Chronicler point filter and light roast drinkers to the 1Zpresso K-Ultra. Grinding takes roughly 30 seconds to a minute per dose, and The Coffee Chronicler timed 59 seconds for 18 g and says the crank takes some force."
+   ],
+   "highlights": [
+    {
+     "text": "8 micron steps per click",
+     "tone": "pos"
+    },
+    {
+     "text": "very low retention",
+     "tone": "pos"
+    },
+    {
+     "text": "takes some force",
+     "tone": "neg"
+    }
+   ]
+  },
+  "breville-barista-touch-impress": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the on-screen guidance, assisted tamping and automatic milk steaming, which make shots and lattes easy for beginners, along with a heat-up time of a few seconds."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Price is the main complaint, and dialing in still takes effort, since each new bean needs its own calibration or fresh dial in."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners, households with several users and people leaving super-automatics who want good drinks without a steep learning curve. Experienced baristas wanting full manual control may find it limiting."
+    }
+   ],
+   "paras": [
+    "Most reviewers like it for beginners who want guided dialing in, assisted tamping and hands-off milk steaming, with heat-up in a few seconds. Mixed takes come from Coffealover EN, who spent over an hour dialing in and found the interface unclear, and Tom's Coffee Corner, who rates espresso quality as very similar but slightly ahead on the Breville Barista Express and Breville Barista Express Impress. Lifestyle Lab finds straight espresso trails the Breville Oracle Jet, yet still recommends the Touch Impress as the better buy for most homes."
+   ],
+   "highlights": [
+    {
+     "text": "hands-off milk steaming",
+     "tone": "pos"
+    },
+    {
+     "text": "assisted tamping",
+     "tone": "pos"
+    },
+    {
+     "text": "spent over an hour dialing in",
+     "tone": "neg"
+    }
+   ]
+  },
+  "wacaco-picopresso": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Many reviewers find the shots tasty, with good crema and body, close to a home or professional machine, and like the compact, sturdy build and the bottomless portafilter for watching the pull."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It needs an espresso grinder, hot water and some skill, and the chamber and body get hot in the hand. Some reviewers dislike the pumping effort, and the stock basket and lack of a pressure gauge draw complaints."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Travelers, campers and budget buyers who want hands-on espresso and already own a fine hand grinder. It fits less well anyone wanting a quick, easy, mess-free routine."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a portable way to get real espresso, and it suits travelers, campers and budget learners who already own a good grinder. Mixed takes come from handling: Metel珈琲 saw pressure climb to about 15 bar while chasing 9 bar, Cabeen's Coffee Corner dislikes the pumping and the heat after several shots, and James Hoffmann found the stock basket disappointing and wished for a pressure gauge. Light roasts are another split, with ARAMSE finding them sour while Memli Coffee Lab got lemon candy and peach notes from a light Ethiopian."
+   ],
+   "highlights": [
+    {
+     "text": "portable way to get real espresso",
+     "tone": "pos"
+    },
+    {
+     "text": "stock basket disappointing",
+     "tone": "pos"
+    },
+    {
+     "text": "heat after several shots",
+     "tone": "pos"
+    },
+    {
+     "text": "lemon candy and peach notes",
+     "tone": "pos"
+    }
+   ]
+  },
+  "turin-df83v": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Many reviews like the espresso flavor from the stock burrs, the stepless adjustment, the adjustable RPM from 300 to 1600 and a sturdy build, along with good value and low retention."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Low RPM can stall with light roasts unless beans are fed slowly or the speed is raised, and the power switch is awkward. Some found filter cups clean but thin, and noise opinions are split."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits espresso drinkers and single dosers who want big flat burrs and speed tuning. Filter-focused buyers may want swapped burrs, and anyone who dislikes the looks, bellows or power switch may look elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers like it for espresso flavor, stepless adjustment, the 300 to 1600 RPM range and a sturdy build, and several call it good value. Mixed takes come mostly from filter coffee: Aaron Meyers and Brian Quan found the cup clean but thin on body next to the Fellow Ode Gen 2, while Kyle Rowsell called it one of the best filter grinders with SSP multi-purpose burrs. Noise is also split, with Does Coffee calling it very quiet and The Real Sprometheus and Kaffeemacher English calling it one of the loudest they have used."
+   ],
+   "highlights": [
+    {
+     "text": "sturdy build",
+     "tone": "pos"
+    },
+    {
+     "text": "stepless adjustment",
+     "tone": "pos"
+    }
+   ]
+  },
+  "timemore-sculptor-064s": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the consistent grind for both espresso and filter, with little chaff, and the solid metal build. Adjustable motor speed is also welcomed for tuning sweetness and body in the cup."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Opening it to clean or swap burrs is fiddly, with many screws and slow reassembly. Beans can catch at the top of the hopper, and it wants a hot start or a separate dosing cup."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Home users and slow shops who want espresso and filter from one grinder. It suits those who like adjustable speed, and fits less well anyone who plans to open it often for cleaning or burr swaps."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a home grinder that covers espresso and filter, with a solid metal build and adjustable motor speed. Mixed takes come from head to head tests: Toms Grinder Lab saw it lose a split vote to the Varia VS6, My Coffee Show preferred the Turin DF64 Gen 2 for espresso while picking the Timemore Sculptor 064S for pour over, and Lance Hedrick found the Timemore Sculptor 078S clearly better in a blind test. Retention, hot starting and awkward burr access are where opinions split."
+   ],
+   "highlights": [
+    {
+     "text": "solid metal build",
+     "tone": "pos"
+    },
+    {
+     "text": "adjustable motor speed",
+     "tone": "pos"
+    },
+    {
+     "text": "awkward burr access",
+     "tone": "neg"
+    }
+   ]
+  },
+  "timemore-chestnut-c5-esp-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Several reviews like the all-metal body and the fine 0.015 mm click steps, which make small espresso adjustments easier to repeat. The folding handle and simple disassembly for cleaning also come up."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Grinding an espresso dose takes over a minute in two reviews, though another reviewer finds it quick and light, so speed is the main point of disagreement."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Espresso beginners and travelers who want finer control from a portable grinder, and people wanting espresso and filter from one hand grinder. Less ideal for anyone who wants fast daily espresso grinding."
+    }
+   ],
+   "paras": [
+    "Reviewers like the all-metal build and the fine click steps, which suit espresso beginners and anyone wanting espresso and filter from one portable grinder. Mixed takes center on speed: 9 Bar Benchmark finds an 18 g dose takes over 60 seconds and Brew Coffee Home reports about 1 minute 30 seconds for espresso, while Kou's coffee house finds it quick and light. Luke Makes Coffee notes coarse filter settings are less consistent than dedicated filter grinders, and 9 Bar Benchmark found a flat spot in output between settings 1.4.0 and 1.6.0."
+   ],
+   "highlights": [
+    {
+     "text": "all-metal build",
+     "tone": "pos"
+    },
+    {
+     "text": "fine click steps",
+     "tone": "pos"
+    },
+    {
+     "text": "takes over 60 seconds",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lelit-mara-x": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the strong steam, the compact footprint, the solid stainless build, and the way brew priority settings let it brew and steam together while keeping brew temperature fairly steady."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Warm-up takes 20 to 25 minutes or more, and temperature control is three fixed presets. Some reviewers saw shots run too hot or temperature climb after long idle; others found it very consistent."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Home users with tight counters who steam milk and accept fixed temperature settings and a long warm-up. Less suited to beginners wanting quick starts or buyers chasing precise temperature control."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Lelit Mara X for its small footprint, strong steam, solid build and the ability to brew and steam together, and it suits home users who accept fixed temperature settings. Mixed takes come from heat control: Lance Hedrick found shot-to-shot temperature incredibly consistent but saw it climb after an hour or two idle, while The Coffee Chronicler recorded shots running too hot after a year of use. Warm-up of 20 to 25 minutes and the three fixed presets are the other recurring complaints, and James Hoffmann notes pressure runs about a bar and a half higher than they want."
+   ],
+   "highlights": [
+    {
+     "text": "strong steam",
+     "tone": "pos"
+    },
+    {
+     "text": "small footprint",
+     "tone": "pos"
+    },
+    {
+     "text": "three fixed presets",
+     "tone": "neg"
+    }
+   ]
+  },
+  "gaggia-classic-pro-e24": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the brass boiler and metal group head for steadier temperature, the solid build, easy maintenance and plenty of room for mods, along with espresso they find good once dialled in."
+    },
+    {
+     "label": "Watch out for",
+     "text": "No PID means temperature surfing, and reviewers split on steam: some find it strong, others weak or hard to learn. The Gaggia-only portafilter, plastic tamper and tight drip tray clearance also come up."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners and home baristas who value build over automation and do not mind tinkering or modding fit best. It suits a couple of drinks a day, less so large milk jugs or picky espresso fans."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a durable, easy-to-maintain home machine for beginners and tinkerers, with the brass boiler and metal group head getting the most credit. Mixed takes come from temperature control: Espresso Hackers found the brass boiler and newer thermostat give a flatter curve and suggested a thermometer could stand in for a PID, while Coffee Kev and Coffee Be@n say the missing PID means surfing temperatures on every shot. Steam splits reviewers too, with Whole Latte Love calling it strong, Coffee Be@n calling it weak for milk, and Lance Hedrick finding it less powerful than the Rancilio Silvia."
+   ],
+   "highlights": [
+    {
+     "text": "brass boiler and metal group head",
+     "tone": "pos"
+    },
+    {
+     "text": "missing PID means surfing temperatures",
+     "tone": "neg"
+    },
+    {
+     "text": "weak for milk",
+     "tone": "neg"
+    }
+   ]
+  },
+  "flair-classic": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the espresso quality, with clearer or thicker shots than some other manual machines, a solid mostly metal build, and no need for electricity."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Preheating, many parts to clean and a steep learning curve are the main complaints, along with making one shot at a time. Several reviewers say good shots take days or weeks of practice."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Hands-on home baristas who drink one or two coffees a day, like to tinker, or want a travel setup. It does not suit anyone wanting push-button espresso or back-to-back shots."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Flair Classic as a hands-on, no-electricity espresso maker with a solid metal build and espresso they call good, and it suits people who drink one or two coffees a day or travel with it. Kapil Bulsara finds the shots clearer than the Cafelat Robot, which gives a fuller body, and TV by Tom finds them thicker than the ROK Espresso GC. Mixed takes come from the work involved, with preheating, many fiddly steps and a steep learning curve, plus shopamama's mixed rating from someone who does not drink espresso and found the included tamper took too much effort."
+   ],
+   "highlights": [
+    {
+     "text": "solid metal build",
+     "tone": "pos"
+    },
+    {
+     "text": "many fiddly steps",
+     "tone": "neg"
+    },
+    {
+     "text": "steep learning curve",
+     "tone": "neg"
+    }
+   ]
+  },
+  "delonghi-dedica-duo": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "The cold brew function takes about five minutes and runs on its own, the espresso is well liked, and the touch controls are easy to follow for daily use."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The steam wand is weak or slow to build pressure for several reviewers, and temperature is not perfectly steady between shots. One reviewer found the wand fairly powerful once it had warmed up."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits beginners and home cold brew fans who want simple espresso drinks. It fits less well for back-to-back milk drinks or anyone chasing nuance, and a good grinder helps."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the De'Longhi Dedica Duo for its quick cold extraction, good espresso and easy touch controls, and it suits beginners who want simple drinks at home. Mixed takes come from temperature and steam: Espresso Doc. found the espresso very similar to the original De'Longhi Dedica Classic and the temperature uneven, while CafeMaxPages rated the espresso excellent next to a Sage Dual Boiler but flagged dripping and sticking in steam mode. Tom's Coffee Corner said steam takes 20 to 30 seconds to build and is weaker than earlier models, whereas MaxiCoffee found the wand fairly powerful once warm."
+   ],
+   "highlights": [
+    {
+     "text": "quick cold extraction",
+     "tone": "pos"
+    },
+    {
+     "text": "easy touch controls",
+     "tone": "pos"
+    },
+    {
+     "text": "weaker than earlier models",
+     "tone": "neg"
+    },
+    {
+     "text": "temperature uneven",
+     "tone": "neg"
+    }
+   ]
+  },
+  "la-marzocco-linea-micra": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews agree it heats up in about five minutes, steams powerfully and pulls consistent, well-balanced shots, with a solid, quiet build and an app that handles scheduling."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Tight clearance under the group head, a short steam wand, no on-machine shot timer and app-only settings come up often. Temperature can also drift after about five or six quick shots."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits home users wanting simple, fast, cafe-style espresso and milk drinks in a small space. It fits less well for frequent guests, events, or anyone wanting flow control or built-in brew by weight."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a compact home machine for people who want quick heat-up, strong steam and steady shots, and several say it suits home use rather than cafes or heavy batches. Mixed takes come from comparisons: KafiService would pick the Arkel Tide for more performance for the money, while Coffee Be@n and Lance Hedrick find temperature starts to drift after roughly five or six quick shots, which is why heavier use points to the La Marzocco Linea Mini. Complaints about tight cup clearance, a short steam wand and app-only settings recur across channels."
+   ],
+   "highlights": [
+    {
+     "text": "quick heat-up, strong steam and steady shots",
+     "tone": "pos"
+    },
+    {
+     "text": "tight cup clearance",
+     "tone": "neg"
+    },
+    {
+     "text": "temperature starts to drift",
+     "tone": "neg"
+    }
+   ]
+  },
+  "breville-barista-express-impress": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the automatic tamper and dose feedback, which make shots more consistent for newcomers, along with a solid build and a quick heat-up of roughly 30 to 40 seconds."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The steam wand is slow, and the single heating system means no brewing and steaming at once. Some reviewers also find the grinder weak on light roasts and the dose slightly variable."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners and people who want decent espresso with little effort. Reviewers steer light roast fans and people wanting full control of puck prep toward other setups."
+    }
+   ],
+   "paras": [
+    "Reviewers such as LZ Vlogs, JoshyyRed and Santo Amaro like it as a beginner-friendly machine where the automatic tamper and dose feedback take much of the guesswork out of prep. Mixed takes come from the slow steam wand and the grinder: Finer Brew and Kyle Rowsell say light roasts are a weak spot, while Coffealover ES finds it complex to master with an unclear manual. Lifestyle Lab and Craft Coffee Spot both point people who want faster steaming or more control to the Breville Barista Pro."
+   ],
+   "highlights": [
+    {
+     "text": "automatic tamper and dose feedback",
+     "tone": "pos"
+    },
+    {
+     "text": "slow steam wand",
+     "tone": "neg"
+    },
+    {
+     "text": "light roasts are a weak spot",
+     "tone": "neg"
+    }
+   ]
+  },
+  "decent-de1": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the programmable flow and temperature profiles, Bluetooth stop-at-weight and the taste of the shots. Several also like the fast heat-up and the steam."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The learning curve is steep and the range of options can feel overwhelming. Reviewers disagree on noise, and some find it less tactile than lever or paddle machines."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Home hobbyists and experimenters who enjoy building and tweaking profiles. It suits less well anyone who wants a manual, tactile shot."
+    }
+   ],
+   "paras": [
+    "Reviewers say it suits home hobbyists and experimenters who want programmable flow and temperature profiles, with Riley Westbrook, Coffee Kev and Lifestyle Lab all liking the shots. Mixed takes come from comparisons: Toms Grinder Lab now prefers the WPM Primus paddle and gear pump, and The Real Sprometheus leans toward lever machines such as the Profitec Pro 800 for their tactile feel and lower maintenance, though that reviewer still preferred the Decent shot in a blind test. Noise is also contested, as Riley Westbrook calls the pump loud while Coffee Kev finds the DE1XXL really quiet."
+   ],
+   "highlights": [
+    {
+     "text": "programmable flow and temperature profiles",
+     "tone": "pos"
+    },
+    {
+     "text": "tactile feel and lower maintenance",
+     "tone": "neg"
+    },
+    {
+     "text": "calls the pump loud",
+     "tone": "neg"
+    }
+   ]
+  },
+  "breville-barista-touch": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the guided touchscreen, the automatic milk steaming with consistent foam, and the heat-up of a few seconds. Many also say it makes good espresso at home without barista training."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Dosing and tamping are manual and the grinder works by time, so shots need watching while dialing in. Some reviewers also find the workflow slower and fiddlier than simpler machines, with more taps or steps."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Beginners and people moving from pods who want café drinks at home with automatic milk. It fits less well anyone wanting one-button coffee or full manual control of each step."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly recommend it to beginners who want café-style drinks at home, citing the guided touchscreen and the automatic steam wand that purges itself. Mixed takes come from the manual side: Coffee Kev and ECS COFFEE Espresso & Coffee Gear note that dosing and tamping are manual and timed shots need watching, while Lifestyle Lab says its espresso matches the Breville Barista Pro, which it points to for people who do not need the touchscreen. The Truth Reviews and NBC Selected found the workflow slower than simpler machines, though both still liked the results."
+   ],
+   "highlights": [
+    {
+     "text": "guided touchscreen",
+     "tone": "pos"
+    },
+    {
+     "text": "automatic steam wand that purges itself",
+     "tone": "pos"
+    },
+    {
+     "text": "dosing and tamping are manual",
+     "tone": "neg"
+    }
+   ]
+  },
+  "cafelat-robot": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the sweet, thick shots, the solid all-metal build and the easy cleanup with no boiler to descale. Several also like how little upkeep it needs."
+    },
+    {
+     "label": "Watch out for",
+     "text": "There is no steam wand, so milk drinks need a separate frother. The gauge is hard to read, scales barely fit underneath, and the heavy spouts and piston pull heat, so lighter roasts want a preheat."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits hands-on espresso fans who enjoy a manual process and a compact brewer. Less suited to anyone wanting steamed milk or the easiest flow control."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the sweet, thick shots, the solid all-metal build and the easy cleanup, and it suits people who enjoy a hands-on process. Opinions split on heat: Kyle Rowsell and Nadia and Rob get good shots with little or no preheating, while Lance Hedrick and Alternative Brewing say a preheat matters, especially for lighter roasts. The mixed takes are about handling: The Real Sprometheus and Alternative Brewing find the levers awkward, and Lance Hedrick says the insulation needs work and prefers the Aram Espresso Maker overall."
+   ],
+   "highlights": [
+    {
+     "text": "sweet, thick shots",
+     "tone": "pos"
+    },
+    {
+     "text": "solid all-metal build",
+     "tone": "pos"
+    },
+    {
+     "text": "find the levers awkward",
+     "tone": "neg"
+    },
+    {
+     "text": "insulation needs work",
+     "tone": "neg"
+    }
+   ]
+  },
+  "eureka-mignon-libra": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like grind by weight dosing that lands within about 0.2 g, removes taring on an external scale, and keeps the dose steady when the grind or beans change. Many also call the build solid."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Light roasts and filter come out muddy or muted, and some reviewers report FH errors, portafilter fit trouble, or a small dial that is hard to return to an earlier setting."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Home espresso drinkers who want a push in and tamp routine with medium to dark roasts. It fits less well for light roast fans or anyone switching often between espresso and filter."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the grind by weight dosing, which several found within about 0.2 g of the set dose, and the solid build. Mixed takes come from roast and brew method: CafeMaxPages found the filter cup earthy and the espresso heavy and closed, while Our Coffee Shelter and The Real Sprometheus say light roasts turn muddy or lack fruit. Reviewers also disagree on clumping, with Whole Latte Love calling the grounds virtually clump-free and The Real Sprometheus recommending WDT for many small clumps."
+   ],
+   "highlights": [
+    {
+     "text": "grind by weight dosing",
+     "tone": "pos"
+    },
+    {
+     "text": "the solid build",
+     "tone": "pos"
+    },
+    {
+     "text": "light roasts turn muddy or lack fruit",
+     "tone": "neg"
+    }
+   ]
+  }
  }
 }
