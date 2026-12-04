@@ -83,8 +83,8 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
     onDone={done(r.id, r.who)} onClose={() => setMod(null)} toast={toast.show}/>;
   const toggle = (id: string) => { setOpen(open === id ? null : id); setKid(""); };
   const one = (r: PostReply) => { const shut = !!closed[r.id];
-    return <div key={r.id} className="cm" id={`r-${r.id}`}>{r.kids.length > 0 && !shut && <span className="tline"/>}{head(r, true)}
-      {!shut && <div className="bd"><p>{r.body}</p><div className="ca"><button type="button" className="act" onClick={() => toggle(r.id)}>Reply</button>
+    return <div key={r.id} className="cm" id={`r-${r.id}`}>{head(r, true)}
+      {!shut && <div className={r.kids.length > 0 ? "bd hk" : "bd"}><p>{r.body}</p><div className="ca"><button type="button" className="act" onClick={() => toggle(r.id)}>Reply</button>
         <button type="button" className="act" onClick={() => share(`#r-${r.id}`)}>Share</button>{modBtn(r)}
         {r.kids.length > 0 && <button type="button" className="coll" onClick={() => setClosed(c => ({ ...c, [r.id]: true }))}>⊖ Hide replies</button>}</div>{inline(r)}{modOf(r)}</div>}
       {!shut && r.kids.length > 0 && <div className="kids">{r.kids.map(k => <div key={k.id} className="cm" id={`r-${k.id}`}>{head(k, true)}

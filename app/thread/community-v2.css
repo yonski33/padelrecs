@@ -167,9 +167,14 @@
 .cv .cm .bd { padding-left: 40px; } .cv .cm p { margin: 2px 0 4px; font-size: 14px; line-height: 1.6; color: var(--ink); white-space: pre-line; }
 .cv .cm .ca { display: flex; gap: 2px; margin-left: -8px; align-items: center; }
 .cv .kids { position: relative; margin-left: 15px; padding-left: 24px; }
-.cv .kids::before { content: ''; position: absolute; left: 0; top: 0; bottom: 16px; border-left: 2px solid var(--line); }
+/* Reply lines like Reddit (owner 2026-12-05): from the parent's avatar down its body, then a curve into each reply's avatar;
+   the line runs on past a reply only while another reply follows, so it ends at the last one. */
+.cv .cm > .bd.hk { position: relative; }
+.cv .cm > .bd.hk::before { content: ''; position: absolute; left: 15px; top: 4px; bottom: 0; border-left: 2px solid var(--line); }
+.cv .kids > .cm::before { content: ''; position: absolute; left: -24px; top: 0; width: 22px; height: 20px; border: 0 solid var(--line);
+  border-width: 0 0 2px 2px; border-bottom-left-radius: 12px; }
+.cv .kids > .cm:not(:last-child)::after { content: ''; position: absolute; left: -24px; top: 0; bottom: 0; border-left: 2px solid var(--line); }
 .cv .kids .cm .bd { padding-left: 32px; } .cv .kids .av.md { width: 24px; height: 24px; font-size: 10px; }
-.cv .tline { position: absolute; left: 15px; top: 46px; bottom: 0; border-left: 2px solid var(--line); }
 .cv .coll { border: 0; background: none; color: var(--meta); font-size: 12px; cursor: pointer; padding: 0 4px; border-radius: 999px; } .cv .coll:hover { background: var(--soft); }
 .cv .ib { display: flex; gap: 8px; margin: 6px 0 4px; }
 .cv .ib input { flex: 1; min-width: 0; border: 1px solid #9fb0b6; border-radius: 999px; padding: 8px 14px; font-size: 14px; outline: none; background: #fff; }
