@@ -34977,5 +34977,1999 @@
     }
    ]
   }
+ },
+ "coffee": {
+  "breville-bambino-plus": {
+   "posts": 31,
+   "threads": 22,
+   "at": "2026-10-21",
+   "headline": "Owners like the instant heat-up and auto milk, but not the tiny drip tray",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Instant heat-up",
+     "n": 6
+    },
+    {
+     "tone": "pos",
+     "text": "Convenient auto milk frothing",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Inconsistent shots",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Tiny drip tray and mess",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Weak on lighter roasts",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many owners like how fast it is ready, and some say it is on and ready to pull or steam in seconds. Many owners also like the automatic milk frothing for busy mornings, and some call it a great value machine that gives good shots once the grind is dialed in. Some owners with years of daily use say the easy milk frothing and fast start keep them from upgrading.",
+    "Reliability reports are mixed. Many owners report years of daily use without trouble, while a couple of owners report buzzing in standby or a machine that died within weeks. Workflow and mess draw complaints too: the tiny drip tray can leave a pool of water on the counter after a few shots, and one owner finds the light body hard to handle one-handed. Some owners also report zero consistency shot to shot and trouble with lighter roasts, and some say water temperature is the main limit."
+   ],
+   "highlights": [
+    {
+     "text": "easy milk frothing",
+     "url": "https://www.reddit.com/r/espresso/comments/1ucbxmy/exbrevillebambino_owners_what_did_you_upgrade_to/ot6r8ui/"
+    },
+    {
+     "text": "a great value machine",
+     "url": "https://www.reddit.com/r/espresso/comments/1t55pp1/downgrading_to_bambino_plus_200/ok7sp8u/"
+    },
+    {
+     "text": "a pool of water",
+     "url": "https://www.reddit.com/r/espresso/comments/1mr7fyc/am_i_crazy_for_considering_a_bambino_plus/p5jstyf/"
+    },
+    {
+     "text": "zero consistency",
+     "url": "https://www.reddit.com/r/espresso/comments/1t55pp1/downgrading_to_bambino_plus_200/ok9gi99/"
+    }
+   ]
+  },
+  "fellow-ode-gen-2": {
+   "posts": 24,
+   "threads": 20,
+   "at": "2026-10-18",
+   "headline": "Owners like quiet, clean filter cups, but retention and mess are the main complaints",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Big step up from Encore",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Quiet and fast",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Great for filter brewing",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Retention and mess",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Jams and stuck burrs",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most owners are happy with it as a filter grinder, and a few describe it as a big step up from a Baratza Encore, with some saying the difference was night and day. A few owners like how quiet and fast it is, and one owner calls it quite a quiet grinder. One owner says it is perfect for pour over, drip and French press.",
+    "Retention and mess are the most common complaints, and one owner says they lose about .5 grams of coffee on each grind, while others report almost none. Some owners report a jam, a stuck burr or a unit that stopped powering on, and a couple of owners say cleaning or reassembling it was hard, though others report years of use with no problems. It will not grind fine enough for espresso, and some owners found it tasted flatter than a hand grinder, while one switched from a hand grinder and could not tell much difference in taste."
+   ],
+   "highlights": [
+    {
+     "text": "difference was night and day",
+     "url": "https://www.reddit.com/r/pourover/comments/1vnpv8b/moving_on_from_the_baratza_encore_electric_or/p3k0v5x/"
+    },
+    {
+     "text": "quite a quiet grinder",
+     "url": "https://www.reddit.com/r/pourover/comments/1x42bcp/new_grinder_recomendation/pfgpra0/"
+    },
+    {
+     "text": "perfect for pour over, drip and French press",
+     "url": "https://www.reddit.com/r/pourover/comments/1j05ymk/nervous_about_ode_2_help_please_coffee_experts/mf99680/"
+    },
+    {
+     "text": "lose about .5 grams of coffee",
+     "url": "https://www.reddit.com/r/pourover/comments/1sx4lor/ode_gen_2_retention_issue_even_with_rdt/oinj9g6/"
+    }
+   ]
+  },
+  "baratza-encore": {
+   "posts": 24,
+   "threads": 22,
+   "at": "2026-10-26",
+   "headline": "Owners find it a durable drip and pour over workhorse, but loud.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Long-lasting, often 10+ years",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Spare parts and good support",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Loud in use",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Poor for espresso",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Burr holder tabs can break",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Many owners use it for drip and pour over and say it has been a workhorse for years, with some running one for over a decade. Long-term comments often describe it as reliable and easy to live with.",
+    "Reliability is strong, though some owners report the plastic burr holder tabs breaking, which gives coarse or uneven grinds until the part is replaced. One owner likes that spare parts are readily available, and another says Support has been exceptional. Noise is the most common complaint, with one owner calling it obnoxiously loud, and a few owners find it slow or messy. Espresso is a weak spot, since owners say it chokes on the finest settings or the steps are too large to dial in, though one owner says it works on the finest two clicks."
+   ],
+   "highlights": [
+    {
+     "text": "workhorse for years",
+     "url": "https://www.reddit.com/r/JamesHoffmann/comments/1wsxzy2/electric_grinder_exclusively_for_automatic_drip/pcspkuq/"
+    },
+    {
+     "text": "spare parts are readily available",
+     "url": "https://www.reddit.com/r/JamesHoffmann/comments/1wsxzy2/electric_grinder_exclusively_for_automatic_drip/pcsobei/"
+    },
+    {
+     "text": "Support has been exceptional",
+     "url": "https://www.reddit.com/r/Coffee/comments/1tqx3ql/mod_the_daily_question_thread/osty3o8/"
+    },
+    {
+     "text": "obnoxiously loud",
+     "url": "https://www.reddit.com/r/pourover/comments/1x42bcp/new_grinder_recomendation/"
+    }
+   ]
+  },
+  "breville-bambino": {
+   "posts": 25,
+   "threads": 24,
+   "at": "2026-10-30",
+   "headline": "Owners love its speed and ease, but some report a light build and failures",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Fast heat-up, easy to use",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Good value for the money",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Light, plastic feel",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Some units failed early",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Steam wand frustrations",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many owners describe an amazing machine for what you pay, with a heat up that is insanely fast and a steam wand that handles milk drinks well. One owner says cappuccinos on it are as legit as anything. One owner who added a 1Zpresso J-Ultra grinder calls the difference night and day, and another sees no reason to upgrade except for a double boiler.",
+    "Reliability reports are split: some owners got about three years of use, while a few report units that failed, with one saying both broke within a year. Complaints include a light, plastic feel, with one owner saying it felt like cheap materials, plus a plastic group head that needs blank shots to hold temperature and a small footprint that spreads mess. A couple of owners find the steam wand inconsistent or weakened over time. One owner found shots sour outside dark roasts, while another loved it for light roasts, and a couple of owners wish they had the Breville Bambino Plus's auto froth."
+   ],
+   "highlights": [
+    {
+     "text": "amazing machine for what you pay",
+     "url": "https://www.reddit.com/r/coffeestations/comments/1t0c90v/coffee_station_and_machine_upgrade/oj81t4l/"
+    },
+    {
+     "text": "insanely fast",
+     "url": "https://www.reddit.com/r/espresso/comments/1xbvojd/fast_heating_espresso_machine_recs_3500/19rgchjo3f1ls/"
+    },
+    {
+     "text": "both broke within a year",
+     "url": "https://www.reddit.com/r/espresso/comments/1k69t16/gaggia_classic_pro_or_other/o0wrmhi/"
+    },
+    {
+     "text": "cheap materials",
+     "url": "https://www.reddit.com/r/espresso/comments/1pky75h/new_machine/ntq0piv/"
+    }
+   ]
+  },
+  "baratza-encore-esp": {
+   "posts": 23,
+   "threads": 19,
+   "at": "2026-10-14",
+   "headline": "Owners like it for espresso and pour over; retention and broken parts recur",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Works for espresso and pour over",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Years of daily use for some",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Retention, even with a bellows",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Cracking plastic burr holders",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Loud operation",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many owners like it as an affordable step up that covers both espresso and pour over with repeatable results. Some owners have run it for two or more years and call it great.",
+    "Retention is a common complaint. Some owners get it down with a bellows or single dose hopper, and one owner says a bellows reduces retention to basically zero, while others still have to smack it. Reliability is split: a few owners had cracked plastic burr holders, one owner was fed up with plastic bits breaking, and another got free replacement burr holders from Baratza. A few owners also find the noise a drawback, and a couple of owners moved to a Turin DF54."
+   ],
+   "highlights": [
+    {
+     "text": "reduces retention to basically zero",
+     "url": "https://www.reddit.com/r/espresso/comments/1qorc5l/baratza_encore_esp_ready_to_buy_160/o240g77/"
+    },
+    {
+     "text": "free replacement burr holders",
+     "url": "https://www.reddit.com/r/espresso/comments/1b3kih8/breville_bambino_and_baratza_encore_esp_guide/mlq0g8q/"
+    },
+    {
+     "text": "plastic bits breaking",
+     "url": "https://www.reddit.com/r/espresso/comments/1uwgyu2/tips_for_a_newbie_with_a_bambino_plus_what_else/oxmplwq/"
+    }
+   ]
+  },
+  "breville-barista-express": {
+   "posts": 24,
+   "threads": 18,
+   "at": "2026-11-05",
+   "headline": "Owners report long-lived machines and good shots, but many fault the built-in grinder.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Durable, runs for a decade",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Good value first machine",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Inconsistent built-in grinder",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Solenoid and steam wand faults",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most owners describe a durable, good-value machine that makes good shots once the grind is dialled in. Many owners report a decade or more of use, and one owner says they never had to replace a single component. Many owners call it a great entry to espresso.",
+    "Many owners name the grinder as the weakest point of the machine, citing inconsistent grind size and retention, and some replaced it with a separate grinder. Some owners report faults, mostly a leaking solenoid, gasket leaks and steam wand problems, while others mention weak steam power and uneven back-to-back shots."
+   ],
+   "highlights": [
+    {
+     "text": "never had to replace a single component",
+     "url": "https://www.reddit.com/r/espresso/comments/1wvkjib/5_years_with_my_breville_barista_express/pe5h58l/"
+    },
+    {
+     "text": "great entry to espresso",
+     "url": "https://www.reddit.com/r/espresso/comments/1mx59km/is_the_breville_barista_express_really_that_bad/na2fhug/"
+    },
+    {
+     "text": "weakest point of the machine",
+     "url": "https://www.reddit.com/r/Coffee/comments/m7zbnn/is_it_better_to_have_a_really_good_grinder_and/gremjgw/"
+    }
+   ]
+  },
+  "rancilio-silvia": {
+   "posts": 20,
+   "threads": 17,
+   "at": "2026-10-22",
+   "headline": "Owners find it tough, long-lived and great on steam, but fussy on temperature",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Lasts for many years",
+     "n": 7
+    },
+    {
+     "tone": "pos",
+     "text": "Great shots and steaming",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Easy to service and mod",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Temperature needs surfing or a PID",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most owners describe the Rancilio Silvia as a tough, long-lived machine that pulls great shots and steams well once the routine is learned. Many owners report units still running after 16, 20 or more years, and one owner says these machines are built to last. One owner singles out impressive steaming performance, and some owners say it is easy to open up, repair and modify.",
+    "The common complaint is workflow. Without a PID, a few owners say temperature needs surfing or a PID upgrade, and one owner compares learning it to learning to drive an all manual car. Being a single boiler limits milk drinks, and one owner loves the machine but says they wish I would have gone Double Boiler when making milk drinks for others. One owner reports rust on the stainless frame of a 6 year old V6 despite wiping it down, and another felt that buying it used and adding a PID came close to the cost of a decent used HX machine."
+   ],
+   "highlights": [
+    {
+     "text": "built to last",
+     "url": "https://www.reddit.com/r/espresso/comments/1bro217/wife_wasnt_happy_so_i_blamed_yall_thank_you/kxuzx8p/"
+    },
+    {
+     "text": "impressive steaming performance",
+     "url": "https://www.reddit.com/r/Coffee/comments/k6xtd6/first_espresso_grinder_purchase_1000/gentu16/"
+    },
+    {
+     "text": "learning to drive an all manual car",
+     "url": "https://www.reddit.com/r/Coffee/comments/a22jcu/need_some_help_with_my_rancilio_silvia_v2/eaw3gy6/"
+    },
+    {
+     "text": "wish I would have gone Double Boiler",
+     "url": "https://www.reddit.com/r/Coffee/comments/6a33nk/2500_budget_for_upgrade_im_getting_overwhelmed/dhbua3j/"
+    }
+   ]
+  },
+  "fellow-opus-2": {
+   "posts": 24,
+   "threads": 17,
+   "at": "2026-10-25",
+   "headline": "Owners like low retention, speed and flavor; some report faults or retention swings",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Near zero retention",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Very quick grinding",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Sweeter, fuller cups",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Calibration and dialling-in trouble",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Plastic feel, stuck units",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most owners like the Opus 2, reporting near zero retention, very quick grinding and sweeter, fuller cups for espresso and pour-over. Some owners are upgrading from hand grinders or entry-level grinders and say it dials in within a few shots.",
+    "On faults, a couple of owners report a grinder that stuck with beans in it, and one is getting a replacement hopper from Fellow support. One owner returned it because it just feels like it will break within the year and was loud. Some owners still see 1 to 2.5 g of retention or a thin layer of grounds, and a few report calibration trouble or wasted shots while dialling in. On comparisons, one owner finds better extractions from a Kingrinder K6, another prefers the cups from a 1Zpresso K-Ultra, and one prefers the Timemore Bricks 01S for pour-over while rating the Opus 2 higher for espresso."
+   ],
+   "highlights": [
+    {
+     "text": "near zero retention",
+     "url": "https://www.reddit.com/r/espresso/comments/1wa4o3z/opus_2_vs_df54_300400_cad/p8hvznj/"
+    },
+    {
+     "text": "replacement hopper",
+     "url": "https://www.reddit.com/r/espresso/comments/1volr1g/grinder_totally_stuck_fellow_opus_2_grinder/p9lv45m/"
+    },
+    {
+     "text": "feels like it will break within the year",
+     "url": "https://www.reddit.com/r/espresso/comments/1waxbb8/i_cannot_dial_in_espresso_please_help_before_i/p8m1s4s/"
+    }
+   ]
+  },
+  "baratza-virtuoso": {
+   "posts": 20,
+   "threads": 18,
+   "at": "2026-02-19",
+   "headline": "Owners like it for pour over and French press, espresso is the weak spot",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Good for pour over and French press",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Durable, runs for years",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Weak for espresso",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Grind consistency complaints",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Fellow Ode Gen 2 preferred",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many owners are happy with it for filter brewing, saying it makes great cups of coffee for pour over, AeroPress and French press. Some owners describe a long working life, including one on year 10 who has replaced the burrs once, and one owner likes the timer that doses to a tenth of a second.",
+    "Espresso is the main complaint: some owners say it is not good for espresso because the steps are too far apart. Some owners also report inconsistent grinds, one describing a knife edge of acceptable settings, and a couple of owners found the Fellow Ode Gen 2 gave better results, though one owner did not find that swap an upgrade. A couple of owners report feeding trouble or slow grinding."
+   ],
+   "highlights": [
+    {
+     "text": "great cups of coffee",
+     "url": "https://www.reddit.com/r/pourover/comments/1ds4oy7/why_would_i_get_hand_grinder_over_baratza/lb0jodk/"
+    },
+    {
+     "text": "replaced the burrs once",
+     "url": "https://www.reddit.com/r/JamesHoffmann/comments/1j949h2/searching_for_a_grinder_that_will_last_me_34_years/mhapn2g/"
+    },
+    {
+     "text": "not good for espresso",
+     "url": "https://www.reddit.com/r/espresso/comments/1fl64u1/how_much_of_a_difference_does_a_coffee_grinder/lo14rrv/"
+    },
+    {
+     "text": "knife edge of acceptable settings",
+     "url": "https://www.reddit.com/r/Coffee/comments/1r6fpbu/help_cant_get_good_coffee_from_baratza_virtuoso/"
+    }
+   ]
+  },
+  "1zpresso-q-air": {
+   "posts": 27,
+   "threads": 24,
+   "at": "2026-10-18",
+   "headline": "Owners like the cups and travel size, but adjustment and grinding effort annoy",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great cups for the price",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Good travel grinder",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Hard work to grind",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Confusing internal adjustment",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Poor fit for espresso",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most owners are happy with the results for filter coffee and travel. Many owners say it makes great cups for the price, and a couple of owners found more clarity than from the Timemore Chestnut C2. One owner prefers its cups to the Kingrinder K6, and many owners call it a great travel grinder, with one saying it fits in an AeroPress tube.",
+    "Effort and build draw the complaints. Some owners find grinding hard work, with one owner saying grinding feels extremely heavy and another needing a solid 2 minutes for a dense light roast, while others get 15 g done in about a minute. A few owners find the internal dial confusing, and one owner says the grind adjustment is a nightmare. A few owners dislike the plastic, with one calling it flimsy next to the 1Zpresso ZP6 and another saying half the body shattered in a bag. Espresso is a weak point, since a few owners say it cannot grind fine enough or is too tiring for an espresso grind."
+   ],
+   "highlights": [
+    {
+     "text": "great cups for the price",
+     "url": "https://www.reddit.com/r/pourover/comments/1vruje6/1zpresso_q_q_air_current_2026_models/p4l8i02/"
+    },
+    {
+     "text": "a great travel grinder",
+     "url": "https://www.reddit.com/r/pourover/comments/1rwcpvb/help_with_making_izpresso_q_air_easier_to_grip/ob59i0l/"
+    },
+    {
+     "text": "grinding feels extremely heavy",
+     "url": "https://www.reddit.com/r/pourover/comments/1ru1813/1zpresso_q_air_grind_setting_for_v60_grinder/"
+    },
+    {
+     "text": "grind adjustment is a nightmare",
+     "url": "https://www.reddit.com/r/pourover/comments/1qwf796/down_into_the_rabbit_hole/o3olbpg/"
+    }
+   ]
+  },
+  "1zpresso-k-ultra": {
+   "posts": 31,
+   "threads": 22,
+   "at": "2026-10-31",
+   "headline": "Owners like the cups, build and versatility, but some struggle to dial it in",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Cups a step up from older grinders",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Tank-like, premium build",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Versatile for pour over and espresso",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Harder to dial in",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Stiff on light roasts",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most owners are happy with it, and many describe the cups as a clear step up from the grinder they had before. They often single out the external dial and the magnetic catch cup, and some owners say it feels like a tank. One owner says the versatility is incredible across pour over and espresso. Some owners find it sweeter and more forgiving than the 1Zpresso ZP6.",
+    "Dialing in is the most common complaint: some owners say it is harder to dial in than other grinders, and a few report sour hollow brews or fines stuck in the grinder at finer settings. Light roasts on espresso settings are hard work, and one owner worried about injury. One owner reported rusted bearings after using RDT, and another a jam on the first day. A few owners preferred the Comandante C40, while others sold it and kept the K-Ultra."
+   ],
+   "highlights": [
+    {
+     "text": "feels like a tank",
+     "url": "https://www.reddit.com/r/pourover/comments/1v81ymu/help_me_pick_a_hand_grinder_for_pour_over_kultra/p07m7lm/"
+    },
+    {
+     "text": "versatility is incredible",
+     "url": "https://www.reddit.com/r/pourover/comments/1s7v20k/is_the_1zpresso_kultra_really_that_good/odcqjm2/"
+    },
+    {
+     "text": "harder to dial in",
+     "url": "https://www.reddit.com/r/pourover/comments/1paqq0t/she_has_arrived/nrpgj2z/"
+    },
+    {
+     "text": "sour hollow brews",
+     "url": "https://www.reddit.com/r/pourover/comments/1x75byl/hollow_tealike_brews_from_zp6_upgrade/ph1di3z/"
+    }
+   ]
+  },
+  "breville-barista-pro": {
+   "posts": 22,
+   "threads": 15,
+   "at": "2026-11-03",
+   "headline": "Owners find it easy and quick to heat, but the grinder divides them",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Heats up in seconds",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Easy, good first machine",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Grinder retention and failures",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Inconsistent shot to shot",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Struggles with light roasts",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many owners like how easy it is to use, and some call it a good first machine with an extremely low learning curve. A few owners point to the heat-up, with one saying it truly takes 3 seconds to go from cold to brewing temperature. Some owners report years of daily use, one owner with six years and not a single issue, though that is not everyone's experience.",
+    "The grinder draws most of the complaints. Some owners report heavy retention, with one noting up to 2g of retention when grinding by time, and a couple of owners say the grinder failed after three to four years of use, one putting it as the grinder just died. Some owners say it really struggles with light roasts, a few call shots inconsistent from one to the next, and a few report shots that come out cooler than expected."
+   ],
+   "highlights": [
+    {
+     "text": "truly takes 3 seconds",
+     "url": "https://www.reddit.com/r/espresso/comments/1h2rzbf/should_i_get_a_barista_pro_49999/lzpzco1/"
+    },
+    {
+     "text": "extremely low learning curve",
+     "url": "https://www.reddit.com/r/espresso/comments/1d9lxaq/in_defense_of_the_breville_barista_pro_from_an/l7g7szv/"
+    },
+    {
+     "text": "up to 2g of retention",
+     "url": "https://www.reddit.com/r/espresso/comments/1xdnlht/barista_pro_owners_how_do_you_actually_dial_in_a/19rjqqr54bs8z/"
+    },
+    {
+     "text": "really struggles with light roasts",
+     "url": "https://www.reddit.com/r/espresso/comments/1ugoqwr/poor_extraction_help_sage_barista_pro/ou1qlm5/"
+    }
+   ]
+  },
+  "comandante-c40-mk4": {
+   "posts": 20,
+   "threads": 13,
+   "at": "2026-08-17",
+   "headline": "Owners like the cups, build and simplicity, but note fines and awkward adjustment",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Sweet, reliable cups",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Excellent build quality",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Fines and muddy cups",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Outdated adjustment, awkward workflow",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Many owners like the cup profile, describing consistent, outstanding brews, and one owner says every cup is so sweet. Many also call the build and finish excellent, and some find it simple to use and easy to take apart and clean.",
+    "Reliability is rarely a complaint: one owner says it has lasted for years with no issues, and another says the body is built like a tank. The recurring complaints are fines and muddier cups for some, with one owner finding the MK4 a little bit more muddy, and an adjustment mechanism that one owner calls kinda outdated and dumb. One owner says hand grinding is sometimes frustrating while dialing in, and another finds the grip slippery for smaller hands."
+   ],
+   "highlights": [
+    {
+     "text": "every cup is so sweet",
+     "url": "https://www.reddit.com/r/pourover/comments/1kknrll/comandante_c40_arrived/mrxmmeo/"
+    },
+    {
+     "text": "built like a tank",
+     "url": "https://www.reddit.com/r/pourover/comments/1m2dt73/a_warning_on_comandante_grinders/n3u91sc/"
+    },
+    {
+     "text": "kinda outdated and dumb",
+     "url": "https://www.reddit.com/r/pourover/comments/1vr20l3/comandante_c40/p4alted/"
+    },
+    {
+     "text": "a little bit more muddy",
+     "url": "https://www.reddit.com/r/pourover/comments/1ry7hgy/help_me_decide/obdk49d/"
+    }
+   ]
+  },
+  "turin-df54": {
+   "posts": 18,
+   "threads": 15,
+   "at": "2026-10-22",
+   "headline": "Owners like the value and low retention, but clogging splits opinion",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Good value for espresso",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Very low retention",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Clogging for some owners",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Messy, needs regular upkeep",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most owners like it, mostly for espresso with machines such as the Breville Bambino Plus, and many call it good value. Some owners describe low retention, and some owners have had it for a year or two without trouble.",
+    "Reliability is where owners split. Some owners report clogging from the start or after a year of good use, while others say theirs never clogged, and a couple of owners say turning the grinder on before adding beans or using RDT helped. Some owners find it messy or high maintenance, and one owner says it needs babysitting. One owner who has both the Turin DF54 and the Baratza Encore ESP finds the Turin DF54 better for light roasts and the Baratza Encore ESP better for darker roasts."
+   ],
+   "highlights": [
+    {
+     "text": "clogging from the start",
+     "url": "https://www.reddit.com/r/espresso/comments/1xbpj64/hopeless_with_my_df54/pi0nxe0/"
+    },
+    {
+     "text": "never clogged",
+     "url": "https://www.reddit.com/r/espresso/comments/1xbpj64/hopeless_with_my_df54/19rgxkyx8z4qt/"
+    },
+    {
+     "text": "needs babysitting",
+     "url": "https://www.reddit.com/r/espresso/comments/1us9ltb/my_little_coffee_corner_linea_micra_df_54/ownsok4/"
+    }
+   ]
+  },
+  "fellow-espresso-series-1": {
+   "posts": 23,
+   "threads": 15,
+   "at": "2026-10-25",
+   "headline": "Owners like the steam wand and shots, but report faulty units and inconsistent volumetrics",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Easy, consistent milk steaming",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Tasty shots, beginner friendly",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Volumetric dosing and short shots",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Faulty units and replacements",
+     "n": 5
+    }
+   ],
+   "paras": [
+    "Many owners like the steam wand, saying milk texturing is easy and the built-in temperature probe gives consistent results. Many call the workflow beginner friendly and the shots tasty, and one owner finds it ready to go in about 2 to 3 minutes.",
+    "Reliability is the main worry. Some owners report faulty units, from a tripped kitchen breaker to an internal ground fault, and a couple say the replacement has worked fine. Many owners also struggle with volumetric dosing and short or long shots, with one owner seeing a 25 gram swing in the output. Others say it works once dialed in, or skip volumetrics and use a scale."
+   ],
+   "highlights": [
+    {
+     "text": "beginner friendly",
+     "url": "https://www.reddit.com/r/espresso/comments/1rs4m6u/surprisingly_impressed_with_the_fellow_espresso/oa63fk8/"
+    },
+    {
+     "text": "internal ground fault",
+     "url": "https://www.reddit.com/r/espresso/comments/1w3j25l/fellow_espresso_series_1_owners_anyone_else/p720tdc/"
+    },
+    {
+     "text": "a 25 gram swing in the output",
+     "url": "https://www.reddit.com/r/espresso/comments/1usbnal/3_weeks_with_the_fellow_series_1_very_mixed_and/19rl9cx3m8ski/"
+    },
+    {
+     "text": "ready to go in about 2 to 3 minutes",
+     "url": "https://www.reddit.com/r/espresso/comments/1rliap1/breville_dual_boiler_vs_fellow_series_1_espresso/o8sloxf/"
+    }
+   ]
+  },
+  "eureka-mignon-specialita": {
+   "posts": 16,
+   "threads": 11,
+   "at": "2026-10-20",
+   "headline": "Owners find it quiet and tough, but dislike the tiny dial and retention.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Quiet and built like a tank",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Big step up from entry grinders",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Small dial, awkward to switch methods",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Retention and chute clogging",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Burr alignment, not fine enough",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many owners call it really quiet and built like a tank, and say it gives good espresso, especially from medium to dark roasts. Some owners describe a clear step up from entry level grinders, and the timed dosing is liked for repeatable doses without a scale.",
+    "Complaints are more mixed. Some owners find the dial too small for fine changes or for switching between espresso and filter. One owner says it holds almost a gram of retention, and some owners report chute clogging. A few owners could not get a fine enough grind for light roasts, which they tie to burr alignment."
+   ],
+   "highlights": [
+    {
+     "text": "really quiet",
+     "url": "https://www.reddit.com/r/espresso/comments/1xakts1/best_grinder_under_1000_aud_for_mostly_milk_based/phui71m/"
+    },
+    {
+     "text": "built like a tank",
+     "url": "https://www.reddit.com/r/espresso/comments/1775ciu/convince_me_not_to_buy_eureka_mignon_specialita/k4sz5k3/"
+    },
+    {
+     "text": "too small",
+     "url": "https://www.reddit.com/r/espresso/comments/1775ciu/convince_me_not_to_buy_eureka_mignon_specialita/k4smfmo/"
+    },
+    {
+     "text": "holds almost a gram of retention",
+     "url": "https://www.reddit.com/r/espresso/comments/1kyil7n/why_does_it_seem_like_nobody_recommends_the/muxvye3/"
+    }
+   ]
+  },
+  "turin-df64-gen-2": {
+   "posts": 18,
+   "threads": 17,
+   "at": "2026-10-24",
+   "headline": "Owners like its value and reliability but dislike the loud, high-pitched noise",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Reliable over years of use",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Good value for the money",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Loud, high pitched noise",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Power switches can fail",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most owners are happy with it. Many say it is good value, with one calling it a really good grinder for the money, and some report years of near daily use without trouble. One owner likes the infinite adjustment in grind size and easy cleaning.",
+    "Noise is the common complaint, and one owner describes a higher pitched annoying sound, though another says the noise is over quickly. Power switch failures come up for a few owners, with one needing to replace 2 power switches. A couple of owners report inconsistent shots, and one owner finds it messy."
+   ],
+   "highlights": [
+    {
+     "text": "really good grinder",
+     "url": "https://www.reddit.com/r/espresso/comments/1vz9ks7/decent_de1pro_first_impressions_from_a_complete/p69mrhn/"
+    },
+    {
+     "text": "infinite adjustment in grind size",
+     "url": "https://www.reddit.com/r/espresso/comments/1xd1q9p/worth_the_wait_400/19rk5v44kidib/"
+    },
+    {
+     "text": "higher pitched annoying sound",
+     "url": "https://www.reddit.com/r/espresso/comments/1bwn14a/df54_vs_df64_gen_2/nk4qemy/"
+    },
+    {
+     "text": "replace 2 power switches",
+     "url": "https://www.reddit.com/r/JamesHoffmann/comments/1v8zqbi/best_espresso_grinder_is_there_one_people_rarely/p09rt4x/"
+    }
+   ]
+  },
+  "niche-zero": {
+   "posts": 29,
+   "threads": 17,
+   "at": "2026-11-01",
+   "headline": "Owners like the easy workflow and body, but filter and light roasts disappoint",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Easy workflow and dialling in",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Great for medium to dark roasts",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Quiet and reliable for years",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Fines hurt filter and light roasts",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Static and some retention",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most owners like the Niche Zero for espresso and milk drinks from medium to dark roasts. Many owners describe a super easy workflow, simple dialling in and quiet running, and some owners like it for thick syrupy espresso with plenty of body.",
+    "Many owners report years of trouble-free use, though a few owners had a motor failure, a jammed burr or smoke when grinding ultralight coffee. New units can be heavy on static, which often fades, and one owner says a drop of water on the beans helps. A couple of owners find retention is not truly zero and add a bellows. Filter coffee and light roasts are the main complaint, and one owner says it can stall on light roasts, while another uses a flat burr grinder for them."
+   ],
+   "highlights": [
+    {
+     "text": "super easy workflow",
+     "url": "https://www.reddit.com/r/espresso/comments/1t8wnb0/is_the_nice_zero_really_such_an_amazing_grinder/okyivim/"
+    },
+    {
+     "text": "thick syrupy espresso",
+     "url": "https://www.reddit.com/r/espresso/comments/1tfm90b/niche_zero_vs_eureka_vs_varia_for_milk_drinks/ombfa5g/"
+    },
+    {
+     "text": "a drop of water on the beans",
+     "url": "https://www.reddit.com/r/espresso/comments/szswe1/new_niche_zero_advice_on_reducing_static_i_just/hy6sudf/"
+    },
+    {
+     "text": "can stall on light roasts",
+     "url": "https://www.reddit.com/r/espresso/comments/1spmnj0/any_regrets_on_the_niche_zero_500600/oh2kd1v/"
+    }
+   ]
+  },
+  "breville-oracle-jet": {
+   "posts": 26,
+   "threads": 20,
+   "at": "2026-10-28",
+   "headline": "Owners like quick, easy espresso, but report shot inconsistency and grinder limits",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Quick, easy, well liked",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Close to cafe quality",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Inconsistent shots",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Awkward bean and decaf switching",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most owners are happy with the Oracle Jet for fast, easy espresso with little waiting for heat-up. One owner says it will make a decent espresso super quick, and a couple of owners say the shots come close to a local cafe. One owner says even an undialed shot tasted like my local coffee shop. Some owners who moved from a Nespresso Vertuo, a super automatic or the Breville Bambino Plus are happy with the change.",
+    "Some owners report inconsistency, such as shot weights that jump from 42 g to 48 g on back-to-back shots, a second shot that runs faster than the first, and a tamping fault that appeared after a month. Mess and coffee retention come up as downsides, and one owner says retention sucks and purging wastes coffee. Switching beans or decaf is awkward, so a few owners work around it or add a second grinder. One owner returned it over inconsistent espresso, and one owner left it unused for over a year."
+   ],
+   "highlights": [
+    {
+     "text": "decent espresso super quick",
+     "url": "https://www.reddit.com/r/espresso/comments/1vrr0ah/niche_zero_fellow_series_1_vs_the_breville_oracle/p4frox6/"
+    },
+    {
+     "text": "tasted like my local coffee shop",
+     "url": "https://www.reddit.com/r/espresso/comments/1pc5cgn/considering_buying_an_oracle_jet_but_is_it_for_me/nujqceu/"
+    },
+    {
+     "text": "retention sucks",
+     "url": "https://www.reddit.com/r/espresso/comments/1x4hunx/does_anyone_have_any_experience_with_the_lucca/pgjeezn/"
+    }
+   ]
+  },
+  "breville-dual-boiler": {
+   "posts": 41,
+   "threads": 31,
+   "at": "2026-10-28",
+   "headline": "Owners like the temperature stability and steaming, but report leaks and repairs.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Stable temperature",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Steams while brewing",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Better than Breville Bambino Plus",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Leaks and repairs",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Loud pump",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many owners like the steady temperature and how easy the machine is for a whole household to use. Some owners love being able to steam milk while the espresso is pulling, and a couple of owners find steaming much faster than on the Breville Barista Express. A few owners say it beats the Breville Bambino Plus, and one owner says the Slayer mod gets you a flow control machine for free.",
+    "Reliability is where owners split. Some owners report around a decade of service with only O-ring, probe or solenoid replacements, and a few say parts are simple to swap if you are handy. Many owners report leaks and electronics failures instead, and one owner had three failures in six years from the internal leakage frying the electronics. A couple of owners say replacement parts for the steam side are not available, a few see the plastic at the group head degrading, and a few say the pump is quite loud."
+   ],
+   "highlights": [
+    {
+     "text": "steam milk while the espresso is pulling",
+     "url": "https://www.reddit.com/r/espresso/comments/t1isrh/is_a_breville_dual_boiler_a_significant_upgrade/hyhxisn/"
+    },
+    {
+     "text": "a flow control machine for free",
+     "url": "https://www.reddit.com/r/espresso/comments/t4m7nh/upgrade_from_breville_dual_boiler/hyzd63b/"
+    },
+    {
+     "text": "the internal leakage frying the electronics",
+     "url": "https://www.reddit.com/r/espresso/comments/1wrc6ky/brevilla_barista_express_or_other_breville/pdu9wv6/"
+    },
+    {
+     "text": "pump is quite loud",
+     "url": "https://www.reddit.com/r/espresso/comments/tbbx9n/breville_dual_boiler_rattling/i06nq2f/"
+    }
+   ]
+  },
+  "baratza-sette-270": {
+   "posts": 24,
+   "threads": 19,
+   "at": "2026-09-29",
+   "headline": "Owners like the fast, low-retention grind; noise and gearbox failures are the complaints",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Fast, near zero retention",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Fluffy, clump free grind",
+     "n": 2
+    },
+    {
+     "tone": "pos",
+     "text": "Years of satisfied use",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Very loud",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Gearbox failures reported",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many owners like the grind: fast, with near zero retention and exceptionally fluffy clump free grinds. A couple of owners say the stepped adjustment has enough steps to dial in like a stepless one, and some owners say it improved their coffee over their previous grinder.",
+    "Noise is the most common complaint, and one owner also finds the build plastic-y. One owner says it was loud but it worked fantastic, while a couple of others got rid of it or regretted buying it because of the sound. Reliability is split: some owners report years of satisfied use, while others report gearbox failures, and one owner called the plastic drive part a poor engineering choice. Single owners also mention beans feeding unevenly, a grind that was not fine enough out of the box, and mixed results for pour over."
+   ],
+   "highlights": [
+    {
+     "text": "exceptionally fluffy clump free grinds",
+     "url": "https://www.reddit.com/r/espresso/comments/1r17m84/consistent_cloggs_baratza_sette_270/o4nwksw/"
+    },
+    {
+     "text": "near zero retention",
+     "url": "https://www.reddit.com/r/espresso/comments/1ut32om/is_a_used_baratza_sette_270_worth_it_250/owte8lm/"
+    },
+    {
+     "text": "loud but it worked fantastic",
+     "url": "https://www.reddit.com/r/espresso/comments/18t6hoi/anyone_regret_buying_a_sette_270_or_niche_zero/kff2w63/"
+    },
+    {
+     "text": "poor engineering choice",
+     "url": "https://www.reddit.com/r/espresso/comments/1s026wg/postmortem_gearbox_drive_parts_fully_chewed_up/"
+    }
+   ]
+  },
+  "baratza-encore-esp-pro": {
+   "posts": 15,
+   "threads": 9,
+   "at": "2026-09-05",
+   "headline": "Owners like the espresso upgrade, but clogging and early faults come up",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Big upgrade for espresso",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Fine for daily use",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Clogging with some beans",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Faults and replacements",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many owners are happy with it and describe a big step up in their espresso, whether they came from an older Encore or paired it with a modest machine. Some say it has run well for months of daily shots, and one owner calls it really impressive.",
+    "Reliability is the sore spot. One owner got a unit that would not grind a single bean and Baratza sent a replacement, one says it broke its second plastic retainer ring, and one could not get the dial to hold a fixed setting. Some owners report clogging, with one saying it clogs almost immediately and another that even semi oily beans block it. One owner cannot dial in any coffee, another finds anything but the coarsest setting chokes their machine, and one finds the espresso tastes the same as with a built in grinder. Retention also comes up."
+   ],
+   "highlights": [
+    {
+     "text": "really impressive",
+     "url": "https://www.reddit.com/r/coffeestations/comments/1pgslz9/baratza_esp_pro/"
+    },
+    {
+     "text": "broke its second plastic retainer ring",
+     "url": "https://www.reddit.com/r/espresso/comments/1tdxyro/gifted_an_incredible_machine_but_cant_afford_a/om383l5/"
+    },
+    {
+     "text": "clogs almost immediately",
+     "url": "https://www.reddit.com/r/espresso/comments/1n6waqo/encore_esp_pro_regrets/ncapi88/"
+    }
+   ]
+  },
+  "1zpresso-zp6-special": {
+   "posts": 23,
+   "threads": 18,
+   "at": "2026-10-24",
+   "headline": "Owners like its clarity for washed light roasts but find body thin",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Clear cups, flavor separation",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Best with washed light roasts",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Light on body",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Slow to dial in",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Weaker on funky naturals",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many owners like the clarity and flavor separation, and many call it the best choice for washed light roasts. Some owners reach for it ahead of their other grinders for filter brewing.",
+    "The common complaints are that some owners say it has very little body, and that it takes patience and some seasoning to dial in. Some owners find funky or natural coffees come out flat, while a couple of owners report brighter, fruitier naturals. One owner reported threading wearing out, with small metal flakes in brew."
+   ],
+   "highlights": [
+    {
+     "text": "the clarity and flavor separation",
+     "url": "https://www.reddit.com/r/pourover/comments/1oyoct4/zp6_ruined_my_palate/"
+    },
+    {
+     "text": "washed light roasts",
+     "url": "https://www.reddit.com/r/pourover/comments/1su61eo/is_the_zp6_still_worth_it_or_are_there_better/ohyklz4/"
+    },
+    {
+     "text": "very little body",
+     "url": "https://www.reddit.com/r/pourover/comments/1t76xjz/yet_another_1zpresso_grinder_thread/okn1714/"
+    },
+    {
+     "text": "small metal flakes in brew",
+     "url": "https://www.reddit.com/r/pourover/comments/1ijekgo/zp6_buyers_remorse_should_i_return/mbf8jbg/"
+    }
+   ]
+  },
+  "1zpresso-j-ultra": {
+   "posts": 28,
+   "threads": 24,
+   "at": "2026-10-24",
+   "headline": "Owners like it for espresso, but hand grinding wears on some",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Big step up for espresso",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Consistent grind, low retention",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Sturdy, built to last",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Hand grinding gets tiring",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Knob can fall off",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most owners like it for espresso. Some say it completely changed the espresso they made before, or call it a night and day step up from a cheaper grinder. Some owners like the consistent grind with minimal retention, a few like the 8 micron steps for fine tuning, and a few call it built like a tank. A couple of owners pair it with a Breville Bambino Plus.",
+    "Hand grinding is the main complaint: some owners say they are tired of hand grinding, one owner moved to an electric grinder, and one uses a cordless drill to speed it up. A couple of owners report the knob falling off, and views on the magnetic catch cup split, with one owner finding it robust and another saying it falls off easily. A couple of owners say pour over comes out muddy or is better served by another grinder, and one owner says the zero point needs realigning every few days. One owner thinks it is overpriced for what it is but still enjoys the coffee."
+   ],
+   "highlights": [
+    {
+     "text": "completely changed the espresso",
+     "url": "https://www.reddit.com/r/espresso/comments/1x4106t/after_1_year_i_am_almost_at_the_point_of_giving/pfgiarj/"
+    },
+    {
+     "text": "minimal retention",
+     "url": "https://www.reddit.com/r/espresso/comments/1m5p2eb/breville_bambino_bottomless_portafilter_looks/n4ejtfz/"
+    },
+    {
+     "text": "built like a tank",
+     "url": "https://www.reddit.com/r/espresso/comments/1scbj3i/1zpresso_jultra_first_impressions/olz00t2/"
+    },
+    {
+     "text": "tired of hand grinding",
+     "url": "https://www.reddit.com/r/JamesHoffmann/comments/1v8zqbi/best_espresso_grinder_is_there_one_people_rarely/p15vfaj/"
+    }
+   ]
+  },
+  "breville-barista-touch-impress": {
+   "posts": 27,
+   "threads": 18,
+   "at": "2026-04-12",
+   "headline": "Owners like easy, consistent drinks, but ER09 errors and uneven shots come up",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Easy, consistent drinks",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Owners who love it",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "ER09 error shutdowns",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Inconsistent or sour shots",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Many owners like it, and the happiest ones talk about ease and steady results. One owner calls theirs very consistent, another who has had it about a year says they absolutely love it, and one more says it does nearly everything automatically except the portafilter. One owner reports perfect micro-foam with dairy, oat, coconut and almond milk.",
+    "Faults are the other half of the story. Many owners report ER09 error codes and shutdowns, often while frothing milk, mostly in older posts, and one owner says a replacement unit threw it only once in the first week. Some owners find shots inconsistent, with drifting grind weights, channeling or sour espresso, and one owner says the built-in tamper still leaves loose grounds. One owner says support did not help, and another was leaning heavily towards returning the machine."
+   ],
+   "highlights": [
+    {
+     "text": "very consistent",
+     "url": "https://www.reddit.com/r/espresso/comments/1455j54/breville_barista_touch_impress_buyers_remorse/lyj4syd/"
+    },
+    {
+     "text": "absolutely love it",
+     "url": "https://www.reddit.com/r/espresso/comments/1ixkjz5/barista_touch_impress_vs_others_1000_1500/mxyma38/"
+    },
+    {
+     "text": "perfect micro-foam",
+     "url": "https://www.reddit.com/r/espresso/comments/1el6mwh/is_sage_barista_touch_impress_worth_it/lgqj2sh/"
+    },
+    {
+     "text": "while frothing milk",
+     "url": "https://www.reddit.com/r/espresso/comments/15krbh2/breville_barista_touch_impress_er09_error_code/k1zwngk/"
+    }
+   ]
+  },
+  "wacaco-picopresso": {
+   "posts": 27,
+   "threads": 16,
+   "at": "2026-09-28",
+   "headline": "Owners like it for travel and real espresso, but find it fussy",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great for travel and backpacks",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Real, tasty espresso",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Good budget way into espresso",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Messy, fiddly workflow",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Harder to get consistent shots",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Many owners like it as a travel espresso maker that makes real, tasty shots, and one owner calls it their \"go-to when I travel\". Some owners say it is a good budget way into espresso, and a few use it daily at home or at the office.",
+    "The complaints are about workflow and consistency. Some owners find it messy, fiddly or slow, with hot water a hassle to arrange, while others say they got the hang of it quickly. A few owners say the lack of pressure control makes shots harder to repeat, and one owner says it is \"sacrificing predictability for mobility\". Another owner says \"I always seem to make such a mess with it\", and one owner recommends buying the pressure gauge."
+   ],
+   "highlights": [
+    {
+     "text": "go-to when I travel",
+     "url": "https://www.reddit.com/r/espresso/comments/1ngc4tb/portable_espresso_100/ne4dn29/"
+    },
+    {
+     "text": "sacrificing predictability for mobility",
+     "url": "https://www.reddit.com/r/espresso/comments/1mg44t1/wacaco_picapresso_or_pixapresso_are_they_any_good/n6m8hj6/"
+    },
+    {
+     "text": "I always seem to make such a mess with it",
+     "url": "https://www.reddit.com/r/espresso/comments/1dw48rl/my_travel_kit/lbsjj0k/"
+    }
+   ]
+  },
+  "turin-df83v": {
+   "posts": 13,
+   "threads": 10,
+   "at": "2026-10-15",
+   "headline": "Owners mostly love the big burrs and speed, with a few reliability complaints",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Happy owners",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Good with SSP burrs",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Reliability complaints",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most owners are happy with the DF83V. Owners write things like zero complaints and I love it, sometimes with SSP burrs installed, and one owner was very pleasantly surprised with how quiet it is compared to other grinders. One owner finds it consistent at home alongside a work grinder, and another notes it grinds 20 g in 3 seconds.",
+    "Reliability is where opinions split. One owner said it had issues out of the box and was glad to be rid of it, and another said theirs broke down after three months of use. On workflow, one owner finds that slow feeding can shift the dialed-in point by more than 10 points on the dial. One owner who loves it still finds the taste of oily dark bean espresso slightly inferior, while another recommends it for the bigger burrs."
+   ],
+   "highlights": [
+    {
+     "text": "zero complaints",
+     "url": "https://www.reddit.com/r/LaMarzocco/comments/1vlrp59/df83v_vs_f74_navigator/p3pvhbg/"
+    },
+    {
+     "text": "I love it",
+     "url": "https://www.reddit.com/r/espresso/comments/1ho196f/should_i_give_df_another_chance_or_go_italian/m486n2r/"
+    },
+    {
+     "text": "issues out of the box",
+     "url": "https://www.reddit.com/r/espresso/comments/1x6i33l/varia_vs6_vs_df83v_best_espresso_grinder_under/pgvfmqb/"
+    },
+    {
+     "text": "broke down after three months of use",
+     "url": "https://www.reddit.com/r/espresso/comments/1ivm8vn/you_do_not_have_to_break_the_bank_to_pull_great/me7s32e/"
+    }
+   ]
+  },
+  "timemore-sculptor-064s": {
+   "posts": 25,
+   "threads": 21,
+   "at": "2026-10-28",
+   "headline": "Owners like its results and low retention; dialing in is touchy.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Good for espresso and pour over",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Low retention, knocker helps",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Solid build for the money",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Stepless dial hard to dial in",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Beans sticking or popcorning in hopper",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most owners are happy with it, and many call it good for both espresso and pour over. Many owners like the low retention, with a couple saying the twist knocker does most of the work, and some owners like the metal build and the value for the money.",
+    "Complaints are less common but specific. Some owners find the stepless dial touchy, saying tiny adjustments change shot time a lot, and a few mention beans sticking at the top of the hopper or popcorning. One owner had a unit that died after a year, and one owner said the button sometimes did not respond. A few owners moved on from it over inconsistency, retention or cleaning headaches."
+   ],
+   "highlights": [
+    {
+     "text": "espresso and pour over",
+     "url": "https://www.reddit.com/r/espresso/comments/1xhv21v/help_choosing_between_df64v_gen_3_and_timemore/19rsnmns2fpsw/"
+    },
+    {
+     "text": "low retention",
+     "url": "https://www.reddit.com/r/espresso/comments/124u9yy/timemore_sculptor_backers_how_are_you_choosing/of5sgrg/"
+    },
+    {
+     "text": "tiny adjustments",
+     "url": "https://www.reddit.com/r/coffeestations/comments/1iqv958/flair_58_timemore_064s/md3gwf7/"
+    },
+    {
+     "text": "died after a year",
+     "url": "https://www.reddit.com/r/espresso/comments/1qpw20p/help_me_choose_a_coffee_grinder_500_budget/o2cxdo3/"
+    }
+   ]
+  },
+  "timemore-chestnut-c5-esp-pro": {
+   "posts": 11,
+   "threads": 8,
+   "at": "2026-10-05",
+   "headline": "Owners like the cleaner cups, but dialing in and grind effort cause trouble",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Cleaner, more flavorful cups",
+     "n": 2
+    },
+    {
+     "tone": "pos",
+     "text": "Handy for vacation grinding",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Dialing in takes effort",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Grinding feels slow or hard",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Some owners like the cup quality and the dialing. One owner says coffee can taste so much cleaner, and another calls it a better grinder that is easier to dial. A couple of owners use it for vacation grinding, including one who moved to it from the Kingrinder K6, and one keeps it for full-time espresso hand grinding.",
+    "Complaints are about effort and dialing in. One owner says grinding suddenly got harder, as if grinding small stones rather than coffee beans. One owner found espresso really dry and rough with a gritty feel, and another used over 150 grams of fresh beans learning how the grind settings work. One owner who prefers light-medium beans could not imagine the daily morning grind at this speed, and another mostly uses three sizes, which makes the range feel like one rotation."
+   ],
+   "highlights": [
+    {
+     "text": "taste so much cleaner",
+     "url": "https://www.reddit.com/r/pourover/comments/1wy1mcc/hand_grinder_experience_timemore_c5_esp_pro/"
+    },
+    {
+     "text": "easier to dial",
+     "url": "https://www.reddit.com/r/espresso/comments/1tidalz/desperate_for_help_unbearable_battery_acid/omw0lnq/"
+    },
+    {
+     "text": "grinding small stones rather than coffee beans",
+     "url": "https://www.reddit.com/r/Coffee/comments/1ujogw5/issue_with_timemore_chestnut_c5_esp_pro_hard_to/"
+    },
+    {
+     "text": "really dry and rough",
+     "url": "https://www.reddit.com/r/Timemore/comments/1wp0f6e/pls_help_timemore_c5_esp/"
+    }
+   ]
+  },
+  "lelit-mara-x": {
+   "posts": 29,
+   "threads": 25,
+   "at": "2026-11-02",
+   "headline": "Owners like steady shots and strong steam, but warm-up is slow.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Consistent shots, strong steam",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Simple point-and-shoot use",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Slow warm-up, up to 30 minutes",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Steam pressure and heater faults",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Weak feet and small leaks",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most owners like it. They describe consistent shots, a lot of steam for milk drinks and a simple point-and-shoot routine, and some moving up from entry-level machines call the jump in build and shot quality clear. A few owners point to the small footprint, and some have units that are still going strong after years of daily use.",
+    "Warm-up is the common gripe: reports run up to about 30 minutes, one owner calls it a little slow to warm up, and some add a smart plug to start it early. Reliability is mixed. One owner replaced only a few gaskets, the OPV and a temperature probe over several years, while others hit falling steam pressure or a failed heater relay. Weak rubber feet that pop out and small leaks under the drip tray also annoy some owners, and a few lower the factory brew pressure to about 9 bar."
+   ],
+   "highlights": [
+    {
+     "text": "a lot of steam",
+     "url": "https://www.reddit.com/r/espresso/comments/gl7vo5/lelit_mara_x_and_niche_zero/fqw50eu/"
+    },
+    {
+     "text": "a little slow to warm up",
+     "url": "https://www.reddit.com/r/espresso/comments/1ci1sv9/buying_a_lelit_mara_x_v2_any_advice/mmek3bq/"
+    },
+    {
+     "text": "rubber feet",
+     "url": "https://www.reddit.com/r/espresso/comments/ns8mxc/just_purchased_a_lelit_mara_x_and_had_to_share/h0mw05w/"
+    },
+    {
+     "text": "still going strong",
+     "url": "https://www.reddit.com/r/espresso/comments/lt5x1r/lelit_mara_x_long_term_review/gowob1h/"
+    }
+   ]
+  },
+  "gaggia-classic-pro-e24": {
+   "posts": 20,
+   "threads": 16,
+   "at": "2026-10-18",
+   "headline": "Owners like the shots once dialled in, but consistency frustrates some",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Good shots out of the box",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Pairs well with a good grinder",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Hard to dial in",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Inconsistent shots",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many owners are happy with the E24 and call it a good fit for their level of interest in espresso. Some say it is capable of great espresso right out of the box, even as a first machine, and some pair it with a grinder such as the Niche Zero or Turin DF64 Gen 2 for syrupy, no-fuss shots. One owner says the brass boiler maintains temp very well for one drink at a time.",
+    "The common complaint is dialling in. Some owners report sour or watery shots, and some say consistency stayed difficult even with temperature surfing. One owner has yet to make a good cup of coffee after weeks of use, and another ended uneven flow by switching to a Profitec Jump. One owner found steaming pretty underwhelming even with Gaggimate, and another had spraying that made a mess."
+   ],
+   "highlights": [
+    {
+     "text": "great espresso right out of the box",
+     "url": "https://www.reddit.com/r/espresso/comments/1k69t16/gaggia_classic_pro_or_other/moq3ua5/"
+    },
+    {
+     "text": "maintains temp very well",
+     "url": "https://www.reddit.com/r/espresso/comments/1jbdey7/gaggia_e24_vs_profitec_go_1000/mht77zc/"
+    },
+    {
+     "text": "yet to make a good cup of coffee",
+     "url": "https://www.reddit.com/r/espresso/comments/1x1j9ah/frustrated_with_the_gaggia_e24/"
+    },
+    {
+     "text": "pretty underwhelming",
+     "url": "https://www.reddit.com/r/espresso/comments/1x8znfa/upgraded_to_an_eureka_zero_after_some_initial/phi22x1/"
+    }
+   ]
+  },
+  "flair-classic": {
+   "posts": 13,
+   "threads": 10,
+   "at": "2026-11-05",
+   "headline": "Owners get consistent, good shots from it, but it takes practice and many parts",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Consistent, good shots",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Years of regular use",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Takes time to learn manual control",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Convenience can push owners elsewhere",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most owners are pleased with the results, and one owner describes consistent shots, easy maintenance and no reason to upgrade after years of use. One owner paired it with a hand grinder for almost 10 years, and another says they get about the same quality as from another machine. One owner loves it for car camping, hotels, cabins and RVs, and another had shots nearly dialed in by the third or fourth use.",
+    "The complaints are about workflow. One owner got tired of too many parts and preheating and bought a Cafelat Robot, one owner says it took 2-3 weeks to learn, and another still needs to get used to manual control. One owner skips bringing it on trips because a pumped machine is more convenient. One owner calls it more forgiving than some people give it credit for."
+   ],
+   "highlights": [
+    {
+     "text": "consistent shots",
+     "url": "https://www.reddit.com/r/espresso/comments/1x0907p/first_impressions_with_a_flair_not_my_first/peqak1y/"
+    },
+    {
+     "text": "car camping",
+     "url": "https://www.reddit.com/r/espresso/comments/1t8si5e/boat_life_espresso_1000/okxd258/"
+    },
+    {
+     "text": "too many parts and preheating",
+     "url": "https://www.reddit.com/r/espresso/comments/1gsub5i/should_i_get_flair_58_when_i_have_robot/m22fdh1/"
+    },
+    {
+     "text": "more forgiving",
+     "url": "https://www.reddit.com/r/espresso/comments/1ahar1l/stay_at_home_mom_back_with_another_question_about/kondxzt/"
+    }
+   ]
+  },
+  "la-marzocco-linea-micra": {
+   "posts": 24,
+   "threads": 18,
+   "at": "2026-07-26",
+   "headline": "Owners love the fast heat-up and steam; stubby wand and tight clearance annoy",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Fast heat-up, powerful steam",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Consistent, repeatable shots",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Short, stubby steam wand",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Tight cup clearance",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "No shot timer or flow control",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most owners are very happy, and many say they have no regrets. They like the fast heat-up, very powerful steam and a simple, consistent workflow, and many call it well built and good to look at. Some owners who moved up from E61 machines say their shots improved.",
+    "Reliability reports are mostly good, with a few owners describing years of rock solid use, though one owner had a unit die. Complaints centre on a short and stubby steam wand that makes steaming for several drinks awkward, tight cup clearance, and missing features such as a shot timer, flow control and brew by weight. One owner says tray clearance is the most annoying part but not a deal breaker, and one owner finds the app lacking."
+   ],
+   "highlights": [
+    {
+     "text": "very powerful steam",
+     "url": "https://www.reddit.com/r/espresso/comments/1tp7sos/leaning_toward_a_linea_micra_but_tell_me_what_im/oo7bjtt/"
+    },
+    {
+     "text": "rock solid",
+     "url": "https://www.reddit.com/r/espresso/comments/1tqwgst/home_machines_i_fixed_this_past_month_everyone/oojf5k5/"
+    },
+    {
+     "text": "short and stubby",
+     "url": "https://www.reddit.com/r/espresso/comments/1lzyg1i/reasons_not_to_get_the_la_marzocco_micra_other/n361oec/"
+    },
+    {
+     "text": "tray clearance is the most annoying part",
+     "url": "https://www.reddit.com/r/espresso/comments/191tbne/please_talk_me_out_of_buying_a_linea_micra/kh0j8rh/"
+    }
+   ]
+  },
+  "breville-barista-express-impress": {
+   "posts": 20,
+   "threads": 15,
+   "at": "2026-11-07",
+   "headline": "Owners like the easy automatic workflow but report inconsistent doses and shots",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Easy for beginners",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Years of daily use",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Inconsistent doses and shots",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Weak on light roasts",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Auto dose faults early on",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many owners like how easy the machine makes espresso, and some say it has kept running through years of daily use. Owners describe it as a good fit for beginners and for non-baristas in a household who can pull easily passable espresso shots, with the automatic tamping and dosing doing much of the work. One owner reports zero problems with it despite daily use for 3 years.",
+    "Consistency is where owners split. One owner says the grinder grinds random amounts of coffee on automatic mode, and a few report doses that miss the target or an auto dose that stopped working soon after arrival. One owner returned a unit over a dying water pump. Light roasts come up often, with a few owners saying the grinder struggles on lighter roasts or that they avoid them. A couple of owners call the built-in tamper a gimmick."
+   ],
+   "highlights": [
+    {
+     "text": "easily passable espresso shots",
+     "url": "https://www.reddit.com/r/espresso/comments/1hcq145/breville_barista_express_impress_worth_it/m1r70xi/"
+    },
+    {
+     "text": "zero problems with it despite daily use",
+     "url": "https://www.reddit.com/r/espresso/comments/16h0j3r/weve_saved_up_for_a_barista_express_impress_but/p63gfi0/"
+    },
+    {
+     "text": "grinds random amounts of coffee",
+     "url": "https://www.reddit.com/r/espresso/comments/1pvgpfp/why_is_my_espresso_so_inconsistent_breville/p27yik9/"
+    },
+    {
+     "text": "struggles on lighter roasts",
+     "url": "https://www.reddit.com/r/espresso/comments/1jsjh4g/replacing_breville_barista_express_impress_24k/"
+    }
+   ]
+  },
+  "decent-de1": {
+   "posts": 32,
+   "threads": 19,
+   "at": "2026-10-20",
+   "headline": "Owners like profiling and fast heat-up, but noise and software draw complaints",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Profiles and flexibility",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Fast heat-up",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Noisy pump",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Software and tablet gripes",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Mouthfeel doubts for some",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most owners are happy with it, and many say they would buy it again. Many like the profiling and the flexibility to experiment, and some say it makes light roasts easier. A few owners say it is small and heats up super fast, and some rely on stop by weight as part of their daily routine.",
+    "Reliability reports are mostly good, with some owners reporting thousands of shots without trouble and a couple of owners describing quick repairs through support. Noise is the most common complaint: one owner calls it horribly loud, while others find it quieter than expected or say it grows on them. Software and the tablet draw criticism, with one owner calling the software UI embarrassingly ugly, and a few owners moved on from theirs because they could not get the mouthfeel they wanted."
+   ],
+   "highlights": [
+    {
+     "text": "would buy it again",
+     "url": "https://www.reddit.com/r/espresso/comments/1omgzdm/decent_de1_owners_would_you_still_buy_no_budget/nw4vbyg/"
+    },
+    {
+     "text": "heats up super fast",
+     "url": "https://www.reddit.com/r/espresso/comments/i6ju5b/decent_de1_vs_lelit_bianca/g0ymkas/"
+    },
+    {
+     "text": "horribly loud",
+     "url": "https://www.reddit.com/r/espresso/comments/18rpv0y/is_decent_still_the_best_bet/kf4m6lh/"
+    },
+    {
+     "text": "embarrassingly ugly",
+     "url": "https://www.reddit.com/r/espresso/comments/vtxo8q/discourage_me_from_decent_de1pro/ifancr5/"
+    }
+   ]
+  },
+  "breville-barista-touch": {
+   "posts": 19,
+   "threads": 14,
+   "at": "2026-10-18",
+   "headline": "Owners like easy daily use and foam, but grinder and sensor faults recur",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Auto milk foam works well",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Daily use for years",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Milk sensor wires break",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Sour or inconsistent shots",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Grinder inconsistent or jams",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many owners like it for everyday use. Some have run it daily for years, with one owner having it faithfully making 2-3 drinks a day for almost 4 years. One owner likes that the auto milk lets them set temperature and froth level per drink, and another says the foaming is sensational. Owners also like the heat-up of a few seconds, and one owner says it took about a week to get used to.",
+    "Reliability and the grinder are the main complaints. A couple of owners report the milk sensor failing, with one describing it as hanging on very skinny wires, and one owner reports scale choking the steam wand. Some owners find the built-in grinder inconsistent or prone to jamming, and one owner says the grinder is poorly designed. Some also struggle with sour or inconsistent shots, and a couple of owners find grinding into the portafilter messy."
+   ],
+   "highlights": [
+    {
+     "text": "faithfully making 2-3 drinks a day",
+     "url": "https://www.reddit.com/r/espresso/comments/1wvkjib/5_years_with_my_breville_barista_express/pdecg50/"
+    },
+    {
+     "text": "foaming is sensational",
+     "url": "https://www.reddit.com/r/espresso/comments/1h4ds5n/breville_barista_touch/m8hbs9h/"
+    },
+    {
+     "text": "very skinny wires",
+     "url": "https://www.reddit.com/r/espresso/comments/11jhd9t/breville_barista_touch_sensor_replacement/jpsuiqy/"
+    },
+    {
+     "text": "grinder is poorly designed",
+     "url": "https://www.reddit.com/r/espresso/comments/1w0vsrj/grinder_making_stuck_sound_and_no_coffee_ground/phi56dd/"
+    }
+   ]
+  },
+  "cafelat-robot": {
+   "posts": 20,
+   "threads": 18,
+   "at": "2026-09-01",
+   "headline": "Owners love consistent shots and low upkeep; light roasts and dialling in are drawbacks",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Consistent, delicious shots",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Near zero maintenance",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Built to last",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Light roasts run cool",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Dialling in can be frustrating",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many owners describe great, consistent shots. Many mention near zero maintenance, with just an o-ring to replace every year or two, and a build that some say will last a lifetime.",
+    "Owners find the workflow simple once learned, though one owner says it takes a day or two of practice, and milk drinks need a separate frother. A couple of owners say light roasts are hard, with one saying they could never hit the higher temps needed for non-sour light roasts. A couple of owners also found dialling in frustrating, and some eventually moved to a different machine."
+   ],
+   "highlights": [
+    {
+     "text": "great, consistent shots",
+     "url": "https://www.reddit.com/r/espresso/comments/1rrojvb/convince_me_not_to_get_the_cafelat_robot_500/oa0xhpq/"
+    },
+    {
+     "text": "near zero maintenance",
+     "url": "https://www.reddit.com/r/espresso/comments/1idmlr5/niche_cafelat_robot_i_think_this_is_as_far_down/o4k9vzv/"
+    },
+    {
+     "text": "last a lifetime",
+     "url": "https://www.reddit.com/r/espresso/comments/1icbtee/cafelat_robot_is_all_i_need/m9qf68e/"
+    },
+    {
+     "text": "could never hit the higher temps",
+     "url": "https://www.reddit.com/r/espresso/comments/1e4dg8q/upgraded_from_a_cafelat_robot_manual_to_a_machine/ldg10vh/"
+    }
+   ]
+  },
+  "eureka-mignon-libra": {
+   "posts": 20,
+   "threads": 15,
+   "at": "2026-10-04",
+   "headline": "Owners love the grind by weight workflow; FH errors and portafilter fit annoy some",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Easy grind by weight workflow",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Accurate dosing, often within 0.1 g",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "FH errors and portafilter fit",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Clumpy grounds",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Weighing sometimes off target",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most owners like the grind by weight workflow, with one describing exact dosage with the touch of a button. Many owners call the dosing accurate, some within 0.1 g, and one owner says it is built like an absolute tank.",
+    "Reliability is split. Some owners get FH errors often, with one saying the FH error pops up on a large share of shots, and a couple of owners report a bottomless portafilter keeps slipping out of the fork. Others report years with no problems. Some owners find the grounds clumpy, and a few say the weighing is sometimes off by 0.4 g or more."
+   ],
+   "highlights": [
+    {
+     "text": "touch of a button",
+     "url": "https://www.reddit.com/r/espresso/comments/1pk69a6/grinder_upgrade/"
+    },
+    {
+     "text": "built like an absolute tank",
+     "url": "https://www.reddit.com/r/espresso/comments/1anj8sl/eureka_mignon_libra_raview/"
+    },
+    {
+     "text": "FH error pops up",
+     "url": "https://www.reddit.com/r/espresso/comments/1s0wj1m/eureka_libra_3_years_since_it_came_out_any/obyi8uz/"
+    },
+    {
+     "text": "bottomless portafilter keeps slipping out",
+     "url": "https://www.reddit.com/r/espresso/comments/1v3h830/using_dosing_cup_on_eureka_mignon_libra/"
+    }
+   ]
+  }
  }
 }
