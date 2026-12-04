@@ -144,6 +144,8 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
   const l = useRacketList({ rows, curated, added, home: true, match }), { list, pcts, mine, picks, setPicks, f, toggle, chips, clearAll, pool, pass, test } = l;
   // A site's own match has no arm box (the padel-style picks are not shown there).
   const arm = !match && picks.arm;
+  // v4 on mobile: the quick match folds behind one low-key button (owner 2026-12-04).
+  const [qmOpen, setQmOpen] = useState(false);
   const [ft, setFt] = useState(false), [count, setCount] = useState(FIRST), [sortOpen, setSortOpen] = useState(false), [moreBrands, setMoreBrands] = useState(false);
   // The list grows 10 at a time (owner 2026-11-23), then "Show fewer" folds it back to the first six.
   const shown = list.slice(0, count), left = list.length - shown.length;
@@ -170,7 +172,10 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
       </div>
       {match?.bar ? match.bar({ ft, setFt, home: true, after: <span className="tch-sticker" aria-hidden="true"><svg width="58" height="26" viewBox="0 0 58 26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M55 20C44 24 30 23 20 16 15 12.5 11 10 5 10"/><path d="M11 4.5L4.5 10l6.5 5"/></svg>
           <span>{mine ? "your match" : "quick match"}</span></span> })
-      : <div className="tch-qm" role="group" aria-label="Quick match">
+      : <>{V4 && <button type="button" className="tch-qm-open" aria-expanded={qmOpen} onClick={() => setQmOpen(!qmOpen)}>
+        <span>{mine || picks.arm ? `Your match: ${[picks.level && LEVEL_WORD[picks.level], picks.style && STYLES.find(([v]) => v === picks.style)?.[1], picks.arm && "Arm comfort"].filter(Boolean).join(" · ")}` : "Find your match"}</span>
+        <small aria-hidden="true">{qmOpen ? "▴" : "▾"}</small></button>}
+      <div className={`tch-qm${V4 && !qmOpen ? " tch-qm-shut" : ""}`} role="group" aria-label="Quick match">
         <span className="tch-qm-l">{"I'm"}</span>
         {LEVEL_OPTS.map(v => <button key={v} type="button" className="tch-chip" aria-pressed={picks.level === v} onClick={() => setPicks({ level: picks.level === v ? null : v })}>{V4 ? null : LEVEL_ICON[v]}{LEVEL_WORD[v]}</button>)}
         <span className="tch-qm-sep" aria-hidden="true"/>
@@ -181,7 +186,7 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
           <span>{mine ? "your match" : "quick match"}</span></span>
         {(mine || picks.arm) && <button type="button" className="tch-reset" onClick={() => setPicks({ level: null, style: null, arm: false })}>Reset</button>}
         <button type="button" className="tch-ft" aria-expanded={ft} onClick={() => setFt(!ft)}>{V4 ? <u>Fine-tune</u> : <>Not sure yet? <u>fine-tune</u> {ft ? "▴" : "▾"}</>}</button>
-      </div>}
+      </div></>}
       {ft && <div className="tch-panel"><strong>Only show:</strong>
         {groups.map(g => <div key={g.k} className="tch-fg"><span className="tch-fg-h">{g.title}</span>
           {g.opts.map(o => <button key={o.v} type="button" className="tch-fchip" aria-pressed={o.on} style={{ opacity: o.n || o.on ? 1 : 0.4 }} onClick={() => toggle(g.k, o.v)}>{o.v}<small>{o.n}</small></button>)}
