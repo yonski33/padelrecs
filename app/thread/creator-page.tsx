@@ -64,7 +64,9 @@ import { siteSentiment } from "../../lib/thread/site-sentiment";
 import { W } from "../../lib/thread/words";
 import { mentions } from "../../lib/thread/mentions";
 import { padelOffers, newestCheck, type ShopOffer } from "../../lib/padel-offers";
-import { storiesSite, VOTE_SOURCE_NOTE, consensusBlocksOn, paddleV13On, energyOn } from "../../lib/thread/sites";
+import { storiesSite, VOTE_SOURCE_NOTE, consensusBlocksOn, paddleV13On, energyOn, forumSite } from "../../lib/thread/sites";
+import { forumThreads } from "./forum-data";
+import { paddleReviews } from "./paddle-reviews";
 import { EnergyPage, ExpertBox, type EnergyRow, type EnergyPick } from "./energy-page";
 import { EnergyReviews } from "./live/energy-reviews";
 import compareLines from "../../db/creators/compare-lines.json";
@@ -144,6 +146,13 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   const THIN_ON = thinCreatorPageOn(niche.id);
   const page: CreatorPage | null = page0 ?? (THIN_ON && d ? await thinCreatorPage(niche.id, slug) : null);
   if (!page || !d) return null;
+  // The product's discussion. On a forum site (PickleballRecs back on this page, owner 2026-12-04) it carries what the
+  // community page's discussion had: written reviews inside the thread and a link to the Discussions posts about it.
+  const FORUM = forumSite(niche.id);
+  const [talkReviews, forum] = FORUM ? await Promise.all([paddleReviews(d.r.id), forumThreads()]) : [undefined, null];
+  const postsN = forum ? forum.threads.filter(t => t.community && t.rackets.includes(d.r.id)).length : 0, talkName = withoutYear(d.r.name);
+  const talk = <section className="thc-sec2 thc-comments"><Comments page={`racket:${d.r.id}`} title="Discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []} reviews={talkReviews}/>
+    {postsN > 0 && <a className="thc-seeall" href={`/discussions?q=${encodeURIComponent(talkName)}`}>{`${postsN} community ${postsN === 1 ? "post" : "posts"} about the ${talkName} →`}</a>}</section>;
   // Reviews include the TikTok takes (owner 2026-11-22): `rs` counts one per reviewer, `feed` holds every card.
   // Paddle page v3 (owner handoff 2026-11-26: every review count on the page agrees): one card per counted review, a TikTok
   // channel's older takes linked from its newest card (lib/thread/creators.ts cardList).
@@ -457,7 +466,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
             experts={null}/></MentionsProvider>}
           xp={ePicks.length > 0 ? <ExpertBox picks={ePicks} more={Math.max(0, picks.length - ePicks.length)}/> : null}
           vote={voteBox}
-          discussion={<section className="thc-sec2 thc-comments"><Comments page={`racket:${r.id}`} title="Discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []}/></section>}
+          discussion={talk}
           sticky={stick && <StickyPrice name={name} pic={pic} price={stick.price} priceWord={stick.word} cta={stick.cta}/>}/>
       </div>
     </Shell>;
@@ -624,7 +633,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
 
         <div className="v13-comm"><h2 className="v13-big">Community</h2><span>{`Votes and comments from ${niche.site.name} ${W.people}.`}</span></div>
         {voteBox}
-        <section className="thc-sec2 thc-comments"><Comments page={`racket:${r.id}`} title="Discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []}/></section>
+        {talk}
       </main>
       : <main className="thc-body">
         {/* From players (paddle page v3): what players say on Reddit and forums, and the site's own vote, side by side. */}
@@ -711,7 +720,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
         </section>}
 
         {/* Comments (the mock's last section): the site's own discussion for this paddle, the same thread as its product page. */}
-        {!PLAIN && <section className="thc-sec2 thc-comments"><Comments page={`racket:${r.id}`} title="Discussion" avatars nicknames={niche.form.quickVote?.nicknames ?? []}/></section>}
+        {!PLAIN && talk}
       </main>}
     </div>
   </Shell>;
