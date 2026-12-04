@@ -11,10 +11,8 @@ import { niche } from "../../../lib/niche";
 import { threadRankings } from "../rankings-data";
 import { typedName } from "../../../lib/thread/display-name";
 import { v3Site, v4Site } from "../../../lib/thread/sites";
-import { V4Catalog, type V4Shop } from "../live/catalog-v4";
-import { rowLinks } from "../row-links";
-import { creatorHome } from "../../../lib/thread/creator-data";
-import { shortShop } from "../../../lib/thread/creators";
+import { V4Catalog } from "../live/catalog-v4";
+import { v4Shops } from "../row-links";
 
 export const revalidate = 21600;
 import type { Metadata } from "next";
@@ -66,10 +64,7 @@ export default async function ThreadCatalog() {
   }
   if (v4Site(niche.id)) {
     // The v4 catalogue (design 02): each card's price and shop, Amazon first (the home list's links, app/thread/row-links.ts).
-    const d = await padelListData(), [links, home] = await Promise.all([rowLinks(d.rows, { amazonFallback: true }), creatorHome(niche.id)]);
-    const shops: Record<string, V4Shop> = Object.fromEntries(d.rows.flatMap(r => { const x = links[r.id]?.price, p = home?.paddles[r.slug]; if (!x) return [];
-      const usd = x.amazon ? p?.amazon?.url === x.url ? p.amazon.usd ?? null : null : p?.price?.usd ?? null;
-      return [[r.id, { usd, url: x.url, rel: x.rel, where: x.amazon ? "Amazon" : p?.price?.shop ? shortShop(p.price.shop) : "Check price" }]]; }));
+    const d = await padelListData(), shops = await v4Shops(d.rows);
     return <Shell active="rackets">{ld}<V4Catalog rows={d.rows} pills={d.pills} added={d.added} curated={d.curated} shops={shops}/></Shell>;
   }
   const { brands, pills, added, curated, wire, skin, laptop, coffee, running, keyboard, monitor, camera, rows: listRows } = await padelListData();

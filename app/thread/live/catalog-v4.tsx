@@ -11,8 +11,7 @@ import { oneShape } from "../../../lib/thread/shape";
 import { W } from "../../../lib/thread/words";
 import { useRacketList, named, opinions, plural } from "./padel-list";
 
-/** A card's shop: the price (USD, null when it may not show) and the link, Amazon first (app/thread/row-links.ts). */
-export type V4Shop = { usd: number | null; url: string; rel: string; where: string };
+import type { V4Shop } from "../row-links";
 type Mode = "loved" | "opinions" | "price" | "match";
 const STEP = 24, TOP_BRANDS = 6;
 const PRICES: [string, (n: number) => boolean][] = [["Under $120", n => n < 120], ["$120–$160", n => n >= 120 && n <= 160], ["Over $160", n => n > 160]];
