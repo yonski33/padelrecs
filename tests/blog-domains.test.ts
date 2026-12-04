@@ -25,7 +25,10 @@ test("the verdict: vetted hosts and their subdomains pass, banned and unknown on
   assert.equal(blogDomainVerdict("pickleballrecs", "https://www.pickletip.com/x/"), "banned");
   assert.equal(blogDomainVerdict("pickleballrecs", "https://brand-new-paddle-blog.com/review"), "unvetted");
   assert.equal(blogDomainVerdict("skinrecs", "https://newsletter.skincarestacy.com/p/a"), "banned");
-  assert.equal(blogDomainVerdict("coffeerecs", "https://any-coffee-blog.com/x"), "unchecked");
+  assert.equal(blogDomainVerdict("golfrecs", "https://any-golf-blog.com/x"), "unchecked");
+  assert.equal(blogDomainVerdict("coffeerecs", "https://www.coffeegeek.com/x"), "allowed");
+  assert.equal(blogDomainVerdict("coffeerecs", "https://www.clivecoffee.com/blogs/learn/x"), "banned");
+  assert.equal(blogDomainVerdict("coffeerecs", "https://any-coffee-blog.com/x"), "unvetted");
   assert.equal(hostOf("not a url"), null);
   assert.ok(vettedSchemas().includes("laptoprecs"));
 });
