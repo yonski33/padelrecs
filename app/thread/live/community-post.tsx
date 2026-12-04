@@ -91,7 +91,7 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
         <div className="bd"><p>{k.body}</p><div className="ca"><button type="button" className="act" onClick={() => toggle(r.id)}>Reply</button>{modBtn(k)}</div>{modOf(k)}</div></div>)}</div>}
       {shut && <div style={{ paddingLeft: 40 }}><button type="button" className="coll" onClick={() => setClosed(c => ({ ...c, [r.id]: false }))}>{`⊕ Show ${plural(r.kids.length + 1, "reply", "replies")}`}</button></div>}
     </div>; };
-  return <div className="cv"><div className="page">
+  return <div className="cv"><div className="page pg">
     <main style={{ paddingTop: 0 }}>
       <div className="crumbs"><a href="/discussions">Discussions</a>{d.crumbType && <>{" › "}<a href={d.crumbType.href}>{d.crumbType.label}</a></>}{d.paddle ? ` › ${d.paddle.name}` : ""}</div>
       {ov.post?.gone ? <article className="panel"><p style={{ margin: 0 }}>{ov.post.gone === "blocked" ? "Member blocked. Their posts leave the community once the page refreshes." : ov.post.gone === "hidden" ? "Post hidden from the site." : "Post deleted."}{" "}
