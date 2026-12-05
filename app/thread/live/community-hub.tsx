@@ -57,7 +57,8 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
         {p.paddle && <a className="d4-pad" href={p.paddle.href}>{p.paddle.pic ? <img src={p.paddle.pic} alt="" loading="lazy"/> : <span className="ph0"/>}
           <span><b>{p.paddle.name}</b><small>{`See what ${CW.people} say →`}</small></span></a>}
         {p.excerpt && <p className="d4-ex">{p.excerpt}</p>}
-        <div className="d4-acts"><RepliesPill n={p.replies} href={href ? `${href}#replies` : undefined}/>
+        <div className="d4-acts"><RepliesPill n={p.replies} href={href ? `${href}${p.replies ? "#replies" : "#reply"}` : undefined}/>
+          {href && p.replies > 0 && <a className="d4-reply" href={`${href}#reply`}>Reply</a>}
           {href && <MoreMenu items={[{ label: "Share", onClick: () => copyLink(href, toast.show) }, owner && { label: "Moderate", href: `${href}#mod` }]}/>}</div>
       </div>
     </article>; };
@@ -77,7 +78,7 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
       {side.talked.length > 0 && <div className="d4-card"><h3>{`Most talked-about ${CW.items}`}</h3>{side.talked.map((d, i) => <a key={d.href} className="d4-talk" href={d.href}>
         <span className="n">{i + 1}</span>{d.pic ? <img src={d.pic} alt="" loading="lazy"/> : <span className="ph0"/>}<span className="t"><b>{d.name}</b><small><i aria-hidden="true"/>{d.note}</small></span></a>)}</div>}
       {side.rankings.length > 0 && <div className="d4-card"><h3>Rankings</h3><div className="d4-chips">{side.rankings.map(r => <a key={r.href} href={r.href}>{r.label}</a>)}</div></div>}
-      <div className="d4-rules"><h3>House rules</h3><ol>{RULES.map((r, i) => <li key={r}><b>{i + 1}</b><span>{r}</span></li>)}</ol></div>
+      <div className="d4-card d4-rules2"><h3>House rules</h3><ol>{RULES.map((r, i) => <li key={r}><b>{i + 1}</b><span>{r}</span></li>)}</ol></div>
     </div></aside>
   </div>{toast.node}</div>;
   const hi = CW.pinTitle.replace(/^New here\?\s*/, "");
