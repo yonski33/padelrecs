@@ -61,7 +61,7 @@ export const forumSite = (nicheId: string) => FORUM_SITES.includes(nicheId);
 /** Forum sites whose product pages use the community page (app/thread/community-paddle-body.tsx). PickleballRecs went back
  *  to the PadelRecs-style v13 page on 2026-12-04 (owner), SkinRecs, DiscGolfRecs and AudioRecs the same day, RunningRecs once its creator reviews landed (#886), CoffeeRecs on 2026-12-05 once its creator cards (#900) and page text (#903) landed, all keeping their discussion: re-add it here to bring the community page back. */
 // PadelRecs (2026-12-05): Discussions on (#917) but racket pages stay on the v13 page, as PickleballRecs.
-export const COMMUNITY_PAGE_OFF = ["padel", "pickleball", "skin", "discgolf", "audio", "running", "coffee", "simracing"];
+export const COMMUNITY_PAGE_OFF = ["padel", "pickleball", "skin", "discgolf", "audio", "running", "coffee", "simracing", "tennis"];
 export const communityPageOn = (nicheId: string) => forumSite(nicheId) && !COMMUNITY_PAGE_OFF.includes(nicheId);
 /** Each Thread site's quick match, as its home shows it: "engine" = level · style · arm (app/thread/live/lists.tsx MatchBox,
  *  with the site's own styles and arm words), "skin" = skin type · goal · sensitive (live/skin-match.tsx). A site not listed
@@ -146,14 +146,14 @@ export const creatorPageFor = (nicheId: string, slug: string) => CREATOR_PAGE_SI
 // CoffeeRecs (2026-11-28): on from the port; a product shows the creator page once its cards are in coffeerecs.creator_reviews.
 // AudioRecs (2026-11-28, wave 1): a product shows the creator page once it has 3+ cards in audiorecs.creator_reviews; every
 // other product keeps today's v3 page (no thin template and no creators home until the wave is in).
-export const CREATOR_PAGE: Record<string, boolean> = { pickleball: true, skin: true, padel: true, laptop: true, discgolf: true, coffee: true, audio: true, running: true, keyboard: true, monitor: true, camera: true , simracing: true };
+export const CREATOR_PAGE: Record<string, boolean> = { pickleball: true, skin: true, padel: true, laptop: true, discgolf: true, coffee: true, audio: true, running: true, keyboard: true, monitor: true, camera: true , simracing: true, tennis: true };
 export const creatorPageOn = (nicheId: string) => CREATOR_PAGE[nicheId] ?? false;
 /** The creators home at "/" (app/thread/creators-home-body.tsx), apart from the product page switch: SkinRecs (owner "Yes,
  *  Skin next" 2026-11-23) moves its product pages first and keeps its own home for now. PadelRecs (owner 2026-11-24: "we can
  *  use pickleball from now on as the default copy for the sites"): false brings back padel's v3 home. */
 // SkinRecs (2026-11-26, PM brief: the whole site onto the PickleballRecs template, its own soft look): false brings back its v3 home.
 // RunningRecs (2026-12-03): the community home, as PickleballRecs and SkinRecs.
-export const CREATOR_HOME: Record<string, boolean> = { pickleball: true, padel: true, laptop: true, skin: true, coffee: true, running: true, keyboard: true, monitor: true, camera: true, audio: true, discgolf: true , simracing: true };
+export const CREATOR_HOME: Record<string, boolean> = { pickleball: true, padel: true, laptop: true, skin: true, coffee: true, running: true, keyboard: true, monitor: true, camera: true, audio: true, discgolf: true , simracing: true, tennis: true };
 export const creatorHomeOn = (nicheId: string) => creatorPageOn(nicheId) && (CREATOR_HOME[nicheId] ?? false);
 export const CREATOR_MIN_REVIEWS = 3;
 /** Creator (reviewer) pages at /creators and /creators/<slug> (owner 2026-11-27, PickleballRecs pilot): one per creator with
@@ -169,7 +169,7 @@ export const consensusBlocksOn = (nicheId: string) => CONSENSUS_BLOCKS[nicheId] 
 /** Paddle page v13 (owner handoff 2026-11-28, "yes lets do it on pickaball"): one "What everyone says" card (the short
  *  version, what they agree on, often compared to, at a glance), then "One by one" and "Community". Only products with
  *  PADDLE_V13_MIN or more reviews; thinner ones keep the current layout. false brings the current layout back everywhere. */
-export const PADDLE_V13: Record<string, boolean> = { pickleball: true, padel: true, skin: true, audio: true, discgolf: true, running: true, coffee: true , simracing: true };
+export const PADDLE_V13: Record<string, boolean> = { pickleball: true, padel: true, skin: true, audio: true, discgolf: true, running: true, coffee: true , simracing: true, tennis: true };
 export const PADDLE_V13_MIN = 5;
 export const paddleV13On = (nicheId: string, reviews: number) => (PADDLE_V13[nicheId] ?? false) && reviews >= PADDLE_V13_MIN;
 /** The "energy" paddle page pilot (owner 2026-11-29, app/thread/energy-page.tsx): these slugs get the bolder layout, the
@@ -193,7 +193,7 @@ export const energyOn = (nicheId: string, slug: string) => (ENERGY_ALL[nicheId] 
 // DiscGolfRecs and SkinRecs (owner 2026-11-27): every live product on the new design too.
 // CoffeeRecs (2026-11-28, the same as disc golf and skin): every live product on the new design.
 // RunningRecs (2026-12-03): every live shoe on the new design; no creator cards yet, so every page is thin until they come.
-export const THIN_CREATOR_PAGE: Record<string, boolean> = { pickleball: true, padel: true, discgolf: true, skin: true, coffee: true, running: true, keyboard: true, monitor: true, camera: true , simracing: true };
+export const THIN_CREATOR_PAGE: Record<string, boolean> = { pickleball: true, padel: true, discgolf: true, skin: true, coffee: true, running: true, keyboard: true, monitor: true, camera: true , simracing: true, tennis: true };
 export const thinCreatorPageOn = (nicheId: string) => creatorPageOn(nicheId) && (THIN_CREATOR_PAGE[nicheId] ?? false);
 /** Creator pages on a site that is not a Thread site (LaptopRecs, 2026-11-24): proxy.ts serves its product addresses for the
  *  products in db/creators/<site>-pages.json from app/thread/creator-product/[slug], which shows the creator page when the
@@ -220,5 +220,6 @@ export const creatorPlainSite = (nicheId: string) => CREATOR_PLAIN_SITES.include
 // AudioRecs (owner 2026-12-05, "Start AudioRecs"): onto the template (creators home, shared look) and the same non-sport home.
 // DiscGolfRecs (owner 2026-12-05, "lets keep going"): the creators home with the sport v4 home, its own words and colours.
 // SimRacingRecs (owner 2026-12-05, "Start SimRacing"): creator pages (0039-0041 on simracingrecs), the creators home and v4.
-export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio", "discgolf", "simracing"];
+// TennisRecs (owner 2026-12-05, "lets do tennis"): creator pages (0039-0041 on tennisrecs), the creators home and v4, clay accent.
+export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio", "discgolf", "simracing", "tennis"];
 export const v4Site = (id: string) => V4_SITES.includes(id);
