@@ -878,3 +878,8 @@ body:has(.thc) .th-v4:not(#_) .th-head a.thc-stick-cta:hover, .th-v4:not(#_) .th
 }
 /* Phones: the ball dot + PickleballRecs logo is wider than the lowercase one, so the header's gaps shrink to keep Menu on screen. */
 @media (max-width: 700px) { .th-v4:not(#_) .th-head-in { column-gap: 10px; } }
+/* The first row's split bar keeps its mixed and not-for-me colours (the older "first row bar is dark green" rule painted all
+   three green), and its rank number is ink like the others (owner 2026-12-05). */
+.th-v4:not(#_) .v4r-row .v4r-split i.m { background: #d9c96b; }
+.th-v4:not(#_) .v4r-row .v4r-split i.n { background: #cf8573; }
+.th-v4:not(#_) .v4r-row.first .v4r-rk { color: var(--v4-ink); }
