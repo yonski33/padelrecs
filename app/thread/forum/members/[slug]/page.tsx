@@ -15,6 +15,7 @@ import { JsonLd, crumbs, base } from "../../../seo";
 import { profilePageLd } from "../../../../../lib/thread/forum-ld";
 import { CommunityMember, type MemberView } from "../../../live/community-member";
 import "../../../community-v2.css";
+import { plainText } from "../../../../../lib/thread/rich";
 
 export const revalidate = 600;
 type P = { params: Promise<{ slug: string }> };
@@ -35,7 +36,7 @@ export default async function MemberPage({ params }: P) {
   const m = members.get((await params).slug); if (!m) notFound();
   const now = Date.now(), pad = (id: string | undefined) => { const r = id ? rackets.get(id) : undefined; return r ? { name: withoutYear(r.name), href: r.href, pic: r.pic } : null; };
   const take = (t: (typeof m.reviews)[number]) => STANCE_WORD[t.stance ?? "mix"];
-  const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1), flat = (s: string) => s.replace(/\s+/g, " ").trim();
+  const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1), flat = (s: string) => plainText(s).replace(/\s+/g, " ").trim();
   // Who a reply answered: the reply it sits under, an "@Name" at its start, else the post's author.
   const toOf = ({ r, t }: (typeof m.replies)[number]) => { const at = /^@(\S+)\s/.exec(r.body)?.[1], up = r.parentId ? t.replies.find(x => x.id === r.parentId) : undefined;
     const n = up?.who ?? (at ? t.replies.find(x => x.who.replace(/\s+/g, "").toLowerCase() === at.toLowerCase())?.who ?? at : t.who); return memberSlug(n) === m.slug ? null : n; };
