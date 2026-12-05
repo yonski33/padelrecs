@@ -2614,6 +2614,15 @@ body:has(.th) .th.th-au .lvp { --ink: #14161b; --navy: #14161b; --yel: oklch(0.8
 .th.th-pk.th-dg .tch { --ink: #16251d; --acc: oklch(0.86 0.1 60); }
 .th.th-pk.th-dg .cv { --ink: #16251d; --navy: #16251d; --navy2: #26352c; --hlb: oklch(0.86 0.1 60); --hlb2: oklch(0.8 0.12 58); --hvb: oklch(0.96 0.035 60); }
 body:has(.th) .th.th-pk.th-dg .lvp { --ink: #16251d; --navy: #16251d; --yel: oklch(0.86 0.1 60); }
+/* SimRacingRecs on v4 (2026-12-05): the shared look (.th-pb .th-pk) with its coral accent (sr-colors.css on the v3 pages). */
+.th.th-pk.th-sr { --ink: #17181c; --ink2: #3f4048; --body: #26272d; --muted: #686a72; --site-ink: #17181c;
+  --lime: oklch(0.72 0.18 32); --lime-box: oklch(0.97 0.025 30); --lime-bar: oklch(0.8 0.12 30); --lime-chip: oklch(0.92 0.07 30);
+  --blog: oklch(0.93 0.05 30); --sticker: oklch(0.72 0.18 32); --hover: oklch(0.5 0.17 30); }
+.th.th-sr .tch { --ink: #17181c; --acc: oklch(0.72 0.18 32); }
+.th.th-sr .cv { --ink: #17181c; --navy: #17181c; --navy2: #26272d; --hlb: oklch(0.72 0.18 32); --hlb2: oklch(0.66 0.19 30); --hvb: oklch(0.96 0.035 30); }
+.th.th-sr .cv.cv .hero h1 { color: #17181c; } .th.th-sr .cv .hero { border-color: #17181c; }
+body:has(.th) .th.th-sr .lvp { --ink: #17181c; --navy: #17181c; --yel: oklch(0.72 0.18 32); }
+.th.th-sr .rk5-explore .strip.lime { background: oklch(0.92 0.07 30); }
 /* Creator/v13 page discussion: the link to the Discussions posts about this product (forum sites, 2026-12-04). */
 .thc-comments .thc-seeall { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 14px; text-decoration: underline; }
 /* Product page comments, modern look (owner file "PickleballRecs Product Comments", 2026-12-04; live/comments.tsx `modern`, forum

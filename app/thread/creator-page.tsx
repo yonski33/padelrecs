@@ -432,7 +432,8 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
     : MN ? (mnWire.length > 0 ? <MonitorFitCard id={r.id} wire={mnWire} links={mnLinks} compact/> : null)
     : CA ? (caWire.length > 0 ? <CameraFitCard id={r.id} wire={caWire} links={caLinks} compact/> : null) : undefined;
   // The racket sports' words on the v4 vote card ("How players say it plays"); other sites ask how it works for people.
-  const SPORT4 = siteFit === undefined;
+  // SimRacingRecs is gear, not a racket sport: "How racers rate it", "Tried it?".
+  const SPORT4 = siteFit === undefined && niche.id !== "simracing";
   if (v13 && v4Site(niche.id)) {
     const tc4 = await traitCounts(), groups4 = traitGroupsFor(niche.id);
     // "Players pick it for" and "Most popular with": the top option of the style and level votes, from PLAYERS_MIN votes.
