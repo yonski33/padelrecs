@@ -12,6 +12,7 @@ import { Fragment, type ReactNode } from "react";
 import { Shell } from "./shell";
 import { racketData, type RvCard } from "./racket-data";
 import { threadRows, skinOf, traitCounts, traitGroup, realVotes } from "./data";
+import { sentimentOverrides } from "../../db/sentiment-tally";
 import { styleTag, reviewerLean, voteLean, levelTag } from "../../lib/thread/style-tag";
 import { plural } from "./ui";
 import { niche } from "../../lib/niche";
@@ -202,7 +203,10 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   // keep their cards and a praise line ("Praised for spin in 13 reviews").
   // AudioRecs (owner 2026-11-29): its rows' pos/mix/neg come from Reddit and web review sentiment, so the votes bar counts
   // real site votes only (realVotes) and shows from PLAYERS_MIN; under that, the sentiment is said in words, no counts.
-  const real = SWEPT ? await realVotes(r.id) : null;
+  // A tally the owner typed in the Traits tab ("Overall opinions", db/sentiment-tally.ts) shows as it does on the other sites
+  // (owner report 2026-12-05: RunningRecs showed 1 vote with 201/72/73 saved); `row` already carries it (threadRows).
+  const typed = SWEPT ? (await sentimentOverrides()).has(r.id) : false;
+  const real = SWEPT && !typed ? await realVotes(r.id) : null;
   const votes = siteSentiment(real ?? row);
   const auSentiment = SWEPT && row && row.pos + row.mix + row.neg > 0 ? toneOf(row.pos, row.neg, row.pos + row.mix + row.neg) : null;
   const showVotes = !SWEPT || votes.total >= PLAYERS_MIN;
