@@ -426,3 +426,7 @@ body:has(.thc) .thc-en :is(.er-first, .er-list) .thc-card:has(> .thc-media .thc-
 /* Paddles without expert lists (most of the site, owner 2026-11-29): the three compared paddles fill the full width. */
 .en-cmp.one .en-cmp-g { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 760px) { .en-cmp.one .en-cmp-g { grid-template-columns: minmax(0, 1fr); } }
+
+/* "Also worth knowing" on the black bar (owner 2026-11-29: hard to read): bigger, near-white, lime label. */
+.en-short .en-also { font-size: 15.5px; line-height: 1.55; color: #f4f4f5; }
+.en-short .en-also b { color: var(--en-lime); font-weight: 800; }
