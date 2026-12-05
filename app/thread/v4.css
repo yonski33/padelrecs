@@ -769,3 +769,17 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
   .th-v4:not(#_) .v4p-srcs .v4-src > summary { grid-template-columns: minmax(0, 1fr) auto 22px; gap: 6px 10px; padding: 12px 14px; }
   .th-v4:not(#_) .v4p-srcs .v4-src-b { padding: 2px 14px 16px; }
 }
+/* The Reddit summary inside its source row sits on white (owner 2026-12-05). */
+.th-v4:not(#_) .v4-src-b .thc-rd { background: #fff; }
+/* A YouTube summary on phones (owner 2026-12-05): the key quote, then the video, then the two boxes stacked, the summary,
+   best for and the links. The main column melts into the row so the video can move up between its parts. */
+@media (max-width: 700px) {
+  .th-v4:not(#_) .v4-rv { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 12px; }
+  .th-v4:not(#_) .v4-rv-main { display: contents; }
+  .th-v4:not(#_) .v4-rv-q { order: 1; }
+  .th-v4:not(#_) .v4-rv-thumb { order: 2; flex: none; width: 100%; }
+  .th-v4:not(#_) .v4-rv-boxes { order: 3; grid-template-columns: 1fr; }
+  .th-v4:not(#_) .v4-rv-p { order: 4; }
+  .th-v4:not(#_) .v4-rv-best { order: 5; }
+  .th-v4:not(#_) .v4-rv-links { order: 6; }
+}
