@@ -814,3 +814,67 @@ body:has(.thc) .th-v4:not(#_) .th-head a.thc-stick-cta:hover, .th-v4:not(#_) .th
 @media (max-width: 639px) { .th-v4:not(#_) .thc-stick-n { font-size: 14px; } .th-v4:not(#_) .th-head a.thc-stick-cta { padding: 6px 12px; font-size: 13px; } }
 /* Phones: the picked result's desktop row 3 kept it between the level and want buttons; let the order rules place it. */
 @media (max-width: 700px) { .th-v4:not(#_) .v4p-bl .v4f-out:not(:has(> .v4f-hint:only-child)) { grid-column: 1; grid-row: auto; } }
+
+/* ---- Ranking page, livelier (owner mock 2026-12-05): bigger title, stats as one line, big rank numbers, loved/mixed/not
+   split bars, trait pills, outlined shop buttons, yellow step numbers and More rankings chips. ---- */
+.th-v4:not(#_) .v4r-top { display: block; }
+.th-v4:not(#_) .v4r-hd { gap: 14px; }
+.th-v4:not(#_) .v4r-hd h1 { font-size: 56px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+.th-v4:not(#_) .v4r-hd h1 .mk { background: linear-gradient(transparent 62%, #f6df6b 62%, #f6df6b 92%, transparent 92%); }
+.th-v4:not(#_) .v4r-hd p { max-width: 560px; font-size: 18px; }
+.th-v4:not(#_) .v4r-stats { flex-wrap: wrap; gap: 8px 24px; margin-top: 8px; font-size: 15px; color: #4a514c; }
+.th-v4:not(#_) .v4r-stats strong { margin-right: 2px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: var(--v4-ink); font-variant-numeric: tabular-nums; }
+.th-v4:not(#_) .v4r-stats strong.g { color: #2e8a55; }
+.th-v4:not(#_) .v4r-list { padding: 16px 22px 4px; }
+.th-v4:not(#_) .v4r-lh { padding-bottom: 16px; }
+.th-v4:not(#_) .v4r-seg button { padding: 7px 14px; font-size: 14px; }
+.th-v4:not(#_) .v4r-legend { display: flex; gap: 14px; font-size: 12px; color: #6b706a; }
+.th-v4:not(#_) .v4r-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.th-v4:not(#_) .v4r-legend i { width: 9px; height: 6px; border-radius: 2px; }
+.th-v4:not(#_) :is(.v4r-legend, .v4r-split) i.p { background: #2e8a55; }
+.th-v4:not(#_) :is(.v4r-legend, .v4r-split) i.m { background: #d9c96b; }
+.th-v4:not(#_) :is(.v4r-legend, .v4r-split) i.n { background: #cf8573; }
+.th-v4:not(#_) .v4r-row { gap: 14px 24px; padding: 20px 0; }
+.th-v4:not(#_) .v4r-rk { width: 36px; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--v4-ink); text-align: center; }
+.th-v4:not(#_) .v4r-row.first .v4r-rk { color: #2e8a55; }
+.th-v4:not(#_) .v4r-ph { width: 104px; height: 124px; border-radius: 14px; background: #f3f1ea; }
+.th-v4:not(#_) .v4r-tx { gap: 8px; }
+.th-v4:not(#_) .v4r-ln { font-size: 15.5px; }
+.th-v4:not(#_) .v4r-pill { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #f8efbd; font-size: 13px; font-weight: 600; color: #3d3a1c; }
+.th-v4:not(#_) .v4r-n { flex: 0 1 210px; gap: 8px; }
+.th-v4:not(#_) .v4r-big strong { font-size: 32px; font-weight: 800; }
+.th-v4:not(#_) .v4r-split { display: flex; gap: 2px; height: 6px; background: none; }
+.th-v4:not(#_) .v4r-split i { flex-basis: 0; height: 6px; border-radius: 2px; }
+.th-v4:not(#_) .v4r-row.first .v4r-split i.p { background: #2e8a55; }
+.th-v4:not(#_) .v4r-buy { align-items: center; margin-top: 4px; padding-top: 12px; }
+.th-v4:not(#_) .v4r-buy strong { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.th-v4:not(#_) .v4r-buy a.v4r-shop { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1.5px solid var(--v4-ink); border-radius: 9px; background: #fff;
+  font-size: 14px; font-weight: 700; color: var(--v4-ink); text-decoration: none; }
+.th-v4:not(#_) .v4r-buy a.v4r-shop:hover { background: var(--v4-ink); color: #fff; }
+.th-v4:not(#_) .v4r-box { padding: 22px 22px 20px; }
+.th-v4:not(#_) .v4r-box h3 { font-size: 19px; font-weight: 800; }
+.th-v4:not(#_) .v4r-step .n { width: 22px; height: 22px; background: #f6df6b; font-size: 12px; font-weight: 800; }
+.th-v4:not(#_) .v4r-step { font-size: 14.5px; }
+.th-v4:not(#_) .v4r-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.th-v4:not(#_) .v4r-other a { display: inline-block; padding: 7px 13px; border: 1px solid #e0ded5; border-radius: 999px; background: #faf9f5; font-size: 14px; font-weight: 600; color: var(--v4-ink); text-decoration: none; }
+.th-v4:not(#_) .v4r-other a:hover { border-color: var(--v4-ink); }
+@media (max-width: 700px) {
+  .th-v4:not(#_) .v4r-hd h1 { font-size: 36px; }
+  .th-v4:not(#_) .v4r-hd p { font-size: 16px; }
+  .th-v4:not(#_) .v4r-stats { gap: 6px 16px; font-size: 14px; } .th-v4:not(#_) .v4r-stats strong { font-size: 17px; }
+  .th-v4:not(#_) .v4r-list { padding: 14px 14px 4px; }
+  .th-v4:not(#_) .v4r-legend { display: none; }
+  .th-v4:not(#_) .v4r-rk { width: 26px; font-size: 30px; }
+  .th-v4:not(#_) .v4r-ph { width: 80px; height: 96px; }
+  .th-v4:not(#_) .v4r-n { flex: 1 1 100%; }
+}
+.th-v4:not(#_) .v4r-stats > span { font-size: 15px; color: #4a514c; }
+@media (max-width: 700px) { .th-v4:not(#_) .v4r-stats > span { font-size: 14px; } }
+@media (max-width: 700px) {
+  .th-v4:not(#_) .v4r-seg button { flex: 1; padding: 6px 4px; font-size: 13px; }
+  .th-v4:not(#_) .v4r-row { gap: 10px 12px; align-items: flex-start; }
+  .th-v4:not(#_) .v4r-tx { flex: 1 1 0; }
+  .th-v4:not(#_) .v4r-pill { font-size: 12px; }
+}
+/* Phones: the ball dot + PickleballRecs logo is wider than the lowercase one, so the header's gaps shrink to keep Menu on screen. */
+@media (max-width: 700px) { .th-v4:not(#_) .th-head-in { column-gap: 10px; } }
