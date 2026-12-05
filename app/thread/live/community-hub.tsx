@@ -64,7 +64,7 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
     </article>; };
   if (V4) return <div className="cv"><div className="page fd d4">
     <main>
-      <div className="d4-head"><h1>{"Talk "}<span className="mk">{CW.items}</span>{` with real ${CW.people}`}</h1><p>{`Questions, tips and honest reviews from people who actually play.`}</p></div>
+      <div className="d4-head"><h1>{"Talk "}<span className="mk">{CW.sport}</span>{` with real ${CW.people}`}</h1><p>{`Questions, tips and honest reviews from people who actually play.`}</p></div>
       <Composer paddles={paddles} toast={toast.show} onPosted={p => { setMine(m => [p, ...m]); setFl(""); setQ(""); }}/>
       <div className="d4-tabs"><div className="d4-flt" role="group" aria-label="Filter by type">
         <button type="button" aria-pressed={!fl} onClick={() => { setFl(""); setShownN(PAGE); }}>All</button>
