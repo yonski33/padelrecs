@@ -432,6 +432,11 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
       const label = opts.find(([o]) => o === k)?.[1]; return k && label && v ? { label, n: v, total } : null; };
     const pick4 = topOf("plays_like"), lvl4 = topOf("level");
     const lvlWord = lvl4 ? (lvl4.label === "Beginner" ? "Beginners" : `${lvl4.label} ${W.people}`) : null;
+    // The vote card's one-line read: "Most players call it a control paddle and it's most popular with beginners." "Most" only
+    // when the top style holds over half the style votes; otherwise "Players most often call it".
+    const styleBit = pick4 && <>{pick4.n * 2 > pick4.total ? `Most ${W.people} call it ` : `${W.People} most often call it `}<strong>{`${/^[aeiou]/i.test(pick4.label) ? "an" : "a"} ${pick4.label.toLowerCase()} ${niche.words.one}`}</strong></>;
+    const lvlBit = lvlWord && <strong>{`most popular with ${lvlWord.toLowerCase()}`}</strong>;
+    const voteSum = styleBit || lvlBit ? <>{styleBit}{styleBit && lvlBit ? <>{" and it's "}{lvlBit}</> : lvlBit ? <>{"It's "}{lvlBit}</> : null}{". See the full split below."}</> : null;
     // The bottom line: the written wrap-up with its first highlight as the one yellow marker, else the TL;DR.
     const bl = wrap?.paras?.[0] ?? (wrap?.blocks?.length ? wrap.blocks.map(b => b.text).join(" ") : tldr);
     const blMark = wrap?.highlights?.find(h => h.tone === "pos")?.text ?? wrap?.highlights?.[0]?.text ?? null;
@@ -501,10 +506,13 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
         </MentionsProvider>
 
         {/* How players say it plays (design 03): the three takes as chips, then the vote boxes in a grid. */}
+        {/* How players say it plays (owner 2026-12-05 look): heading and tap note, a one-line read of the style and level votes,
+            the three chips with bare counts, then the vote boxes with a full-width track and the top option's bar in green. */}
         <section id="vote" className="v4p-card v4p-vote">
-          <PollCard id={r.id} reviews={real ? { positive: real.pos, mixed: real.mix, negative: real.neg } : { positive: row?.pos ?? 0, mixed: row?.mix ?? 0, negative: row?.neg ?? 0 }} question={`How ${W.people} say it plays`} countLine/>
-          {voteGroups.length > 0 && <TraitVotes id={r.id} seed={traitSeed(niche.id, r.id)} groups={voteGroups} title={W.traitsTitle} tieNone/>}
-          <span className="v4p-vote-tip">Played it? Tap any option to add your vote.</span>
+          <div className="v4p-h"><h2>{`How ${W.people} say it plays`}</h2><span>Played it? Tap to add your vote</span></div>
+          {voteSum && <p className="v4p-vote-sum">{voteSum}</p>}
+          <PollCard id={r.id} reviews={real ? { positive: real.pos, mixed: real.mix, negative: real.neg } : { positive: row?.pos ?? 0, mixed: row?.mix ?? 0, negative: row?.neg ?? 0 }} question="" countLine plain/>
+          {voteGroups.length > 0 && <TraitVotes id={r.id} seed={traitSeed(niche.id, r.id)} groups={voteGroups} title={W.traitsTitle} tieNone full/>}
         </section>
 
         {compared.length > 0 && <section className="v4p-card v4p-cmp">

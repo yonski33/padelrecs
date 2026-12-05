@@ -17,7 +17,8 @@ type Overrides = { counts: Record<string, Record<string, number>>; frozen: strin
 /** `of`: the page's opinion count (SkinRecs); no longer shown, since the note is just "Tap to vote" (owner 2026-11-20). */
 /** An empty `title` drops the heading (the creator page: one heading over both boxes). */
 /** `tieNone`: on a tie for the lead, highlight neither answer (PadelRecs racket page). */
-export function TraitVotes({ id, seed, groups = TRAIT_GROUPS, title = W.traitsTitle, tieNone = false }: { id: string; seed: TraitSeed | null; groups?: TraitGroup[]; title?: string; of?: number; tieNone?: boolean }) {
+export function TraitVotes({ id, seed, groups = TRAIT_GROUPS, title = W.traitsTitle, tieNone = false, full = false }: { id: string; seed: TraitSeed | null; groups?: TraitGroup[]; title?: string; of?: number; tieNone?: boolean;
+  /** PickleballRecs v4 (owner 2026-12-05): the top option's bar spans the whole row, the rest scale to it. */ full?: boolean }) {
   const [counts, setCounts] = useState<TraitCounts>({}), [ov, setOv] = useState<Overrides>({ counts: {}, frozen: [] }), [mine, setMine] = useState<Record<string, string>>({}), [err, setErr] = useState("");
   useEffect(() => {
     fetch(`/api/trait-votes?racket=${encodeURIComponent(id)}`, { cache: "no-store" }).then(r => r.ok ? r.json() : null)
@@ -45,7 +46,7 @@ export function TraitVotes({ id, seed, groups = TRAIT_GROUPS, title = W.traitsTi
       return <div key={g.key} className="th-vbox slim" role="group" aria-label={g.title}>
         <span className="th-vbox-head">{g.title}<small>{[v.specOnly ? "From the specs" : "", closed ? "Voting closed" : ""].filter(Boolean).join(" · ")}</small></span>
         {v.opts.map(o => <button key={o.key} type="button" className={`th-vopt sm${o.top || o.spec ? " top" : ""}`} aria-pressed={mine[g.key] === o.key} disabled={closed} onClick={() => vote(g.key, o.key)}>
-            <i style={{ width: o.shown ? `${Math.round(o.n / max * 85)}%` : 0 }}/>
+            <i style={{ width: o.shown ? `${Math.round(o.n / max * (full ? 100 : 85))}%` : 0 }}/>
             <span>{o.label}</span>
             {o.shown && <b>{o.n}</b>}
           </button>)}

@@ -309,37 +309,38 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
 .th-v4:not(#_) .v4p-buy .note { display: block; }
 /* How players say it plays. */
 .th-v4:not(#_) .v4p-vote { display: flex; flex-direction: column; gap: 18px; position: relative; }
+.th-v4:not(#_) .v4p-vote > .v4p-h { margin: 0; }
+.th-v4:not(#_) .v4p-vote-sum { margin: -6px 0 0; font-size: 16px; line-height: 1.5; color: var(--v4-ink2); }
+.th-v4:not(#_) .v4p-vote-sum strong { color: var(--v4-ink); font-weight: 700; }
 .th-v4:not(#_) .v4p-vote > section { border: 0; padding: 0; margin: 0; box-shadow: none; background: none; border-radius: 0; }
 .th-v4:not(#_) .v4p-vote .th-poll { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border: 0; padding: 0; background: none; box-shadow: none; }
 .th-v4:not(#_) .v4p-vote .th-poll-head { flex-basis: 100%; display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; }
 .th-v4:not(#_) .v4p-vote .th-poll-head b { font-family: var(--v4-font); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--v4-ink); }
 .th-v4:not(#_) .v4p-vote .th-poll-head span { font-size: 13px; color: var(--v4-mute); }
-.th-v4:not(#_) .v4p-vote .th-popt { position: relative; display: inline-flex; align-items: center; gap: 8px; width: auto; min-height: 0; height: auto; padding: 7px 14px; border: 1px solid var(--v4-line); border-radius: 999px; background: #fff; font-family: var(--v4-font); font-size: 14px; font-weight: 600; color: var(--v4-ink); box-shadow: none; overflow: hidden; }
+.th-v4:not(#_) .v4p-vote .th-popt { position: relative; display: inline-flex; align-items: center; gap: 8px; width: auto; min-height: 0; height: auto; padding: 8px 14px; border: 1px solid var(--v4-line); border-radius: 10px; background: #fff; font-family: var(--v4-font); font-size: 14px; font-weight: 600; color: var(--v4-ink); box-shadow: none; overflow: hidden; }
 .th-v4:not(#_) .v4p-vote .th-popt > i { display: none; }
-.th-v4:not(#_) .v4p-vote .th-popt em { font-style: normal; font-weight: 400; color: var(--v4-mute); position: static; }
+.th-v4:not(#_) .v4p-vote .th-popt em { font-style: normal; font-weight: 500; color: var(--v4-mute); position: static; }
 .th-v4:not(#_) .v4p-vote .th-popt em strong { display: none; }
 .th-v4:not(#_) .v4p-vote .th-popt em span { font-size: 14px; }
 .th-v4:not(#_) .v4p-vote .th-popt[aria-pressed="true"] { border-color: var(--v4-ink); }
-.th-v4:not(#_) .v4p-vote .th-sdot { width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.th-v4:not(#_) .v4p-vote .th-sdot { width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
 .th-v4:not(#_) .v4p-vote .th-head-row { display: none; }
-.th-v4:not(#_) .v4p-vote .th-vgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 32px; }
-.th-v4:not(#_) .v4p-vote .th-vbox { border: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; display: flex; flex-direction: column; gap: 2px; }
-.th-v4:not(#_) .v4p-vote .th-vbox-head { font-family: var(--v4-font); font-size: 13px; font-weight: 700; color: var(--v4-ink); margin: 0 0 4px; }
-.th-v4:not(#_) .v4p-vote .th-vopt { position: relative; display: grid; grid-template-columns: 1fr auto; padding: 6px 0 9px; height: auto; min-height: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: var(--v4-font); font-size: 13.5px; font-weight: 400; color: var(--v4-ink2); text-align: left; overflow: visible; cursor: pointer; }
-.th-v4:not(#_) .v4p-vote .th-vopt > i { position: absolute; left: 0; bottom: 2px; top: auto; height: 3px; border-radius: 2px; background: #e6e4dc; }
-.th-v4:not(#_) .v4p-vote .th-vopt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 3px; border-radius: 2px; background: #f1efe8; z-index: -1; }
-.th-v4:not(#_) .v4p-vote .th-vopt.top { color: var(--v4-ink); font-weight: 600; }
+.th-v4:not(#_) .v4p-vote .th-vgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px; }
+.th-v4:not(#_) .v4p-vote .th-vbox { border: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; display: flex; flex-direction: column; gap: 8px; }
+.th-v4:not(#_) .v4p-vote .th-vbox-head { font-family: var(--v4-font); font-size: 14px; font-weight: 700; color: var(--v4-ink); margin: 0 0 4px; }
+.th-v4:not(#_) .v4p-vote .th-vopt { position: relative; display: grid; grid-template-columns: 1fr auto; isolation: isolate; padding: 0 0 9px; height: auto; min-height: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: var(--v4-font); font-size: 14px; font-weight: 400; color: var(--v4-ink); text-align: left; overflow: visible; cursor: pointer; }
+.th-v4:not(#_) .v4p-vote .th-vopt > i { position: absolute; left: 0; bottom: 0; top: auto; height: 5px; border-radius: 3px; background: #c9d8ce; }
+.th-v4:not(#_) .v4p-vote .th-vopt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; border-radius: 3px; background: #f1efe8; z-index: -1; }
+.th-v4:not(#_) .v4p-vote .th-vopt.top { color: var(--v4-ink); font-weight: 700; }
 .th-v4:not(#_) .v4p-vote .th-vopt.top > i { background: var(--v4-pos); }
-.th-v4:not(#_) .v4p-vote .th-vopt b { font-weight: 400; color: var(--v4-mute); }
-.th-v4:not(#_) .v4p-vote .th-vopt.top b { color: var(--v4-ink); font-weight: 600; }
+.th-v4:not(#_) .v4p-vote .th-vopt b { font-weight: 400; color: #4a514c; }
+.th-v4:not(#_) .v4p-vote .th-vopt.top b { color: #4a514c; font-weight: 400; }
 .th-v4:not(#_) .v4p-vote .th-vopt[aria-pressed="true"] { color: var(--v4-tag); }
-.th-v4:not(#_) .v4p-vote-tip { position: absolute; top: 30px; right: 28px; font-size: 13px; color: var(--v4-mute); }
 /* Discussion: the comments box loses its own frame inside the card. */
 .th-v4:not(#_) .v4p-talk :is(.thc-cm2, .thc-comments) > * { box-shadow: none; }
 .th-v4:not(#_) .v4p-talk .cv-c, .th-v4:not(#_) .v4p-talk > section > section { border: 0; padding: 0; margin: 0; background: none; box-shadow: none; }
 @media (max-width: 700px) {
   .th-v4:not(#_) .v4p-vote .th-vgrid { grid-template-columns: 1fr 1fr; gap: 18px 18px; }
-  .th-v4:not(#_) .v4p-vote-tip { position: static; order: 3; }
 }
 .th-v4:not(#_) .v4p-vote .th7-poll, .th-v4:not(#_) .v4p-vote .th-poll { text-align: left; }
 .th-v4:not(#_) .v4p-vote .th-poll { flex-direction: row; justify-content: flex-start; align-items: center; grid-template-columns: none; max-width: none; margin: 0; }
@@ -739,3 +740,6 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
   .th-v4:not(#_) .v4cp-end { flex: 1 1 100%; flex-direction: row; align-items: center; justify-content: space-between; padding-left: 124px; }
   .th-v4:not(#_) .v4cp-sim-g { grid-template-columns: 1fr; }
 }
+/* How players say it plays (owner 2026-12-05): the card's own heading replaces the poll head; chip counts in the mock's grey. */
+.th-v4:not(#_) .v4p-vote .th-poll > .th-poll-head { display: none; }
+.th-v4:not(#_) .v4p-vote .th-popt em, .th-v4:not(#_) .v4p-vote .th-popt em span { color: #6b706a; }

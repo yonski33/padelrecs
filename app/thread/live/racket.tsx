@@ -59,7 +59,8 @@ function askOnce(id: string) {
 }
 /** `countLine` (the creator page, PR #649): the head's right side shows the vote count, "Be the first to vote" at zero, in
  *  place of "One tap, no account" and the "No votes yet" note. An empty `question` drops the title (owner 2026-11-22). */
-export function Poll({ id, reviews, question = "Poll: would you buy it again?", sub, countsOnly = false, countLine = false }: { id: string; reviews: Counts; question?: string; sub?: string; countsOnly?: boolean; countLine?: boolean }) {
+export function Poll({ id, reviews, question = "Poll: would you buy it again?", sub, countsOnly = false, countLine = false, plain = false }: { id: string; reviews: Counts; question?: string; sub?: string; countsOnly?: boolean; countLine?: boolean;
+  /** PickleballRecs v4 (owner 2026-12-05): the bare count in each chip ("Loved it 266"), no share. */ plain?: boolean }) {
   const [votes, setVotes] = useState<Counts | null>(null), [mine, setMine] = useState<Verdict | null>(null), [err, setErr] = useState("");
   // PadelRecs (countsOnly): after a fresh vote, one light "Want to add a line about why?", once per racket per visitor.
   const [ask, setAsk] = useState(false);
@@ -88,7 +89,7 @@ export function Poll({ id, reviews, question = "Poll: would you buy it again?", 
       return <button key={k} type="button" className={`th-popt ${cls}${mine && mine !== k ? " dim" : ""}`} aria-pressed={mine === k} onClick={() => pick(k)}>
         <i style={{ width: total ? `${w}%` : 0 }}/>
         <span><span className={`th-sdot ${cls}`}/>{VERDICT[k][0]}</span>
-        <em>{total >= POLL_PCT_AT && !countsOnly ? <><strong>{`${w}%`}</strong>{c > 0 && <span>{` · ${c}`}</span>}</> : c > 0 ? <strong>{c}</strong> : null}</em>
+        <em>{plain ? (c > 0 ? <span>{c}</span> : null) : total >= POLL_PCT_AT && !countsOnly ? <><strong>{`${w}%`}</strong>{c > 0 && <span>{` · ${c}`}</span>}</> : c > 0 ? <strong>{c}</strong> : null}</em>
       </button>; })}
     {/* PadelRecs v16: the saved vote, and a way to say why (opens the review form with that vote). */}
     {countsOnly && mine && <div className="th-poll-saved"><span>{"Vote saved: "}<strong>{VERDICT[mine][0]}</strong>. Tap it again to remove.</span>
