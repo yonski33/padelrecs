@@ -7,6 +7,10 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { NO_RUNNING_PICKS, runningPickedAny, runningMatch, RUNS, SURFACES, FEELS, type RunningPicks, type RunningWire } from "../../../lib/running-match";
 import type { ListMatch } from "./padel-list";
+import { niche } from "../../../lib/niche";
+import { v4Site } from "../../../lib/thread/sites";
+// The v4 look (2026-12-05): a plain "Fine-tune" link, as on PickleballRecs.
+const V4 = v4Site(niche.id);
 
 const KEY = "runningrecs-qm", EVENT = "thread-running-picks";
 const read = (): RunningPicks => { try { const v = JSON.parse(localStorage.getItem(KEY) || "{}"); return { run: v.run ?? null, surface: v.surface ?? null, feel: v.feel ?? null, stable: !!v.stable }; } catch { return NO_RUNNING_PICKS; } };
@@ -47,7 +51,7 @@ function RunningBar({ picks, set, tag, after, ft, setFt, home }: { picks: Runnin
     <button type="button" className={c.check} aria-pressed={picks.stable} onClick={() => set({ stable: !picks.stable })}><span aria-hidden="true">{picks.stable ? "✓" : ""}</span>Stable</button>
     {after}
     {any && <button type="button" className={c.reset} onClick={() => set(NO_RUNNING_PICKS)}>Reset</button>}
-    <button type="button" className={c.ft} aria-expanded={ft} onClick={() => setFt(!ft)}>Not sure yet? <u>fine-tune</u> {ft ? "▴" : "▾"}</button>
+    <button type="button" className={c.ft} aria-expanded={ft} onClick={() => setFt(!ft)}>{V4 ? <u>Fine-tune</u> : <>Not sure yet? <u>fine-tune</u> {ft ? "▴" : "▾"}</>}</button>
   </div>;
 }
 

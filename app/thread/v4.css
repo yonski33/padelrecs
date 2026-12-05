@@ -1044,3 +1044,13 @@ body:has(.thc) .th-v4:not(#_) .th-head a.thc-stick-cta:hover, .th-v4:not(#_) .th
 /* PadelRecs on v4 (owner 2026-12-05: padel first, each site keeps its own accent; shell.tsx th-pd4). The same layout and yellow
    marker as PickleballRecs; the ball and the accent tints are padel's lime (th-pr's tokens in thread.css). */
 .th.th-pk.th-pd4 { --site-acc: #D4F58B; --site-top: #EFFADB; --lime-bar: #D6E8B5; --lime-chip: #E3F6B5; }
+
+/* Grouped jump chips (SkinRecs on v4, 2026-12-05): one row per skin need, its name first. */
+.th-v4:not(#_) .v4rh-jg { display: flex; flex-direction: column; gap: 10px; }
+.th-v4:not(#_) .v4rh-jg > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.th-v4:not(#_) .v4rh-jg > div > span { min-width: 130px; font-size: 13px; font-weight: 700; color: var(--v4-ink2); }
+
+/* SkinRecs on v4 (owner 2026-12-05: the green bars "feel more like sport site vibe"): the Top picks bars in skin's dusty rose. */
+.th-v4.th-skin:not(#_) .v4h-board .b { background: #f6eeea; }
+.th-v4.th-skin:not(#_) .v4h-board .b i { background: oklch(0.89 0.04 20); }
+.th-v4.th-skin:not(#_) .v4h-board .first .b i { background: oklch(0.66 0.1 15); }

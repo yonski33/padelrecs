@@ -14,6 +14,9 @@ import { readSkinChoice, type SkinChoice } from "../../../lib/skin-choice";
 import { rankSkin, skinMatch, wireCtx, reasonOf, type SkinWire } from "../../skin/rank";
 import { verdictOf } from "../../../lib/attr-score";
 import { W } from "../../../lib/thread/words";
+import { v4Site } from "../../../lib/thread/sites";
+// The v4 look (2026-12-05): a plain "Fine-tune" link, as on PickleballRecs.
+const V4 = v4Site(niche.id);
 
 export type SkinPicks = { skin: "dry" | "oily" | "combination" | "normal" | null; goal: "hydrate" | "calm" | "clear" | null; sens: boolean; type: string | null };
 export const NO_SKIN_PICKS: SkinPicks = { skin: null, goal: null, sens: false, type: null };
@@ -180,7 +183,7 @@ function SkinBar({ picks, set, tag, after, ft, setFt, home }: { picks: SkinPicks
     <button type="button" className={c.check} aria-pressed={picks.sens} onClick={() => set({ sens: !picks.sens })}><span aria-hidden="true">{picks.sens ? "✓" : ""}</span>Sensitive skin</button>
     {after}
     {skinPickedAny(picks) && <button type="button" className={c.reset} onClick={() => clearPicks(set)}>Reset</button>}
-    <button type="button" className={c.ft} aria-expanded={ft} onClick={() => setFt(!ft)}>Not sure yet? <u>fine-tune</u> {ft ? "▴" : "▾"}</button>
+    <button type="button" className={c.ft} aria-expanded={ft} onClick={() => setFt(!ft)}>{V4 ? <u>Fine-tune</u> : <>Not sure yet? <u>fine-tune</u> {ft ? "▴" : "▾"}</>}</button>
   </div>;
 }
 
