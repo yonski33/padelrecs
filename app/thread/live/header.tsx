@@ -48,7 +48,6 @@ export type HeaderCta = { label: string; href: string };
 const SITE_CTA: HeaderCta | undefined = forumSite(niche.id) ? { label: "+ New post", href: "/discussions/new" } : undefined;
 /** The v4 look (owner handoff 2026-12-04): the lowercase name with "recs" on the yellow marker, and "New post" without the plus. */
 const V4 = v4Site(niche.id);
-const V4_NAME = niche.site.name.replace(/Recs$/, "").toLowerCase();
 export function ThreadHeader({ active, stories = false, cta: pageCta }: { active: Section; /** Member stories are live (PadelRecs). */ stories?: boolean; cta?: HeaderCta }) {
   const cta = pageCta ?? SITE_CTA;
   const NAV = stories ? [...SITE_NAV, ["stories", "Stories", "/stories"] as [Exclude<Section, null>, string, string]] : SITE_NAV;
@@ -64,7 +63,8 @@ export function ThreadHeader({ active, stories = false, cta: pageCta }: { active
   }, [open]);
   return <header className="th-head">
     <div className="th-head-in">
-      {V4 ? <a className="th-logo th-logo4" href={th("/")} aria-label={niche.site.name}>{V4_NAME}<span>recs</span></a>
+      {/* v4 (owner 2026-12-05): the ball dot, then the mock's lowercase name with "recs" on the yellow marker. */}
+      {V4 ? <a className="th-logo th-logo4" href={th("/")} aria-label={niche.site.name}><SiteMark/><span className="nm">{niche.site.name.replace(/Recs$/, "").toLowerCase()}<span>recs</span></span></a>
         : <a className="th-logo" href={th("/")}><SiteMark/>{niche.site.name}</a>}
       <nav className="th-nav" aria-label="Main">{NAV.map(([k, label, href]) => <a key={k} href={th(href)} aria-current={active === k ? "page" : undefined}>{label}</a>)}</nav>
       <span className="th-grow"/>

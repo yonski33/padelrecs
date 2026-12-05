@@ -27,7 +27,7 @@ import { opinionsLabel } from "../../lib/thread/site-sentiment";
 import { SHOWN } from "../../lib/thread/top-picks";
 import { W } from "../../lib/thread/words";
 import { creatorHome } from "../../lib/thread/creator-data";
-import { creatorPageFor, creatorPageOn, CREATOR_VIEW, justInSite } from "../../lib/thread/sites";
+import { creatorPageFor, creatorPageOn, CREATOR_VIEW, justInSite, v4Site } from "../../lib/thread/sites";
 import { CreatorsHomeTop, type HomeExtra } from "./live/creators-home";
 import { storiesSite } from "../../lib/thread/sites";
 import { threadStories } from "./stories-data";
@@ -107,13 +107,27 @@ export async function CreatorsHomeBody() {
   // Listed paddles only, four (Grok audit 2026-11-24: two linked unlisted pages without a photo); LaptopRecs: current only.
   const latest = (home?.latest ?? []).filter(c => bySlug.has(c.slug) && (!LT || bySlug.get(c.slug)?.current)).slice(0, 4);
   const cut = (t: string, n: number) => t.length > n ? `${t.slice(0, t.lastIndexOf(" ", n - 3))}...` : t;
+  // The v4 home (owner mock "PickleballRecs Home v4", 2026-12-05): Top picks as cards between the quick match and the list,
+  // each with its top rows and a bar against the first; the side and community sections in the mock's words.
+  const V4 = v4Site(niche.id);
+  const picksV4 = V4 && bd.length > 0 ? <section key="tp4" className="v4h-picks">
+    <div className="v4h-picks-h"><h2>{`Top picks by ${W.people}`}</h2><span>{`From ${opinionsLabel(picks.total, W.person)} and votes`}</span></div>
+    <div className="v4h-boards">{bd.map(b => { const top = Math.max(1, b.rows[0]?.n ?? 1);
+      return <div key={b.cat.key} className="v4h-board">
+        <div className="v4h-board-h"><b>{b.cat.title}</b><a href={th(b.cat.href)}>See all</a></div>
+        {b.rows.map((o, j) => { const r = byId.get(o.id);
+          return <a key={o.id} className={j === 0 ? "first" : undefined} href={th(r ? hrefOf(r.slug, r.href) : catalogPath)} title={`${o.n} ${o.n === 1 ? W.person : W.people} picked it`}>
+            <span className="t"><span className="nm"><span className="i">{j + 1}</span>{withoutYear(o.name)}</span><span className="v">{`${o.n} →`}</span></span>
+            <span className="b" aria-hidden="true"><i style={{ width: `${Math.round((100 * o.n) / top)}%` }}/></span></a>; })}
+      </div>; })}</div>
+  </section> : null;
 
   return <Shell>
     <main className="tch">
-      <CreatorsHomeTop rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.running ? { running: d.running } : {})} {...(d.keyboard ? { keyboard: d.keyboard } : {})} {...(d.monitor ? { monitor: d.monitor } : {})} {...(d.camera ? { camera: d.camera } : {})}
+      <CreatorsHomeTop before={picksV4} said={V4 ? picks.total : 0} rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.running ? { running: d.running } : {})} {...(d.keyboard ? { keyboard: d.keyboard } : {})} {...(d.monitor ? { monitor: d.monitor } : {})} {...(d.camera ? { camera: d.camera } : {})}
         after={<>
-          {COMMUNITY && <HomeCommunity key="fc" posts={community}/>}
-          {bd.length > 0 && <section key="tp" className="tch-card tch-sec">
+          {COMMUNITY && <HomeCommunity key="fc" posts={community} v4={V4}/>}
+          {!V4 && bd.length > 0 && <section key="tp" className="tch-card tch-sec">
             <div className="tch-sec-h"><h2><svg width="28" height="26" viewBox="0 0 30 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M15 3C8 3 3 7.3 3 12.5c0 2.6 1.3 5 3.4 6.7L5 25l6.3-3.2c1.2.3 2.4.5 3.7.5 7 0 12-4.3 12-9.8S22 3 15 3z"/><g fill="currentColor" stroke="none"><circle cx="10" cy="12.5" r="1.5"/><circle cx="15" cy="12.5" r="1.5"/><circle cx="20" cy="12.5" r="1.5"/></g></svg>{`Top picks by ${W.people}`}
               <svg width="17" height="20" viewBox="0 0 20 22" fill="none" stroke="oklch(0.92 0.17 105)" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true"><path d="M4 9L10 3M6 14L16 10M7 19L17 19"/></svg></h2>
               <span>{`From ${opinionsLabel(picks.total, W.person)} and votes`}</span></div>
@@ -155,9 +169,11 @@ export async function CreatorsHomeBody() {
         </>}
         side={<aside className="tch-side">
           {said.length > 0 && <section key="cm" className="tch-card tch-sbox">
-            <h3>Latest from the comments<svg width="15" height="17" viewBox="0 0 20 22" fill="none" stroke="oklch(0.92 0.17 105)" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true"><path d="M4 9L10 3M6 14L16 10M7 19L17 19"/></svg></h3>
+            {V4 ? <h3>Latest comments</h3> : <h3>Latest from the comments<svg width="15" height="17" viewBox="0 0 20 22" fill="none" stroke="oklch(0.92 0.17 105)" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true"><path d="M4 9L10 3M6 14L16 10M7 19L17 19"/></svg></h3>}
             {said.map(c => { const r = byId.get(c.racketId)!;
-              return <a key={c.id} href={th(`${r.href}#comments`)}><span className="tch-sm"><strong>{commenterName(c.alias)}</strong>{" · "}<Ago at={c.at} initial={ago(c.at, now)}/></span>
+              return V4 ? <a key={c.id} className="v4h-said" href={th(`${r.href}#comments`)}><span className="tch-sm"><strong>{commenterName(c.alias)}</strong>{" on "}<strong>{withoutYear(r.name)}</strong>{" · "}<Ago at={c.at} initial={ago(c.at, now)}/></span>
+                <span>{cut(c.body, 110)}</span></a>
+                : <a key={c.id} href={th(`${r.href}#comments`)}><span className="tch-sm"><strong>{commenterName(c.alias)}</strong>{" · "}<Ago at={c.at} initial={ago(c.at, now)}/></span>
                 <b>{withoutYear(r.name)}</b><span>{cut(c.body, 110)}</span></a>; })}
           </section>}
           {rankLinks.length > 0 && <section key="rk" className="tch-rank-box">
@@ -171,9 +187,9 @@ export async function CreatorsHomeBody() {
             <a className="tch-all" href={th("/stories")}>All stories →</a>
           </section>}
           {web.length > 0 && <section key="wb" className="tch-card tch-sbox">
-            <h3>New from around the web</h3>
+            <h3>{V4 ? "From around the web" : "New from around the web"}</h3>
             {web.map(w => { const r = byId.get(w.racketId)!;
-              return <a key={w.id} href={th(`${r.href}#reviews`)}><span className="tch-sm"><span className="tch-reddit">Reddit</span>{w.who}</span>
+              return <a key={w.id} href={th(`${r.href}#reviews`)}><span className="tch-sm">{V4 ? `Reddit · ${w.who}` : <><span className="tch-reddit">Reddit</span>{w.who}</>}</span>
                 <b>{withoutYear(r.name)}</b><span>{cut(w.text, 110)}</span></a>; })}
           </section>}
         </aside>}/>

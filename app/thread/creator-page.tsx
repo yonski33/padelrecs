@@ -432,14 +432,20 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
       const label = opts.find(([o]) => o === k)?.[1]; return k && label && v ? { label, n: v, total } : null; };
     const pick4 = topOf("plays_like"), lvl4 = topOf("level");
     const lvlWord = lvl4 ? (lvl4.label === "Beginner" ? "Beginners" : `${lvl4.label} ${W.people}`) : null;
+    // The vote card's one-line read: "Most players call it a control paddle and it's most popular with beginners." "Most" only
+    // when the top style holds over half the style votes; otherwise "Players most often call it".
+    const styleBit = pick4 && <>{pick4.n * 2 > pick4.total ? `Most ${W.people} call it ` : `${W.People} most often call it `}<strong>{`${/^[aeiou]/i.test(pick4.label) ? "an" : "a"} ${pick4.label.toLowerCase()} ${niche.words.one}`}</strong></>;
+    const lvlBit = lvlWord && <strong>{`most popular with ${lvlWord.toLowerCase()}`}</strong>;
+    const voteSum = styleBit || lvlBit ? <>{styleBit}{styleBit && lvlBit ? <>{" and it's "}{lvlBit}</> : lvlBit ? <>{"It's "}{lvlBit}</> : null}{". See the full split below."}</> : null;
     // The bottom line: the written wrap-up with its first highlight as the one yellow marker, else the TL;DR.
     const bl = wrap?.paras?.[0] ?? (wrap?.blocks?.length ? wrap.blocks.map(b => b.text).join(" ") : tldr);
     const blMark = wrap?.highlights?.find(h => h.tone === "pos")?.text ?? wrap?.highlights?.[0]?.text ?? null;
     const pros = agree.likes.slice(0, 4), cons = agree.concerns.slice(0, 3);
     const srcLine = [srcN.youtube ? plural(srcN.youtube, "video") : null, srcN.tiktok ? plural(srcN.tiktok, "TikTok") : null, srcN.blog ? plural(srcN.blog, "blog") : null].filter(Boolean).join(" · ");
     const byId = new Map(v13Feed.map(x => [x.id, x]));
+    // The Reddit row starts open (owner 2026-12-05); the reviewer rows start closed.
     const row4 = (key: string, av: ReactNode, nm: string, sub: string, take: string, tone: string, line: string | null, body: ReactNode) =>
-      <details key={key} className="v4-src"><summary><span className="who">{av}<span className="nm"><strong>{nm}</strong><span>{sub}</span></span></span>
+      <details key={key} className="v4-src" open={key === "rd" || undefined}><summary><span className="who">{av}<span className="nm"><strong>{nm}</strong><span>{sub}</span></span></span>
         <span className={`tk ${tone}`}>{take}</span><span className="ln">{line}</span><span className="pm" aria-hidden="true"/></summary>
         <div className="v4-src-b">{body}</div></details>;
     const rows4 = [
@@ -478,7 +484,6 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
               {page.prices && <span className="note">{`Checked ${shortDay(page.prices.checked)}.${amazonAsOf ? ` Amazon price as of ${amazonAsOf} UTC.` : ""}`}</span>}</details>}
           </section>}
         </header>
-        <CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want." v4/>
         {stick && <StickyPrice name={name} pic={pic} price={stick.price} priceWord={stick.word} cta={stick.cta}/>}
 
         <section className="v4p-card v4p-bl" aria-label="The bottom line">
@@ -493,18 +498,22 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
             {pick4 && stat(`${W.People} pick it for`, pick4.label, `${pick4.n.toLocaleString("en-US")} of ${pick4.total.toLocaleString("en-US")} votes`, one(pick4.n, pick4.total))}
             {lvl4 && lvlWord && stat("Most popular with", lvlWord, `${lvl4.n.toLocaleString("en-US")} of ${lvl4.total.toLocaleString("en-US")} level votes`, one(lvl4.n, lvl4.total))}
           </div>
+          {/* Is it right for me? closes The bottom line (owner 2026-12-05), not a card of its own. */}
+          <CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want." v4/>
         </section>
 
         <MentionsProvider {...mxProps}>
           <VideoProvider><GlanceTable className="v4p-card v4p-srcs" title="What each source found"
-            sub={`${plural(rs.length, "reviewer")}${rdTone && redditCard ? " and Reddit & forum posts" : ""} · tap a row for the full summary`} head={null} rows={rows4} first={4} step={10}/></VideoProvider>
+            sub={`${plural(rs.length, "reviewer")}${rdTone && redditCard ? " + Reddit & forums" : ""} · tap a row for more`} head={null} rows={rows4} first={4} step={10} boxed/></VideoProvider>
         </MentionsProvider>
 
-        {/* How players say it plays (design 03): the three takes as chips, then the vote boxes in a grid. */}
+        {/* How players say it plays (owner 2026-12-05 look): heading and tap note, a one-line read of the style and level votes,
+            the three chips with bare counts, then the vote boxes with a full-width track and the top option's bar in green. */}
         <section id="vote" className="v4p-card v4p-vote">
-          <PollCard id={r.id} reviews={real ? { positive: real.pos, mixed: real.mix, negative: real.neg } : { positive: row?.pos ?? 0, mixed: row?.mix ?? 0, negative: row?.neg ?? 0 }} question={`How ${W.people} say it plays`} countLine/>
-          {voteGroups.length > 0 && <TraitVotes id={r.id} seed={traitSeed(niche.id, r.id)} groups={voteGroups} title={W.traitsTitle} tieNone/>}
-          <span className="v4p-vote-tip">Played it? Tap any option to add your vote.</span>
+          <div className="v4p-h"><h2>{`How ${W.people} say it plays`}</h2><span>Played it? Tap to add your vote</span></div>
+          {voteSum && <p className="v4p-vote-sum">{voteSum}</p>}
+          <PollCard id={r.id} reviews={real ? { positive: real.pos, mixed: real.mix, negative: real.neg } : { positive: row?.pos ?? 0, mixed: row?.mix ?? 0, negative: row?.neg ?? 0 }} question="" countLine plain/>
+          {voteGroups.length > 0 && <TraitVotes id={r.id} seed={traitSeed(niche.id, r.id)} groups={voteGroups} title={W.traitsTitle} tieNone full/>}
         </section>
 
         {compared.length > 0 && <section className="v4p-card v4p-cmp">

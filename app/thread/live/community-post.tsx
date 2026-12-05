@@ -10,7 +10,9 @@ import { useAccount, signInHref } from "./use-account";
 import { savedName, saveName } from "./name";
 import { memberHref, memberSlug, type ForumKind } from "../../../lib/thread/forum";
 import { NAME_MAX } from "../../../lib/thread/display-name";
-import { Av, Bar, Flair, Rules, copyLink, plural, useToast } from "./community-ui";
+import { Av, Bar, Flair, MoreMenu, RULES, RepliesPill, Rules, TypePill, copyLink, plural, useToast } from "./community-ui";
+import { niche } from "../../../lib/niche";
+import { v4Site } from "../../../lib/thread/sites";
 import { ModPanel, useOwner, type ModDone } from "./community-mod";
 
 export type PostReply = { id: string; who: string; level: string | null; ago: string; at: string; body: string; /** the stored text (an "@Name" reply keeps its prefix) */ raw?: string; playsIt: boolean; kids: PostReply[] };
@@ -20,7 +22,14 @@ export type PostView = { /** the admin's tools: a community post ("story") or a 
   playsIt: boolean; vote: string | null;
   paddle: { name: string; short: string; href: string; pic: string | null; pos: number; mix: number; neg: number; ranks: string[] } | null;
   /** other catalogue products named in the post or its replies */ mentioned: { name: string; href: string; pic: string | null }[];
-  replies: PostReply[]; more: { href: string; title: string; note: string }[]; moreAll: { href: string; n: number } | null };
+  replies: PostReply[]; more: { href: string; title: string; note: string }[]; moreAll: { href: string; n: number } | null;
+  /** v4 side boxes: the posts with the newest activity, whether one was in the last hour, and questions with no reply yet. */
+  active?: { href: string; title: string; who: string; flair: ForumKind | null; hot: boolean; note: string; ago: string }[]; live?: boolean;
+  waiting?: { href: string; title: string; who: string; ago: string }[] };
+/** The v4 thread (owner handoff "pickleballrecs-discussions-handoff", 2026-12-05, 02 Post.html): the post card with a type pill
+ *  and a "···" menu, "N replies" with Newest/Oldest, a one-line reply bar, replies with tree lines for their replies, and the
+ *  side's "Active now" and "Waiting for an answer". No likes or thread follows yet (no store for them). */
+const V4 = v4Site(niche.id);
 
 /** profiles: the member slugs with a profile page (community posters); other names show without a link. */
 export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: string[] }) {
@@ -91,6 +100,72 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
         <div className="bd"><p>{k.body}</p><div className="ca"><button type="button" className="act" onClick={() => toggle(r.id)}>Reply</button>{modBtn(k)}</div>{modOf(k)}</div></div>)}</div>}
       {shut && <div style={{ paddingLeft: 40 }}><button type="button" className="coll" onClick={() => setClosed(c => ({ ...c, [r.id]: false }))}>{`⊕ Show ${plural(r.kids.length + 1, "reply", "replies")}`}</button></div>}
     </div>; };
+  if (V4) {
+    const four = (r: PostReply) => { const shut = !!closed[r.id], kids = r.kids.length > 0;
+      const meta = (x: PostReply) => <span className="d4-rm"><b><Who n={x.who}/></b>{x.playsIt && <span className="own">{CW.owns}</span>}{x.level && <span className="lvl">{x.level}</span>}{` · ${x.ago}`}</span>;
+      return <div key={r.id} className={`d4-r${kids && !shut ? " open" : ""}`} id={`r-${r.id}`}>
+        <div className="d4-rr"><Av n={r.who}/><div className="d4-rb">{meta(r)}<p>{r.body}</p>
+          <div className="d4-ra"><button type="button" onClick={() => toggle(r.id)}>Reply</button>
+            {kids && <button type="button" className="q" onClick={() => setClosed(c => ({ ...c, [r.id]: !shut }))}>{shut ? `Show ${plural(r.kids.length, "reply", "replies")}` : "Hide replies"}</button>}
+            <MoreMenu items={[{ label: "Share", onClick: () => share(`#r-${r.id}`) }, owner && !r.id.startsWith("new-") && { label: "Moderate", onClick: () => setMod(mod === r.id ? null : r.id) }]}/></div>
+          {inline(r)}{modOf(r)}</div></div>
+        {kids && !shut && <div className="d4-kids">{r.kids.map(k => <div key={k.id} className="d4-k" id={`r-${k.id}`}><Av n={k.who}/><div className="d4-rb">{meta(k)}<p>{k.body}</p>
+          <div className="d4-ra"><button type="button" onClick={() => toggle(r.id)}>Reply</button>
+            <MoreMenu items={[{ label: "Share", onClick: () => share(`#r-${k.id}`) }, owner && !k.id.startsWith("new-") && { label: "Moderate", onClick: () => setMod(mod === k.id ? null : k.id) }]}/></div>{modOf(k)}</div></div>)}</div>}
+      </div>; };
+    return <div className="cv"><div className="page pg d4">
+      <main>
+        <div className="d4-crumbs">{"← "}<a href="/discussions">Discussions</a>{d.crumbType && <>{" / "}<a href={d.crumbType.href}>{d.crumbType.label}</a></>}</div>
+        {ov.post?.gone ? <article className="d4-card d4-op"><p style={{ margin: 0 }}>{ov.post.gone === "blocked" ? "Member blocked. Their posts leave the community once the page refreshes." : ov.post.gone === "hidden" ? "Post hidden from the site." : "Post deleted."}{" "}
+          <a href="/discussions" style={{ textDecoration: "underline" }}>Back to discussions</a></p></article> : <article className="d4-card d4-op">
+          <div className="d4-oph"><Av n={postWho} md/><span className="w"><b><Who n={postWho}/>{d.playsIt && <span className="own">{CW.owns}</span>}{d.level && <span className="lvl">{d.level}</span>}</b><span>{d.ago}</span></span>
+            <TypePill k={d.flair}/>
+            <MoreMenu label="Share, report, moderate" items={[{ label: "Share", onClick: () => share() }, { label: "Report", href: "/contact" },
+              owner && (d.mod.kind ? { label: "Moderate", onClick: () => setMod(mod === "post" ? null : "post") } : { label: "Edit review", href: `/funtimes/edit-review?type=player&id=${encodeURIComponent(d.mod.id)}` })]}/></div>
+          <h1>{ov.post?.title ?? d.title}</h1>
+          {d.paddle && <a className="d4-pad big" href={d.paddle.href}>{d.paddle.pic ? <img src={d.paddle.pic} alt=""/> : <span className="ph0"/>}<span><b>{d.paddle.name}</b>
+            <small>{d.paddle.pos + d.paddle.mix + d.paddle.neg > 0 ? `${plural(d.paddle.pos + d.paddle.mix + d.paddle.neg, CW.opinion)} · ${d.paddle.pos} loved` : `See what ${CW.people} say →`}</small></span></a>}
+          {d.vote && <div className="voted"><i/>{`${d.who} voted “${d.vote}”`}</div>}
+          <div className="d4-body">{(ov.post?.body != null ? ov.post.body.split(/\n{2,}|\r?\n/).filter(Boolean) : d.paras).map((p, i) => <p key={i}>{p}</p>)}</div>
+          <div className="d4-acts"><RepliesPill n={n} onClick={openForm} zero="Reply"/></div>
+          {mod === "post" && d.mod.kind && <ModPanel t={{ kind: d.mod.kind, id: d.mod.id, name: postWho, ...(d.mod.kind === "story" ? { title: ov.post?.title ?? d.mod.title } : {}),
+            body: ov.post?.body ?? d.mod.body, what: "post" }} onDone={done("post", d.who)} onClose={() => setMod(null)} toast={toast.show}/>}
+        </article>}
+        <section className="d4-card d4-replies" id="replies">
+          <div className="d4-rh"><h2>{n ? plural(n, "reply", "replies") : "Replies"}</h2>
+            {n > 1 && <div className="d4-seg" role="group" aria-label="Sort replies">{([["new", "Newest"], ["old", "Oldest"]] as const).map(([v, l]) =>
+              <button key={v} type="button" aria-pressed={sort === v} onClick={() => setSort(v)}>{l}</button>)}</div>}</div>
+          {!form ? <div className="d4-join" role="button" tabIndex={0} onClick={openForm} onKeyDown={e => { if (e.key === "Enter") openForm(); }}>
+            <Av n={who || "?"}/><span>Join the conversation</span><b>Reply</b></div> : <div className="rform">
+            <div className="who"><span>Replying as</span>{me ? <b style={{ color: "var(--ink)" }}>{me.name}</b> : <><input id="rn" value={name} onChange={e => setName(e.target.value)} placeholder="Your name" maxLength={NAME_MAX} aria-label="Your name" autoComplete="nickname"/>
+              <small>No account needed · <a href={signIn}>Sign in</a></small></>}</div>
+            <textarea id="rin" placeholder="Share your experience, a tip or a question…" aria-label="Your reply" value={text} maxLength={2000} onChange={e => setText(e.target.value)}/>
+            <div className="row">{d.paddle ? <label className="own2"><input type="checkbox" checked={own} onChange={e => setOwn(e.target.checked)}/>{` ${CW.ownsVerb} ${d.paddle.short}`}</label> : <span className="grow"/>}
+              <button type="button" className="pill sm" onClick={() => { setText(""); setForm(false); setMsg(""); }}>Cancel</button>
+              <button type="button" className="pill sm pri" disabled={busy} onClick={async () => { if (await send(text, null)) { setText(""); setForm(false); } }}>{busy ? "Posting…" : "Reply"}</button></div>
+            {msg && <p className="rmsg err" role="alert">{msg}</p>}</div>}
+          <div className="d4-rl">{list.map(four)}</div>
+        </section>
+      </main>
+      <aside><div className="d4-side">
+        {(d.active?.length ?? 0) > 0 && <div className="d4-card d4-act"><div className="d4-ch"><h3>Active now</h3>{d.live && <span className="live"><i aria-hidden="true"/>Live</span>}</div>
+          {d.active!.map(a => <a key={a.href} href={a.href}><Av n={a.who}/><span><b>{a.title}</b><span className="m"><TypePill k={a.flair}/><span className={a.hot ? "hot" : "r"}>{a.note}</span><span>{`· ${a.ago}`}</span></span></span></a>)}
+          <a className="all" href="/discussions">All discussions →</a></div>}
+        {(d.waiting?.length ?? 0) > 0 && <div className="d4-card d4-wait"><h3>Waiting for an answer</h3>{d.waiting!.map(u => <div key={u.href}><b>{u.title}</b>
+          <span><span>{`${u.who} · ${u.ago}`}</span><a href={`${u.href}#replies`}>Answer</a></span></div>)}</div>}
+        {d.paddle && <div className="d4-card d4-about"><h3>{`About this ${CW.item}`}</h3><div className="pimg">{d.paddle.pic && <img src={d.paddle.pic} alt=""/>}<div><b>{d.paddle.name}</b>
+          {d.paddle.ranks.length > 0 && <small>{d.paddle.ranks.join(" · ")}</small>}</div></div>
+          {d.paddle.pos + d.paddle.mix + d.paddle.neg > 0 && <><Bar p={d.paddle}/>
+            <small className="o">{`${plural(d.paddle.pos + d.paddle.mix + d.paddle.neg, CW.opinion)} · ${d.paddle.pos} loved · ${d.paddle.mix} mixed · ${d.paddle.neg} not for me`}</small></>}
+          <a className="d4-btn" href={d.paddle.href}>{`See the ${CW.item} page`}</a></div>}
+        {d.mentioned.length > 0 && <div className="d4-card d4-mnt"><h3>{`${CW.Items} mentioned`}</h3>{d.mentioned.map(m => <a key={m.href} href={m.href}>
+          {m.pic ? <img src={m.pic} alt="" loading="lazy"/> : <span className="ph0"/>}<span><b>{m.name}</b><small>{`View ${CW.item}`}</small></span></a>)}</div>}
+        {d.more.length > 0 && <div className="d4-card d4-rel"><h3>{`More about the ${d.paddle?.short ?? CW.item}`}</h3>{d.more.map(m => <a key={m.href} href={m.href}><b>{m.title}</b><small>{m.note}</small></a>)}
+          {d.moreAll && <a className="all" href={d.moreAll.href}>{`All ${d.moreAll.n} ${d.paddle?.short ?? ""} posts →`}</a>}</div>}
+        <div className="d4-card d4-rules2"><h3>House rules</h3><ol>{RULES.map((r, i) => <li key={r}><b>{i + 1}</b><span>{r}</span></li>)}</ol></div>
+      </div></aside>
+    </div>{toast.node}</div>;
+  }
   return <div className="cv"><div className="page pg">
     <main style={{ paddingTop: 0 }}>
       <div className="crumbs"><a href="/discussions">Discussions</a>{d.crumbType && <>{" › "}<a href={d.crumbType.href}>{d.crumbType.label}</a></>}{d.paddle ? ` › ${d.paddle.name}` : ""}</div>

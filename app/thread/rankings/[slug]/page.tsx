@@ -400,34 +400,38 @@ async function RankingV4({ l, lists, list, faqs, ld }: { l: Lists[number]; lists
     const g = byVotes ? traitGroup(t, r.id, vo!.trait ?? "plays_like") : null, n = g ? g[vo!.option!] ?? 0 : r.pos, voters = g ? Object.values(g).reduce((a, b) => a + b, 0) : o;
     const share = !voters ? null : g ? `${Math.round((100 * n) / voters)}% of voters picked ${word}` : `${Math.round((100 * n) / voters)}% of ${plural(o, "opinion", "opinions")}`;
     return { id: r.id, name: r.name, href: r.href, pic: r.pic, shape: oneShape(r.shape) ? cap(oneShape(r.shape)!) : null, line: r.line ?? (r.best ? `Best for ${r.best}.` : null),
-      pos: r.pos, mix: r.mix, neg: r.neg, levels: r.levels, count: n, share, shop: shops[r.id] ?? null }; });
+      pos: r.pos, mix: r.mix, neg: r.neg, levels: r.levels, count: n, share, shop: shops[r.id] ?? null,
+      // The trait pill only on the most-loved list; a category list's own count already says it (owner 2026-12-05).
+      pill: byVotes ? null : votePill(Object.fromEntries(TRAIT_GROUPS.map(x => [x.key, traitGroup(t, r.id, x.key)])), "votes", PICKLEBALL_PILL_WORDS, PICKLEBALL_PILL_LABELS) }; });
   const unit = byVotes ? `${vo!.trait === "level" ? "beginner" : word} votes` : "loved it";
   const total = rows.reduce((a, r) => a + r.count, 0), said = rows.reduce((a, r) => a + r.pos + r.mix + r.neg, 0);
   const sorted = vo?.order === "votes" ? `Sorted by ${unit}` : vo?.order === "loved" ? "Sorted by most loved" : `${niche.site.name} picks, checked by votes`;
   const blurb = vo?.order === "votes" ? `Ranked by ${W.person} votes. Every ${W.person} who reviews a ${W.item} can tag what it does best. These ${rows.length} got the most ${word} votes.`
-    : vo?.order === "loved" ? `Ranked by how many ${W.people} loved them. ${l.blurb}` : `${l.blurb} Each row shows how many ${W.people} called it good for ${word ?? "this"}.`;
+    : vo?.order === "loved" ? `Ranked by how many ${W.people} loved them, not by who pays. Pick your level to see what ${W.people} like you chose.` : `${l.blurb} Each row shows how many ${W.people} called it good for ${word ?? "this"}.`;
   const steps = vo?.order === "votes" ? [`${W.People} review a ${W.item} and tag what it does best: spin, power, control and more.`,
     `${cap(W.items)} are ordered by how many ${unit} they got. Each needs 10+ reviews and 10+ ${W.people}.`, `The % shows how many of its voters picked ${word}, so smaller ${W.items} get a fair read.`]
     : vo?.order === "loved" ? [`${W.People} review a ${W.item} and say if they loved it, felt mixed or it wasn't for them.`, `${cap(W.items)} are ordered by how many ${W.people} loved them.`,
       `Current models with 10+ reviews. The % shows the share of opinions that loved it.`]
     : [`${niche.site.name} picks the ${W.items} ${W.people} call easiest to learn with.`, `Each row shows how many ${W.people} voted it good for ${word ?? "this"}.`, `The order is checked against what ${W.people} report, not brand claims.`];
-  const m = l.title.match(MARK), title = m && m.index != null ? <>{l.title.slice(0, m.index)}<span className="mk">{m[0]}</span>{l.title.slice(m.index + m[0].length)}</> : l.title;
+  // The main most-loved list (no list word to mark) reads as the owner mock (2026-12-05): "The paddles players love most in 2026".
+  const m = l.title.match(MARK), title = !m && vo?.order === "loved" ? <>{`The ${W.items} ${W.people} `}<span className="mk">love most</span>{` in ${new Date().getUTCFullYear()}`}</>
+    : m && m.index != null ? <>{l.title.slice(0, m.index)}<span className="mk">{m[0]}</span>{l.title.slice(m.index + m[0].length)}</> : l.title;
   const others = lists.filter(x => x.slug !== l.slug && !x.kids);
   return <Shell active="rankings">
     <JsonLd data={ld}/>
     <main className="th-main v4r">
       <section className="v4r-top">
         <div className="v4r-hd"><span className="v4r-crumbs"><a href={th("/rankings")}>Rankings</a>{" / "}{l.label}</span>
-          <h1>{title}</h1><p>{blurb}</p></div>
-        <div className="v4r-stats">
-          <div><strong>{total.toLocaleString("en-US")}</strong><span>{unit}</span></div>
-          <div><strong>{said.toLocaleString("en-US")}</strong><span>{`${W.person} opinions`}</span></div>
-          <div><strong>{rows.length}</strong><span>{`${W.items} ranked`}</span></div>
-        </div>
+          <h1>{title}</h1><p>{blurb}</p>
+          <div className="v4r-stats">
+            <span><strong>{said.toLocaleString("en-US")}</strong>{` ${W.person} opinions`}</span>
+            <span><strong className="g">{total.toLocaleString("en-US")}</strong>{` ${unit}`}</span>
+            <span><strong>{rows.length}</strong>{` ${W.items} ranked`}</span>
+          </div></div>
       </section>
       <div className="v4r-cols">
         <div className="v4r-main">
-          <V4RankList rows={rows} unit={unit} sorted={sorted} people={W.people} item={W.item}/>
+          <V4RankList rows={rows} unit={unit} sorted={sorted} people={W.people} item={W.item} split/>
           <div className="v4p-card v4p-talk v4r-talk"><section className="thc-sec2 thc-comments thc-cm2"><Comments page={`ranking:${l.slug}`} title={`${W.Person} discussion`} avatars nicknames={niche.form.quickVote?.nicknames ?? []}
             prompt={`Agree with the order? Tell other ${W.people} what works for you`} placeholder="What do you think of this list?"/></section></div>
           <section className="v4r-card v4r-faq"><h2>{`Questions ${W.people} ask`}</h2><Faq items={faqs}/></section>
@@ -436,8 +440,8 @@ async function RankingV4({ l, lists, list, faqs, ld }: { l: Lists[number]; lists
           <section className="v4r-card v4r-box"><h3>How this list works</h3>
             {steps.map((x, i) => <div key={i} className="v4r-step"><span className="n">{i + 1}</span><span>{x}</span></div>)}
             <span className="v4r-note">{`No brand pays for a spot. Shop links may earn ${niche.site.name} a commission and never change the order.`} <a href={th("/how-rankings-work")}>How rankings work</a></span></section>
-          {others.length > 0 && <section className="v4r-card v4r-box v4r-other"><h3>Other rankings</h3>
-            {others.map(x => <a key={x.slug} href={th(x.href)}><span>{x.label}</span><span aria-hidden="true">→</span></a>)}</section>}
+          {others.length > 0 && <section className="v4r-card v4r-box v4r-other"><h3>More rankings</h3>
+            <div className="v4r-chips">{others.map(x => <a key={x.slug} href={th(x.href)}>{x.label}</a>)}</div></section>}
         </aside>
       </div>
     </main>

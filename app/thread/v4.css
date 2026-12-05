@@ -18,8 +18,9 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
 /* Header: white, a 1px line, 1240px wide; the lowercase name with "recs" on the marker; grey search; dark "New post". */
 .th-v4:not(#_) .th-head { background: #fff; border-bottom: 1px solid var(--v4-line); box-shadow: none; }
 .th-v4:not(#_) .th-head-in { max-width: 1240px; padding: 10px 32px; min-height: 62px; box-sizing: border-box; gap: 10px 28px; }
-.th-v4:not(#_) .th-logo4 { display: inline-block; gap: 0; font-family: var(--v4-font); font-size: 22px; font-weight: 800; letter-spacing: -0.045em; color: var(--v4-ink); text-decoration: none; }
-.th-v4:not(#_) .th-logo4 span { background: linear-gradient(transparent 56%, var(--v4-mark) 56%, var(--v4-mark) 90%, transparent 90%); padding: 0 2px; }
+.th-v4:not(#_) .th-logo4 { display: flex; align-items: center; gap: 8px; font-family: var(--v4-font); font-size: 22px; font-weight: 800; letter-spacing: -0.045em; color: var(--v4-ink); text-decoration: none; }
+.th-v4:not(#_) .th-logo4 .th-dot { border-color: var(--v4-ink); }
+.th-v4:not(#_) .th-logo4 .nm > span { background: linear-gradient(transparent 56%, var(--v4-mark) 56%, var(--v4-mark) 90%, transparent 90%); padding: 0 2px; }
 .th-v4:not(#_) .th-nav { gap: 22px; }
 .th-v4:not(#_) .th-nav a { font-family: var(--v4-font); font-size: 15px; font-weight: 400; color: var(--v4-ink2); text-decoration: none; }
 .th-v4:not(#_) .th-nav a[aria-current="page"] { color: var(--v4-ink); font-weight: 600; }
@@ -309,37 +310,38 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
 .th-v4:not(#_) .v4p-buy .note { display: block; }
 /* How players say it plays. */
 .th-v4:not(#_) .v4p-vote { display: flex; flex-direction: column; gap: 18px; position: relative; }
+.th-v4:not(#_) .v4p-vote > .v4p-h { margin: 0; }
+.th-v4:not(#_) .v4p-vote-sum { margin: -6px 0 0; font-size: 16px; line-height: 1.5; color: var(--v4-ink2); }
+.th-v4:not(#_) .v4p-vote-sum strong { color: var(--v4-ink); font-weight: 700; }
 .th-v4:not(#_) .v4p-vote > section { border: 0; padding: 0; margin: 0; box-shadow: none; background: none; border-radius: 0; }
 .th-v4:not(#_) .v4p-vote .th-poll { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border: 0; padding: 0; background: none; box-shadow: none; }
 .th-v4:not(#_) .v4p-vote .th-poll-head { flex-basis: 100%; display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; }
 .th-v4:not(#_) .v4p-vote .th-poll-head b { font-family: var(--v4-font); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--v4-ink); }
 .th-v4:not(#_) .v4p-vote .th-poll-head span { font-size: 13px; color: var(--v4-mute); }
-.th-v4:not(#_) .v4p-vote .th-popt { position: relative; display: inline-flex; align-items: center; gap: 8px; width: auto; min-height: 0; height: auto; padding: 7px 14px; border: 1px solid var(--v4-line); border-radius: 999px; background: #fff; font-family: var(--v4-font); font-size: 14px; font-weight: 600; color: var(--v4-ink); box-shadow: none; overflow: hidden; }
+.th-v4:not(#_) .v4p-vote .th-popt { position: relative; display: inline-flex; align-items: center; gap: 8px; width: auto; min-height: 0; height: auto; padding: 8px 14px; border: 1px solid var(--v4-line); border-radius: 10px; background: #fff; font-family: var(--v4-font); font-size: 14px; font-weight: 600; color: var(--v4-ink); box-shadow: none; overflow: hidden; }
 .th-v4:not(#_) .v4p-vote .th-popt > i { display: none; }
-.th-v4:not(#_) .v4p-vote .th-popt em { font-style: normal; font-weight: 400; color: var(--v4-mute); position: static; }
+.th-v4:not(#_) .v4p-vote .th-popt em { font-style: normal; font-weight: 500; color: var(--v4-mute); position: static; }
 .th-v4:not(#_) .v4p-vote .th-popt em strong { display: none; }
 .th-v4:not(#_) .v4p-vote .th-popt em span { font-size: 14px; }
 .th-v4:not(#_) .v4p-vote .th-popt[aria-pressed="true"] { border-color: var(--v4-ink); }
-.th-v4:not(#_) .v4p-vote .th-sdot { width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.th-v4:not(#_) .v4p-vote .th-sdot { width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
 .th-v4:not(#_) .v4p-vote .th-head-row { display: none; }
-.th-v4:not(#_) .v4p-vote .th-vgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 32px; }
-.th-v4:not(#_) .v4p-vote .th-vbox { border: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; display: flex; flex-direction: column; gap: 2px; }
-.th-v4:not(#_) .v4p-vote .th-vbox-head { font-family: var(--v4-font); font-size: 13px; font-weight: 700; color: var(--v4-ink); margin: 0 0 4px; }
-.th-v4:not(#_) .v4p-vote .th-vopt { position: relative; display: grid; grid-template-columns: 1fr auto; padding: 6px 0 9px; height: auto; min-height: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: var(--v4-font); font-size: 13.5px; font-weight: 400; color: var(--v4-ink2); text-align: left; overflow: visible; cursor: pointer; }
-.th-v4:not(#_) .v4p-vote .th-vopt > i { position: absolute; left: 0; bottom: 2px; top: auto; height: 3px; border-radius: 2px; background: #e6e4dc; }
-.th-v4:not(#_) .v4p-vote .th-vopt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 3px; border-radius: 2px; background: #f1efe8; z-index: -1; }
-.th-v4:not(#_) .v4p-vote .th-vopt.top { color: var(--v4-ink); font-weight: 600; }
+.th-v4:not(#_) .v4p-vote .th-vgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px; }
+.th-v4:not(#_) .v4p-vote .th-vbox { border: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; display: flex; flex-direction: column; gap: 8px; }
+.th-v4:not(#_) .v4p-vote .th-vbox-head { font-family: var(--v4-font); font-size: 14px; font-weight: 700; color: var(--v4-ink); margin: 0 0 4px; }
+.th-v4:not(#_) .v4p-vote .th-vopt { position: relative; display: grid; grid-template-columns: 1fr auto; isolation: isolate; padding: 0 0 9px; height: auto; min-height: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: var(--v4-font); font-size: 14px; font-weight: 400; color: var(--v4-ink); text-align: left; overflow: visible; cursor: pointer; }
+.th-v4:not(#_) .v4p-vote .th-vopt > i { position: absolute; left: 0; bottom: 0; top: auto; height: 5px; border-radius: 3px; background: #c9d8ce; }
+.th-v4:not(#_) .v4p-vote .th-vopt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; border-radius: 3px; background: #f1efe8; z-index: -1; }
+.th-v4:not(#_) .v4p-vote .th-vopt.top { color: var(--v4-ink); font-weight: 700; }
 .th-v4:not(#_) .v4p-vote .th-vopt.top > i { background: var(--v4-pos); }
-.th-v4:not(#_) .v4p-vote .th-vopt b { font-weight: 400; color: var(--v4-mute); }
-.th-v4:not(#_) .v4p-vote .th-vopt.top b { color: var(--v4-ink); font-weight: 600; }
+.th-v4:not(#_) .v4p-vote .th-vopt b { font-weight: 400; color: #4a514c; }
+.th-v4:not(#_) .v4p-vote .th-vopt.top b { color: #4a514c; font-weight: 400; }
 .th-v4:not(#_) .v4p-vote .th-vopt[aria-pressed="true"] { color: var(--v4-tag); }
-.th-v4:not(#_) .v4p-vote-tip { position: absolute; top: 30px; right: 28px; font-size: 13px; color: var(--v4-mute); }
 /* Discussion: the comments box loses its own frame inside the card. */
 .th-v4:not(#_) .v4p-talk :is(.thc-cm2, .thc-comments) > * { box-shadow: none; }
 .th-v4:not(#_) .v4p-talk .cv-c, .th-v4:not(#_) .v4p-talk > section > section { border: 0; padding: 0; margin: 0; background: none; box-shadow: none; }
 @media (max-width: 700px) {
   .th-v4:not(#_) .v4p-vote .th-vgrid { grid-template-columns: 1fr 1fr; gap: 18px 18px; }
-  .th-v4:not(#_) .v4p-vote-tip { position: static; order: 3; }
 }
 .th-v4:not(#_) .v4p-vote .th7-poll, .th-v4:not(#_) .v4p-vote .th-poll { text-align: left; }
 .th-v4:not(#_) .v4p-vote .th-poll { flex-direction: row; justify-content: flex-start; align-items: center; grid-template-columns: none; max-width: none; margin: 0; }
@@ -739,3 +741,247 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
   .th-v4:not(#_) .v4cp-end { flex: 1 1 100%; flex-direction: row; align-items: center; justify-content: space-between; padding-left: 124px; }
   .th-v4:not(#_) .v4cp-sim-g { grid-template-columns: 1fr; }
 }
+/* How players say it plays (owner 2026-12-05): the card's own heading replaces the poll head; chip counts in the mock's grey. */
+.th-v4:not(#_) .v4p-vote .th-poll > .th-poll-head { display: none; }
+.th-v4:not(#_) .v4p-vote .th-popt em, .th-v4:not(#_) .v4p-vote .th-popt em span { color: #6b706a; }
+/* Is it right for me? inside The bottom line (owner 2026-12-05): no frame of its own, a divider above it. */
+.th-v4:not(#_) .v4p-bl .v4f { border: 0; border-top: 1px solid var(--v4-line); border-radius: 0 0 16px 16px; background: #faf9f5;
+  margin: 8px -28px -24px; padding: 16px 28px 18px; display: grid; grid-template-columns: 140px max-content minmax(0, 1fr); align-items: center; gap: 2px 18px; }
+.th-v4:not(#_) .v4p-bl .v4f-t { grid-column: 1; grid-row: 1; }
+.th-v4:not(#_) .v4p-bl .v4f-out { grid-column: 1; grid-row: 2; font-size: 13px; line-height: 18px; }
+.th-v4:not(#_) .v4p-bl .v4f-track { grid-column: 2; grid-row: 1 / span 2; background: #efede5; }
+.th-v4:not(#_) .v4p-bl .v4f-pills { grid-column: 3; grid-row: 1 / span 2; }
+/* Once a level or want is picked the read-out is a full sentence: give it the whole width under the controls. */
+.th-v4:not(#_) .v4p-bl .v4f-out:not(:has(> .v4f-hint:only-child)) { grid-column: 1 / -1; grid-row: 3; }
+/* What each source found, tighter (owner 2026-12-05): the rows in one framed box, smaller type, the arrow in a small grey
+   circle, the button in a light footer strip. */
+.th-v4:not(#_) .v4p-srcs > .thc-h { padding: 0 0 14px; }
+.th-v4:not(#_) .v4p-srcs > .thc-h strong { font-size: 21px; }
+.th-v4:not(#_) .v4p-srcs .thc-g-box { border: 1px solid var(--v4-line); border-radius: 12px; overflow: hidden; background: #fff; }
+.th-v4:not(#_) .v4p-srcs .thc-g-box > .v4-src:first-child { border-top: 0; }
+.th-v4:not(#_) .v4p-srcs .v4-src > summary { grid-template-columns: 190px 112px minmax(0, 1fr) 24px; gap: 14px; padding: 12px 16px; }
+.th-v4:not(#_) .v4p-srcs .v4-src .av { width: 30px; height: 30px; font-size: 10.5px; }
+.th-v4:not(#_) .v4p-srcs .v4-src .av.rd { background: #e0592a; color: #fff; }
+.th-v4:not(#_) .v4p-srcs .v4-src .nm strong { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+.th-v4:not(#_) .v4p-srcs .v4-src .nm span { font-size: 11.5px; line-height: 1.3; }
+.th-v4:not(#_) .v4p-srcs .v4-src .tk { font-size: 11.5px; padding: 2px 9px; }
+.th-v4:not(#_) .v4p-srcs .v4-src .ln { font-size: 14.5px; line-height: 1.4; }
+.th-v4:not(#_) .v4p-srcs .v4-src .pm { width: 22px; height: 22px; border-radius: 50%; background: var(--v4-track); display: flex; align-items: center; justify-content: center; }
+.th-v4:not(#_) .v4p-srcs .v4-src .pm::before { font-size: 13px; color: var(--v4-ink2); }
+.th-v4:not(#_) .v4p-srcs .v4-src-b { padding: 2px 16px 18px 60px; }
+.th-v4:not(#_) .v4p-srcs .thc-g-foot { border-top: 1px solid var(--v4-div); background: #faf9f5; padding: 12px; display: flex; justify-content: center; }
+.th-v4:not(#_) .v4p-srcs .thc-g-foot .thc-g-tog { margin: 0; background: #fff; border: 1px solid #d9d6cc; padding: 7px 16px; font-size: 13.5px; }
+.th-v4:not(#_) .v4p-srcs > .thc-h strong { font-family: var(--v4-font); font-size: 21px; font-weight: 700; letter-spacing: -0.03em; }
+.th-v4:not(#_) .v4p-srcs .v4-src .ln { font-weight: 400; }
+@media (max-width: 700px) {
+  .th-v4:not(#_) .v4p-srcs .v4-src > summary { grid-template-columns: minmax(0, 1fr) auto 22px; gap: 6px 10px; padding: 12px 14px; }
+  .th-v4:not(#_) .v4p-srcs .v4-src-b { padding: 2px 14px 16px; }
+}
+/* The Reddit summary inside its source row sits on white (owner 2026-12-05). */
+.th-v4:not(#_) .v4-src-b .thc-rd { background: #fff; }
+/* A YouTube summary on phones (owner 2026-12-05): the key quote, then the video, then the two boxes stacked, the summary,
+   best for and the links. The main column melts into the row so the video can move up between its parts. */
+@media (max-width: 700px) {
+  .th-v4:not(#_) .v4-rv { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 12px; }
+  .th-v4:not(#_) .v4-rv-main { display: contents; }
+  .th-v4:not(#_) .v4-rv-q { order: 1; }
+  .th-v4:not(#_) .v4-rv-thumb { order: 2; flex: none; width: 100%; }
+  .th-v4:not(#_) .v4-rv-boxes { order: 3; grid-template-columns: 1fr; }
+  .th-v4:not(#_) .v4-rv-p { order: 4; }
+  .th-v4:not(#_) .v4-rv-best { order: 5; }
+  .th-v4:not(#_) .v4-rv-links { order: 6; }
+}
+@media (max-width: 700px) {
+  .th-v4:not(#_) .v4p-bl .v4f { margin: 8px -16px -18px; padding: 14px 16px 16px; border-radius: 0 0 14px 14px; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .th-v4:not(#_) .v4p-bl :is(.v4f-t, .v4f-out, .v4f-track, .v4f-pills) { grid-column: 1; grid-row: auto; }
+  .th-v4:not(#_) .v4p-bl .v4f-track { justify-self: start; order: 2; }
+  .th-v4:not(#_) .v4p-bl .v4f-pills { order: 3; }
+  .th-v4:not(#_) .v4p-bl .v4f-out { order: 4; }
+  .th-v4:not(#_) .v4p-bl .v4f-out:has(> .v4f-hint:only-child) { order: 1; margin-top: -6px; }
+}
+
+/* The fit check's match pill in the v4 look (owner 2026-12-05: the yellow pill with the ink ring was the older design):
+   a soft tinted chip, no outline, tone by fit. */
+.th-v4:not(#_) .v4f-out .thc-fit-pct { flex: none; border: 0; border-radius: 999px; padding: 3px 10px; font-family: var(--v4-font); font-size: 13px; font-weight: 700; line-height: 18px; background: #f1efe8; color: #4a514c; }
+.th-v4:not(#_) .v4f-out .thc-fit-pct.g { background: #e3f0e7; color: #2e6b4f; }
+.th-v4:not(#_) .v4f-out .thc-fit-pct.y { background: #f8efc9; color: #7a5d0e; }
+.th-v4:not(#_) .v4f-out .thc-fit-pct.r { background: #f6e4e0; color: #9a4434; }
+
+/* The sticky header's name and shop button in the v4 look (owner 2026-12-05): the page's own dark button, the body font. */
+.th-v4:not(#_) .thc-stick-n { font-family: var(--v4-font); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--v4-ink); }
+.th-v4:not(#_) .thc-stick-p { font-family: var(--v4-font); color: var(--v4-mute); }
+body:has(.thc) .th-v4:not(#_) .th-head a.thc-stick-cta, .th-v4:not(#_) .th-head a.thc-stick-cta { border: 0; border-radius: 10px; padding: 8px 16px; background: var(--v4-ink); color: #fff; font-family: var(--v4-font); font-size: 14px; font-weight: 600; line-height: 18px; }
+body:has(.thc) .th-v4:not(#_) .th-head a.thc-stick-cta:hover, .th-v4:not(#_) .th-head a.thc-stick-cta:hover { background: #2e3a34; }
+@media (max-width: 639px) { .th-v4:not(#_) .thc-stick-n { font-size: 14px; } .th-v4:not(#_) .th-head a.thc-stick-cta { padding: 6px 12px; font-size: 13px; } }
+/* Phones: the picked result's desktop row 3 kept it between the level and want buttons; let the order rules place it. */
+@media (max-width: 700px) { .th-v4:not(#_) .v4p-bl .v4f-out:not(:has(> .v4f-hint:only-child)) { grid-column: 1; grid-row: auto; } }
+
+/* ---- Ranking page, livelier (owner mock 2026-12-05): bigger title, stats as one line, big rank numbers, loved/mixed/not
+   split bars, trait pills, outlined shop buttons, yellow step numbers and More rankings chips. ---- */
+.th-v4:not(#_) .v4r-top { display: block; }
+.th-v4:not(#_) .v4r-hd { gap: 14px; }
+.th-v4:not(#_) .v4r-hd h1 { font-size: 56px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+.th-v4:not(#_) .v4r-hd h1 .mk { background: linear-gradient(transparent 62%, #f6df6b 62%, #f6df6b 92%, transparent 92%); }
+.th-v4:not(#_) .v4r-hd p { max-width: 560px; font-size: 18px; }
+.th-v4:not(#_) .v4r-stats { flex-wrap: wrap; gap: 8px 24px; margin-top: 8px; font-size: 15px; color: #4a514c; }
+.th-v4:not(#_) .v4r-stats strong { margin-right: 2px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: var(--v4-ink); font-variant-numeric: tabular-nums; }
+.th-v4:not(#_) .v4r-stats strong.g { color: #2e8a55; }
+.th-v4:not(#_) .v4r-list { padding: 16px 22px 4px; }
+.th-v4:not(#_) .v4r-lh { padding-bottom: 16px; }
+.th-v4:not(#_) .v4r-seg button { padding: 7px 14px; font-size: 14px; }
+.th-v4:not(#_) .v4r-legend { display: flex; gap: 14px; font-size: 12px; color: #6b706a; }
+.th-v4:not(#_) .v4r-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.th-v4:not(#_) .v4r-legend i { width: 9px; height: 6px; border-radius: 2px; }
+.th-v4:not(#_) :is(.v4r-legend, .v4r-split) i.p { background: #2e8a55; }
+.th-v4:not(#_) :is(.v4r-legend, .v4r-split) i.m { background: #d9c96b; }
+.th-v4:not(#_) :is(.v4r-legend, .v4r-split) i.n { background: #cf8573; }
+.th-v4:not(#_) .v4r-row { gap: 14px 24px; padding: 20px 0; }
+.th-v4:not(#_) .v4r-rk { width: 36px; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--v4-ink); text-align: center; }
+.th-v4:not(#_) .v4r-row.first .v4r-rk { color: #2e8a55; }
+.th-v4:not(#_) .v4r-ph { width: 104px; height: 124px; border-radius: 14px; background: #f3f1ea; }
+.th-v4:not(#_) .v4r-tx { gap: 8px; }
+.th-v4:not(#_) .v4r-ln { font-size: 15.5px; }
+.th-v4:not(#_) .v4r-pill { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #f8efbd; font-size: 13px; font-weight: 600; color: #3d3a1c; }
+.th-v4:not(#_) .v4r-n { flex: 0 1 210px; gap: 8px; }
+.th-v4:not(#_) .v4r-big strong { font-size: 32px; font-weight: 800; }
+.th-v4:not(#_) .v4r-split { display: flex; gap: 2px; height: 6px; background: none; }
+.th-v4:not(#_) .v4r-split i { flex-basis: 0; height: 6px; border-radius: 2px; }
+.th-v4:not(#_) .v4r-row.first .v4r-split i.p { background: #2e8a55; }
+.th-v4:not(#_) .v4r-buy { align-items: center; margin-top: 4px; padding-top: 12px; }
+.th-v4:not(#_) .v4r-buy strong { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.th-v4:not(#_) .v4r-buy a.v4r-shop { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1.5px solid var(--v4-ink); border-radius: 9px; background: #fff;
+  font-size: 14px; font-weight: 700; color: var(--v4-ink); text-decoration: none; }
+.th-v4:not(#_) .v4r-buy a.v4r-shop:hover { background: var(--v4-ink); color: #fff; }
+.th-v4:not(#_) .v4r-box { padding: 22px 22px 20px; }
+.th-v4:not(#_) .v4r-box h3 { font-size: 19px; font-weight: 800; }
+.th-v4:not(#_) .v4r-step .n { width: 22px; height: 22px; background: #f6df6b; font-size: 12px; font-weight: 800; }
+.th-v4:not(#_) .v4r-step { font-size: 14.5px; }
+.th-v4:not(#_) .v4r-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.th-v4:not(#_) .v4r-other a { display: inline-block; padding: 7px 13px; border: 1px solid #e0ded5; border-radius: 999px; background: #faf9f5; font-size: 14px; font-weight: 600; color: var(--v4-ink); text-decoration: none; }
+.th-v4:not(#_) .v4r-other a:hover { border-color: var(--v4-ink); }
+@media (max-width: 700px) {
+  .th-v4:not(#_) .v4r-hd h1 { font-size: 36px; }
+  .th-v4:not(#_) .v4r-hd p { font-size: 16px; }
+  .th-v4:not(#_) .v4r-stats { gap: 6px 16px; font-size: 14px; } .th-v4:not(#_) .v4r-stats strong { font-size: 17px; }
+  .th-v4:not(#_) .v4r-list { padding: 14px 14px 4px; }
+  .th-v4:not(#_) .v4r-legend { display: none; }
+  .th-v4:not(#_) .v4r-rk { width: 26px; font-size: 30px; }
+  .th-v4:not(#_) .v4r-ph { width: 80px; height: 96px; }
+  .th-v4:not(#_) .v4r-n { flex: 1 1 100%; }
+}
+.th-v4:not(#_) .v4r-stats > span { font-size: 15px; color: #4a514c; }
+@media (max-width: 700px) { .th-v4:not(#_) .v4r-stats > span { font-size: 14px; } }
+@media (max-width: 700px) {
+  .th-v4:not(#_) .v4r-seg button { flex: 1; padding: 6px 4px; font-size: 13px; }
+  .th-v4:not(#_) .v4r-row { gap: 10px 12px; align-items: flex-start; }
+  .th-v4:not(#_) .v4r-tx { flex: 1 1 0; }
+  .th-v4:not(#_) .v4r-pill { font-size: 12px; }
+}
+/* Phones: the ball dot + PickleballRecs logo is wider than the lowercase one, so the header's gaps shrink to keep Menu on screen. */
+@media (max-width: 700px) { .th-v4:not(#_) .th-head-in { column-gap: 10px; } }
+/* The first row's split bar keeps its mixed and not-for-me colours (the older "first row bar is dark green" rule painted all
+   three green), and its rank number is ink like the others (owner 2026-12-05). */
+.th-v4:not(#_) .v4r-row .v4r-split i.m { background: #d9c96b; }
+.th-v4:not(#_) .v4r-row .v4r-split i.n { background: #cf8573; }
+.th-v4:not(#_) .v4r-row.first .v4r-rk { color: var(--v4-ink); }
+
+/* ---- Home v4 (owner mock "PickleballRecs Home v4", 2026-12-05): the hero with its big search, Top picks as cards above the
+   list, big rank numbers, yellow vote pills, the price with an Amazon button, the community in the mock's rows. ---- */
+.th-v4:not(#_) .v4h-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 32px; }
+.th-v4:not(#_) .v4h-hd { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.th-v4:not(#_) .v4h-hd h1 { margin: 0; max-width: 760px; font-family: var(--v4-font); font-size: 56px; font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; color: var(--v4-ink); }
+.th-v4:not(#_) .v4h-hd h1 .mk { padding: 0 4px; background: linear-gradient(transparent 58%, #f6df6b 58%, #f6df6b 92%, transparent 92%); }
+.th-v4:not(#_) .v4h-line { max-width: 600px; font-size: 18px; line-height: 1.5; color: #3d4641; }
+.th-v4:not(#_) .v4h-stats { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; color: #3d4641; }
+.th-v4:not(#_) .v4h-stats strong { font-size: 20px; font-weight: 800; color: var(--v4-ink); }
+.th-v4:not(#_) .v4h-search { position: relative; flex: 0 1 380px; min-width: 260px; height: 52px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 16px;
+  border: 1.5px solid var(--v4-ink); border-radius: 14px; background: #fff; }
+.th-v4:not(#_) .v4h-search input { flex: 1; min-width: 0; height: auto; padding: 0; border: 0; background: none; box-shadow: none; outline: none; font-family: var(--v4-font); font-size: 16px; color: var(--v4-ink); }
+.th-v4:not(#_) .v4h-search input::placeholder { color: #7a807b; }
+.th-v4:not(#_) .v4h-search > button { flex: none; padding: 8px 14px; border: 0; border-radius: 9px; background: var(--v4-ink); color: #fff; font-family: var(--v4-font); font-size: 14px; font-weight: 600; cursor: pointer; }
+.th-v4:not(#_) .v4h-search .th-ac-drop { top: calc(100% + 6px); left: 0; right: 0; }
+
+.th-v4:not(#_) .v4h-picks { display: flex; flex-direction: column; gap: 14px; margin: 28px 0; font-family: var(--v4-font); color: var(--v4-ink); }
+.th-v4:not(#_) .v4h-picks-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.th-v4:not(#_) .v4h-picks-h h2 { margin: 0; font-family: var(--v4-font); font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
+.th-v4:not(#_) .v4h-picks-h span { font-size: 13px; color: #6b706a; }
+.th-v4:not(#_) .v4h-boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.th-v4:not(#_) .v4h-board { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border: 1px solid #e6e4dc; border-radius: 16px; background: #fff; }
+.th-v4:not(#_) .v4h-board-h { display: flex; justify-content: space-between; align-items: baseline; }
+.th-v4:not(#_) .v4h-board-h b { font-size: 16px; font-weight: 700; }
+.th-v4:not(#_) .v4h-board-h a { font-size: 13px; color: #4a514c; }
+.th-v4:not(#_) .v4h-board > a { display: flex; flex-direction: column; gap: 4px; margin: 0 -6px; padding: 4px 6px; border-radius: 8px; color: var(--v4-ink); text-decoration: none; }
+.th-v4:not(#_) .v4h-board > a:hover { background: #f6f5f0; }
+.th-v4:not(#_) .v4h-board .t { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.th-v4:not(#_) .v4h-board .nm { text-decoration: underline; text-decoration-color: #d6d3c7; text-underline-offset: 3px; }
+.th-v4:not(#_) .v4h-board .first .nm { font-weight: 600; }
+.th-v4:not(#_) .v4h-board .i { display: inline-block; margin-right: 6px; color: #8a8f8a; }
+.th-v4:not(#_) .v4h-board .v { white-space: nowrap; color: #4a514c; }
+.th-v4:not(#_) .v4h-board .b { display: block; height: 4px; border-radius: 2px; background: #f1efe8; }
+.th-v4:not(#_) .v4h-board .b i { display: block; height: 100%; border-radius: 2px; background: #c9d8ce; }
+.th-v4:not(#_) .v4h-board .first .b i { background: #3f8a5f; }
+
+.th-v4:not(#_) .tch-top .tch-row { gap: 12px 18px; padding: 16px 0; }
+.th-v4:not(#_) .tch-top .tch-rank { flex: none; width: 34px; font-size: 34px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--v4-ink); padding: 0; }
+.th-v4:not(#_) .tch-top .tch-ph { width: 84px; height: 96px; border-radius: 10px; background: #f6f5f0; }
+.th-v4:not(#_) .tch-top .tch-name a { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.th-v4:not(#_) .tch-top .tch-vote { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #fbf1c4; font-size: 13px; font-weight: 600; color: #1c2b25; }
+.th-v4:not(#_) .tch-top .tch-vote > span[aria-hidden] { display: none; }
+.th-v4:not(#_) .tch-top .tch-stat { flex: 1 1 190px; max-width: 240px; gap: 7px; }
+.th-v4:not(#_) .v4h-n { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; }
+.th-v4:not(#_) .v4h-n .tch-n { font-size: 13px; font-weight: 700; color: var(--v4-ink); }
+.th-v4:not(#_) .v4h-n a { white-space: nowrap; color: #4a514c; text-decoration: underline; text-underline-offset: 3px; }
+.th-v4:not(#_) .tch-top .tch-bar { height: 6px; gap: 2px; }
+.th-v4:not(#_) .tch-top .tch-bar i.p { background: #3f8a5f; } .th-v4:not(#_) .tch-top .tch-bar i.m { background: #dcc98a; } .th-v4:not(#_) .tch-top .tch-bar i.n { background: #cf8a7c; }
+.th-v4:not(#_) .v4h-buy { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid #efede6; }
+.th-v4:not(#_) .v4h-buy strong { font-size: 16px; font-weight: 700; color: var(--v4-ink); }
+.th-v4:not(#_) .v4h-buy a { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid var(--v4-ink); border-radius: 9px; background: #fff;
+  font-size: 13px; font-weight: 700; color: var(--v4-ink); text-decoration: none; white-space: nowrap; }
+.th-v4:not(#_) .v4h-buy a:hover { background: var(--v4-ink); color: #fff; }
+
+.th-v4:not(#_) .v4h-said { display: flex; flex-direction: column; gap: 3px; }
+.th-v4:not(#_) .v4h-said .tch-sm { font-size: 12px; color: #6b706a; }
+.th-v4:not(#_) .v4h-said .tch-sm strong { font-weight: 600; color: var(--v4-ink); }
+.th-v4:not(#_) .v4h-said > span:last-child { font-size: 14px; line-height: 1.45; color: #3d4641; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.th-v4:not(#_) .v4h-cm { display: flex; flex-direction: column; gap: 6px; padding: 24px; font-family: var(--v4-font); color: var(--v4-ink); }
+.th-v4:not(#_) .v4h-cm-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.th-v4:not(#_) .v4h-cm-h h2 { margin: 0; font-family: var(--v4-font); font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
+.th-v4:not(#_) .v4h-cm-f { display: flex; flex-wrap: wrap; gap: 4px; }
+.th-v4:not(#_) .v4h-cm-f button { padding: 5px 11px; border: 0; border-radius: 999px; background: #f3f1ea; font-family: var(--v4-font); font-size: 13px; font-weight: 600; color: var(--v4-ink); cursor: pointer; }
+.th-v4:not(#_) .v4h-cm-f button[aria-pressed="true"] { background: var(--v4-ink); color: #fff; }
+.th-v4:not(#_) .v4h-post { display: flex; flex-direction: column; gap: 6px; padding: 18px 0; border-bottom: 1px solid #efede6; }
+.th-v4:not(#_) .v4h-post .m { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: #6b706a; }
+.th-v4:not(#_) .v4h-post .av { flex: none; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #f6ecc0; font-size: 10px; font-weight: 700; color: var(--v4-ink); }
+.th-v4:not(#_) .v4h-post .nm { font-weight: 600; color: var(--v4-ink); text-decoration: none; }
+.th-v4:not(#_) .v4h-post .fl { font-size: 12px; font-weight: 600; }
+.th-v4:not(#_) .v4h-post h3 { margin: 0; font-family: var(--v4-font); font-size: 18px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; }
+.th-v4:not(#_) .v4h-post h3 a { color: var(--v4-ink); text-decoration: none; }
+.th-v4:not(#_) .v4h-post h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.th-v4:not(#_) .v4h-post p { margin: 0; font-size: 15px; line-height: 1.55; color: #4a514c; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.th-v4:not(#_) .v4h-post .r { font-size: 13px; font-weight: 500; color: #6b706a; text-decoration: none; }
+.th-v4:not(#_) .v4h-cm-more { display: flex; justify-content: center; padding-top: 12px; }
+.th-v4:not(#_) .v4h-cm-more a { padding: 8px 16px; border-radius: 10px; background: #f3f1ea; font-size: 14px; font-weight: 600; color: var(--v4-ink); text-decoration: none; }
+.th-v4:not(#_) .v4h-cm-none { padding: 18px 0; font-size: 14px; color: #6b706a; }
+
+@media (max-width: 700px) {
+  .th-v4:not(#_) .v4h-hd h1 { font-size: 36px; }
+  .th-v4:not(#_) .v4h-line { font-size: 16px; }
+  .th-v4:not(#_) .v4h-stats { gap: 4px 16px; font-size: 14px; } .th-v4:not(#_) .v4h-stats strong { font-size: 17px; }
+  .th-v4:not(#_) .v4h-search { flex: 1 1 100%; min-width: 0; height: 48px; }
+  .th-v4:not(#_) .v4h-picks { margin: 20px 0; }
+  .th-v4:not(#_) .v4h-boards { grid-template-columns: minmax(0, 1fr); }
+  .th-v4:not(#_) .tch-top .tch-rank { width: 24px; font-size: 26px; }
+  .th-v4:not(#_) .tch-top .tch-ph { width: 68px; height: 80px; }
+  .th-v4:not(#_) .tch-top .tch-stat { flex: 1 1 100%; max-width: none; }
+  .th-v4:not(#_) .v4h-cm { padding: 18px 16px; }
+}
+.th-v4:not(#_) .tch .v4h-picks-h h2, .th-v4:not(#_) .tch .v4h-cm-h h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+.th-v4:not(#_) .v4h-hd h1 .mk { white-space: nowrap; }
+@media (max-width: 700px) { .th-v4:not(#_) .tch .v4h-picks-h h2, .th-v4:not(#_) .tch .v4h-cm-h h2 { font-size: 21px; } }
+.th-v4:not(#_) .tch .tch-top .tch-top-h h2, .th-v4:not(#_) .tch .tch-card.v4h-cm .v4h-cm-h h2 { font-family: var(--v4-font); font-size: 24px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+.th-v4:not(#_) .tch-sbox .v4h-said .tch-sm { display: block; line-height: 1.5; }
+@media (max-width: 700px) { .th-v4:not(#_) .tch .tch-top .tch-top-h h2, .th-v4:not(#_) .tch .tch-card.v4h-cm .v4h-cm-h h2 { font-size: 21px; } }
+/* The older `.th-pk .tch h2 { 32px !important }` rule wins otherwise; the mock's section headings are 24px. */
+.th-v4:not(#_) .tch :is(.tch-top-h, .v4h-cm-h, .v4h-picks-h) h2 { font-size: 24px !important; }
+@media (max-width: 700px) { .th-v4:not(#_) .tch :is(.tch-top-h, .v4h-cm-h, .v4h-picks-h) h2 { font-size: 21px !important; } }
