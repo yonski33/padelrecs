@@ -985,3 +985,11 @@ body:has(.thc) .th-v4:not(#_) .th-head a.thc-stick-cta:hover, .th-v4:not(#_) .th
 /* The older `.th-pk .tch h2 { 32px !important }` rule wins otherwise; the mock's section headings are 24px. */
 .th-v4:not(#_) .tch :is(.tch-top-h, .v4h-cm-h, .v4h-picks-h) h2 { font-size: 24px !important; }
 @media (max-width: 700px) { .th-v4:not(#_) .tch :is(.tch-top-h, .v4h-cm-h, .v4h-picks-h) h2 { font-size: 21px !important; } }
+/* The catalogue's own search above the cards (owner 2026-12-05): the home hero search's look, filters as you type. */
+.th-v4:not(#_) .v4c-search { position: relative; display: flex; align-items: center; margin: 0 0 14px; }
+.th-v4:not(#_) .v4c-search input { flex: 1; min-width: 0; height: 52px; padding: 0 48px 0 18px; border: 1.5px solid var(--v4-ink); border-radius: 14px; background: #fff; font-family: var(--v4-font); font-size: 17px; color: var(--v4-ink); outline: none; -webkit-appearance: none; appearance: none; }
+.th-v4:not(#_) .v4c-search input::-webkit-search-cancel-button { display: none; }
+.th-v4:not(#_) .v4c-search input::placeholder { color: #7a807b; }
+.th-v4:not(#_) .v4c-search input:focus { box-shadow: 0 0 0 3px rgba(246, 223, 107, 0.7); }
+.th-v4:not(#_) .v4c-search .x { position: absolute; right: 10px; width: 32px; height: 32px; border-radius: 50%; background: #f3f1ea; font-size: 18px; line-height: 1; color: var(--v4-ink); cursor: pointer; }
+@media (max-width: 640px) { .th-v4:not(#_) .v4c-search input { height: 48px; font-size: 16px; } }

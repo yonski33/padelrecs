@@ -74,8 +74,7 @@ export function V4Catalog({ rows, pills, added, curated, shops }: { rows: Thread
   const sorts: [Mode, string][] = [...(pcts ? [["match", "Your match"] as [Mode, string]] : []), ["loved", "Most loved"], ["opinions", "Most opinions"], ...(anyPrice ? [["price", "Price"] as [Mode, string]] : [])];
   const active = [...chips.map(c => ({ key: `${c.k}:${c.v}`, label: c.v, off: () => toggle(c.k, c.v) })),
     ...picks.map(p => ({ key: `pick:${p}`, label: p, off: () => setPicks(x => x.filter(y => y !== p)) })),
-    ...(price ? [{ key: "price", label: price, off: () => setPrice(null) }] : []),
-    ...(words.length ? [{ key: "q", label: `“${l.q.trim()}”`, off: () => l.setQ("") }] : [])];
+    ...(price ? [{ key: "price", label: price, off: () => setPrice(null) }] : [])];
 
   return <main className="th-main v4c">
     <section className="v4c-top">
@@ -100,6 +99,11 @@ export function V4Catalog({ rows, pills, added, curated, shops }: { rows: Thread
           <div className="v4c-pr">{PRICES.map(([t]) => <button key={t} type="button" aria-pressed={price === t} onClick={() => { setPrice(p => p === t ? null : t); reset(); }}>{t}</button>)}</div></div>}
       </aside>
       <div className="v4c-main">
+        {/* The page's own search (owner 2026-12-05, in place of the header's): types filter the cards below as you go. */}
+        <form className="v4c-search" role="search" onSubmit={e => e.preventDefault()}>
+          <input type="search" value={l.q} onChange={e => { l.setQ(e.target.value); reset(); }} placeholder={`Search ${pool.length} ${W.items}`} aria-label={`Search ${W.items}`} autoComplete="off" enterKeyHint="search"/>
+          {l.q && <button type="button" className="x" aria-label="Clear search" onClick={() => { l.setQ(""); reset(); }}>×</button>}
+        </form>
         <div className="v4c-count"><span>{plural(list.length, W.item, W.items)}</span>
           {active.map(a => <button key={a.key} type="button" className="v4c-chip" onClick={() => { a.off(); reset(); }}>{a.label} <span aria-hidden="true">×</span><span className="sr">{`Remove ${a.label}`}</span></button>)}</div>
         {list.length > 0 ? <div className="v4c-grid">{list.slice(0, n).map(r => <Card key={r.id} r={r} pill={pills[r.id]} shop={shops[r.id]} match={by === "match" ? pcts?.get(r.id) ?? null : null}/>)}</div>

@@ -65,7 +65,7 @@ export default async function ThreadCatalog() {
   if (v4Site(niche.id)) {
     // The v4 catalogue (design 02): each card's price and shop, Amazon first (the home list's links, app/thread/row-links.ts).
     const d = await padelListData(), shops = await v4Shops(d.rows);
-    return <Shell active="rackets">{ld}<V4Catalog rows={d.rows} pills={d.pills} added={d.added} curated={d.curated} shops={shops}/></Shell>;
+    return <Shell active="rackets" search={false}>{ld}<V4Catalog rows={d.rows} pills={d.pills} added={d.added} curated={d.curated} shops={shops}/></Shell>;
   }
   const { brands, pills, added, curated, wire, skin, laptop, coffee, running, keyboard, monitor, camera, rows: listRows } = await padelListData();
   const lists = await threadRankings(), rankings = (niche.id === "audio" ? lists.map(l => l.slug).slice(0, 6) : niche.id === "simracing" ? SR_RANK_LINKS : niche.id === "tennis" ? TN_RANK_LINKS : niche.id === "pickleball" ? PB_RANK_LINKS : niche.id === "discgolf" ? DG_RANK_LINKS : niche.id === "skin" ? skinRankLinks(lists) : niche.id === "laptop" ? LT_RANK_LINKS : niche.id === "running" ? RN_RANK_LINKS : niche.id === "monitor" ? MN_RANK_LINKS : niche.id === "camera" ? CA_RANK_LINKS : RANK_LINKS).flatMap(s => { const l = lists.find(x => x.slug === s); return l ? [{ label: l.label, href: l.href }] : []; });
