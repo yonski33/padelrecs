@@ -156,7 +156,7 @@ export function ReviewRow({ c, owner, onChange, flair }: { c: RvCard; owner: boo
   // v16: an initials avatar beside each review (grey and blank when the review has no name).
   const av = name ? avatarOf(name) : null;
   return <article id={anchor} className="th7-rv th7-rv-av">
-    <span className={`th7-av${av ? "" : " none"}`} style={av ? { background: av.bg } : undefined} aria-hidden="true">{av?.init ?? ""}</span>
+    <span className={`th7-av${av ? "" : " none"}`} style={av ? { background: av.bg, color: "#fff" } : undefined} aria-hidden="true">{av?.init ?? ""}</span>
     <div className="th7-rv-b">
     <div className="th7-rv-top">{flair && <span className="th-flair review">Review</span>}{shown && <><strong>{shown}</strong>{c.member && <MemberMark/>}</>}{!name && c.info && <span className="th-rv-info">{c.info}</span>}
       {c.verdict && <span className={`th-vpill ${VERDICT[c.verdict][1]}`}>{VERDICT[c.verdict][0]}</span>}

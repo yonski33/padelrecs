@@ -31,7 +31,7 @@ export type CommunityPaddleView = {
   /** Catalog specs as [label, value] (weight, core thickness, surface, swing weight…). */ specs: [string, string][]; web: { sub: string; title: string; text: string; url: string }[];
 };
 type K = "positive" | "mixed" | "negative";
-const Av = ({ n }: { n: string }) => <span className="av" style={{ background: avOf(n) }}>{ini(n)}</span>;
+const Av = ({ n }: { n: string }) => <span className="av" style={{ background: avOf(n), color: "#fff" }}>{ini(n)}</span>;
 const Bar = ({ p }: { p: { pos: number; mix: number; neg: number } }) => <div className="bar"><i style={{ flex: p.pos, background: "#22c55e" }}/><i style={{ flex: p.mix, background: "#facc15" }}/><i style={{ flex: p.neg, background: "#ef4444" }}/></div>;
 const OWN_KEY = (id: string) => `pb-plays:${id}`;
 const SHOW = 3;

@@ -92,7 +92,7 @@ export function CommunityFeed({ id, model, cards, web, plastics }: { id: string;
   const toggle = (k: Flair) => start(PADEL && kind === k ? null : k);
   const close = () => { setComposing(false); setKind(null); rv.setOpen(false); rv.setError(""); };
 
-  const Av = ({ c, sm }: { c: C; sm?: boolean }) => { const a = avatarOf(commenterName(c.alias)); return <span className={`th7-av${sm ? " sm" : ""}`} style={{ background: a.bg }} aria-hidden="true">{a.init}</span>; };
+  const Av = ({ c, sm, p }: { c: C; sm?: boolean; p?: C }) => { const a = avatarOf(commenterName(c.alias), p ? commenterName(p.alias) : null); return <span className={`th7-av${sm ? " sm" : ""}`} style={{ background: a.bg, color: "#fff" }} aria-hidden="true">{a.init}</span>; };
   const textOf = (c: C) => t.editing?.id === c.id ? <div className="th-compose" style={{ margin: "4px 0" }}>
     <span className="th-as"><input defaultValue={t.draftName.current} maxLength={NAME_MAX} placeholder="Name or nickname" aria-label="Poster's name" autoFocus={t.editing.nameOnly} onChange={e => { t.draftName.current = e.target.value; t.setEditErr(""); }}/></span>
     {!t.editing.nameOnly && <textarea className="th-ta" rows={3} defaultValue={t.editing.text} maxLength={2000} aria-label="Edit post" onChange={e => { t.draft.current = e.target.value; }}/>}
@@ -122,7 +122,7 @@ export function CommunityFeed({ id, model, cards, web, plastics }: { id: string;
         <div className="th7-cm-act">{up(c)}<button type="button" className="reply" onClick={() => t.setReply(t.reply === c.id ? null : c.id)}>{t.reply === c.id ? "Cancel" : "Reply"}</button>{menu(c)}</div>
         {helpBox(c)}{flairBox(c)}
         {t.reply === c.id && box(`Reply to ${commenterName(c.alias)}`, "Reply", x => t.post(x, c.id), () => t.setReply(null))}
-        {rs.length > 0 && <div className="th7-replies">{rs.map(r => <div key={r.id} id={`cm-${r.id}`} className="th7-cm sm"><Av c={r} sm/>
+        {rs.length > 0 && <div className="th7-replies">{rs.map(r => <div key={r.id} id={`cm-${r.id}`} className="th7-cm sm"><Av c={r} p={c} sm/>
           <div className="th7-cm-body">
             {head(r)}{textOf(r)}
             <div className="th7-cm-act">{up(r)}<button type="button" className="reply" onClick={() => t.setReply(t.reply === r.id ? null : r.id)}>{t.reply === r.id ? "Cancel" : "Reply"}</button>{menu(r)}</div>

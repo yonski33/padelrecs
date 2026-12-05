@@ -13,7 +13,7 @@ export function QuestionRow({ q, now }: { q: Question; now: number }) {
   const who = commenterName(q.alias), a = avatarOf(who);
   const go = q.answers > 0 ? th(`${q.racket.href}#cm-${q.id}`) : th(`${q.racket.href}#reply-${q.id}`);
   return <article className="th7-cm thq-row">
-    <span className="th7-av" style={{ background: a.bg }} aria-hidden="true">{a.init}</span>
+    <span className="th7-av" style={{ background: a.bg, color: "#fff" }} aria-hidden="true">{a.init}</span>
     <div className="th7-cm-body">
       <div className="th7-cm-head"><span className="th-flair question">Question</span><strong>{who}</strong>
         {q.info && <span className="th-rv-info">{q.info}</span>}<span><Ago at={q.at} initial={ago(q.at, now)}/></span></div>

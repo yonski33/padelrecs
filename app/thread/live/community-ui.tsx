@@ -5,9 +5,10 @@ import { CW } from "../../../lib/thread/community-words";
 import { niche } from "../../../lib/niche";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ForumKind } from "../../../lib/thread/forum";
+import { avatarBg, avatarStyle } from "../../../lib/thread/avatar";
 
-const AV = ["#fef3c7", "#fce7f3", "#dbeafe", "#e0f2fe", "#dcfce7", "#ede9fe", "#ffe4c7", "#ccfbf1"];
-export const avOf = (n: string) => AV[[...n].reduce((s, c) => s + c.charCodeAt(0), 0) % AV.length]!;
+// One strong tone per name with white letters, shared with every other avatar (lib/thread/avatar.ts, owner 2026-12-06).
+export const avOf = (n: string, not?: string | null) => avatarBg(n, not);
 /** Initials: two words give their first letters (Rob Castillo: RC), one word its first two (Mira: MI). */
 export const ini = (n: string) => { const w = n.replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/).filter(Boolean);
   return ((w.length > 1 ? w[0]![0]! + w[1]![0]! : (w[0] ?? n).slice(0, 2)) || "?").toUpperCase(); };
@@ -18,7 +19,8 @@ export const FLAIR_PICK: ForumKind[] = ["question", "review", "tip", "bag", "dis
 export const FLAIR_FILTER: ForumKind[] = ["question", "review", "tip", "bag", "deal", "discussion"];
 export const RULES = CW.rules;
 
-export const Av = ({ n, md = false }: { n: string; md?: boolean }) => <span className={`av${md ? " md" : ""}`} style={{ background: avOf(n) }} aria-hidden="true">{ini(n)}</span>;
+/** `not`: the parent reply's name, so a reply never shares its parent's tone; `bg`: a tone picked for the whole thread (threadTones). */
+export const Av = ({ n, md = false, not, bg }: { n: string; md?: boolean; not?: string | null; bg?: string }) => <span className={`av${md ? " md" : ""}`} style={avatarStyle(n, not, bg)} aria-hidden="true">{ini(n)}</span>;
 export const Flair = ({ k }: { k: ForumKind | null }) => k ? <span className={`flair f-${k}`}>{FLAIR[k]}</span> : null;
 /** The text font: Noto Sans on PickleballRecs, Barlow on SkinRecs (its soft look; headings use the site's Bricolage).
  *  Schibsted Grotesk for the Discussions feed on every site (owner mockup 2026-12-04). */

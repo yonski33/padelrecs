@@ -71,7 +71,7 @@ export default async function ThreadStoryPage({ params }: P) {
             <header className="ths3-post-head">
               {topic && <span className="ths3-topic lg">{topic}</span>}
               <h1 className="th-h1">{s.title}</h1>
-              <span className="by"><span className="th7-av" style={{ background: av.bg }} aria-hidden="true">{av.init}</span><strong>{s.author.name}</strong><MemberMark/>
+              <span className="by"><span className="th7-av" style={{ background: av.bg, color: "#fff" }} aria-hidden="true">{av.init}</span><strong>{s.author.name}</strong><MemberMark/>
                 <span>{[who, day(s.at), `${read} min read`, s.editedAt ? `edited ${day(s.editedAt)}` : null].filter(Boolean).map(t => ` · ${t}`).join("")}</span></span>
             </header>
             <StoryBody body={s.body} points/>
@@ -86,7 +86,7 @@ export default async function ThreadStoryPage({ params }: P) {
         </div>
         <aside className="ths3-side sticky">
           <section className="th-card ths3-box">
-            <span className="ths3-author"><span className="th7-av xl" style={{ background: av.bg }} aria-hidden="true">{av.init}</span>
+            <span className="ths3-author"><span className="th7-av xl" style={{ background: av.bg, color: "#fff" }} aria-hidden="true">{av.init}</span>
               <span><strong>{s.author.name}</strong><small>{counts}</small></span></span>
             {who && <p>{who}</p>}
           </section>

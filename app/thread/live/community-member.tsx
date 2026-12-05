@@ -25,7 +25,7 @@ export function CommunityMember({ d }: { d: MemberView }) {
   return <div className="cv"><div className="page">
     <main style={{ paddingTop: 0 }}>
       <div className="crumbs"><a href="/discussions">Discussions</a>{` › Members › ${d.name}`}</div>
-      <section className="panel"><div className="prof"><span className="big" style={{ background: avOf(d.name) }} aria-hidden="true">{ini(d.name)}</span>
+      <section className="panel"><div className="prof"><span className="big" style={{ background: avOf(d.name), color: "#fff" }} aria-hidden="true">{ini(d.name)}</span>
         <div className="nm"><h1>{d.name}</h1><div className="sub">{d.member && <span className="mem">✓ Member</span>}
           {(d.level || d.side) && <span>{d.level && <b>{d.level}</b>}{d.level && d.side ? " · " : ""}{d.side?.toLowerCase()}</span>}
           {d.joined && <span>{`Joined ${d.joined}`}</span>}</div></div>

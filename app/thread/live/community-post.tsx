@@ -11,6 +11,7 @@ import { savedName, saveName } from "./name";
 import { memberHref, memberSlug, type ForumKind } from "../../../lib/thread/forum";
 import { NAME_MAX } from "../../../lib/thread/display-name";
 import { Av, Bar, Flair, MoreMenu, RULES, RepliesPill, Rules, TypePill, copyLink, plural, useToast } from "./community-ui";
+import { threadTones } from "../../../lib/thread/avatar";
 import { niche } from "../../../lib/niche";
 import { v4Site } from "../../../lib/thread/sites";
 import { ModPanel, useOwner, type ModDone } from "./community-mod";
@@ -89,8 +90,12 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
   // The feed's "Reply" link lands here as #reply: open the reply box straight away.
   useEffect(() => { if (location.hash === "#reply") openForm(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const postWho = ov.post?.who ?? nm(d.who);
+  // One colour per person in this thread, all different for the first twelve (owner 2026-12-06): post author first, then
+  // the replies in posting order, so switching Newest / Oldest never repaints anyone.
+  const tones = threadTones([postWho, ...(function walk(rs: PostReply[]): string[] { return rs.flatMap(r => [r.who, ...walk(r.kids)]); })(sort === "new" ? [...list].reverse() : list)]);
+  const tone = (n: string) => tones.get(n.toLowerCase());
   const share = (hash = "") => copyLink(`${location.pathname}${hash}`, toast.show);
-  const head = (r: PostReply, md: boolean) => <div className="hd"><Av n={r.who} md={md}/><div className="meta"><b><Who n={r.who}/></b>{r.playsIt && <span className="own">{CW.owns}</span>}
+  const head = (r: PostReply, md: boolean, up?: string) => <div className="hd"><Av n={r.who} md={md} not={up} bg={tone(r.who)}/><div className="meta"><b><Who n={r.who}/></b>{r.playsIt && <span className="own">{CW.owns}</span>}
     {r.level && <span className="lvl">{r.level}</span>}<span className="dot">{r.ago}</span></div></div>;
   const inline = (r: PostReply) => open === r.id && <div className="ib">
     <input id="kin" autoFocus value={kid} onChange={e => setKid(e.target.value)} placeholder={`Reply to ${r.who}…`} maxLength={2000}
@@ -101,12 +106,12 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
     onDone={done(r.id, r.who)} onClose={() => setMod(null)} toast={toast.show}/>;
   const toggle = (id: string) => { setOpen(open === id ? null : id); setKid(""); };
   // Each reply answers itself: its Reply button opens the box right under it and the answer nests under it, at any depth.
-  const one = (r: PostReply, depth = 0): ReactNode => { const shut = !!closed[r.id], kids = r.kids.length > 0, canReply = !r.id.startsWith("new-");
-    return <div key={r.id} className="cm" id={`r-${r.id}`}>{head(r, true)}
+  const one = (r: PostReply, depth = 0, up: string = postWho): ReactNode => { const shut = !!closed[r.id], kids = r.kids.length > 0, canReply = !r.id.startsWith("new-");
+    return <div key={r.id} className="cm" id={`r-${r.id}`}>{head(r, true, up)}
       {!shut && <div className={kids ? "bd hk" : "bd"}><p>{r.body}</p><div className="ca">{canReply && <button type="button" className="act" onClick={() => toggle(r.id)}>Reply</button>}
         <button type="button" className="act" onClick={() => share(`#r-${r.id}`)}>Share</button>{modBtn(r)}
         {kids && <button type="button" className="coll" onClick={() => setClosed(c => ({ ...c, [r.id]: true }))}>⊖ Hide replies</button>}</div>{inline(r)}{modOf(r)}</div>}
-      {!shut && kids && <div className={depth >= DEPTH_CAP ? "kids flat" : "kids"}>{r.kids.map(k => one(k, depth + 1))}</div>}
+      {!shut && kids && <div className={depth >= DEPTH_CAP ? "kids flat" : "kids"}>{r.kids.map(k => one(k, depth + 1, r.who))}</div>}
       {shut && <div style={{ paddingLeft: 40 }}><button type="button" className="coll" onClick={() => setClosed(c => ({ ...c, [r.id]: false }))}>{`⊕ Show ${plural(size(r) + 1, "reply", "replies")}`}</button></div>}
     </div>; };
   if (V4) {
@@ -118,21 +123,21 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
       top={!name.trim() ? nameRow() : null} onCancel={() => { setOpen(null); setKid(""); }} onSubmit={async () => { if (await send(kid, r)) { setKid(""); setOpen(null); } }} busy={busy} submit="Reply"/></div>;
     const meta = (x: PostReply) => <span className="d4-rm"><b><Who n={x.who}/></b>{x.playsIt && <span className="own">{CW.owns}</span>}{x.level && <span className="lvl">{x.level}</span>}{` · ${x.ago}`}</span>;
     // One reply and, under it, its own replies (any depth; past DEPTH_CAP they stop stepping right). Reply opens the box under this reply.
-    const four = (r: PostReply, depth = 0): ReactNode => { const shut = !!closed[r.id], kids = r.kids.length > 0, top = depth === 0;
+    const four = (r: PostReply, depth = 0, up: string = postWho): ReactNode => { const shut = !!closed[r.id], kids = r.kids.length > 0, top = depth === 0;
       return <div key={r.id} className={`${top ? "d4-r" : "d4-k"}${kids && !shut ? " open" : ""}`} id={`r-${r.id}`}>
-        <div className={top ? "d4-rr" : "d4-kr"}><Av n={r.who}/><div className="d4-rb">{meta(r)}<div className="d4-tx"><Rich text={r.body}/></div>
+        <div className={top ? "d4-rr" : "d4-kr"}><Av n={r.who} not={up} bg={tone(r.who)}/><div className="d4-rb">{meta(r)}<div className="d4-tx"><Rich text={r.body}/></div>
           <div className="d4-ra">{!r.id.startsWith("new-") && <button type="button" onClick={() => toggle(r.id)}>Reply</button>}
             {kids && <button type="button" className="q" onClick={() => setClosed(c => ({ ...c, [r.id]: !shut }))}>{shut ? `Show ${plural(size(r), "reply", "replies")}` : "Hide replies"}</button>}
             <MoreMenu items={[{ label: "Share", onClick: () => share(`#r-${r.id}`) }, owner && !r.id.startsWith("new-") && { label: "Moderate", onClick: () => setMod(mod === r.id ? null : r.id) }]}/></div>
           {inline4(r)}{modOf(r)}</div></div>
-        {kids && !shut && <div className={depth >= DEPTH_CAP ? "d4-kids flat" : "d4-kids"}>{r.kids.map(k => four(k, depth + 1))}</div>}
+        {kids && !shut && <div className={depth >= DEPTH_CAP ? "d4-kids flat" : "d4-kids"}>{r.kids.map(k => four(k, depth + 1, r.who))}</div>}
       </div>; };
     return <div className="cv"><div className="page pg d4">
       <main>
         <div className="d4-crumbs">{"← "}<a href="/discussions">Discussions</a>{d.crumbType && <>{" / "}<a href={d.crumbType.href}>{d.crumbType.label}</a></>}</div>
         {ov.post?.gone ? <article className="d4-card d4-op"><p style={{ margin: 0 }}>{ov.post.gone === "blocked" ? "Member blocked. Their posts leave the community once the page refreshes." : ov.post.gone === "hidden" ? "Post hidden from the site." : "Post deleted."}{" "}
           <a href="/discussions" style={{ textDecoration: "underline" }}>Back to discussions</a></p></article> : <article className="d4-card d4-op">
-          <div className="d4-oph"><Av n={postWho} md/><span className="w"><b><Who n={postWho}/>{d.playsIt && <span className="own">{CW.owns}</span>}{d.level && <span className="lvl">{d.level}</span>}</b><span>{d.ago}</span></span>
+          <div className="d4-oph"><Av n={postWho} md bg={tone(postWho)}/><span className="w"><b><Who n={postWho}/>{d.playsIt && <span className="own">{CW.owns}</span>}{d.level && <span className="lvl">{d.level}</span>}</b><span>{d.ago}</span></span>
             <TypePill k={d.flair}/>
             <MoreMenu label="Share, report, moderate" items={[{ label: "Share", onClick: () => share() }, { label: "Report", href: "/contact" },
               owner && (d.mod.kind ? { label: "Moderate", onClick: () => setMod(mod === "post" ? null : "post") } : { label: "Edit review", href: `/funtimes/edit-review?type=player&id=${encodeURIComponent(d.mod.id)}` })]}/></div>
@@ -181,7 +186,7 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
       <div className="crumbs"><a href="/discussions">Discussions</a>{d.crumbType && <>{" › "}<a href={d.crumbType.href}>{d.crumbType.label}</a></>}{d.paddle ? ` › ${d.paddle.name}` : ""}</div>
       {ov.post?.gone ? <article className="panel"><p style={{ margin: 0 }}>{ov.post.gone === "blocked" ? "Member blocked. Their posts leave the community once the page refreshes." : ov.post.gone === "hidden" ? "Post hidden from the site." : "Post deleted."}{" "}
         <a href="/discussions" style={{ textDecoration: "underline" }}>Back to discussions</a></p></article> : <article className="panel">
-        <div className="ph"><a className="back" href="/discussions" aria-label="Back to discussions">←</a><div className="meta"><Av n={postWho} md/>
+        <div className="ph"><a className="back" href="/discussions" aria-label="Back to discussions">←</a><div className="meta"><Av n={postWho} md bg={tone(postWho)}/>
           <span><b><Who n={postWho}/></b> {d.playsIt && <span className="own">{CW.owns}</span>} {d.level && <span className="lvl">{d.level}</span>}<br/>
             <span>{d.ago} in <a href="/discussions" style={{ color: "var(--ink)", fontWeight: 600 }}>Discussions</a></span></span></div></div>
         <h1 className="pt">{ov.post?.title ?? d.title}</h1>
