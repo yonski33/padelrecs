@@ -562,7 +562,7 @@ body:has(.cv > .page.d4), body:has(.cv > .page.d4) .th { background: #f3f1ea; }
 /* The whole card opens the post; links and buttons inside sit above. */
 .cv .d4-go::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
 .cv .d4-go:hover { color: inherit; }
-.cv .d4-post :is(.d4-pad, .d4-rp, .d4-more, .own) { position: relative; z-index: 1; }
+.cv .d4-post :is(.d4-pad, .d4-rp, .d4-reply, .d4-more, .own) { position: relative; z-index: 1; }
 .cv .d4-pad { align-self: flex-start; display: flex; gap: 10px; align-items: center; padding: 6px 12px 6px 6px; border: 1px solid #e0ddd2; border-radius: 12px; background: #fbfaf6; }
 .cv .d4-pad:hover { border-color: #c9c6b9; }
 .cv .d4-pad img, .cv .d4-pad .ph0 { flex: none; width: 26px; height: 32px; border-radius: 6px; background: #f1efe8; object-fit: contain; mix-blend-mode: multiply; }
@@ -573,6 +573,10 @@ body:has(.cv > .page.d4), body:has(.cv > .page.d4) .th { background: #f3f1ea; }
 .cv .d4-rp:not(#_) { display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; color: var(--ink); background: #f3f1ea; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
 .cv .d4-rp.hot:not(#_) { color: #2e6b4f; background: #e3f3e8; }
 .cv .d4-rp:hover { filter: brightness(0.97); color: var(--ink); } .cv .d4-rp.hot:hover { color: #2e6b4f; }
+/* A plain "Reply" next to the replies pill (owner 2026-12-05: visible on every post, like the old AudioRecs feed). */
+.cv .d4-reply:not(#_) { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--meta); padding: 4px 2px; }
+.cv .d4-reply::before { content: "↩"; font-size: 14px; line-height: 1; }
+.cv .d4-reply:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .cv .d4-more:not(#_) { margin: 0 0 0 auto; position: relative; display: flex; align-items: center; }
 .cv .d4-more summary { list-style: none; cursor: pointer; font-size: 16px; letter-spacing: 1px; color: var(--meta); padding: 2px 6px; border-radius: 6px; line-height: 1; }
 .cv .d4-more summary::-webkit-details-marker { display: none; }
@@ -586,7 +590,7 @@ body:has(.cv > .page.d4), body:has(.cv > .page.d4) .th { background: #f3f1ea; }
 /* Side */
 .cv .d4-side { display: flex; flex-direction: column; gap: 16px; }
 .cv .d4-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; }
-.cv.cv .d4-card h3, .cv.cv .d4-rules h3 { margin: 0 0 8px; font-family: var(--font); font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); text-transform: none; }
+.cv.cv .d4-card h3 { margin: 0 0 8px; font-family: var(--font); font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); text-transform: none; }
 .cv .d4-side > .d4-card:has(.d4-talk) { padding-bottom: 8px; }
 .cv .d4-talk { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #efede6; }
 .cv .d4-talk:hover b { color: #2e6b4f; }
@@ -598,11 +602,9 @@ body:has(.cv > .page.d4), body:has(.cv > .page.d4) .th { background: #f3f1ea; }
 .cv .d4-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .cv .d4-chips a { font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid #e0ddd2; background: #fbfaf6; }
 .cv .d4-chips a:hover { border-color: var(--ink); color: var(--ink); }
-.cv .d4-rules { display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #1c2b25; border-radius: 16px; }
-.cv.cv .d4-rules h3 { color: #f7f6f1; margin: 0; }
-.cv .d4 :is(.d4-rules, .d4-rules2) ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.cv .d4 :is(.d4-rules, .d4-rules2) li { display: flex; gap: 10px; font-size: 14px; line-height: 1.4; color: #f7f6f1; }
-.cv .d4 :is(.d4-rules, .d4-rules2) li b { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #f6df6b; color: #1c2b25; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.cv .d4 .d4-rules2 ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.cv .d4 .d4-rules2 li { display: flex; gap: 10px; font-size: 14px; line-height: 1.4; color: #f7f6f1; }
+.cv .d4 .d4-rules2 li b { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #f6df6b; color: #1c2b25; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 .cv .d4-card.d4-rules2 { background: #fbfaf6; padding: 16px 18px; } .cv.cv .d4-rules2 h3 { font-size: 15px; }
 .cv .d4 .d4-rules2 ol { gap: 9px; } .cv .d4 .d4-rules2 li { color: var(--text); } .cv .d4 .d4-rules2 li b { width: 18px; height: 18px; background: #f6eebf; font-weight: 700; }
 /* Thread */

@@ -79,6 +79,8 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
   };
   const openForm = () => { setForm(true); document.getElementById("replies")?.scrollIntoView({ behavior: "smooth", block: "start" });
     setTimeout(() => document.getElementById(!me && !name.trim() ? "rn" : "rin")?.focus({ preventScroll: true }), 300); };
+  // The feed's "Reply" link lands here as #reply: open the reply box straight away.
+  useEffect(() => { if (location.hash === "#reply") openForm(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const postWho = ov.post?.who ?? nm(d.who);
   const share = (hash = "") => copyLink(`${location.pathname}${hash}`, toast.show);
   const head = (r: PostReply, md: boolean) => <div className="hd"><Av n={r.who} md={md}/><div className="meta"><b><Who n={r.who}/></b>{r.playsIt && <span className="own">{CW.owns}</span>}
