@@ -798,3 +798,19 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
   .th-v4:not(#_) .v4p-bl .v4f-out { order: 4; }
   .th-v4:not(#_) .v4p-bl .v4f-out:has(> .v4f-hint:only-child) { order: 1; margin-top: -6px; }
 }
+
+/* The fit check's match pill in the v4 look (owner 2026-12-05: the yellow pill with the ink ring was the older design):
+   a soft tinted chip, no outline, tone by fit. */
+.th-v4:not(#_) .v4f-out .thc-fit-pct { flex: none; border: 0; border-radius: 999px; padding: 3px 10px; font-family: var(--v4-font); font-size: 13px; font-weight: 700; line-height: 18px; background: #f1efe8; color: #4a514c; }
+.th-v4:not(#_) .v4f-out .thc-fit-pct.g { background: #e3f0e7; color: #2e6b4f; }
+.th-v4:not(#_) .v4f-out .thc-fit-pct.y { background: #f8efc9; color: #7a5d0e; }
+.th-v4:not(#_) .v4f-out .thc-fit-pct.r { background: #f6e4e0; color: #9a4434; }
+
+/* The sticky header's name and shop button in the v4 look (owner 2026-12-05): the page's own dark button, the body font. */
+.th-v4:not(#_) .thc-stick-n { font-family: var(--v4-font); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--v4-ink); }
+.th-v4:not(#_) .thc-stick-p { font-family: var(--v4-font); color: var(--v4-mute); }
+body:has(.thc) .th-v4:not(#_) .th-head a.thc-stick-cta, .th-v4:not(#_) .th-head a.thc-stick-cta { border: 0; border-radius: 10px; padding: 8px 16px; background: var(--v4-ink); color: #fff; font-family: var(--v4-font); font-size: 14px; font-weight: 600; line-height: 18px; }
+body:has(.thc) .th-v4:not(#_) .th-head a.thc-stick-cta:hover, .th-v4:not(#_) .th-head a.thc-stick-cta:hover { background: #2e3a34; }
+@media (max-width: 639px) { .th-v4:not(#_) .thc-stick-n { font-size: 14px; } .th-v4:not(#_) .th-head a.thc-stick-cta { padding: 6px 12px; font-size: 13px; } }
+/* Phones: the picked result's desktop row 3 kept it between the level and want buttons; let the order rules place it. */
+@media (max-width: 700px) { .th-v4:not(#_) .v4p-bl .v4f-out:not(:has(> .v4f-hint:only-child)) { grid-column: 1; grid-row: auto; } }
