@@ -744,7 +744,14 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
 .th-v4:not(#_) .v4p-vote .th-poll > .th-poll-head { display: none; }
 .th-v4:not(#_) .v4p-vote .th-popt em, .th-v4:not(#_) .v4p-vote .th-popt em span { color: #6b706a; }
 /* Is it right for me? inside The bottom line (owner 2026-12-05): no frame of its own, a divider above it. */
-.th-v4:not(#_) .v4p-bl .v4f { border: 0; border-top: 1px solid var(--v4-div); border-radius: 0; padding: 18px 0 0; margin-top: 4px; background: none; }
+.th-v4:not(#_) .v4p-bl .v4f { border: 0; border-top: 1px solid var(--v4-line); border-radius: 0 0 16px 16px; background: #faf9f5;
+  margin: 8px -28px -24px; padding: 16px 28px 18px; display: grid; grid-template-columns: 140px max-content minmax(0, 1fr); align-items: center; gap: 2px 18px; }
+.th-v4:not(#_) .v4p-bl .v4f-t { grid-column: 1; grid-row: 1; }
+.th-v4:not(#_) .v4p-bl .v4f-out { grid-column: 1; grid-row: 2; font-size: 13px; line-height: 18px; }
+.th-v4:not(#_) .v4p-bl .v4f-track { grid-column: 2; grid-row: 1 / span 2; background: #efede5; }
+.th-v4:not(#_) .v4p-bl .v4f-pills { grid-column: 3; grid-row: 1 / span 2; }
+/* Once a level or want is picked the read-out is a full sentence: give it the whole width under the controls. */
+.th-v4:not(#_) .v4p-bl .v4f-out:not(:has(> .v4f-hint:only-child)) { grid-column: 1 / -1; grid-row: 3; }
 /* What each source found, tighter (owner 2026-12-05): the rows in one framed box, smaller type, the arrow in a small grey
    circle, the button in a light footer strip. */
 .th-v4:not(#_) .v4p-srcs > .thc-h { padding: 0 0 14px; }
@@ -782,4 +789,12 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
   .th-v4:not(#_) .v4-rv-p { order: 4; }
   .th-v4:not(#_) .v4-rv-best { order: 5; }
   .th-v4:not(#_) .v4-rv-links { order: 6; }
+}
+@media (max-width: 700px) {
+  .th-v4:not(#_) .v4p-bl .v4f { margin: 8px -16px -18px; padding: 14px 16px 16px; border-radius: 0 0 14px 14px; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .th-v4:not(#_) .v4p-bl :is(.v4f-t, .v4f-out, .v4f-track, .v4f-pills) { grid-column: 1; grid-row: auto; }
+  .th-v4:not(#_) .v4p-bl .v4f-track { justify-self: start; order: 2; }
+  .th-v4:not(#_) .v4p-bl .v4f-pills { order: 3; }
+  .th-v4:not(#_) .v4p-bl .v4f-out { order: 4; }
+  .th-v4:not(#_) .v4p-bl .v4f-out:has(> .v4f-hint:only-child) { order: 1; margin-top: -6px; }
 }
