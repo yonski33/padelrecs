@@ -1,7 +1,7 @@
 // The v4 rankings hub (owner mock "PickleballRecs Rankings Hub", 2026-12-05), PickleballRecs (lib/thread/sites.ts v4Site):
 // "Paddle rankings" with the marker, jump chips to every list, Best overall as a big card with its top 3 (photo, how many
 // loved it, the loved/mixed/not bar), then "Find the right fit": a card per other list with its blurb and top 3. Real lists
-// and counts only (rankings-data.ts); CSS in v4.css (.v4k).
+// and counts only (rankings-data.ts); CSS in v4.css (.v4rh; .v4k is the creators index).
 import { th } from "../../../lib/thread/look";
 import { withoutYear } from "../../../lib/brand-name";
 import { niche } from "../../../lib/niche";
@@ -13,17 +13,17 @@ import type { ThreadRow } from "../ui";
 export function HubV4({ lists, rows, how }: { lists: ThreadRanking[]; rows: Map<string, ThreadRow>; how: string }) {
   const shown = lists.filter(l => !l.kids && l.ids.length > 0), top = shown[0], rest = shown.slice(1);
   const row = (id: string) => rows.get(id);
-  return <main className="th-main v4k">
-    <section className="v4k-head">
+  return <main className="th-main v4rh">
+    <section className="v4rh-head">
       <h1>{`${W.item.charAt(0).toUpperCase()}${W.item.slice(1)} `}<span className="mk">rankings</span></h1>
       <p>{`Every list is ordered by how many ${W.people} loved each ${W.item}. Start with the overall favourites, or pick what matters to you.`}</p>
     </section>
-    <nav className="v4k-jump" aria-label="All rankings">{shown.map(l => <a key={l.slug} href={th(l.href)}>{l.short ?? l.label}</a>)}</nav>
-    {top && <section className="v4k-top">
-      <div className="v4k-top-h"><div><span className="k">MOST LOVED OVERALL</span><h2>{top.short ?? top.label}</h2></div>
+    <nav className="v4rh-jump" aria-label="All rankings">{shown.map(l => <a key={l.slug} href={th(l.href)}>{l.short ?? l.label}</a>)}</nav>
+    {top && <section className="v4rh-top">
+      <div className="v4rh-top-h"><div><span className="k">MOST LOVED OVERALL</span><h2>{top.short ?? top.label}</h2></div>
         <a href={th(top.href)}>{`See all ${top.ids.length} →`}</a></div>
-      <div className="v4k-top-g">{top.ids.slice(0, 3).map((id, i) => { const r = row(id); if (!r) return null; const o = r.pos + r.mix + r.neg;
-        return <a key={id} className="v4k-p" href={th(r.href)}>
+      <div className="v4rh-top-g">{top.ids.slice(0, 3).map((id, i) => { const r = row(id); if (!r) return null; const o = r.pos + r.mix + r.neg;
+        return <a key={id} className="v4rh-p" href={th(r.href)}>
           <span className={`n${i === 0 ? " g" : ""}`}>{i + 1}</span>
           <span className="ph">{r.pic ? <img src={r.pic} alt="" loading="lazy"/> : null}</span>
           <span className="tx"><b>{withoutYear(r.name)}</b>
@@ -31,12 +31,12 @@ export function HubV4({ lists, rows, how }: { lists: ThreadRanking[]; rows: Map<
               <span className="bar" aria-label={`${r.pos} loved, ${r.mix} mixed, ${r.neg} not for me`}><i className="p" style={{ flex: r.pos }}/><i className="m" style={{ flex: r.mix }}/><i className="x" style={{ flex: r.neg }}/></span></>}</span>
         </a>; })}</div>
     </section>}
-    {rest.length > 0 && <section className="v4k-fit"><h2>Find the right fit</h2>
-      <div className="v4k-g">{rest.map(l => <a key={l.slug} className="v4k-c" href={th(l.href)}>
+    {rest.length > 0 && <section className="v4rh-fit"><h2>Find the right fit</h2>
+      <div className="v4rh-g">{rest.map(l => <a key={l.slug} className="v4rh-c" href={th(l.href)}>
         <span className="t"><b>{l.short ?? l.label}</b>{l.blurb && <span>{l.blurb}</span>}</span>
         <span className="rows">{l.ids.slice(0, 3).map((id, i) => { const r = row(id); return r ? <span key={id} className={i === 0 ? "f" : undefined}><i>{i + 1}</i>{withoutYear(r.name)}</span> : null; })}</span>
         <span className="go">See the full list →</span></a>)}</div>
     </section>}
-    <p className="v4k-note">{`No brand pays for a spot.${amazonLinksOn() ? ` Shop links may earn ${niche.site.name} a commission and never change the order.` : ""} `}<a href={th(how)}>How rankings work</a></p>
+    <p className="v4rh-note">{`No brand pays for a spot.${amazonLinksOn() ? ` Shop links may earn ${niche.site.name} a commission and never change the order.` : ""} `}<a href={th(how)}>How rankings work</a></p>
   </main>;
 }
