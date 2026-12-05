@@ -153,7 +153,7 @@ export const creatorPageOn = (nicheId: string) => CREATOR_PAGE[nicheId] ?? false
  *  use pickleball from now on as the default copy for the sites"): false brings back padel's v3 home. */
 // SkinRecs (2026-11-26, PM brief: the whole site onto the PickleballRecs template, its own soft look): false brings back its v3 home.
 // RunningRecs (2026-12-03): the community home, as PickleballRecs and SkinRecs.
-export const CREATOR_HOME: Record<string, boolean> = { pickleball: true, padel: true, laptop: true, skin: true, coffee: true, running: true, keyboard: true, monitor: true, camera: true };
+export const CREATOR_HOME: Record<string, boolean> = { pickleball: true, padel: true, laptop: true, skin: true, coffee: true, running: true, keyboard: true, monitor: true, camera: true, audio: true };
 export const creatorHomeOn = (nicheId: string) => creatorPageOn(nicheId) && (CREATOR_HOME[nicheId] ?? false);
 export const CREATOR_MIN_REVIEWS = 3;
 /** Creator (reviewer) pages at /creators and /creators/<slug> (owner 2026-11-27, PickleballRecs pilot): one per creator with
@@ -217,5 +217,6 @@ export const creatorPlainSite = (nicheId: string) => CREATOR_PLAIN_SITES.include
 // their own v4 template (owner mock "SkinRecs Home"); the code for them (grouped rankings hub, site fit checks) is ready.
 // SkinRecs (owner 2026-12-05): v4 with its own home (the "SkinRecs Home" mock: skin hero, Step by step tiles, medical note).
 // CoffeeRecs (owner 2026-12-05, "yes lets go"): the same non-sport home, with tiles per category.
-export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee"];
+// AudioRecs (owner 2026-12-05, "Start AudioRecs"): onto the template (creators home, shared look) and the same non-sport home.
+export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio"];
 export const v4Site = (id: string) => V4_SITES.includes(id);
