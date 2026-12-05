@@ -16,6 +16,7 @@ import { countsLine, opinionsLabel, siteSentiment } from "../../../lib/thread/si
 import { W } from "../../../lib/thread/words";
 import { niche } from "../../../lib/niche";
 import { v4Site } from "../../../lib/thread/sites";
+import { RacketSearch } from "../../racket-search";
 /** The v4 look (owner handoff 2026-12-04): plain rank numbers, "N opinions", no level icons, "Fine-tune". */
 const V4 = v4Site(niche.id);
 import { LAPTOP_CATEGORIES } from "../../../lib/niche/laptop";
@@ -129,9 +130,11 @@ const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 import type { RowExtra as HomeExtra } from "../../../lib/thread/creator-home";
 export type { HomeExtra };
 
-export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, after, side, laptop, skin, coffee, running, keyboard, monitor, camera }: {
+export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, after, side, before, said = 0, laptop, skin, coffee, running, keyboard, monitor, camera }: {
   rows: ThreadRow[]; extra: Record<string, HomeExtra>; curated: string[]; added: Record<string, string>;
   /** "247 reviews summarised". */ total: string; brands: string[]; after: ReactNode; side: ReactNode;
+  /** v4 (owner mock "PickleballRecs Home v4", 2026-12-05): Top picks between the quick match and the list. */ before?: ReactNode;
+  /** v4: the player opinions and votes behind the page, for the hero's stat line. */ said?: number;
   /** LaptopRecs: its quick match inputs (live/laptop-match.tsx); the bar is its own. */ laptop?: LaptopWire[];
   /** SkinRecs: its quick match inputs (live/skin-match.tsx, My skin · I want to · Sensitive skin). */ skin?: SkinWire[];
   /** CoffeeRecs: its quick match inputs (live/coffee-match.tsx, I make · I want · Quiet). */ coffee?: CoffeeWire[];
@@ -160,7 +163,17 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
   const sortLabel = l.sorts.find(([k]) => k === l.sort)?.[1] ?? l.sorts[0][1];
   return <>
     <section className="tch-hero">
-      <div className="tch-hero-top">
+      {V4 ? <div className="v4h-top">
+        <div className="v4h-hd">
+          <h1>{`Find a ${HS.one} that ${W.people} `}<span className="mk">actually love</span></h1>
+          <span className="v4h-line">{`Real opinions and votes from ${W.people}, summed up per ${HS.one}. No brand pays for a spot.`}</span>
+          <div className="v4h-stats">{said > 0 && <span><strong>{said.toLocaleString("en-US")}</strong>{` ${W.person} opinions and votes`}</span>}
+            {total && <span><strong>{total.split(" ")[0]}</strong>{` ${total.split(" ").slice(1).join(" ")}`}</span>}</div>
+        </div>
+        <RacketSearch thread id="hero-search" shortcut={false} className="v4h-search th-ac" button="Search"
+          placeholder={`Search ${rows.length >= 100 ? `${Math.floor(rows.length / 100) * 100}+` : rows.length} ${HS.many}`}/>
+      </div>
+      : <div className="tch-hero-top">
         <div className="tch-hero-l">
           {HS.art}
           <div className="tch-hero-t">
@@ -169,7 +182,7 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
           </div>
         </div>
         {total && <span className="tch-count"><i aria-hidden="true"/>{total}</span>}
-      </div>
+      </div>}
       {match?.bar ? match.bar({ ft, setFt, home: true, after: <span className="tch-sticker" aria-hidden="true"><svg width="58" height="26" viewBox="0 0 58 26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M55 20C44 24 30 23 20 16 15 12.5 11 10 5 10"/><path d="M11 4.5L4.5 10l6.5 5"/></svg>
           <span>{mine ? "your match" : "quick match"}</span></span> })
       : <>{V4 && <button type="button" className="tch-qm-open" aria-expanded={qmOpen} onClick={() => setQmOpen(!qmOpen)}>
@@ -195,6 +208,7 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
       {chips.length > 0 && <div className="tch-fchips">{chips.map(c => <button key={`${c.k}:${c.v}`} type="button" onClick={() => toggle(c.k, c.v)}>{c.v}<span aria-hidden="true">×</span></button>)}
         <button type="button" className="tch-ul" onClick={clearAll}>Clear all</button></div>}
     </section>
+    {before}
 
     <div className="tch-cols">
       <div className="tch-main">
@@ -218,10 +232,13 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
               </div>
               <div className="tch-stat">
                 {mine && m != null ? <span className={`tch-match ${m >= 85 ? "g" : m >= 70 ? "y" : ""}`}>{`${m}% your match`}</span>
-                  : <span className="tch-n">{V4 ? `${t} ${t === 1 ? "opinion" : "opinions"}` : opinionsLabel(t, W.person)}</span>}
+                  : V4 ? <span className="v4h-n"><span className="tch-n">{`${t} ${t === 1 ? "opinion" : "opinions"}`}</span><a href={th(x?.href ?? r.href)}>{`${HS.one[0]!.toUpperCase()}${HS.one.slice(1)} page`}</a></span>
+                  : <span className="tch-n">{opinionsLabel(t, W.person)}</span>}
                 <span className="tch-bar" aria-hidden="true"><i className="p" style={{ flex: r.pos }}/><i className="m" style={{ flex: r.mix }}/><i className="n" style={{ flex: r.neg }}/></span>
                 <span className="tch-counts">{countsLine(siteSentiment(r))}</span>
-                <RowLinks href={r.href} x={x} {...(HS.community ? { label: `${HS.one[0]!.toUpperCase()}${HS.one.slice(1)} page${V4 ? "" : " ›"}`, price: false } : {})}/>
+                {V4 ? x?.price ? <span className="v4h-buy">{x.price.usd != null ? <strong>{`$${Number.isInteger(x.price.usd) ? x.price.usd : x.price.usd.toFixed(2)}`}</strong> : <span/>}
+                  <a href={x.price.url} target="_blank" rel={x.price.rel}>{x.price.amazon ? "Amazon" : "Check price"}<span aria-hidden="true">↗</span></a></span> : null
+                  : <RowLinks href={r.href} x={x} {...(HS.community ? { label: `${HS.one[0]!.toUpperCase()}${HS.one.slice(1)} page ›`, price: false } : {})}/>}
               </div>
             </div>; })}
           {list.length === 0 && <div className="tch-none">{`No ${HS.many} match. `}<button type="button" onClick={clearAll}>Clear all</button></div>}

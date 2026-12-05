@@ -81,7 +81,9 @@ export function homePaddle(page: CreatorPage): HomePaddle {
 }
 /** The home list's extras per row (owner 2026-11-22): the rows keep the site's own vote counts and order; a product with
  *  creator reviews adds its praise line and lowest price, never its creator stance counts. */
-export type RowExtra = { pill: string | null; href: string; reviews: number; price: { label: string; url: string; rel: string; amazon?: boolean } | null };
+export type RowExtra = { pill: string | null; href: string; reviews: number;
+  /** `usd`: the price as a number where it may show (the v4 home's "$99.99 · Amazon ↗" row). */
+  price: { label: string; url: string; rel: string; amazon?: boolean; usd?: number | null } | null };
 /** A list row's Amazon link words: its price when it may show, else the plain "check price on Amazon". */
 export const amazonLabel = (n: number | null | undefined) => n != null ? `${usd(n)} · check price on Amazon ↗` : "check price on Amazon ↗";
 export function rowExtras<R extends { id: string; slug: string; href: string }>(rows: R[], creator: Record<string, HomePaddle>,
@@ -89,8 +91,8 @@ export function rowExtras<R extends { id: string; slug: string; href: string }>(
   return Object.fromEntries(rows.map(r => { const p = creator[r.slug];
     return [r.id, { pill: (p ? praiseLine(p) : null) ?? pills[r.id] ?? null, href: hrefOf(r.slug, r.href), reviews: p?.reviews ?? 0,
       // Amazon first when it has the product (owner 2026-12-03), else the lowest other shop.
-      price: p?.amazon ? { label: amazonLabel(p.amazon.usd), url: p.amazon.url, rel: "sponsored nofollow noopener", amazon: true }
-        : p?.price ? { label: `from ${usd(p.price.usd)} · check price ↗`, url: p.price.url, rel: p.price.affiliate ? "sponsored nofollow noopener" : "nofollow noopener" } : null }]; }));
+      price: p?.amazon ? { label: amazonLabel(p.amazon.usd), url: p.amazon.url, rel: "sponsored nofollow noopener", amazon: true, usd: p.amazon.usd ?? null }
+        : p?.price ? { label: `from ${usd(p.price.usd)} · check price ↗`, url: p.price.url, rel: p.price.affiliate ? "sponsored nofollow noopener" : "nofollow noopener", usd: p.price.usd } : null }]; }));
 }
 export function homeFromPages(pages: Map<string, CreatorPage>, latestN = 12): CreatorHome {
   const paddles: Record<string, HomePaddle> = {}, yt: HomeSummary[] = [];

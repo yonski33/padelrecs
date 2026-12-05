@@ -42,7 +42,8 @@ const withYear = (r: SearchRacket) => r.year && new RegExp(`\\s${r.year}$`).test
 /** The racket search with live suggestions. `thread` draws it in the Thread look (app/thread/live/header.tsx): current models
  *  first, thumbnail, "Name (year)" and the Player score badge. `id` keeps two boxes on one page apart (header and menu);
  *  `shortcut` binds "/" to this box; `hidden` adds fields to the plain search (Enter with no pick goes to the catalogue). */
-export function RacketSearch({ placeholder, thread = false, id = "search", shortcut = true, hidden = {} }: { placeholder?: string; thread?: boolean; id?: string; shortcut?: boolean; hidden?: Record<string, string> } = {}) {
+export function RacketSearch({ placeholder, thread = false, id = "search", shortcut = true, hidden = {}, className = "th-search th-ac", button }: { placeholder?: string; thread?: boolean; id?: string; shortcut?: boolean; hidden?: Record<string, string>;
+  /** The v4 home hero's big search: its own class and a Search button. */ className?: string; button?: string } = {}) {
   const [query, setQuery] = useState("");
   const [rackets, setRackets] = useState<SearchRacket[] | null>(null);
   const [open, setOpen] = useState(false);
@@ -106,10 +107,10 @@ export function RacketSearch({ placeholder, thread = false, id = "search", short
   const blur = (event: React.FocusEvent<HTMLFormElement>) => { if (!event.currentTarget.contains(event.relatedTarget)) { setOpen(false); setActive(-1); } };
   const status = <span className="sr-only vh" role="status">{rackets && typed ? `${matches.length} matching ${matches.length === 1 ? w.one : w.many}` : ""}</span>;
 
-  if (thread) return <form action={catalogPath} className="th-search th-ac" role="search" onBlur={blur}>
+  if (thread) return <form action={catalogPath} className={className} role="search" onBlur={blur}>
     {Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v}/>)}
     <label className="vh" htmlFor={id}>{`Search ${w.many}`}</label>
-    {field()}
+    {field()}{button && <button type="submit">{button}</button>}
     {expanded && <div className="th-ac-drop">
       {!typed && matches.length > 0 && <span className="th-ac-h">Most discussed</span>}
       <ul id={listId} role="listbox" aria-label={`Matching ${w.many}`} ref={list}>
