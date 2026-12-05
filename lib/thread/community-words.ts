@@ -18,7 +18,8 @@ const PICKLEBALL = {
   newSub: "Ask a question, share a tip, review your paddle or show your bag.",
   bodyHint: "Say your level and what you play, then the details: what you tried, what you noticed, what you want to know.",
   goodPosts: ["A clear title people can answer", "Your level and the paddle you play now", "What you tried and what happened"],
-  rules: ["Say your level and what you play", "Tag the paddle you’re talking about", "No brand reps posting as players", "Be kind to beginners"],
+  /** The discussions handoff's house rules (owner 2026-12-05). */
+  rules: ["Share what worked for you, and what didn’t", "Be honest, even about your own paddle", "No brand reps posting as players", "Be kind, especially to beginners"],
   perks: ["Your name is yours: nobody else can post as you", "A small member mark on your posts and replies", "Your level and how you play on your profile"],
   /** The member profile: the side card, the level and side rows. */ bag: "In the bag", levelRow: "Level", sideRow: "Plays",
   /** The hub's first post for newcomers. */ hiTitle: "Hi! New here",

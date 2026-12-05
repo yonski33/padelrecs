@@ -29,6 +29,25 @@ export const Bar = ({ p }: { p: { pos: number; mix: number; neg: number } }) => 
   <i style={{ flex: p.pos, background: "#22c55e" }}/><i style={{ flex: p.mix, background: "#facc15" }}/><i style={{ flex: p.neg, background: "#ef4444" }}/></span>;
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
+/** The v4 discussions (owner handoff "pickleballrecs-discussions-handoff", 2026-12-05): one dot colour per post type. */
+export const DOT: Record<ForumKind, string> = { tip: "#c99a2e", bag: "#8a6fc0", question: "#4f7cc0", review: "#3f8a5f", deal: "#cf8a7c", discussion: "#8f938c" };
+export const TypePill = ({ k }: { k: ForumKind | null }) => k ? <span className="d4-ty"><i style={{ background: DOT[k] }} aria-hidden="true"/>{FLAIR[k]}</span> : null;
+/** The replies pill: green at 5+ replies. */
+export const RepliesPill = ({ n, href, onClick, zero = "Be the first to reply" }: { n: number; href?: string; onClick?: () => void; zero?: string }) => {
+  const cls = `d4-rp${n >= 5 ? " hot" : ""}`, t = n ? plural(n, "reply", "replies") : zero;
+  return href ? <a className={cls} href={href}>{t}</a> : <button type="button" className={cls} onClick={onClick}>{t}</button>;
+};
+/** The "···" menu (Share, Report, Moderate): a small popover that closes on the next click anywhere. */
+export function MoreMenu({ items, label = "More" }: { items: ({ label: string; href?: string; onClick?: () => void } | false | null | undefined)[]; label?: string }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => { const close = (e: MouseEvent) => { if (ref.current?.open && !ref.current.contains(e.target as Node)) ref.current.open = false; };
+    document.addEventListener("click", close); return () => document.removeEventListener("click", close); }, []);
+  const list = items.filter(Boolean) as { label: string; href?: string; onClick?: () => void }[];
+  return <details ref={ref} className="d4-more"><summary aria-label={label} title={list.map(i => i.label).join(", ")}>···</summary>
+    <div className="d4-menu">{list.map(i => i.href ? <a key={i.label} href={i.href}>{i.label}</a>
+      : <button key={i.label} type="button" onClick={() => { if (ref.current) ref.current.open = false; i.onClick?.(); }}>{i.label}</button>)}</div></details>;
+}
+
 /** A short message at the bottom of the screen ("Link copied", "Add your name first"). */
 export function useToast() {
   const [msg, setMsg] = useState(""), t = useRef<number | undefined>(undefined);

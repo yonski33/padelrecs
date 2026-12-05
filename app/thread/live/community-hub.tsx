@@ -9,7 +9,9 @@ import { KIND, memberHref, FORUM_TITLE, FORUM_BODY, type ForumKind } from "../..
 import { NAME_MAX, NAME_MIN } from "../../../lib/thread/display-name";
 import { useAccountState, signInHref } from "./use-account";
 import { savedName, saveName } from "./name";
-import { Av, FLAIR, FLAIR_FILTER, FLAIR_PICK, PaddleTags, RULES, copyLink, plural, useToast, type TagPaddle } from "./community-ui";
+import { Av, FLAIR, FLAIR_FILTER, FLAIR_PICK, MoreMenu, PaddleTags, RULES, RepliesPill, TypePill, copyLink, plural, useToast, type TagPaddle } from "./community-ui";
+import { niche } from "../../../lib/niche";
+import { v4Site } from "../../../lib/thread/sites";
 import { useOwner } from "./community-mod";
 export { avOf, ini } from "./community-ui";
 
@@ -18,6 +20,9 @@ export type HubPost = { slug: string; flair: ForumKind | null; title: string; ex
 export type HubPaddle = { id: string; name: string; pic: string | null; href: string };
 export type HubSide = { talked: { name: string; href: string; pic: string | null; note: string }[]; rankings: { label: string; href: string }[] };
 const PAGE = 20;
+/** The v4 discussions (owner handoff "pickleballrecs-discussions-handoff", 2026-12-05): "Talk paddles with real players",
+ *  pill filters, each post its own card (type pill, tagged paddle card, replies pill, "···" menu), side boxes as cards. */
+const V4 = v4Site(niche.id);
 
 export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddles: HubPaddle[]; side: HubSide }) {
   const [fl, setFl] = useState<ForumKind | "">(""), [q, setQ] = useState(""), [shownN, setShownN] = useState(PAGE), toast = useToast();
@@ -43,6 +48,38 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
           {owner && href && <a className="act mod" href={`${href}#mod`}>Moderate</a>}</div>
       </div>
     </article>; };
+  const row4 = (p: HubPost, i: number) => { const href = p.slug ? `/discussions/${p.slug}` : undefined;
+    return <article key={p.slug || `new-${i}`} className="d4-post" hidden={i >= shownN}>
+      <Av n={p.who}/>
+      <div className="d4-b">
+        <div className="d4-meta"><a className="nm" href={memberHref(p.who)}>{p.who}</a>{p.playsIt && <span className="own">{CW.owns}</span>}<span>{p.ago}</span><TypePill k={p.flair}/></div>
+        <h2>{href ? <a className="d4-go" href={href}>{p.title}</a> : p.title}</h2>
+        {p.paddle && <a className="d4-pad" href={p.paddle.href}>{p.paddle.pic ? <img src={p.paddle.pic} alt="" loading="lazy"/> : <span className="ph0"/>}
+          <span><b>{p.paddle.name}</b><small>{`See what ${CW.people} say →`}</small></span></a>}
+        {p.excerpt && <p className="d4-ex">{p.excerpt}</p>}
+        <div className="d4-acts"><RepliesPill n={p.replies} href={href ? `${href}#replies` : undefined}/>
+          {href && <MoreMenu items={[{ label: "Share", onClick: () => copyLink(href, toast.show) }, owner && { label: "Moderate", href: `${href}#mod` }]}/>}</div>
+      </div>
+    </article>; };
+  if (V4) return <div className="cv"><div className="page fd d4">
+    <main>
+      <div className="d4-head"><h1>{"Talk "}<span className="mk">{CW.items}</span>{` with real ${CW.people}`}</h1><p>{`Questions, tips and honest reviews from people who actually play.`}</p></div>
+      <Composer paddles={paddles} toast={toast.show} onPosted={p => { setMine(m => [p, ...m]); setFl(""); setQ(""); }}/>
+      <div className="d4-tabs"><div className="d4-flt" role="group" aria-label="Filter by type">
+        <button type="button" aria-pressed={!fl} onClick={() => { setFl(""); setShownN(PAGE); }}>All</button>
+        {FLAIR_FILTER.map(k => <button key={k} type="button" aria-pressed={fl === k} onClick={() => { setFl(fl === k ? "" : k); setShownN(PAGE); }}>{FLAIR[k]}</button>)}</div>
+        <span className="d4-sort">Sort: <b>Newest</b></span></div>
+      {q && <p className="meta fd-q">{`Posts about “${q}”`} · <button type="button" className="act" onClick={() => setQ("")}>Show all</button></p>}
+      <div id="feed" className="d4-list">{shown.length ? shown.map(row4) : <div className="d4-empty">{all.length ? "No posts here yet." : "Nothing here yet."} <a href="/discussions/new">Start a post</a></div>}</div>
+      {shown.length > shownN && <div className="d4-moreb"><button type="button" onClick={() => setShownN(n => n + PAGE)}>Load more posts</button></div>}
+    </main>
+    <aside><div className="d4-side">
+      {side.talked.length > 0 && <div className="d4-card"><h3>{`Most talked-about ${CW.items}`}</h3>{side.talked.map((d, i) => <a key={d.href} className="d4-talk" href={d.href}>
+        <span className="n">{i + 1}</span>{d.pic ? <img src={d.pic} alt="" loading="lazy"/> : <span className="ph0"/>}<span className="t"><b>{d.name}</b><small><i aria-hidden="true"/>{d.note}</small></span></a>)}</div>}
+      {side.rankings.length > 0 && <div className="d4-card"><h3>Rankings</h3><div className="d4-chips">{side.rankings.map(r => <a key={r.href} href={r.href}>{r.label}</a>)}</div></div>}
+      <div className="d4-rules"><h3>House rules</h3><ol>{RULES.map((r, i) => <li key={r}><b>{i + 1}</b><span>{r}</span></li>)}</ol></div>
+    </div></aside>
+  </div>{toast.node}</div>;
   const hi = CW.pinTitle.replace(/^New here\?\s*/, "");
   return <div className="cv"><div className="page fd">
     <main>
