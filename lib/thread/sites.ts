@@ -208,5 +208,6 @@ export const creatorPlainSite = (nicheId: string) => CREATOR_PLAIN_SITES.include
 
 /** The v4 look (owner handoff "pickleballrecs-handoff 2", 2026-12-04): Schibsted Grotesk, #f3f1ea page, white 1px cards with 16px
  *  corners, the white header with the lowercase marker logo. PickleballRecs first; the other sites follow once it works. */
-export const V4_SITES = ["pickleball"];
+// PadelRecs next (owner 2026-12-05: "make the switch for other sites", padel first, each site keeps its own accent).
+export const V4_SITES = ["pickleball", "padel"];
 export const v4Site = (id: string) => V4_SITES.includes(id);

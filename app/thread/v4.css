@@ -1040,3 +1040,7 @@ body:has(.thc) .th-v4:not(#_) .th-head a.thc-stick-cta:hover, .th-v4:not(#_) .th
   .th-v4:not(#_) .v4rh-head h1 { font-size: 40px !important; } .th-v4:not(#_) .v4rh-head p { font-size: 16px; }
   .th-v4:not(#_) .v4rh-top { padding: 18px 16px; } .th-v4:not(#_) .v4rh-top-h h2 { font-size: 24px !important; }
 }
+
+/* PadelRecs on v4 (owner 2026-12-05: padel first, each site keeps its own accent; shell.tsx th-pd4). The same layout and yellow
+   marker as PickleballRecs; the ball and the accent tints are padel's lime (th-pr's tokens in thread.css). */
+.th.th-pk.th-pd4 { --site-acc: #D4F58B; --site-top: #EFFADB; --lime-bar: #D6E8B5; --lime-chip: #E3F6B5; }
