@@ -23,6 +23,8 @@ const PAGE = 20;
 /** The v4 discussions (owner handoff "pickleballrecs-discussions-handoff", 2026-12-05): "Talk paddles with real players",
  *  pill filters, each post its own card (type pill, tagged paddle card, replies pill, "···" menu), side boxes as cards. */
 const V4 = v4Site(niche.id);
+// The v4 head's verb: the sport sites play, RunningRecs runs, the gear and skin sites use (2026-12-05, "who actually play" read wrong on AudioRecs).
+const DOES = niche.id === "running" ? "run" : ["skin", "coffee", "audio", "laptop", "keyboard", "monitor", "camera"].includes(niche.id) ? "use them" : "play";
 
 export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddles: HubPaddle[]; side: HubSide }) {
   const [fl, setFl] = useState<ForumKind | "">(""), [q, setQ] = useState(""), [shownN, setShownN] = useState(PAGE), toast = useToast();
@@ -64,7 +66,7 @@ export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddl
     </article>; };
   if (V4) return <div className="cv"><div className="page fd d4">
     <main>
-      <div className="d4-head"><h1>{"Talk "}<span className="mk">{CW.sport}</span>{` with real ${CW.people}`}</h1><p>{`Questions, tips and honest reviews from people who actually play.`}</p></div>
+      <div className="d4-head"><h1>{"Talk "}<span className="mk">{CW.sport}</span>{` with real ${CW.people}`}</h1><p>{`Questions, tips and honest reviews from people who actually ${DOES}.`}</p></div>
       <Composer paddles={paddles} toast={toast.show} onPosted={p => { setMine(m => [p, ...m]); setFl(""); setQ(""); }}/>
       <div className="d4-tabs"><div className="d4-flt" role="group" aria-label="Filter by type">
         <button type="button" aria-pressed={!fl} onClick={() => { setFl(""); setShownN(PAGE); }}>All</button>

@@ -23,7 +23,8 @@ export function HubV4({ lists, rows, how, lead }: { lists: ThreadRanking[]; rows
     <span className="go">See the full list →</span></a>;
   return <main className="th-main v4rh">
     <section className="v4rh-head">
-      <h1>{`${W.item.charAt(0).toUpperCase()}${W.item.slice(1)} `}<span className="mk">rankings</span></h1>
+      {/* AudioRecs' item word is "pair": "Headphone rankings" reads better than "Pair rankings". */}
+      <h1>{niche.id === "audio" ? "Headphone " : `${W.item.charAt(0).toUpperCase()}${W.item.slice(1)} `}<span className="mk">rankings</span></h1>
       <p>{lead ?? `Every list is ordered by how many ${W.people} loved each ${W.item}. Start with the overall favourites, or pick what matters to you.`}</p>
     </section>
     {grouped ? <nav className="v4rh-jump v4rh-jg" aria-label="All rankings">{groups.map(g => <div key={g}><span>{g}</span>
