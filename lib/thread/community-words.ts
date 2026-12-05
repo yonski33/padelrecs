@@ -41,6 +41,21 @@ const PICKLEBALL = {
 };
 type Words = typeof PICKLEBALL;
 const SITES: Record<string, Words> = {
+  // PadelRecs (owner 2026-12-05: "add the discussion area which we still didn't add to padel"): rackets, players, the
+  // discussions handoff's house rules in racket words. Plain and dry, as the padel copy (site-voices).
+  padel: { ...PICKLEBALL, heroTitle: "Padel discussions", item: "racket", items: "rackets", Item: "Racket", Items: "Rackets", icon: "🎾", sport: "padel",
+    heroSub: "Talk rackets, ask questions and share your experiences with fellow players.",
+    pinTitle: "New here? Say hi and share what you play", pinSub: "Your level, your racket, what you want to get better at",
+    shareSub: "A quick review, a tip or a question. Tag the racket so players who own it can find it.",
+    newSub: "Ask a question, share a tip, review your racket or show your bag.",
+    goodPosts: ["A clear title people can answer", "Your level and the racket you play now", "What you tried and what happened"],
+    rules: ["Share what worked for you, and what didn’t", "Be honest, even about your own racket", "No brand reps posting as players", "Be kind, especially to beginners"],
+    ownBtn: "✓ I play this racket", ownOn: "✓ You play this racket", ownToast: "Added. Your posts here show a “Plays it” badge.",
+    ownsLine: ["here plays this racket", "here play this racket"] as [string, string],
+    alsoTitle: "Players also compare", alsoSub: "Similar rackets players look at", shapeWord: " shape",
+    hint: { question: "e.g. Soft racket for a beginner with a sore elbow?", review: "e.g. AT10 Genius 18K after three months: easy power, less control",
+      tip: "e.g. An overgrip and a bit of tape at the top fixed the vibration", bag: "e.g. My bag after two seasons of trying rackets", deal: "e.g. Soft racket for a beginner with a sore elbow?",
+      discussion: "e.g. Round or teardrop for a defensive left-side player?" } },
   pickleball: PICKLEBALL,
   skin: { ...PICKLEBALL, heroTitle: "Skincare discussions", item: "product", items: "products", Item: "Product", Items: "Products", icon: "🧴", sport: "skincare",
     heroSub: "Talk products, ask questions and share your routines and experiences with others.",

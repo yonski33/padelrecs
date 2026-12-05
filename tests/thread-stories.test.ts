@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { storyProblem, storySlug, freeSlug, storyDescription, paragraphs, hasShopLink, STORY_BODY, readMinutes, isStoryTopic, topicLabel, STORY_TOPICS } from "../lib/thread/stories";
-import { threadPath } from "../lib/thread/look";
+import { threadPath, forumMove } from "../lib/thread/look";
 import { storiesSite } from "../lib/thread/sites";
 import { PAGE_KEY } from "../db/comments";
 
@@ -29,16 +29,13 @@ test("story addresses, paragraphs and description", () => {
   assert.ok(PAGE_KEY.test("story:10-things-i-learned-3f2a9c"));
 });
 
-test("stories are padel only: routing and the gate", () => {
-  assert.equal(storiesSite("padel"), true);
-  for (const id of ["pickleball", "skin", "discgolf", "stackrecs"]) assert.equal(storiesSite(id), false, id);
-  assert.equal(threadPath("/stories", "/rackets", "padel"), "/thread/stories");
-  assert.equal(threadPath("/stories/new", "/rackets", "padel"), "/thread/stories/new");
-  assert.equal(threadPath("/stories/10-things-3f2a9c", "/rackets", "padel"), "/thread/stories/10-things-3f2a9c");
-  assert.equal(threadPath("/stories", "/paddles", "pickleball"), null);
-  assert.equal(threadPath("/stories/x/y", "/rackets", "padel"), null);
-  assert.equal(threadPath("/stories/10-things-3f2a9c/edit", "/rackets", "padel"), "/thread/stories/10-things-3f2a9c/edit");
-  assert.equal(threadPath("/stories/10-things-3f2a9c/edit", "/paddles", "pickleball"), null);
+test("stories pages are off everywhere: padel's stories moved to /discussions (owner 2026-12-05)", () => {
+  for (const id of ["padel", "pickleball", "skin", "discgolf", "stackrecs"]) assert.equal(storiesSite(id), false, id);
+  for (const p of ["/stories", "/stories/new", "/stories/10-things-3f2a9c", "/stories/10-things-3f2a9c/edit"]) assert.equal(threadPath(p, "/rackets", "padel"), null, p);
+  assert.equal(forumMove("/stories", "padel"), "/discussions");
+  assert.equal(forumMove("/stories/10-things-3f2a9c", "padel"), "/discussions/10-things-3f2a9c");
+  assert.equal(forumMove("/stories/10-things-3f2a9c/edit", "padel"), "/discussions/10-things-3f2a9c");
+  assert.equal(forumMove("/stories", "pickleball"), null);
 });
 
 test("story redesign helpers: read time and topics (owner design 2026-11-21)", () => {
