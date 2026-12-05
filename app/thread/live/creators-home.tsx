@@ -11,7 +11,7 @@ import { th } from "../../../lib/thread/look";
 import { oneShape } from "../../../lib/thread/shape";
 import { useRacketList, named, type Key } from "./padel-list";
 import { RowLinks } from "./row-links";
-import { LEVEL_OPTS, type Level, type Style } from "./picks";
+import { LEVEL_OPTS, STYLE_OPTS, BUDGETS, styleLabel, type Level, type Style } from "./picks";
 import { countsLine, opinionsLabel, siteSentiment } from "../../../lib/thread/site-sentiment";
 import { W } from "../../../lib/thread/words";
 import { niche } from "../../../lib/niche";
@@ -38,7 +38,12 @@ import type { RunningWire } from "../../../lib/running-match";
 import type { SkinWire } from "../../skin/rank";
 
 const FIRST = 6, STEP = 10;
-const STYLES: [Style, string][] = [["control", "Control"], ["balance", "Balance"], ["power", "Power"]];
+// The sport sites that joined the creators home on v4 (2026-12-05: DiscGolfRecs, then SimRacingRecs and TennisRecs) take their
+// own quick-match words from the site's fit setup (live/picks.ts), as their catalogue bar does; PickleballRecs and PadelRecs keep theirs.
+const OWN_PICKS = ["discgolf", "simracing", "tennis"].includes(niche.id);
+const STYLES: [Style, string][] = OWN_PICKS ? STYLE_OPTS.map(v => [v, styleLabel(v)]) : [["control", "Control"], ["balance", "Balance"], ["power", "Power"]];
+const HOME_BUDGETS = OWN_PICKS ? BUDGETS : [];
+const ARM = niche.id === "simracing" ? "I race on console" : niche.id === "discgolf" ? "Slower arm" : "Arm comfort";
 const LEVEL_WORD: Record<Level, string> = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" };
 export const LEVEL_ICON: Record<Level, ReactNode> = {
   beginner: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M7 13V6M7 6C7 3 5 1.5 2 1.5 2 4.5 4 6 7 6zM7 7.5c0-2.5 1.8-4 5-4 0 3-2 4-5 4"/></svg>,
@@ -83,6 +88,12 @@ const SKIN_HOME: HomeSite = { community: true, title: "The skincare community", 
     <rect x="14" y="14" width="34" height="12" rx="3" fill="#fff"/><path d="M10 30h42v38a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z" fill="#fff"/><path d="M19 44h24M19 52h16"/>
     <path d="M57 9 l3 -5 M62 18 l6 -2 M62 29 l6 2"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="3" width="12" height="5" rx="1.5"/><path d="M7 10h16v14a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"/><path d="M11 16h8"/></svg> };
+/** DiscGolfRecs (2026-12-05, onto the creators home with v4): a disc in flight in the same line style; Type and Stability. */
+const DISCGOLF_HOME: HomeSite = { community: true, title: "The disc golf community", line: "Real player opinions, votes, and comments on popular discs.", one: "disc", many: "discs",
+  groups: [["shape", "Type", ["Distance driver", "Fairway driver", "Midrange", "Putter"]], ["feel", "Stability", ["Understable", "Stable", "Overstable"]]],
+  art: <svg className="tch-art" width="80" height="70" viewBox="0 0 80 70" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <ellipse cx="38" cy="38" rx="30" ry="12" fill="#fff"/><ellipse cx="38" cy="36" rx="17" ry="5"/><path d="M66 10 l3 -5 M71 19 l6 -2"/></svg>,
+  rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><ellipse cx="15" cy="16" rx="12" ry="5"/><ellipse cx="15" cy="15" rx="6" ry="2"/></svg> };
 /** AudioRecs (2026-12-05, the template port): headphones in the same line style; Type (over-ear, on-ear, open-back, IEM,
  *  earbuds) and Sound in place of Shape and Feel. */
 const AUDIO_HOME: HomeSite = { community: true, title: "Find your headphones", line: "Real opinions, votes, and comments on popular headphones, IEMs and earbuds.", one: "pair", many: "headphones",
@@ -132,7 +143,7 @@ const CAMERA_HOME: HomeSite = { community: true, title: "Find your camera", line
     <path d="M8 18a4 4 0 0 1 4-4h10l5-7h22l5 7h12a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z" fill="#fff"/><circle cx="38" cy="33" r="11"/><circle cx="38" cy="33" r="5"/>
     <path d="M58 22h4M76 6 l3 -4 M80 14 l4 -2"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 10a2 2 0 0 1 2-2h4l2-3h8l2 3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="15" cy="16" r="4.5"/></svg> };
-const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, audio: AUDIO_HOME, running: RUNNING_HOME, keyboard: KEYBOARD_HOME, monitor: MONITOR_HOME, camera: CAMERA_HOME };
+const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, audio: AUDIO_HOME, discgolf: DISCGOLF_HOME, running: RUNNING_HOME, keyboard: KEYBOARD_HOME, monitor: MONITOR_HOME, camera: CAMERA_HOME };
 const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 
 /** One row's extra data from the server: its praise pill, where it links, its lowest price (lib/thread/creator-home.ts). The
@@ -199,7 +210,7 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
       {match?.bar ? match.bar({ ft, setFt, home: true, after: <span className="tch-sticker" aria-hidden="true"><svg width="58" height="26" viewBox="0 0 58 26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M55 20C44 24 30 23 20 16 15 12.5 11 10 5 10"/><path d="M11 4.5L4.5 10l6.5 5"/></svg>
           <span>{mine ? "your match" : "quick match"}</span></span> })
       : <>{V4 && <button type="button" className="tch-qm-open" aria-expanded={qmOpen} onClick={() => setQmOpen(!qmOpen)}>
-        <span>{mine || picks.arm ? `Your match: ${[picks.level && LEVEL_WORD[picks.level], picks.style && STYLES.find(([v]) => v === picks.style)?.[1], picks.arm && "Arm comfort"].filter(Boolean).join(" · ")}` : "Find your match"}</span>
+        <span>{mine || picks.arm ? `Your match: ${[picks.level && LEVEL_WORD[picks.level], picks.style && STYLES.find(([v]) => v === picks.style)?.[1], picks.arm && ARM].filter(Boolean).join(" · ")}` : "Find your match"}</span>
         <small aria-hidden="true">{qmOpen ? "▴" : "▾"}</small></button>}
       <div className={`tch-qm${V4 && !qmOpen ? " tch-qm-shut" : ""}`} role="group" aria-label="Quick match">
         <span className="tch-qm-l">{"I'm"}</span>
@@ -207,10 +218,11 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
         <span className="tch-qm-sep" aria-hidden="true"/>
         <span className="tch-qm-l">I want</span>
         {STYLES.map(([v, t]) => <button key={v} type="button" className="tch-chip" aria-pressed={picks.style === v} onClick={() => setPicks({ style: picks.style === v ? null : v })}>{t}</button>)}
-        <button type="button" className="tch-arm" aria-pressed={picks.arm} onClick={() => setPicks({ arm: !picks.arm })}><span aria-hidden="true">{picks.arm ? "✓" : ""}</span>Arm comfort</button>
+        {HOME_BUDGETS.map(([k, w]) => <button key={k} type="button" className="tch-chip" aria-pressed={picks.budget === k} onClick={() => setPicks({ budget: picks.budget === k ? null : k })}>{w}</button>)}
+        <button type="button" className="tch-arm" aria-pressed={picks.arm} onClick={() => setPicks({ arm: !picks.arm })}><span aria-hidden="true">{picks.arm ? "✓" : ""}</span>{ARM}</button>
         <span className="tch-sticker" aria-hidden="true"><svg width="58" height="26" viewBox="0 0 58 26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M55 20C44 24 30 23 20 16 15 12.5 11 10 5 10"/><path d="M11 4.5L4.5 10l6.5 5"/></svg>
           <span>{mine ? "your match" : "quick match"}</span></span>
-        {(mine || picks.arm) && <button type="button" className="tch-reset" onClick={() => setPicks({ level: null, style: null, arm: false })}>Reset</button>}
+        {(mine || picks.arm) && <button type="button" className="tch-reset" onClick={() => setPicks({ level: null, style: null, arm: false, ...(HOME_BUDGETS.length ? { budget: null } : {}) })}>Reset</button>}
         <button type="button" className="tch-ft" aria-expanded={ft} onClick={() => setFt(!ft)}>{V4 ? <u>Fine-tune</u> : <>Not sure yet? <u>fine-tune</u> {ft ? "▴" : "▾"}</>}</button>
       </div></>}
       {ft && <div className="tch-panel"><strong>Only show:</strong>

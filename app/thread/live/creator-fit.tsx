@@ -9,6 +9,9 @@ import { usePicks, usePayload, complete, fitFor, adviceFor, rankFor, LEVEL_OPTS,
 import { FIT_HEAD } from "./racket";
 import { LEVEL_ICON } from "./creators-home";
 import { th } from "../../../lib/thread/look";
+import { niche } from "../../../lib/niche";
+// The arm pick in each site's words (as the catalogue bar, live/padel-list.tsx): DiscGolfRecs "Slower arm", SimRacingRecs console.
+const ARM_WORD = niche.id === "discgolf" ? "Slower arm" : niche.id === "simracing" ? "I race on console" : "Arm comfort";
 
 const LEVEL_WORD: Record<Level, string> = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" };
 /** The one-line row's labels (paddle page v3 mockup), by the engine's own verdict for the %: its cuts (padel 75 / 55) decide
@@ -39,7 +42,7 @@ export function CompactFit({ id, title, sub, bar = false, energy = false, v4 = f
   const tone = fit?.pct == null ? "" : fit.pct >= 85 ? " g" : fit.pct >= 70 ? " y" : " r";
   const levels = LEVEL_OPTS.map(v => <button key={v} type="button" className="thc-chip" aria-pressed={picks.level === v} onClick={() => set({ level: picks.level === v ? null : v })}>{LEVEL_ICON[v]}{LEVEL_WORD[v]}</button>);
   const styles = STYLE_OPTS.map(v => <button key={v} type="button" className="thc-chip" aria-pressed={picks.style === v} onClick={() => set({ style: picks.style === v ? null : v })}>{styleLabel(v)}</button>);
-  const arm = <label className="thc-arm"><input type="checkbox" checked={picks.arm} onChange={() => set({ arm: !picks.arm })}/><span>{bar ? "Sore arm?" : "Arm comfort"}</span></label>;
+  const arm = <label className="thc-arm"><input type="checkbox" checked={picks.arm} onChange={() => set({ arm: !picks.arm })}/><span>{bar ? "Sore arm?" : ARM_WORD}</span></label>;
   const reset = <button type="button" className="thc-fit-reset" onClick={() => set({ level: null, style: null, arm: false })}>Reset</button>;
   // Paddle page v3 (owner handoff 2026-11-26): the result sits at the end of the same row. Before both picks a muted hint;
   // then the match pill (green 85+, yellow 70 to 84, white below), its label in the same bands, one reason line and Reset.
@@ -58,7 +61,7 @@ export function CompactFit({ id, title, sub, bar = false, energy = false, v4 = f
       <span className="v4f-t">{title}</span>
       <div className="v4f-track" role="group" aria-label="Your level">{LEVEL_OPTS.map(v => seg(picks.level === v, LEVEL_WORD[v], () => set({ level: picks.level === v ? null : v })))}</div>
       <div className="v4f-pills" role="group" aria-label="What you want">{STYLE_OPTS.map(v => pill(picks.style === v, styleLabel(v), () => set({ style: picks.style === v ? null : v })))}
-        {pill(picks.arm, "Arm comfort", () => set({ arm: !picks.arm }))}</div>
+        {pill(picks.arm, ARM_WORD, () => set({ arm: !picks.arm }))}</div>
       <span className="v4f-out" aria-live="polite">{!on ? <span className="v4f-hint"><b>Pick your level and</b>{" what you want."}</span>
         : !fit ? <span className="v4f-hint">Working out your match…</span> : <>
           {fit.pct != null && <span className={`thc-fit-pct${BAR_TONE[kind]}`}>{`${fit.pct}% match`}</span>}
@@ -76,7 +79,7 @@ export function CompactFit({ id, title, sub, bar = false, energy = false, v4 = f
         <h2>{title}</h2>
         <div className="en-fit-row"><b>{"I'm"}</b>{LEVEL_OPTS.map(v => chip(picks.level === v, LEVEL_WORD[v], () => set({ level: picks.level === v ? null : v })))}</div>
         <div className="en-fit-row"><b>I want</b>{STYLE_OPTS.map(v => chip(picks.style === v, styleLabel(v), () => set({ style: picks.style === v ? null : v })))}
-          {chip(picks.arm, "Arm comfort", () => set({ arm: !picks.arm }))}</div>
+          {chip(picks.arm, ARM_WORD, () => set({ arm: !picks.arm }))}</div>
       </div>
       <div className="en-fit-card" aria-live="polite">
         {!on ? <><span className="en-fit-badge t">Your match</span><span className="en-fit-p">{sub}.</span></>

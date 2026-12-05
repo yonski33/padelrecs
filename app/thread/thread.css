@@ -2606,6 +2606,14 @@ body:has(.th) .th.th-ca .lvp { --ink: #18181b; --navy: #18181b; --yel: oklch(0.6
 .th.th-au .cv.cv .hero h1 { color: #14161b; } .th.th-au .cv .hero { border-color: #14161b; }
 body:has(.th) .th.th-au .lvp { --ink: #14161b; --navy: #14161b; --yel: oklch(0.8 0.12 215); }
 .th.th-au .rk5-explore .strip.lime { background: oklch(0.93 0.05 215); }
+/* DiscGolfRecs on v4 (2026-12-05): the shared look (.th-pb .th-pk) with .th-dg kept for the disc pieces (round disc
+   placeholders, flight numbers); these put back DiscGolfRecs' own green ink and disc-orange accent over .th-pk's. */
+.th.th-pk.th-dg { --ink: #16251d; --ink2: #4b5a50; --body: #26352c; --muted: #5f6d63; --site-ink: #16251d;
+  --lime: oklch(0.86 0.1 60); --lime-box: oklch(0.96 0.03 150); --lime-bar: oklch(0.9 0.1 60); --lime-chip: oklch(0.9 0.1 60);
+  --blog: oklch(0.94 0.06 125); --sticker: oklch(0.86 0.1 60); --hover: oklch(0.45 0.09 160); }
+.th.th-pk.th-dg .tch { --ink: #16251d; --acc: oklch(0.86 0.1 60); }
+.th.th-pk.th-dg .cv { --ink: #16251d; --navy: #16251d; --navy2: #26352c; --hlb: oklch(0.86 0.1 60); --hlb2: oklch(0.8 0.12 58); --hvb: oklch(0.96 0.035 60); }
+body:has(.th) .th.th-pk.th-dg .lvp { --ink: #16251d; --navy: #16251d; --yel: oklch(0.86 0.1 60); }
 /* Creator/v13 page discussion: the link to the Discussions posts about this product (forum sites, 2026-12-04). */
 .thc-comments .thc-seeall { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 14px; text-decoration: underline; }
 /* Product page comments, modern look (owner file "PickleballRecs Product Comments", 2026-12-04; live/comments.tsx `modern`, forum
