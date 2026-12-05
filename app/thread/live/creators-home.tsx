@@ -100,6 +100,12 @@ const SIMRACING_HOME: HomeSite = { community: true, title: "The sim racing commu
   art: <svg className="tch-art" width="80" height="76" viewBox="0 0 80 76" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <circle cx="38" cy="40" r="28" fill="#fff"/><circle cx="38" cy="40" r="8"/><path d="M10 40h20M46 40h20M38 48v20"/><path d="M68 8 l3 -5 M73 17 l6 -2"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="15" cy="15" r="11"/><circle cx="15" cy="15" r="3"/><path d="M4 15h8M18 15h8M15 18v8"/></svg> };
+/** TennisRecs (2026-12-05, onto the creators home with v4): a racket in the same line style; head size and frame feel. */
+const TENNIS_HOME: HomeSite = { community: true, title: "The tennis community", line: "Real player opinions, votes, and comments on popular tennis rackets.", one: "racket", many: "rackets",
+  groups: [["shape", "Head size", ["Under 100 sq in", "100-103 sq in", "104 sq in +"]], ["feel", "Feel", ["Soft", "Medium", "Crisp"]]],
+  art: <svg className="tch-art" width="74" height="80" viewBox="0 0 74 80" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <ellipse cx="33" cy="26" rx="18" ry="22" transform="rotate(20 33 26)" fill="#fff"/><path d="M26 18l14 10M24 26l14 10M30 12l-8 22M38 15l-8 22"/><path d="M26 47l-8 24"/><path d="M62 8 l3 -5 M67 17 l6 -2"/></svg>,
+  rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><ellipse cx="17" cy="11" rx="8" ry="9" transform="rotate(20 17 11)"/><path d="M13 19l-5 9"/></svg> };
 /** AudioRecs (2026-12-05, the template port): headphones in the same line style; Type (over-ear, on-ear, open-back, IEM,
  *  earbuds) and Sound in place of Shape and Feel. */
 const AUDIO_HOME: HomeSite = { community: true, title: "Find your headphones", line: "Real opinions, votes, and comments on popular headphones, IEMs and earbuds.", one: "pair", many: "headphones",
@@ -149,7 +155,7 @@ const CAMERA_HOME: HomeSite = { community: true, title: "Find your camera", line
     <path d="M8 18a4 4 0 0 1 4-4h10l5-7h22l5 7h12a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z" fill="#fff"/><circle cx="38" cy="33" r="11"/><circle cx="38" cy="33" r="5"/>
     <path d="M58 22h4M76 6 l3 -4 M80 14 l4 -2"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 10a2 2 0 0 1 2-2h4l2-3h8l2 3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="15" cy="16" r="4.5"/></svg> };
-const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, audio: AUDIO_HOME, discgolf: DISCGOLF_HOME, simracing: SIMRACING_HOME, running: RUNNING_HOME, keyboard: KEYBOARD_HOME, monitor: MONITOR_HOME, camera: CAMERA_HOME };
+const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, audio: AUDIO_HOME, discgolf: DISCGOLF_HOME, simracing: SIMRACING_HOME, tennis: TENNIS_HOME, running: RUNNING_HOME, keyboard: KEYBOARD_HOME, monitor: MONITOR_HOME, camera: CAMERA_HOME };
 const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 
 /** One row's extra data from the server: its praise pill, where it links, its lowest price (lib/thread/creator-home.ts). The

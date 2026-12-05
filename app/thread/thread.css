@@ -2623,6 +2623,15 @@ body:has(.th) .th.th-pk.th-dg .lvp { --ink: #16251d; --navy: #16251d; --yel: okl
 .th.th-sr .cv.cv .hero h1 { color: #17181c; } .th.th-sr .cv .hero { border-color: #17181c; }
 body:has(.th) .th.th-sr .lvp { --ink: #17181c; --navy: #17181c; --yel: oklch(0.72 0.18 32); }
 .th.th-sr .rk5-explore .strip.lime { background: oklch(0.92 0.07 30); }
+/* TennisRecs on v4 (2026-12-05): the shared look with its clay accent (tn-colors.css on the v3 pages). */
+.th.th-pk.th-tn { --ink: #1d1714; --ink2: #463c37; --body: #2b2420; --muted: #6f6560; --site-ink: #1d1714;
+  --lime: oklch(0.80 0.11 45); --lime-box: oklch(0.97 0.02 45); --lime-bar: oklch(0.86 0.08 45); --lime-chip: oklch(0.92 0.05 45);
+  --blog: oklch(0.93 0.04 45); --sticker: oklch(0.80 0.11 45); --hover: oklch(0.5 0.13 40); }
+.th.th-tn .tch { --ink: #1d1714; --acc: oklch(0.80 0.11 45); }
+.th.th-tn .cv { --ink: #1d1714; --navy: #1d1714; --navy2: #2b2420; --hlb: oklch(0.80 0.11 45); --hlb2: oklch(0.74 0.12 43); --hvb: oklch(0.96 0.03 45); }
+.th.th-tn .cv.cv .hero h1 { color: #1d1714; } .th.th-tn .cv .hero { border-color: #1d1714; }
+body:has(.th) .th.th-tn .lvp { --ink: #1d1714; --navy: #1d1714; --yel: oklch(0.80 0.11 45); }
+.th.th-tn .rk5-explore .strip.lime { background: oklch(0.92 0.05 45); }
 /* Creator/v13 page discussion: the link to the Discussions posts about this product (forum sites, 2026-12-04). */
 .thc-comments .thc-seeall { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 14px; text-decoration: underline; }
 /* Product page comments, modern look (owner file "PickleballRecs Product Comments", 2026-12-04; live/comments.tsx `modern`, forum
