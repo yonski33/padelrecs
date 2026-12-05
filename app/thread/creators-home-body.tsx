@@ -7,6 +7,7 @@
 // and almost all positive, so they never set the order or the loved/mixed bar; they add a praise line ("Praised for spin in
 // 13 reviews"), a price and the YouTube summaries. Reusable: lib/thread/creator-home.ts rowExtras and lib/thread/site-sentiment.ts
 // take the site's own words (SkinRecs: "people").
+import type { CSSProperties } from "react";
 import { Shell } from "./shell";
 import { threadRows, threadFeed, threadHomeSide, threadTopPicks } from "./data";
 import { threadRankings } from "./rankings-data";
@@ -127,15 +128,19 @@ export async function CreatorsHomeBody() {
   // vote boards: the product types in routine order, each with its count of listed products and its most loved product (photo
   // and name). Types with no listed products stay out (no toners yet).
   const SKIN4 = V4 && niche.id === "skin";
-  // The six core steps, in the order they go on (the mock's six); other types live in the menu and the catalogue.
-  const ROUTINE = ["Cleanser", "Toner", "Serum", "Treatment", "Moisturizer", "Sunscreen"];
-  const steps = SKIN4 ? ROUTINE.flatMap(shape => { const tp = (niche.typePages ?? []).find(t => t.shape === shape);
+  // The non-sport v4 homes (owner 2026-12-05: "coffee and audio will use the same template like skin"): tiles per product type
+  // in place of the vote boards. SkinRecs: the six core steps, in the order they go on (the mock's six; other types live in the
+  // menu and the catalogue). CoffeeRecs: its menu types in menu order.
+  const TILES4 = V4 && (SKIN4 || niche.id === "coffee");
+  const ORDER = SKIN4 ? ["Cleanser", "Toner", "Serum", "Treatment", "Moisturizer", "Sunscreen"] : (niche.typePages ?? []).map(t => t.shape);
+  const steps = TILES4 ? ORDER.flatMap(shape => { const tp = (niche.typePages ?? []).find(t => t.shape === shape);
     const rs = all.filter(r => r.shape === shape && r.current !== false); if (!tp || rs.length === 0) return [];
     const top = [...rs].sort((a, b) => b.pos - a.pos || b.n - a.n)[0]!; return [{ tp, n: rs.length, top }]; }).slice(0, 6) : [];
-  const routine = SKIN4 && steps.length > 0 ? <section key="rs" className="v4h-picks v4s-steps">
-    <div className="v4h-picks-h"><h2>Step by step</h2><span>The most loved product in each routine step</span></div>
-    <div className="v4s-grid">{steps.map((x, i) => <a key={x.tp.slug} className="v4s-step" href={th(`/${x.tp.slug}`)}>
-      <span className="k"><b>{`STEP ${i + 1}`}</b><span>{`${x.n} ${x.n === 1 ? "product" : "products"}`}</span></span>
+  const [tileHead, tileLine] = SKIN4 ? ["Step by step", "The most loved product in each routine step"] : ["By category", "The most loved product in each category"];
+  const routine = TILES4 && steps.length > 0 ? <section key="rs" className="v4h-picks v4s-steps">
+    <div className="v4h-picks-h"><h2>{tileHead}</h2><span>{tileLine}</span></div>
+    <div className="v4s-grid" style={{ "--n": steps.length } as CSSProperties}>{steps.map((x, i) => <a key={x.tp.slug} className="v4s-step" href={th(`/${x.tp.slug}`)}>
+      <span className="k">{SKIN4 ? <b>{`STEP ${i + 1}`}</b> : <span/>}<span>{`${x.n} ${x.n === 1 ? "product" : "products"}`}</span></span>
       <strong>{x.tp.label}</strong>
       <span className="ph">{x.top.pic ? <img src={x.top.pic} alt="" loading="lazy"/> : null}</span>
       <span className="nm"><i>#1</i>{withoutYear(x.top.name)}</span></a>)}</div>
@@ -145,7 +150,7 @@ export async function CreatorsHomeBody() {
 
   return <Shell search={!V4}>
     <main className="tch">
-      <CreatorsHomeTop before={SKIN4 ? routine : picksV4} said={V4 ? picks.total : 0} rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.running ? { running: d.running } : {})} {...(d.keyboard ? { keyboard: d.keyboard } : {})} {...(d.monitor ? { monitor: d.monitor } : {})} {...(d.camera ? { camera: d.camera } : {})}
+      <CreatorsHomeTop before={TILES4 ? routine : picksV4} said={V4 ? picks.total : 0} rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.running ? { running: d.running } : {})} {...(d.keyboard ? { keyboard: d.keyboard } : {})} {...(d.monitor ? { monitor: d.monitor } : {})} {...(d.camera ? { camera: d.camera } : {})}
         after={<>
           {COMMUNITY && <HomeCommunity key="fc" posts={community} v4={V4}/>}
           {!V4 && bd.length > 0 && <section key="tp" className="tch-card tch-sec">
