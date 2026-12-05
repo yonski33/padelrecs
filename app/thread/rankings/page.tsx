@@ -32,7 +32,7 @@ export default async function ThreadHub() {
   const [lists, { rows }] = await Promise.all([threadRankings(), threadRows()]);
   // PadelRecs (owner 2026-11-21): no ratings on its rankings.
   // The v4 hub (owner mock "PickleballRecs Rankings Hub", 2026-12-05): Best overall first, then every other list.
-  if (v4Site(niche.id)) return <Shell active="rankings"><HubV4 lists={GROUPS.flatMap(g => lists.filter(l => l.group === g))} rows={rows} how="/how-rankings-work"/></Shell>;
+  if (v4Site(niche.id)) return <Shell active="rankings"><HubV4 lists={GROUPS.flatMap(g => lists.filter(l => l.group === g))} rows={rows} how="/how-rankings-work" {...(niche.id === "skin" ? { lead: "Lists by skin need, ordered by the SkinRecs match, and by product type. Pick your skin, then the product." } : {})}/></Shell>;
   const ratings = v3Site(niche.id) ? {} : await hubRatings(lists);
   const rated = Object.keys(ratings).length > 0;
   // PadelRecs v3 (Rankings Hub v3 mock): the same lists and groups, top 3 with their opinions (no ratings since 2026-11-21).

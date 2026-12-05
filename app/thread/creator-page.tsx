@@ -423,6 +423,16 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   // The head with the price box, Is it right for me?, The bottom line (the written wrap-up, the agreed +/- points, four
   // stat boxes), What each source found (one row per source that opens to its full summary), the vote boxes, Often
   // compared to, the discussion. The same data as v13; only the layout changes. Sites in lib/thread/sites.ts V4_SITES.
+  // Each site's own fit check (skin type, coffee, laptop …); undefined = the racket sports' level and style check (CompactFit),
+  // null = none (running, audio, the plain sites). Shared by the v4 and v13 layouts.
+  const siteFit: ReactNode | undefined = SKIN ? (low ? <SkinCompactFit id={r.id} wire={skinWire} links={skinLinks}/> : null)
+    : PLAIN || AU || RN ? null : LT ? (ltWire.length > 0 ? <LaptopFitCard id={r.id} wire={ltWire} links={ltLinks} compact/> : null)
+    : CF ? (cfWire.length > 0 ? <CoffeeFitCard id={r.id} wire={cfWire} links={cfLinks} compact/> : null)
+    : KB ? (kbWire.length > 0 ? <KeyboardFitCard id={r.id} wire={kbWire} links={kbLinks} compact/> : null)
+    : MN ? (mnWire.length > 0 ? <MonitorFitCard id={r.id} wire={mnWire} links={mnLinks} compact/> : null)
+    : CA ? (caWire.length > 0 ? <CameraFitCard id={r.id} wire={caWire} links={caLinks} compact/> : null) : undefined;
+  // The racket sports' words on the v4 vote card ("How players say it plays"); other sites ask how it works for people.
+  const SPORT4 = siteFit === undefined;
   if (v13 && v4Site(niche.id)) {
     const tc4 = await traitCounts(), groups4 = traitGroupsFor(niche.id);
     // "Players pick it for" and "Most popular with": the top option of the style and level votes, from PLAYERS_MIN votes.
@@ -499,7 +509,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
             {lvl4 && lvlWord && stat("Most popular with", lvlWord, `${lvl4.n.toLocaleString("en-US")} of ${lvl4.total.toLocaleString("en-US")} level votes`, one(lvl4.n, lvl4.total))}
           </div>
           {/* Is it right for me? closes The bottom line (owner 2026-12-05), not a card of its own. */}
-          <CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want." v4/>
+          {siteFit !== undefined ? siteFit && <div className="v4p-sitefit">{siteFit}</div> : <CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want." v4/>}
         </section>
 
         <MentionsProvider {...mxProps}>
@@ -510,7 +520,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
         {/* How players say it plays (owner 2026-12-05 look): heading and tap note, a one-line read of the style and level votes,
             the three chips with bare counts, then the vote boxes with a full-width track and the top option's bar in green. */}
         <section id="vote" className="v4p-card v4p-vote">
-          <div className="v4p-h"><h2>{`How ${W.people} say it plays`}</h2><span>Played it? Tap to add your vote</span></div>
+          <div className="v4p-h"><h2>{SPORT4 ? `How ${W.people} say it plays` : `How ${W.people} rate it`}</h2><span>{SPORT4 ? "Played it? Tap to add your vote" : "Tried it? Tap to add your vote"}</span></div>
           {voteSum && <p className="v4p-vote-sum">{voteSum}</p>}
           <PollCard id={r.id} reviews={real ? { positive: real.pos, mixed: real.mix, negative: real.neg } : { positive: row?.pos ?? 0, mixed: row?.mix ?? 0, negative: row?.neg ?? 0 }} question="" countLine plain/>
           {voteGroups.length > 0 && <TraitVotes id={r.id} seed={traitSeed(niche.id, r.id)} groups={voteGroups} title={W.traitsTitle} tieNone full/>}
@@ -701,12 +711,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
       {/* Is this paddle right for me? as one row under the head (owner mock 2026-11-23). */}
       {/* SkinRecs with store prices (owner 2026-11-23): the price list fills the right column, so its fit check moves to
           this full-width row, as on PickleballRecs; Amazon-only products keep it under the button. */}
-      {SKIN ? low && <div className="thc-fitrow"><SkinCompactFit id={r.id} wire={skinWire} links={skinLinks}/></div>
-        : PLAIN || AU || RN ? null : LT ? ltWire.length > 0 && <div className="thc-fitrow"><LaptopFitCard id={r.id} wire={ltWire} links={ltLinks} compact/></div>
-        : CF ? cfWire.length > 0 && <div className="thc-fitrow"><CoffeeFitCard id={r.id} wire={cfWire} links={cfLinks} compact/></div>
-        : KB ? kbWire.length > 0 && <div className="thc-fitrow"><KeyboardFitCard id={r.id} wire={kbWire} links={kbLinks} compact/></div>
-        : MN ? mnWire.length > 0 && <div className="thc-fitrow"><MonitorFitCard id={r.id} wire={mnWire} links={mnLinks} compact/></div>
-        : CA ? caWire.length > 0 && <div className="thc-fitrow"><CameraFitCard id={r.id} wire={caWire} links={caLinks} compact/></div>
+      {siteFit !== undefined ? siteFit && <div className="thc-fitrow">{siteFit}</div>
         : <div className="thc-fitrow"><CompactFit id={r.id} title={`Is this ${niche.words.one} right for me?`} sub="Pick your level and style" bar/></div>}
       <div className="thc-rule"/>
       {/* The quiet sticky price bar (paddle page v3): the same price and button as the head, once the head is off screen. Back on v13 too (owner 2026-11-28). */}

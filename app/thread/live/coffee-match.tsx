@@ -9,6 +9,10 @@ import { tone } from "../ui";
 import { th } from "../../../lib/thread/look";
 import { W } from "../../../lib/thread/words";
 import type { ListMatch } from "./padel-list";
+import { niche } from "../../../lib/niche";
+import { v4Site } from "../../../lib/thread/sites";
+// The v4 look (2026-12-05): a plain "Fine-tune" link, as on PickleballRecs.
+const V4 = v4Site(niche.id);
 
 const KEY = "coffeerecs-qm", EVENT = "thread-coffee-picks";
 const read = (): CoffeePicks => { try { const v = JSON.parse(localStorage.getItem(KEY) || "{}"); return { make: v.make ?? null, want: v.want ?? null, quiet: !!v.quiet }; } catch { return NO_COFFEE_PICKS; } };
@@ -46,7 +50,7 @@ function CoffeeBar({ picks, set, tag, after, ft, setFt, home }: { picks: CoffeeP
     <button type="button" className={c.check} aria-pressed={picks.quiet} onClick={() => set({ quiet: !picks.quiet })}><span aria-hidden="true">{picks.quiet ? "✓" : ""}</span>Quiet</button>
     {after}
     {any && <button type="button" className={c.reset} onClick={() => set(NO_COFFEE_PICKS)}>Reset</button>}
-    <button type="button" className={c.ft} aria-expanded={ft} onClick={() => setFt(!ft)}>Not sure yet? <u>fine-tune</u> {ft ? "▴" : "▾"}</button>
+    <button type="button" className={c.ft} aria-expanded={ft} onClick={() => setFt(!ft)}>{V4 ? <u>Fine-tune</u> : <>Not sure yet? <u>fine-tune</u> {ft ? "▴" : "▾"}</>}</button>
   </div>;
 }
 
