@@ -1,17 +1,21 @@
 "use client";
 // "N reviews at a glance" (paddle page v3, owner handoff 2026-11-26): the first rows, then "Show all N ↓" / "Show fewer ↑".
 // The rows are server-rendered links to the review cards (live/creator-reviews.tsx opens and scrolls to the card); this only
-// toggles how many show, in the browser, so the page's cache is untouched.
+// toggles how many show, in the browser, so the page's cache is untouched. With `step` (PickleballRecs v4, owner 2026-12-05) the
+// button shows that many more at a time ("Show 10 more ↓") instead of the whole list at once, then "Show fewer ↑" at the end.
 import { useState, type ReactNode } from "react";
 
-export function GlanceTable({ title, sub, head, rows, first = 3, className = "thc-box1 flush thc-glance" }: { title: string; sub: string; head: ReactNode; rows: ReactNode[]; first?: number;
+export function GlanceTable({ title, sub, head, rows, first = 3, step, className = "thc-box1 flush thc-glance" }: { title: string; sub: string; head: ReactNode; rows: ReactNode[]; first?: number;
+  /** Rows added per tap; none = all at once. */ step?: number;
   /** Paddle page v13: a part of the "What everyone says" card, not a box of its own. */ className?: string }) {
-  const [all, setAll] = useState(false);
+  const [shown, setShown] = useState(first);
+  const all = shown >= rows.length, more = Math.min(step ?? rows.length, rows.length - shown);
   return <section id="creators" className={className}>
     <div className="thc-h rule"><strong>{title}</strong><span>{sub}</span></div>
     {head}
-    {all ? rows : rows.slice(0, first)}
-    {rows.length > first && <button type="button" className="thc-g-tog" aria-expanded={all} onClick={() => setAll(a => !a)}>
-      {all ? "Show fewer ↑" : `Show all ${rows.length} ↓`}</button>}
+    {rows.slice(0, shown)}
+    {rows.length > first && <button type="button" className="thc-g-tog" aria-expanded={all}
+      onClick={() => setShown(all ? first : step ? shown + more : rows.length)}>
+      {all ? "Show fewer ↑" : step ? `Show ${more} more ↓` : `Show all ${rows.length} ↓`}</button>}
   </section>;
 }

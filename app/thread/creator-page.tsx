@@ -493,7 +493,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
 
         <MentionsProvider {...mxProps}>
           <VideoProvider><GlanceTable className="v4p-card v4p-srcs" title="What each source found"
-            sub={`${plural(rs.length, "reviewer")}${rdTone && redditCard ? " and Reddit & forum posts" : ""} · tap a row for the full summary`} head={null} rows={rows4} first={4}/></VideoProvider>
+            sub={`${plural(rs.length, "reviewer")}${rdTone && redditCard ? " and Reddit & forum posts" : ""} · tap a row for the full summary`} head={null} rows={rows4} first={4} step={10}/></VideoProvider>
         </MentionsProvider>
 
         {/* How players say it plays (design 03): the three takes as chips, then the vote boxes in a grid. */}
