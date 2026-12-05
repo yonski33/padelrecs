@@ -165,8 +165,9 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
     <section className="tch-hero">
       {V4 ? <div className="v4h-top">
         <div className="v4h-hd">
-          <h1>{`Find a ${HS.one} that ${W.people} `}<span className="mk">actually love</span></h1>
-          <span className="v4h-line">{`Real opinions and votes from ${W.people}, summed up per ${HS.one}. No brand pays for a spot.`}</span>
+          {/* SkinRecs (owner mock "SkinRecs Home", 2026-12-05): its own words, skin first. */}
+          {skin ? <h1>{"Find what works for "}<span className="mk">skin like yours</span></h1> : <h1>{`Find a ${HS.one} that ${W.people} `}<span className="mk">actually love</span></h1>}
+          <span className="v4h-line">{skin ? "Real experiences from people with your skin type, summed up per product. No brand pays for a spot." : `Real opinions and votes from ${W.people}, summed up per ${HS.one}. No brand pays for a spot.`}</span>
           <div className="v4h-stats">{said > 0 && <span><strong>{said.toLocaleString("en-US")}</strong>{` ${W.person} opinions and votes`}</span>}
             {total && <span><strong>{total.split(" ")[0]}</strong>{` ${total.split(" ").slice(1).join(" ")}`}</span>}</div>
         </div>
