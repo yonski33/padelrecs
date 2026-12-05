@@ -16,7 +16,7 @@ const LEVELS: [string | null, string][] = [[null, "All players"], ["beginner", "
 const plural = (n: number, one: string) => `${n.toLocaleString("en-US")} ${n === 1 ? one : `${one}s`}`;
 const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
-/** `split` (lists ordered by most loved, owner mock 2026-12-05): each row's bar is its loved / mixed / not-for-me split, with
+/** `split` (every v4 list, owner mock 2026-12-05): each row's bar is its loved / mixed / not-for-me split, with
  *  the legend in the list's head; other lists keep one bar against the top row's count. */
 export function V4RankList({ rows, unit, sorted, people, item, split = false }: { rows: V4RankRow[]; unit: string; sorted: string; people: string; item: string; split?: boolean }) {
   const [lv, setLv] = useState<string | null>(null);
