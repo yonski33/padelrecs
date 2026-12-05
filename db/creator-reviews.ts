@@ -11,6 +11,7 @@ import { PADEL_SHOP_SOURCE } from "../lib/padel-shops";
 import { niche } from "../lib/niche";
 import { rowLine, type ReviewerRow } from "../lib/thread/reviewers";
 import { cleanCreatorText, catalogSpelling, shopName, shownShop } from "../lib/thread/creator-text";
+import { creatorName } from "../lib/thread/creator-name";
 
 type Database = ReturnType<typeof getDb>;
 const SCHEMA = /^[a-z_][a-z0-9_]*$/;
@@ -33,7 +34,7 @@ export function reviewFromRow(r: Record<string, unknown>): CreatorReview {
   const sv = num(r.score_value), ss = num(r.score_scale);
   const type = String(r.review_type), summary = txt(r.summary) ?? catalogSpelling(String(r.summary));
   return {
-    id: String(r.id), creator: String(r.creator), kind: String(r.platform) as CreatorReview["kind"],
+    id: String(r.id), creator: creatorName(String(r.creator)), kind: String(r.platform) as CreatorReview["kind"],
     type: (type === "comparison" || type === "long-term" ? type : "review") as CreatorReview["type"],
     url: String(r.url), channel: str(r.channel_url) ?? String(r.url), lang: str(r.language) ?? "en", date: str(r.published_on) ?? "",
     video: str(r.video_id), len: num(r.duration_s), chapters: json<[number, string][]>(r.chapters, []),
@@ -55,7 +56,7 @@ export function configFromRow(r: Record<string, unknown>): ReviewConfig {
 }
 /** One TikTok creator_reviews row as a short take (its summary is the take). */
 export function takeFromRow(r: Record<string, unknown>): TikTokTake {
-  return { id: String(r.id), creator: String(r.creator), handle: str(r.handle) ?? String(r.creator), date: str(r.published_on) ?? "",
+  return { id: String(r.id), creator: creatorName(String(r.creator)), handle: str(r.handle) ?? String(r.creator), date: str(r.published_on) ?? "",
     len: num(r.duration_s) ?? 0, stance: String(r.stance) as Stance, quote: catalogSpelling(str(r.quote) ?? ""), take: txt(r.summary) ?? catalogSpelling(String(r.summary)),
     tags: list(r.tags).filter(t => !PRICE_TEXT.test(t)).map(catalogSpelling).slice(0, 3), disclosure: "", url: String(r.url), keyPoint: txt(r.key_point) };
 }
