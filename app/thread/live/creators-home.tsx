@@ -94,6 +94,12 @@ const DISCGOLF_HOME: HomeSite = { community: true, title: "The disc golf communi
   art: <svg className="tch-art" width="80" height="70" viewBox="0 0 80 70" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <ellipse cx="38" cy="38" rx="30" ry="12" fill="#fff"/><ellipse cx="38" cy="36" rx="17" ry="5"/><path d="M66 10 l3 -5 M71 19 l6 -2"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><ellipse cx="15" cy="16" rx="12" ry="5"/><ellipse cx="15" cy="15" rx="6" ry="2"/></svg> };
+/** SimRacingRecs (2026-12-05, onto the creators home with v4): a steering wheel in the same line style; Type and Drive. */
+const SIMRACING_HOME: HomeSite = { community: true, title: "The sim racing community", line: "Real racer opinions, votes, and comments on popular sim racing gear.", one: "product", many: "sim racing gear",
+  groups: [["shape", "Type", ["Wheelbase", "Wheel", "Pedals", "Cockpit", "Shifter / handbrake"]], ["feel", "Drive", ["Direct drive", "Belt", "Gear"]]],
+  art: <svg className="tch-art" width="80" height="76" viewBox="0 0 80 76" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="38" cy="40" r="28" fill="#fff"/><circle cx="38" cy="40" r="8"/><path d="M10 40h20M46 40h20M38 48v20"/><path d="M68 8 l3 -5 M73 17 l6 -2"/></svg>,
+  rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="15" cy="15" r="11"/><circle cx="15" cy="15" r="3"/><path d="M4 15h8M18 15h8M15 18v8"/></svg> };
 /** AudioRecs (2026-12-05, the template port): headphones in the same line style; Type (over-ear, on-ear, open-back, IEM,
  *  earbuds) and Sound in place of Shape and Feel. */
 const AUDIO_HOME: HomeSite = { community: true, title: "Find your headphones", line: "Real opinions, votes, and comments on popular headphones, IEMs and earbuds.", one: "pair", many: "headphones",
@@ -143,7 +149,7 @@ const CAMERA_HOME: HomeSite = { community: true, title: "Find your camera", line
     <path d="M8 18a4 4 0 0 1 4-4h10l5-7h22l5 7h12a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z" fill="#fff"/><circle cx="38" cy="33" r="11"/><circle cx="38" cy="33" r="5"/>
     <path d="M58 22h4M76 6 l3 -4 M80 14 l4 -2"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 10a2 2 0 0 1 2-2h4l2-3h8l2 3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="15" cy="16" r="4.5"/></svg> };
-const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, audio: AUDIO_HOME, discgolf: DISCGOLF_HOME, running: RUNNING_HOME, keyboard: KEYBOARD_HOME, monitor: MONITOR_HOME, camera: CAMERA_HOME };
+const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, audio: AUDIO_HOME, discgolf: DISCGOLF_HOME, simracing: SIMRACING_HOME, running: RUNNING_HOME, keyboard: KEYBOARD_HOME, monitor: MONITOR_HOME, camera: CAMERA_HOME };
 const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 
 /** One row's extra data from the server: its praise pill, where it links, its lowest price (lib/thread/creator-home.ts). The
@@ -189,7 +195,7 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
         <div className="v4h-hd">
           {/* SkinRecs (owner mock "SkinRecs Home", 2026-12-05): its own words, skin first. */}
           {/* CoffeeRecs (owner 2026-12-05): the same non-sport hero, in coffee words. */}
-          {skin ? <h1>{"Find what works for "}<span className="mk">skin like yours</span></h1> : coffee ? <h1>{"Find coffee gear for "}<span className="mk">the way you brew</span></h1> : audio ? <h1>{"Find headphones for "}<span className="mk">the way you listen</span></h1> : <h1>{`Find a ${HS.one} that ${W.people} `}<span className="mk">actually love</span></h1>}
+          {skin ? <h1>{"Find what works for "}<span className="mk">skin like yours</span></h1> : coffee ? <h1>{"Find coffee gear for "}<span className="mk">the way you brew</span></h1> : audio ? <h1>{"Find headphones for "}<span className="mk">the way you listen</span></h1> : <h1>{niche.id === "simracing" ? `Find sim racing gear that ${W.people} ` : `Find a ${HS.one} that ${W.people} `}<span className="mk">actually love</span></h1>}
           <span className="v4h-line">{skin ? "Real experiences from people with your skin type, summed up per product. No brand pays for a spot." : coffee ? "Real experiences from home baristas, summed up per machine, grinder and brewer. No brand pays for a spot." : audio ? "Real experiences from listeners, summed up per pair of headphones, IEMs and earbuds. No brand pays for a spot." : `Real opinions and votes from ${W.people}, summed up per ${HS.one}. No brand pays for a spot.`}</span>
           <div className="v4h-stats">{said > 0 && <span><strong>{said.toLocaleString("en-US")}</strong>{` ${W.person} opinions and votes`}</span>}
             {total && <span><strong>{total.split(" ")[0]}</strong>{` ${total.split(" ").slice(1).join(" ")}`}</span>}</div>
