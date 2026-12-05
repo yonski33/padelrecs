@@ -443,8 +443,9 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
     const pros = agree.likes.slice(0, 4), cons = agree.concerns.slice(0, 3);
     const srcLine = [srcN.youtube ? plural(srcN.youtube, "video") : null, srcN.tiktok ? plural(srcN.tiktok, "TikTok") : null, srcN.blog ? plural(srcN.blog, "blog") : null].filter(Boolean).join(" · ");
     const byId = new Map(v13Feed.map(x => [x.id, x]));
+    // The Reddit row starts open (owner 2026-12-05); the reviewer rows start closed.
     const row4 = (key: string, av: ReactNode, nm: string, sub: string, take: string, tone: string, line: string | null, body: ReactNode) =>
-      <details key={key} className="v4-src"><summary><span className="who">{av}<span className="nm"><strong>{nm}</strong><span>{sub}</span></span></span>
+      <details key={key} className="v4-src" open={key === "rd" || undefined}><summary><span className="who">{av}<span className="nm"><strong>{nm}</strong><span>{sub}</span></span></span>
         <span className={`tk ${tone}`}>{take}</span><span className="ln">{line}</span><span className="pm" aria-hidden="true"/></summary>
         <div className="v4-src-b">{body}</div></details>;
     const rows4 = [
