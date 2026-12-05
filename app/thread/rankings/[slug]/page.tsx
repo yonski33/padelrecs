@@ -123,8 +123,8 @@ export default async function ThreadRanking({ params }: P) {
   const l = lists.find(x => x.slug === slug);
   if (!l) notFound();
   if (l.kids) return V3 ? <NeedHubV3 l={l} lists={lists}/> : <NeedHub l={l} lists={lists}/>;
-  // v4 lists show the top 5 only (owner 2026-12-05); the stats, questions and structured data follow the same 5.
-  const list = l.ids.map(id => rows.get(id)!).filter(Boolean).slice(0, v4Site(niche.id) ? 5 : undefined);
+  // Every list shows its full top 10 again (owner 2026-12-05: back from 5 to 10, so the level tabs have rows to filter).
+  const list = l.ids.map(id => rows.get(id)!).filter(Boolean);
   // Padel category lists (owner 2026-11-21): a curated rating as the big number, the Player score small on each row. Never in
   // the structured data below, which carries no rating at all.
   // PadelRecs (owner 2026-11-21): no rating on its lists any more; the "Most picked for" pill and the opinions carry each row.
