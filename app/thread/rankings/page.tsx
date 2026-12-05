@@ -14,7 +14,8 @@ import { liveOr } from "../seo";
 import { W } from "../../../lib/thread/words";
 import { HubV3 } from "./hub-v3";
 import { HUB_LEAD } from "../../../lib/thread/rankings-hub";
-import { v3Site } from "../../../lib/thread/sites";
+import { v3Site, v4Site } from "../../../lib/thread/sites";
+import { HubV4 } from "./hub-v4";
 const AUDIO_HUB_LEAD = "Lists ordered by listener reviews, what listeners love most and the AudioRecs match. Pick a list.";
 /** SimRacingRecs (v3 rollout 2026-11-21): no curated picks; Best overall by most loved, the rest by racer reviews and its match. */
 /** PickleballRecs (wave 2): its own picks and lists, in padel's words. */
@@ -30,6 +31,8 @@ export const generateMetadata = (): Promise<Metadata> => liveOr(liveMetadata);
 export default async function ThreadHub() {
   const [lists, { rows }] = await Promise.all([threadRankings(), threadRows()]);
   // PadelRecs (owner 2026-11-21): no ratings on its rankings.
+  // The v4 hub (owner mock "PickleballRecs Rankings Hub", 2026-12-05): Best overall first, then every other list.
+  if (v4Site(niche.id)) return <Shell active="rankings"><HubV4 lists={GROUPS.flatMap(g => lists.filter(l => l.group === g))} rows={rows} how="/how-rankings-work"/></Shell>;
   const ratings = v3Site(niche.id) ? {} : await hubRatings(lists);
   const rated = Object.keys(ratings).length > 0;
   // PadelRecs v3 (Rankings Hub v3 mock): the same lists and groups, top 3 with their opinions (no ratings since 2026-11-21).

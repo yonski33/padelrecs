@@ -13,7 +13,7 @@ const STORIES_IN_MENU = false;
  *  address 308s there, next.config.ts). */
 export const FOOTER_LINKS = [{ label: "About", href: "/about" }, v3Site(niche.id) ? { label: "How rankings work", href: "/how-rankings-work" } : { label: "How the score works", href: "/how-we-make-these" }, { label: "Affiliate disclosure", href: "/affiliate-disclosure" }, { label: "Contact", href: "/contact" }, { label: "Privacy", href: "/privacy" }];
 
-export async function Shell({ active = null, cta, children }: { active?: Section; cta?: HeaderCta; children: ReactNode }) {
+export async function Shell({ active = null, cta, search = true, children }: { active?: Section; cta?: HeaderCta; /** false: no header search box (the page has its own, owner 2026-12-05) */ search?: boolean; children: ReactNode }) {
   // Member stories (PadelRecs pilot): no header link (owner 2026-11-27: "remove the stories from padel menu"); the /stories
   // pages stay. Set STORIES_IN_MENU to bring it back.
   const stories = STORIES_IN_MENU && (await liveStoryTotal()) > 0;
@@ -22,7 +22,7 @@ export async function Shell({ active = null, cta, children }: { active?: Section
   // KeyboardRecs (2026-12-03) takes DiscGolfRecs' look too, with its own red-orange accent (th-kb).
   return <div className={niche.id === "pickleball" ? `th th-pb th-pk${v4Site(niche.id) ? " th-v4" : ""}` : niche.id === "laptop" ? "th th-pb th-lt" : niche.id === "coffee" ? "th th-pb th-pk th-cf" : niche.id === "running" ? "th th-pb th-pk th-rn" : niche.id === "keyboard" ? "th th-pb th-pk th-kb" : niche.id === "monitor" ? "th th-pb th-pk th-mn" : niche.id === "camera" ? "th th-pb th-pk th-ca" : niche.id === "skin" ? "th th-skin th-pk" : niche.id === "stackrecs" ? "th th-stack"
     : niche.id === "discgolf" ? "th th-dg" : niche.id === "padel" ? "th th-pr" : niche.id === "audio" ? "th th-audio" : niche.id === "simracing" ? "th th-pr th-srv3" : niche.id === "tennis" ? "th th-pr th-tnv3" : "th"}>
-    <ThreadHeader active={active} {...(stories ? { stories } : {})} {...(cta ? { cta } : {})}/>
+    <ThreadHeader active={active} {...(stories ? { stories } : {})} {...(cta ? { cta } : {})} {...(search ? {} : { search })}/>
     {children}
     <footer className="th-foot"><div className="th-foot-in">
       <span>{niche.id === "stackrecs" ? `${niche.site.name} · Scores come only from votes and reviews.` : `${niche.site.name} · ${GUIDE_UI.footerTagline}`}</span>

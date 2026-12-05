@@ -48,7 +48,8 @@ export type HeaderCta = { label: string; href: string };
 const SITE_CTA: HeaderCta | undefined = forumSite(niche.id) ? { label: "+ New post", href: "/discussions/new" } : undefined;
 /** The v4 look (owner handoff 2026-12-04): the lowercase name with "recs" on the yellow marker, and "New post" without the plus. */
 const V4 = v4Site(niche.id);
-export function ThreadHeader({ active, stories = false, cta: pageCta }: { active: Section; /** Member stories are live (PadelRecs). */ stories?: boolean; cta?: HeaderCta }) {
+export function ThreadHeader({ active, stories = false, cta: pageCta, search = true }: { active: Section; /** Member stories are live (PadelRecs). */ stories?: boolean; cta?: HeaderCta;
+  /** false: no search box in the bar (the page has its own: the v4 home and catalogue, owner 2026-12-05); the phone menu keeps it. */ search?: boolean }) {
   const cta = pageCta ?? SITE_CTA;
   const NAV = stories ? [...SITE_NAV, ["stories", "Stories", "/stories"] as [Exclude<Section, null>, string, string]] : SITE_NAV;
   const [open, setOpen] = useState(false);
@@ -68,7 +69,7 @@ export function ThreadHeader({ active, stories = false, cta: pageCta }: { active
         : <a className="th-logo" href={th("/")}><SiteMark/>{niche.site.name}</a>}
       <nav className="th-nav" aria-label="Main">{NAV.map(([k, label, href]) => <a key={k} href={th(href)} aria-current={active === k ? "page" : undefined}>{label}</a>)}</nav>
       <span className="th-grow"/>
-      <Search id="th-q"/>
+      {search && <Search id="th-q"/>}
       {ACCOUNTS && <AccountLink className="th-acct"/>}
       <a className="th-add" href={cta?.href ?? ADD}>{V4 && cta ? cta.label.replace(/^\+\s*/, "") : cta?.label ?? "Add a review"}</a>
       <a className="th-add-plus" href={cta?.href ?? ADD} aria-label={cta?.label.replace(/^\+\s*/, "") ?? "Add a review"}>+</a>

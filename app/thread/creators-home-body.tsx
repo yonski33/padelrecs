@@ -122,7 +122,7 @@ export async function CreatorsHomeBody() {
       </div>; })}</div>
   </section> : null;
 
-  return <Shell>
+  return <Shell search={!V4}>
     <main className="tch">
       <CreatorsHomeTop before={picksV4} said={V4 ? picks.total : 0} rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.running ? { running: d.running } : {})} {...(d.keyboard ? { keyboard: d.keyboard } : {})} {...(d.monitor ? { monitor: d.monitor } : {})} {...(d.camera ? { camera: d.camera } : {})}
         after={<>
