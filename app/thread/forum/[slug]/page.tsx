@@ -43,9 +43,11 @@ function tree(t: ForumThread, now: number): PostReply[] {
     for (const r of t.replies) { const v = view(r); byId.set(r.id, v); const up = r.parentId ? byId.get(r.parentId) : undefined; if (up) up.kids.push(v); else top.push(v); }
     return top;
   }
+  // Replies on a comment post are all saved under the post; "@Name text" answers that person's latest reply, at any depth.
+  const seen: PostReply[] = [];
   for (const r of t.replies) {
-    const m = /^@(\S+)\s+([\s\S]*)$/.exec(r.body.trim()), to = m ? [...top].reverse().find(x => x.who.replace(/\s+/g, "").toLowerCase() === m[1]!.toLowerCase()) : undefined;
-    if (to && m) to.kids.push(view(r, m[2]!)); else top.push(view(r));
+    const m = /^@(\S+)\s+([\s\S]*)$/.exec(r.body.trim()), to = m ? [...seen].reverse().find(x => x.who.replace(/\s+/g, "").toLowerCase() === m[1]!.toLowerCase()) : undefined;
+    const v = to && m ? view(r, m[2]!) : view(r); if (to) to.kids.push(v); else top.push(v); seen.push(v);
   }
   return top;
 }

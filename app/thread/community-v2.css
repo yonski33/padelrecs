@@ -174,7 +174,8 @@
 .cv .kids > .cm::before { content: ''; position: absolute; left: -24px; top: 0; width: 22px; height: 20px; border: 0 solid var(--line);
   border-width: 0 0 2px 2px; border-bottom-left-radius: 12px; }
 .cv .kids > .cm:not(:last-child)::after { content: ''; position: absolute; left: -24px; top: 0; bottom: 0; border-left: 2px solid var(--line); }
-.cv .kids .cm .bd { padding-left: 32px; } .cv .kids .av.md { width: 24px; height: 24px; font-size: 10px; }
+.cv .kids .cm .bd { padding-left: 32px; } .cv .kids .cm > .bd.hk::before { left: 11px; } .cv .kids .kids { margin-left: 11px; }
+.cv .kids.flat { margin-left: 0; padding-left: 0; } .cv .kids.flat > .cm::before, .cv .kids.flat > .cm::after { display: none; } .cv .kids .av.md { width: 24px; height: 24px; font-size: 10px; }
 .cv .coll { border: 0; background: none; color: var(--meta); font-size: 12px; cursor: pointer; padding: 0 4px; border-radius: 999px; } .cv .coll:hover { background: var(--soft); }
 .cv .ib { display: flex; gap: 8px; margin: 6px 0 4px; }
 .cv .ib input { flex: 1; min-width: 0; border: 1px solid #9fb0b6; border-radius: 999px; padding: 8px 14px; font-size: 14px; outline: none; background: #fff; }
@@ -635,10 +636,15 @@ body:has(.cv > .page.d4), body:has(.cv > .page.d4) .th { background: #f3f1ea; }
 .cv .d4-ra > button { font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; background: none; padding: 0; } .cv .d4-ra > button.q { font-weight: 400; color: var(--meta); }
 .cv .d4-ra > button:hover { text-decoration: underline; }
 .cv .d4-kids { padding-left: 46px; display: flex; flex-direction: column; gap: 16px; }
-.cv .d4-k { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; }
+.cv .d4-k { position: relative; display: flex; flex-direction: column; gap: 16px; }
+.cv .d4-kr { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; }
+/* A reply with its own replies: the line runs from its avatar down to them, as at the top level (2026-12-05 nested replies). */
+.cv .d4-k.open > .d4-kr::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: -18px; width: 2px; background: #d9d6cb; }
+.cv .d4-k .d4-kids { padding-left: 43px; }
+.cv .d4-kids.flat { padding-left: 0; } .cv .d4-kids.flat > .d4-k::before, .cv .d4-kids.flat > .d4-k::after { display: none; }
 .cv .d4-k::before { content: ""; position: absolute; left: -30px; top: -16px; width: 26px; height: 31px; border-left: 2px solid #d9d6cb; border-bottom: 2px solid #d9d6cb; border-bottom-left-radius: 12px; }
 .cv .d4-k:not(:last-child)::after { content: ""; position: absolute; left: -30px; top: -16px; bottom: -16px; width: 2px; background: #d9d6cb; }
-.cv .d4-k > .av { width: 28px; height: 28px; font-size: 11px; }
+.cv .d4-kr > .av { position: relative; z-index: 1; width: 28px; height: 28px; font-size: 11px; }
 .cv .d4-k .d4-rb { gap: 5px; } .cv .d4-k .d4-rb p { font-size: 15px; max-width: 660px; }
 .cv .d4 .ib { margin-top: 4px; }
 .cv .d4-ch { display: flex; justify-content: space-between; align-items: baseline; }
@@ -670,6 +676,8 @@ body:has(.cv > .page.d4), body:has(.cv > .page.d4) .th { background: #f3f1ea; }
 .cv .d4-rel > a:not(.all) { padding: 10px 0; border-top: 1px solid #efede6; }
 @media (max-width: 1060px) { .cv .page.d4 { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
+  /* Phones: from the third level down, replies stop stepping right (they still sit under the one they answer). */
+  .cv .d4-k .d4-k .d4-kids { padding-left: 0; } .cv .d4-k .d4-k .d4-kids > .d4-k::before, .cv .d4-k .d4-k .d4-kids > .d4-k::after { display: none; }
   .cv.cv .d4-head h1 { font-size: 36px; } .cv .d4-head p { font-size: 16px; }
   .cv .d4-post { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; padding: 16px 14px; } .cv .d4-post > .av { width: 32px; height: 32px; font-size: 11px; }
   .cv.cv .d4-post h2 { font-size: 18px; } .cv .d4-sort { display: none; }
@@ -696,7 +704,7 @@ body:has(.cv > .page.d4), body:has(.cv > .page.d4) .th { background: #f3f1ea; }
 .cv .ed-tools button { width: 34px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: none; color: #4b524e; cursor: pointer; font-family: var(--font); }
 .cv .ed-tools button:hover { background: #f1efe8; color: var(--ink); }
 .cv .ed-sep { width: 1px; height: 18px; background: #e0ddd2; margin: 0 4px; }
-.cv .ed-bar { display: flex; align-items: center; gap: 8px; padding-top: 2px; }
+.cv .ed-bar { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; padding-top: 2px; }
 .cv .ed-grow { flex: 1; min-width: 0; display: flex; align-items: center; }
 .cv .ed-aa { height: 32px; padding: 0 9px; border: 0; border-radius: 8px; background: none; font-family: Georgia, serif; font-size: 16px; color: #4b524e; cursor: pointer; }
 .cv .ed-aa:hover, .cv .ed-aa.on { background: #f1efe8; color: var(--ink); }
