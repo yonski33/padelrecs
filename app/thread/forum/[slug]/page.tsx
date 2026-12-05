@@ -18,6 +18,7 @@ import { JsonLd, crumbs, base } from "../../seo";
 import { forumPostingLd, type LdReply } from "../../../../lib/thread/forum-ld";
 import { CommunityPost, type PostReply, type PostView } from "../../live/community-post";
 import { mentions } from "../../../../lib/thread/mentions";
+import { plainText } from "../../../../lib/thread/rich";
 import "../../community-v2.css";
 
 export const revalidate = 600;
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const x = await forumThread((await params).slug);
   // Older paddle-page comments and reviews (not community posts, forum-data.ts COMMUNITY_START) keep a page for the paddle
   // page's links, but are not offered to search as forum threads.
-  return x ? { title: x.t.title, description: cut(x.t.body.replace(/\s+/g, " "), 155), alternates: { canonical: `/discussions/${x.t.slug}` },
+  return x ? { title: x.t.title, description: cut(plainText(x.t.body).replace(/\s+/g, " "), 155), alternates: { canonical: `/discussions/${x.t.slug}` },
     ...(x.t.community ? {} : { robots: { index: false, follow: true } }) } : {};
 }
 

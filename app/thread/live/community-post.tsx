@@ -14,6 +14,8 @@ import { Av, Bar, Flair, MoreMenu, RULES, RepliesPill, Rules, TypePill, copyLink
 import { niche } from "../../../lib/niche";
 import { v4Site } from "../../../lib/thread/sites";
 import { ModPanel, useOwner, type ModDone } from "./community-mod";
+import { Editor } from "./editor";
+import { Rich } from "./rich";
 
 export type PostReply = { id: string; who: string; level: string | null; ago: string; at: string; body: string; /** the stored text (an "@Name" reply keeps its prefix) */ raw?: string; playsIt: boolean; kids: PostReply[] };
 export type PostView = { /** the admin's tools: a community post ("story") or a comment by id; null kind = a written review (admin editor) */
@@ -103,15 +105,21 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
       {shut && <div style={{ paddingLeft: 40 }}><button type="button" className="coll" onClick={() => setClosed(c => ({ ...c, [r.id]: false }))}>{`⊕ Show ${plural(r.kids.length + 1, "reply", "replies")}`}</button></div>}
     </div>; };
   if (V4) {
+    // Guests reply under a name (remembered on the device); members post as themselves.
+    const nameRow = (id?: string) => !me && <div className="ed-who"><span>Commenting as</span>
+      <input id={id} value={name} onChange={e => setName(e.target.value)} placeholder="Your name" maxLength={NAME_MAX} aria-label="Your name" autoComplete="nickname"/>
+      <small>No account needed · <a href={signIn}>Sign in</a></small></div>;
+    const inline4 = (r: PostReply) => open === r.id && <div className="d4-ib"><Editor value={kid} onChange={setKid} placeholder={`Reply to ${r.who}…`} autoFocus compact rows={2}
+      top={!name.trim() ? nameRow() : null} onCancel={() => { setOpen(null); setKid(""); }} onSubmit={async () => { if (await send(kid, r)) { setKid(""); setOpen(null); } }} busy={busy} submit="Reply"/></div>;
     const four = (r: PostReply) => { const shut = !!closed[r.id], kids = r.kids.length > 0;
       const meta = (x: PostReply) => <span className="d4-rm"><b><Who n={x.who}/></b>{x.playsIt && <span className="own">{CW.owns}</span>}{x.level && <span className="lvl">{x.level}</span>}{` · ${x.ago}`}</span>;
       return <div key={r.id} className={`d4-r${kids && !shut ? " open" : ""}`} id={`r-${r.id}`}>
-        <div className="d4-rr"><Av n={r.who}/><div className="d4-rb">{meta(r)}<p>{r.body}</p>
+        <div className="d4-rr"><Av n={r.who}/><div className="d4-rb">{meta(r)}<div className="d4-tx"><Rich text={r.body}/></div>
           <div className="d4-ra"><button type="button" onClick={() => toggle(r.id)}>Reply</button>
             {kids && <button type="button" className="q" onClick={() => setClosed(c => ({ ...c, [r.id]: !shut }))}>{shut ? `Show ${plural(r.kids.length, "reply", "replies")}` : "Hide replies"}</button>}
             <MoreMenu items={[{ label: "Share", onClick: () => share(`#r-${r.id}`) }, owner && !r.id.startsWith("new-") && { label: "Moderate", onClick: () => setMod(mod === r.id ? null : r.id) }]}/></div>
-          {inline(r)}{modOf(r)}</div></div>
-        {kids && !shut && <div className="d4-kids">{r.kids.map(k => <div key={k.id} className="d4-k" id={`r-${k.id}`}><Av n={k.who}/><div className="d4-rb">{meta(k)}<p>{k.body}</p>
+          {inline4(r)}{modOf(r)}</div></div>
+        {kids && !shut && <div className="d4-kids">{r.kids.map(k => <div key={k.id} className="d4-k" id={`r-${k.id}`}><Av n={k.who}/><div className="d4-rb">{meta(k)}<div className="d4-tx"><Rich text={k.body}/></div>
           <div className="d4-ra"><button type="button" onClick={() => toggle(r.id)}>Reply</button>
             <MoreMenu items={[{ label: "Share", onClick: () => share(`#r-${k.id}`) }, owner && !k.id.startsWith("new-") && { label: "Moderate", onClick: () => setMod(mod === k.id ? null : k.id) }]}/></div>{modOf(k)}</div></div>)}</div>}
       </div>; };
@@ -128,7 +136,7 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
           {d.paddle && <a className="d4-pad big" href={d.paddle.href}>{d.paddle.pic ? <img src={d.paddle.pic} alt=""/> : <span className="ph0"/>}<span><b>{d.paddle.name}</b>
             <small>{d.paddle.pos + d.paddle.mix + d.paddle.neg > 0 ? `${plural(d.paddle.pos + d.paddle.mix + d.paddle.neg, CW.opinion)} · ${d.paddle.pos} loved` : `See what ${CW.people} say →`}</small></span></a>}
           {d.vote && <div className="voted"><i/>{`${d.who} voted “${d.vote}”`}</div>}
-          <div className="d4-body">{(ov.post?.body != null ? ov.post.body.split(/\n{2,}|\r?\n/).filter(Boolean) : d.paras).map((p, i) => <p key={i}>{p}</p>)}</div>
+          <div className="d4-body"><Rich text={ov.post?.body ?? d.paras.join("\n")}/></div>
           <div className="d4-acts"><RepliesPill n={n} onClick={openForm} zero="Reply"/></div>
           {mod === "post" && d.mod.kind && <ModPanel t={{ kind: d.mod.kind, id: d.mod.id, name: postWho, ...(d.mod.kind === "story" ? { title: ov.post?.title ?? d.mod.title } : {}),
             body: ov.post?.body ?? d.mod.body, what: "post" }} onDone={done("post", d.who)} onClose={() => setMod(null)} toast={toast.show}/>}
@@ -137,15 +145,11 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
           <div className="d4-rh"><h2>{n ? plural(n, "reply", "replies") : "Replies"}</h2>
             {n > 1 && <div className="d4-seg" role="group" aria-label="Sort replies">{([["new", "Newest"], ["old", "Oldest"]] as const).map(([v, l]) =>
               <button key={v} type="button" aria-pressed={sort === v} onClick={() => setSort(v)}>{l}</button>)}</div>}</div>
-          {!form ? <div className="d4-join" role="button" tabIndex={0} onClick={openForm} onKeyDown={e => { if (e.key === "Enter") openForm(); }}>
-            <Av n={who || "?"}/><span>Join the conversation</span><b>Reply</b></div> : <div className="rform">
-            <div className="who"><span>Replying as</span>{me ? <b style={{ color: "var(--ink)" }}>{me.name}</b> : <><input id="rn" value={name} onChange={e => setName(e.target.value)} placeholder="Your name" maxLength={NAME_MAX} aria-label="Your name" autoComplete="nickname"/>
-              <small>No account needed · <a href={signIn}>Sign in</a></small></>}</div>
-            <textarea id="rin" placeholder="Share your experience, a tip or a question…" aria-label="Your reply" value={text} maxLength={2000} onChange={e => setText(e.target.value)}/>
-            <div className="row">{d.paddle ? <label className="own2"><input type="checkbox" checked={own} onChange={e => setOwn(e.target.checked)}/>{` ${CW.ownsVerb} ${d.paddle.short}`}</label> : <span className="grow"/>}
-              <button type="button" className="pill sm" onClick={() => { setText(""); setForm(false); setMsg(""); }}>Cancel</button>
-              <button type="button" className="pill sm pri" disabled={busy} onClick={async () => { if (await send(text, null)) { setText(""); setForm(false); } }}>{busy ? "Posting…" : "Reply"}</button></div>
-            {msg && <p className="rmsg err" role="alert">{msg}</p>}</div>}
+          {!form ? <button type="button" className="ed ed-closed" onClick={openForm}>Join the conversation</button> : <>
+            <Editor id="rin" value={text} onChange={setText} placeholder="Join the conversation" top={nameRow("rn")} autoFocus
+              left={d.paddle && <label className="ed-own"><input type="checkbox" checked={own} onChange={e => setOwn(e.target.checked)}/>{` ${CW.ownsVerb} ${d.paddle.short}`}</label>}
+              onCancel={() => { setText(""); setForm(false); setMsg(""); }} onSubmit={async () => { if (await send(text, null)) { setText(""); setForm(false); } }} busy={busy}/>
+            {msg && <p className="rmsg err" role="alert">{msg}</p>}</>}
           <div className="d4-rl">{list.map(four)}</div>
         </section>
       </main>

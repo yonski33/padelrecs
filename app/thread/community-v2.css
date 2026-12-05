@@ -623,11 +623,6 @@ body:has(.cv > .page.d4), body:has(.cv > .page.d4) .th { background: #f3f1ea; }
 .cv .d4-seg { display: flex; gap: 2px; padding: 3px; background: #f3f1ea; border-radius: 9px; }
 .cv .d4-seg button { font-size: 13px; padding: 5px 12px; border-radius: 7px; font-weight: 500; cursor: pointer; background: transparent; color: var(--ink); }
 .cv .d4-seg button[aria-pressed="true"] { background: #fff; font-weight: 700; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
-.cv .d4-join { display: flex; gap: 10px; align-items: center; border: 1.5px solid var(--ink); border-radius: 12px; padding: 8px 8px 8px 12px; cursor: text; }
-.cv .d4-join .av { flex: none; width: 30px; height: 30px; font-size: 11px; background: #1c2b25 !important; color: #fff; }
-.cv .d4-join > span:not(.av) { flex: 1; font-size: 15px; color: #7a807b; }
-.cv .d4-join b { background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
-.cv .d4-replies .rform { border: 1.5px solid var(--ink); border-radius: 12px; }
 .cv .d4-rl { display: flex; flex-direction: column; }
 .cv .d4-r { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 18px 0; border-top: 1px solid #efede6; }
 .cv .d4-rr { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; }
@@ -681,3 +676,80 @@ body:has(.cv > .page.d4), body:has(.cv > .page.d4) .th { background: #f3f1ea; }
   .cv .d4-op { padding: 20px 18px; } .cv.cv .d4-op h1 { font-size: 28px; } .cv .d4-body p { font-size: 16px; }
   .cv .d4-replies { padding: 18px 16px 6px; } .cv .d4-rb p { font-size: 15px; }
 }
+
+/* The community text box (app/thread/live/editor.tsx, owner 2026-12-05: "more reddit, with option to style it"): one rounded box,
+   a quiet grey border that darkens on focus (no coloured glow), Aa for the formatting bar, Cancel and Comment as pills. */
+.cv .ed { display: flex; flex-direction: column; gap: 4px; border: 1px solid #d3d0c5; border-radius: 20px; background: #fff; padding: 10px 12px 8px 16px; transition: border-color .12s; text-align: left; }
+.cv .ed:focus-within { border-color: #7d837f; }
+.cv .ed textarea { width: 100%; border: 0 !important; outline: none !important; box-shadow: none !important; background: none; padding: 4px 0; margin: 0; font: inherit; font-size: 15px; line-height: 1.5; color: var(--ink); resize: vertical; min-height: 44px; }
+.cv .ed textarea::placeholder { color: #8a8f8b; }
+.cv .ed.full textarea { min-height: 160px; font-size: 16px; }
+.cv .ed.sm { border-radius: 16px; padding: 8px 10px 6px 14px; } .cv .ed.sm textarea { font-size: 14.5px; min-height: 36px; }
+.cv button.ed-closed { width: 100%; cursor: text; font: inherit; font-size: 15px; color: #8a8f8b; padding: 13px 18px; }
+.cv button.ed-closed:hover { border-color: #b4b1a6; }
+.cv .ed-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 2px 0 6px; border-bottom: 1px solid #efede6; margin-bottom: 2px; font-size: 13px; color: var(--meta); }
+.cv .ed-who input { width: 170px; max-width: 100%; border: 0; border-bottom: 1px dashed #c9c6b9; border-radius: 0; padding: 2px 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background: none; outline: none; }
+.cv .ed-who input:focus { border-bottom-color: var(--ink); }
+.cv .ed-who small { font-size: 12.5px; } .cv .ed-who a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.cv .ed-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 4px 0 2px; }
+.cv .ed.full .ed-tools { border-top: 1px solid #efede6; padding-top: 8px; margin-top: 4px; }
+.cv .ed-tools button { width: 34px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: none; color: #4b524e; cursor: pointer; font-family: var(--font); }
+.cv .ed-tools button:hover { background: #f1efe8; color: var(--ink); }
+.cv .ed-sep { width: 1px; height: 18px; background: #e0ddd2; margin: 0 4px; }
+.cv .ed-bar { display: flex; align-items: center; gap: 8px; padding-top: 2px; }
+.cv .ed-grow { flex: 1; min-width: 0; display: flex; align-items: center; }
+.cv .ed-aa { height: 32px; padding: 0 9px; border: 0; border-radius: 8px; background: none; font-family: Georgia, serif; font-size: 16px; color: #4b524e; cursor: pointer; }
+.cv .ed-aa:hover, .cv .ed-aa.on { background: #f1efe8; color: var(--ink); }
+.cv .ed-btn { height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: #ecebe5; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.cv .ed-btn:hover { background: #e2e0d8; }
+.cv .ed-btn.pri { background: #1f3d2f; color: #fff; } .cv .ed-btn.pri:hover { background: #17301f; }
+.cv .ed-btn.pri:disabled { background: #ecebe5; color: #a3a69f; cursor: default; }
+.cv .ed.sm .ed-btn { height: 32px; padding: 0 14px; font-size: 13.5px; }
+.cv .ed-own { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); }
+.cv .d4-ib { margin: 6px 0 4px; }
+/* Formatted text in posts and replies (app/thread/live/rich.tsx). */
+.cv .d4-tx p { margin: 0 0 8px; } .cv .d4-tx > :last-child { margin-bottom: 0; }
+.cv :is(.d4-body, .d4-tx) :is(.rl, .rq) { margin: 0 0 10px; color: #2a312d; } .cv :is(.d4-body, .d4-tx) > :last-child { margin-bottom: 0; }
+.cv :is(.d4-body, .d4-tx) .rl { padding-left: 22px; } .cv :is(.d4-body, .d4-tx) .rl li { margin: 2px 0; line-height: 1.55; }
+.cv .d4-body .rl li { font-size: 18px; } .cv .d4-tx .rl li { font-size: inherit; }
+.cv :is(.d4-body, .d4-tx) .rq { border-left: 3px solid #d6d3c8; padding: 2px 0 2px 12px; color: #5a615c; }
+.cv :is(.d4-body, .d4-tx) .rq p { margin: 0 0 4px; } .cv :is(.d4-body, .d4-tx) .rq p:last-child { margin: 0; }
+.cv :is(.d4-body, .d4-tx) a { text-decoration: underline; text-underline-offset: 2px; color: inherit; }
+@media (max-width: 640px) { .cv .d4-body .rl li { font-size: 16px; } }
+.cv .d4-tx { font-size: 16px; } .cv .d4-k .d4-tx { font-size: 15px; }
+/* The v4 new post page (community-new.tsx V4). */
+.cv.cv .d4n-h { margin: 6px 0 16px; font-family: var(--font); font-size: 30px; font-weight: 800; letter-spacing: -0.03em; text-transform: none; color: var(--ink); }
+.cv .d4n-f { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.cv .d4n-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 14px; color: var(--meta); }
+.cv .d4n-who input { width: 200px; max-width: 100%; border: 0; border-bottom: 1px dashed #c9c6b9; padding: 3px 0; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: none; outline: none; }
+.cv .d4n-who input:focus { border-bottom-color: var(--ink); }
+.cv .d4n-who b { color: var(--ink); } .cv .d4n-who small { font-size: 13px; } .cv .d4n-who a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.cv .d4n-who .mem { font-size: 12px; font-weight: 700; color: #2e6b4f; }
+.cv .d4n-title { border: 1px solid #d3d0c5; border-radius: 18px; background: #fff; padding: 0 18px; transition: border-color .12s; }
+.cv .d4n-title:focus-within { border-color: #7d837f; } .cv .d4n-title.err { border-color: #c0412f; }
+.cv .d4n-title input { width: 100%; height: 56px; border: 0 !important; outline: none !important; box-shadow: none !important; background: none; font: inherit; font-size: 18px; font-weight: 600; color: var(--ink); padding: 0; }
+.cv .d4n-title input::placeholder { color: #8a8f8b; font-weight: 500; }
+.cv .d4n-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: -6px; padding: 0 6px; font-size: 12.5px; color: var(--meta); }
+.cv .d4n-meta .err { color: #c0412f; font-weight: 600; }
+.cv .d4n-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv .d4n-pill { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid #c9c6b9; border-radius: 999px; background: #fff; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.cv span.d4n-pill { padding: 0 6px 0 14px; } .cv span.d4n-pill > button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 0; }
+.cv .d4n-pill:hover { border-color: #8a8f8b; } .cv .d4n-pill.on { background: var(--site-top, #f6f4ec); border-color: #b9b6aa; }
+.cv .d4n-pill .x { width: 24px; height: 24px; border-radius: 50%; font-size: 16px; line-height: 1; justify-content: center; color: var(--meta); }
+.cv .d4n-pill .x:hover { background: rgba(0,0,0,.06); color: var(--ink); }
+.cv .d4n-flair { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border: 1px solid #e6e3d9; border-radius: 14px; background: #fbfaf6; }
+.cv .d4n-flair button { height: 32px; padding: 0 12px; border: 1px solid #dcd9ce; border-radius: 999px; background: #fff; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.cv .d4n-flair button:hover { border-color: #8a8f8b; } .cv .d4n-flair button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cv .d4n-pt { padding: 10px 12px; border: 1px solid #e6e3d9; border-radius: 14px; background: #fbfaf6; }
+.cv .d4n-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+.cv .d4n-foot small { flex: 1; min-width: 180px; font-size: 12.5px; color: var(--meta); }
+.cv a.ed-btn { display: inline-flex; align-items: center; text-decoration: none; }
+.cv .d4n-foot .ed-btn { height: 40px; padding: 0 20px; font-size: 14.5px; }
+.cv .d4n-done { align-items: center; text-align: center; gap: 8px; padding: 32px 20px; }
+.cv .d4n-done .ic { width: 44px; height: 44px; border-radius: 50%; background: #e3f3e8; color: #2e6b4f; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; }
+.cv.cv .d4n-done h2 { margin: 0; font-family: var(--font); font-size: 22px; text-transform: none; }
+.cv .d4n-done p { margin: 0 0 6px; color: var(--text); }
+.cv .d4n-good ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.4; color: var(--text); }
+/* A link styled as a pill: the site's link reset (body:has(.th) .th a, outside this file's layer) clears backgrounds. */
+.cv a.ed-btn:not(#_) { background: #ecebe5 !important; color: var(--ink); } .cv a.ed-btn:not(#_):hover { background: #e2e0d8 !important; }
+.cv a.ed-btn.pri:not(#_) { background: #1f3d2f !important; color: #fff; }

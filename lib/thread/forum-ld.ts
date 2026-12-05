@@ -3,12 +3,13 @@
 // address (#r-<id>, the page's anchors). Pure, so it is tested (tests/forum-ld.test.ts). No like counts: the page shows none,
 // and the markup must match what is visible. Every author links to their profile page (/discussions/members/<name>).
 import { memberHref } from "./forum";
+import { plainText } from "./rich";
 export type LdReply = { id: string; who: string; at: string; body: string; kids: LdReply[] };
 export type LdPost = { base: string; slug: string; title: string; body: string; who: string; at: string; replies: LdReply[]; replyCount: number;
   paddle?: { name: string; href: string } | null };
 
 /** Plain text: no tags, line breaks kept, spaces tidied. */
-export const plain = (s: string) => s.replace(/<[^>]*>/g, "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+export const plain = (s: string) => plainText(s).replace(/<[^>]*>/g, "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
 /** ISO 8601 with a timezone ("2026-11-28T09:14:00.000Z"); the value as given when it can't be read. */
 export const iso = (s: string) => { const t = Date.parse(s); return Number.isFinite(t) ? new Date(t).toISOString() : s; };
 
