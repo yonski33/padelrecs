@@ -14,6 +14,7 @@ import { useAccount, signInHref, type Me } from "./use-account";
 import { MemberMark } from "./member-mark";
 import { editText as editReviewText, editName as editReviewName, status as reviewStatus } from "./review-admin";
 import { mentionOf, withoutMention } from "../../../lib/thread/mention";
+import { avatarStyle } from "../../../lib/thread/avatar";
 /** Optional accounts run on PadelRecs only for now (lib/thread/sites.ts accountSite). */
 const ACCOUNTS = accountSite(niche.id);
 
@@ -199,7 +200,7 @@ export function Comments({ page, title = "Comments", prompt = "Join the conversa
               <div className="cm2-act"><Votes c={c}/><button type="button" className="cm2-reply" onClick={() => setReply(reply === c.id ? null : c.id)}>{reply === c.id ? "Cancel" : "Reply"}</button><Own c={c}/></div>
               {reply === c.id && <Box me={me} nick={nick} setNick={setNick} nicknames={nicknames} placeholder={`Reply to ${who}`} cta="Reply" onPost={t => post(t, c.id)} onCancel={() => setReply(null)}/>}</div></div>
             {rs.length > 0 && <div className="cm2-reps">{rs.map(r => { const rw = commenterName(r.alias);
-              return <div key={r.id} className="cm2-row sm"><Av name={rw} sm/><div className="cm2-b">{head(rw, r.member, r.member ? profileLine(r.level, r.side) || null : null, r.at)}
+              return <div key={r.id} className="cm2-row sm"><Av name={rw} not={who} sm/><div className="cm2-b">{head(rw, r.member, r.member ? profileLine(r.level, r.side) || null : null, r.at)}
                 {editing?.id === r.id ? textOf(r) : <p className="cm2-x">{r.body}</p>}
                 <div className="cm2-act"><Votes c={r}/><button type="button" className="cm2-reply" onClick={() => setReply(reply === r.id ? null : r.id)}>{reply === r.id ? "Cancel" : "Reply"}</button><Own c={r}/></div>
                 {reply === r.id && <Box me={me} nick={nick} setNick={setNick} nicknames={nicknames} placeholder={`Reply to ${rw}`} cta="Reply"
@@ -235,7 +236,7 @@ export function Comments({ page, title = "Comments", prompt = "Join the conversa
         <div className="th-cm-act"><Votes c={c}/><button type="button" className="reply" onClick={() => setReply(reply === c.id ? null : c.id)}>{reply === c.id ? "Cancel" : "Reply"}</button><Own c={c}/></div>
         {reply === c.id && <div style={{ marginLeft: 14 }}><Box me={me} nick={nick} setNick={setNick} nicknames={nicknames} placeholder={`Reply to ${commenterName(c.alias)}`} cta="Reply" onPost={t => post(t, c.id)} onCancel={() => setReply(null)}/></div>}
         {replies(c.id).length > 0 && <div className="th-replies">{replies(c.id).map(r => <div key={r.id} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          <div className="th-cm-head">{avatars && <Av name={commenterName(r.alias)} sm/>}<strong style={{ fontSize: 14 }}>{commenterName(r.alias)}</strong>{r.member && <MemberMark/>}{r.member && profileLine(r.level, r.side) && <span>{`· ${profileLine(r.level, r.side)}`}</span>}<span>{`· ${ago(r.at)}`}</span><Rename c={r}/></div>
+          <div className="th-cm-head">{avatars && <Av name={commenterName(r.alias)} not={commenterName(c.alias)} sm/>}<strong style={{ fontSize: 14 }}>{commenterName(r.alias)}</strong>{r.member && <MemberMark/>}{r.member && profileLine(r.level, r.side) && <span>{`· ${profileLine(r.level, r.side)}`}</span>}<span>{`· ${ago(r.at)}`}</span><Rename c={r}/></div>
           {textOf(r)}
           {/* Reply to a reply (owner 2026-11-20): one indent level, as before; it posts under the top-level comment, with "@Name". */}
           <div className="th-cm-act"><Votes c={r}/><button type="button" className="reply" onClick={() => setReply(reply === r.id ? null : r.id)}>{reply === r.id ? "Cancel" : "Reply"}</button><Own c={r}/></div>
@@ -248,9 +249,8 @@ export function Comments({ page, title = "Comments", prompt = "Join the conversa
   </section>;
 }
 
-/** A poster's initials on a soft colour picked from the name (the mockup's comment avatars). */
-const AV = ["oklch(0.93 0.06 145)", "oklch(0.92 0.05 250)", "oklch(0.93 0.06 60)", "oklch(0.93 0.05 320)", "oklch(0.94 0.07 100)"];
-function Av({ name, sm = false }: { name: string; sm?: boolean }) {
+/** A poster's initials in white on the shared strong tone for the name (lib/thread/avatar.ts); `not` = the parent's name. */
+function Av({ name, sm = false, not }: { name: string; sm?: boolean; not?: string | null }) {
   const ini = name.replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/).map(x => x[0]).join("").slice(0, 2).toUpperCase() || "?";
-  return <span className={`th-cm-av${sm ? " sm" : ""}`} aria-hidden="true" style={{ background: AV[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AV.length] }}>{ini}</span>;
+  return <span className={`th-cm-av${sm ? " sm" : ""}`} aria-hidden="true" style={avatarStyle(name, not)}>{ini}</span>;
 }

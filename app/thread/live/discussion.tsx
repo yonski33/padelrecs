@@ -18,7 +18,7 @@ export type DiscussionWords = { heading?: string; sub?: string; ask?: string; as
 export function Discussion({ page, model, words = {} }: { page: string; model: string; words?: DiscussionWords }) {
   const t = useComments(page);
   const { list, open, setOpen, reply, setReply, sort, setSort, nick, setNick, note, setNote, err, admin, editing, setEditing, draft, draftName, editErr, setEditErr, own, me, post, vote, tops, replies, open_ } = t;
-  const Av = ({ c, sm }: { c: C; sm?: boolean }) => { const a = avatarOf(commenterName(c.alias)); return <span className={`th7-av${sm ? " sm" : ""}`} style={{ background: a.bg }} aria-hidden="true">{a.init}</span>; };
+  const Av = ({ c, sm, p }: { c: C; sm?: boolean; p?: C }) => { const a = avatarOf(commenterName(c.alias), p ? commenterName(p.alias) : null); return <span className={`th7-av${sm ? " sm" : ""}`} style={{ background: a.bg, color: "#fff" }} aria-hidden="true">{a.init}</span>; };
   const textOf = (c: C) => editing?.id === c.id ? <div className="th-compose" style={{ margin: "4px 0" }}>
     <span className="th-as"><input defaultValue={draftName.current} maxLength={NAME_MAX} placeholder="Name or nickname" aria-label="Poster's name" autoFocus={editing.nameOnly} onChange={e => { draftName.current = e.target.value; setEditErr(""); }}/></span>
     {!editing.nameOnly && <textarea className="th-ta" rows={3} defaultValue={editing.text} maxLength={2000} aria-label="Edit comment" onChange={e => { draft.current = e.target.value; }}/>}
@@ -50,7 +50,7 @@ export function Discussion({ page, model, words = {} }: { page: string; model: s
           {head(c)}{textOf(c)}
           <div className="th7-cm-act">{up(c)}<button type="button" className="reply" onClick={() => setReply(reply === c.id ? null : c.id)}>{reply === c.id ? "Cancel" : "Reply"}</button>{menu(c)}</div>
           {reply === c.id && box(`Reply to ${commenterName(c.alias)}`, "Reply", x => post(x, c.id), () => setReply(null))}
-          {replies(c.id).length > 0 && <div className="th7-replies">{replies(c.id).map(r => <div key={r.id} id={`cm-${r.id}`} className="th7-cm sm"><Av c={r} sm/>
+          {replies(c.id).length > 0 && <div className="th7-replies">{replies(c.id).map(r => <div key={r.id} id={`cm-${r.id}`} className="th7-cm sm"><Av c={r} p={c} sm/>
             <div className="th7-cm-body">
               {head(r)}{textOf(r)}
               {/* A reply to a reply posts under the top-level comment, with "@Name" (as in comments.tsx). */}

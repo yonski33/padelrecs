@@ -75,7 +75,7 @@ export function StoryList({ items, likesOn, hero, side }: { items: StoryItem[]; 
           <span className="tags"><span className="dark">Featured</span>{feat.topic && <span>{topicLabel(feat.topic)}</span>}</span>
           <strong className="t">{feat.title}</strong>
           <span className="ex">{feat.excerpt}</span>
-          <span className="by"><span className="th7-av" style={{ background: feat.bg }} aria-hidden="true">{feat.init}</span>{by(feat)}
+          <span className="by"><span className="th7-av" style={{ background: feat.bg, color: "#fff" }} aria-hidden="true">{feat.init}</span>{by(feat)}
             <span>{`· ${feat.read} min read · ${comments(feat.comments)} · △ ${likes.count(feat.id, feat.likes)}`}</span></span>
         </a>}
         <section className="th-card ths3-list">

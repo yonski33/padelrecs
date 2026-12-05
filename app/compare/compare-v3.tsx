@@ -162,7 +162,7 @@ export async function CompareV3({ data, products }: { data: Data; products: Data
           <div className="cp3-quotes" style={cols}>{quotes.map(q => <div key={q.i}>
             <span className="pill" style={{ background: cards[q.i].tint }}>{cards[q.i].short}</span>
             <p>{`"${q.text}"`}</p>
-            <span className="by"><span className="av" style={{ background: q.bg }} aria-hidden="true">{q.init}</span><span><strong>{q.who}</strong>{` · ${q.info ? `${q.info} · ` : ""}${q.when}`}</span></span>
+            <span className="by"><span className="av" style={{ background: q.bg, color: "#fff" }} aria-hidden="true">{q.init}</span><span><strong>{q.who}</strong>{` · ${q.info ? `${q.info} · ` : ""}${q.when}`}</span></span>
           </div>)}</div>
         </section>}
 
