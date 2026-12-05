@@ -50,6 +50,10 @@ export async function racketComments(db: Pick<Database, "select">, limit = 2000,
     .map(r => ({ id: r.id, page: r.page, parentId: r.parentId, alias: r.alias, body: r.body, at: r.createdAt, score: sum.get(r.id) ?? 0 }));
 }
 
+/** Pages whose replies may answer other replies (community posts and review threads on Discussions), and how deep. */
+export const THREADED_PAGE = /^(story|review):/;
+export const MAX_REPLY_DEPTH = 10;
+
 /** Post a comment or reply. The author's own ▲ comes with it (owner 2026-11-19, like Reddit): it starts at 1, the author's
  *  arrow shows as up, and tapping it takes the vote back like any other. */
 export async function addComment(db: Database, c: { page: string; parentId: string | null; alias: string; body: string; voter: string; network: string }, now = new Date()) {
@@ -57,7 +61,17 @@ export async function addComment(db: Database, c: { page: string; parentId: stri
   if (Number(recent.n) >= COMMENTS_PER_HOUR) return { status: "limited" as const };
   if (c.parentId) {
     const [parent] = await db.select({ page: comments.page, parentId: comments.parentId, status: comments.status }).from(comments).where(eq(comments.id, c.parentId));
-    if (!parent || parent.page !== c.page || parent.parentId || parent.status !== "approved") return { status: "invalid" as const };
+    if (!parent || parent.page !== c.page || parent.status !== "approved") return { status: "invalid" as const };
+    // Replies to replies nest at any depth (owner 2026-12-05, like Reddit) in community posts and review threads, which the
+    // Discussions page shows as a tree; everywhere else a reply still answers a top-level comment only.
+    if (parent.parentId) {
+      if (!THREADED_PAGE.test(c.page)) return { status: "invalid" as const };
+      let up: string | null = parent.parentId;
+      for (let depth = 2; up; depth++) {
+        if (depth > MAX_REPLY_DEPTH) return { status: "invalid" as const };
+        const [x] = await db.select({ parentId: comments.parentId }).from(comments).where(eq(comments.id, up)); up = x?.parentId ?? null;
+      }
+    }
   }
   const status = commentStatus(c.body, c.alias), s = spamScore({ reviewText: c.body, alias: c.alias });
   const id = crypto.randomUUID(), at = now.toISOString();

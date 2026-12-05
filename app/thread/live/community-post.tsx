@@ -5,7 +5,7 @@
 // a thread can be hidden, and each reply has Reply and Share. Replies post through the live comments route on the post's own
 // page (forum-data.ts ForumThread.page). No votes, no prices or shop links (owner 2026-12-02: none inside the forum).
 import { CW } from "../../../lib/thread/community-words";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useAccount, signInHref } from "./use-account";
 import { savedName, saveName } from "./name";
 import { memberHref, memberSlug, type ForumKind } from "../../../lib/thread/forum";
@@ -32,6 +32,8 @@ export type PostView = { /** the admin's tools: a community post ("story") or a 
  *  and a "···" menu, "N replies" with Newest/Oldest, a one-line reply bar, replies with tree lines for their replies, and the
  *  side's "Active now" and "Waiting for an answer". No likes or thread follows yet (no store for them). */
 const V4 = v4Site(niche.id);
+// Deeper replies still nest under the one they answer but stop stepping right, so long chains stay readable on a phone.
+const DEPTH_CAP = 4;
 
 /** profiles: the member slugs with a profile page (community posters); other names show without a link. */
 export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: string[] }) {
@@ -55,9 +57,12 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
   useEffect(() => { fetch(`/api/comments?page=${encodeURIComponent(d.page)}&token=1`, { cache: "no-store" }).then(r => r.ok ? r.json() : null)
     .then((b: { token?: string } | null) => { token.current = b?.token ?? ""; }).catch(() => {}); }, [d.page]);
   const shown = (r: PostReply): PostReply => ({ ...r, who: ov[r.id]?.who ?? nm(r.who), body: ov[r.id]?.body ?? r.body, raw: ov[r.id]?.body ?? r.raw });
-  const list = [...d.replies, ...mine].filter(r => !ov[r.id]?.gone).map(r => ({ ...shown(r), kids: [...r.kids, ...(mineKids[r.id] ?? [])].filter(k => !ov[k.id]?.gone).map(shown) }));
+  // Replies nest at any depth (owner 2026-12-05: a reply to a reply sits under that reply, as on Reddit).
+  const deep = (r: PostReply): PostReply => ({ ...shown(r), kids: [...r.kids, ...(mineKids[r.id] ?? [])].filter(k => !ov[k.id]?.gone).map(deep) });
+  const list = [...d.replies, ...mine].filter(r => !ov[r.id]?.gone).map(deep);
   if (sort === "new") list.reverse();
-  const n = list.reduce((s, r) => s + 1 + r.kids.length, 0);
+  const size = (r: PostReply): number => r.kids.reduce((s, k) => s + 1 + size(k), 0);
+  const n = list.reduce((s, r) => s + 1 + size(r), 0);
   const who = me?.name ?? name.trim();
   const send = async (body: string, to: PostReply | null) => {
     if (busy) return false;
@@ -68,10 +73,10 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
     try {
       const r = await fetch("/api/comments", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ page: d.page,
         parentId: to && d.childReplies ? to.id : d.parentId, alias: who, body: text2, playsIt: !!d.paddle && own && !to, formToken: token.current, website: "" }) });
-      const b = await r.json().catch(() => ({})) as { status?: string; error?: string };
+      const b = await r.json().catch(() => ({})) as { status?: string; error?: string; comment?: { id?: string } };
       if (r.ok && !me) saveName(name);
       if (r.status === 201 && b.status === "approved") {
-        const x: PostReply = { id: `new-${Date.now()}`, who, level: me?.level ?? null, ago: "just now", at: new Date().toISOString(), body: body.trim(), playsIt: !!d.paddle && own && !to, kids: [] };
+        const x: PostReply = { id: b.comment?.id ?? `new-${Date.now()}`, who, level: me?.level ?? null, ago: "just now", at: new Date().toISOString(), body: body.trim(), playsIt: !!d.paddle && own && !to, kids: [] };
         if (to) setMineKids(m => ({ ...m, [to.id]: [...(m[to.id] ?? []), x] })); else { setMine(m => [...m, x]); setSort("new"); }
         toast.show("Reply posted"); return true;
       }
@@ -95,14 +100,14 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
   const modOf = (r: PostReply) => mod === r.id && <ModPanel t={{ kind: "comment", id: r.id, name: r.who, body: r.raw ?? r.body, what: "reply" }}
     onDone={done(r.id, r.who)} onClose={() => setMod(null)} toast={toast.show}/>;
   const toggle = (id: string) => { setOpen(open === id ? null : id); setKid(""); };
-  const one = (r: PostReply) => { const shut = !!closed[r.id];
+  // Each reply answers itself: its Reply button opens the box right under it and the answer nests under it, at any depth.
+  const one = (r: PostReply, depth = 0): ReactNode => { const shut = !!closed[r.id], kids = r.kids.length > 0, canReply = !r.id.startsWith("new-");
     return <div key={r.id} className="cm" id={`r-${r.id}`}>{head(r, true)}
-      {!shut && <div className={r.kids.length > 0 ? "bd hk" : "bd"}><p>{r.body}</p><div className="ca"><button type="button" className="act" onClick={() => toggle(r.id)}>Reply</button>
+      {!shut && <div className={kids ? "bd hk" : "bd"}><p>{r.body}</p><div className="ca">{canReply && <button type="button" className="act" onClick={() => toggle(r.id)}>Reply</button>}
         <button type="button" className="act" onClick={() => share(`#r-${r.id}`)}>Share</button>{modBtn(r)}
-        {r.kids.length > 0 && <button type="button" className="coll" onClick={() => setClosed(c => ({ ...c, [r.id]: true }))}>⊖ Hide replies</button>}</div>{inline(r)}{modOf(r)}</div>}
-      {!shut && r.kids.length > 0 && <div className="kids">{r.kids.map(k => <div key={k.id} className="cm" id={`r-${k.id}`}>{head(k, true)}
-        <div className="bd"><p>{k.body}</p><div className="ca"><button type="button" className="act" onClick={() => toggle(r.id)}>Reply</button>{modBtn(k)}</div>{modOf(k)}</div></div>)}</div>}
-      {shut && <div style={{ paddingLeft: 40 }}><button type="button" className="coll" onClick={() => setClosed(c => ({ ...c, [r.id]: false }))}>{`⊕ Show ${plural(r.kids.length + 1, "reply", "replies")}`}</button></div>}
+        {kids && <button type="button" className="coll" onClick={() => setClosed(c => ({ ...c, [r.id]: true }))}>⊖ Hide replies</button>}</div>{inline(r)}{modOf(r)}</div>}
+      {!shut && kids && <div className={depth >= DEPTH_CAP ? "kids flat" : "kids"}>{r.kids.map(k => one(k, depth + 1))}</div>}
+      {shut && <div style={{ paddingLeft: 40 }}><button type="button" className="coll" onClick={() => setClosed(c => ({ ...c, [r.id]: false }))}>{`⊕ Show ${plural(size(r) + 1, "reply", "replies")}`}</button></div>}
     </div>; };
   if (V4) {
     // Guests reply under a name (remembered on the device); members post as themselves.
@@ -111,17 +116,16 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
       <small>No account needed · <a href={signIn}>Sign in</a></small></div>;
     const inline4 = (r: PostReply) => open === r.id && <div className="d4-ib"><Editor value={kid} onChange={setKid} placeholder={`Reply to ${r.who}…`} autoFocus compact rows={2}
       top={!name.trim() ? nameRow() : null} onCancel={() => { setOpen(null); setKid(""); }} onSubmit={async () => { if (await send(kid, r)) { setKid(""); setOpen(null); } }} busy={busy} submit="Reply"/></div>;
-    const four = (r: PostReply) => { const shut = !!closed[r.id], kids = r.kids.length > 0;
-      const meta = (x: PostReply) => <span className="d4-rm"><b><Who n={x.who}/></b>{x.playsIt && <span className="own">{CW.owns}</span>}{x.level && <span className="lvl">{x.level}</span>}{` · ${x.ago}`}</span>;
-      return <div key={r.id} className={`d4-r${kids && !shut ? " open" : ""}`} id={`r-${r.id}`}>
-        <div className="d4-rr"><Av n={r.who}/><div className="d4-rb">{meta(r)}<div className="d4-tx"><Rich text={r.body}/></div>
-          <div className="d4-ra"><button type="button" onClick={() => toggle(r.id)}>Reply</button>
-            {kids && <button type="button" className="q" onClick={() => setClosed(c => ({ ...c, [r.id]: !shut }))}>{shut ? `Show ${plural(r.kids.length, "reply", "replies")}` : "Hide replies"}</button>}
+    const meta = (x: PostReply) => <span className="d4-rm"><b><Who n={x.who}/></b>{x.playsIt && <span className="own">{CW.owns}</span>}{x.level && <span className="lvl">{x.level}</span>}{` · ${x.ago}`}</span>;
+    // One reply and, under it, its own replies (any depth; past DEPTH_CAP they stop stepping right). Reply opens the box under this reply.
+    const four = (r: PostReply, depth = 0): ReactNode => { const shut = !!closed[r.id], kids = r.kids.length > 0, top = depth === 0;
+      return <div key={r.id} className={`${top ? "d4-r" : "d4-k"}${kids && !shut ? " open" : ""}`} id={`r-${r.id}`}>
+        <div className={top ? "d4-rr" : "d4-kr"}><Av n={r.who}/><div className="d4-rb">{meta(r)}<div className="d4-tx"><Rich text={r.body}/></div>
+          <div className="d4-ra">{!r.id.startsWith("new-") && <button type="button" onClick={() => toggle(r.id)}>Reply</button>}
+            {kids && <button type="button" className="q" onClick={() => setClosed(c => ({ ...c, [r.id]: !shut }))}>{shut ? `Show ${plural(size(r), "reply", "replies")}` : "Hide replies"}</button>}
             <MoreMenu items={[{ label: "Share", onClick: () => share(`#r-${r.id}`) }, owner && !r.id.startsWith("new-") && { label: "Moderate", onClick: () => setMod(mod === r.id ? null : r.id) }]}/></div>
           {inline4(r)}{modOf(r)}</div></div>
-        {kids && !shut && <div className="d4-kids">{r.kids.map(k => <div key={k.id} className="d4-k" id={`r-${k.id}`}><Av n={k.who}/><div className="d4-rb">{meta(k)}<div className="d4-tx"><Rich text={k.body}/></div>
-          <div className="d4-ra"><button type="button" onClick={() => toggle(r.id)}>Reply</button>
-            <MoreMenu items={[{ label: "Share", onClick: () => share(`#r-${k.id}`) }, owner && !k.id.startsWith("new-") && { label: "Moderate", onClick: () => setMod(mod === k.id ? null : k.id) }]}/></div>{modOf(k)}</div></div>)}</div>}
+        {kids && !shut && <div className={depth >= DEPTH_CAP ? "d4-kids flat" : "d4-kids"}>{r.kids.map(k => four(k, depth + 1))}</div>}
       </div>; };
     return <div className="cv"><div className="page pg d4">
       <main>
@@ -150,7 +154,7 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
               left={d.paddle && <label className="ed-own"><input type="checkbox" checked={own} onChange={e => setOwn(e.target.checked)}/>{` ${CW.ownsVerb} ${d.paddle.short}`}</label>}
               onCancel={() => { setText(""); setForm(false); setMsg(""); }} onSubmit={async () => { if (await send(text, null)) { setText(""); setForm(false); } }} busy={busy}/>
             {msg && <p className="rmsg err" role="alert">{msg}</p>}</>}
-          <div className="d4-rl">{list.map(four)}</div>
+          <div className="d4-rl">{list.map(r => four(r))}</div>
         </section>
       </main>
       <aside><div className="d4-side">
@@ -204,7 +208,7 @@ export function CommunityPost({ d, profiles = [] }: { d: PostView; profiles?: st
             <button type="button" className="pill sm pri" disabled={busy} onClick={async () => { if (await send(text, null)) { setText(""); setForm(false); } }}>{busy ? "Posting…" : "Reply"}</button></div>
           {msg && <p className="rmsg err" role="alert">{msg}</p>}</div>}
         {n > 1 && <div className="sorter">Sort by: <select aria-label="Sort replies" value={sort} onChange={e => setSort(e.target.value as "old" | "new")}><option value="new">Newest</option><option value="old">Oldest</option></select></div>}
-        <div id="rl" style={n > 1 ? undefined : { marginTop: 8 }}>{list.map(one)}</div>
+        <div id="rl" style={n > 1 ? undefined : { marginTop: 8 }}>{list.map(r => one(r))}</div>
       </section>
     </main>
     <aside><div className="side">
