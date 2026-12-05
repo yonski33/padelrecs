@@ -22,3 +22,9 @@ test("old /forum addresses map to /discussions", () => {
   assert.equal(forumMove("/forum", "padel"), "/discussions");
   assert.equal(forumMove("/forum", "laptop"), null);
 });
+
+test("PadelRecs has Discussions but keeps the v13 racket page", async () => {
+  const { forumSite, communityPageOn } = await import("../lib/thread/sites");
+  assert.equal(forumSite("padel"), true);
+  assert.equal(communityPageOn("padel"), false);
+});
