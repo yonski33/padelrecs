@@ -122,9 +122,30 @@ export async function CreatorsHomeBody() {
       </div>; })}</div>
   </section> : null;
 
+  // SkinRecs on v4 (owner mock "SkinRecs Home", 2026-12-05, "work with what we have"): "Step by step" (not "Shop by …": owner,
+  // "we are not a shop") in place of the
+  // vote boards: the product types in routine order, each with its count of listed products and its most loved product (photo
+  // and name). Types with no listed products stay out (no toners yet).
+  const SKIN4 = V4 && niche.id === "skin";
+  // The six core steps, in the order they go on (the mock's six); other types live in the menu and the catalogue.
+  const ROUTINE = ["Cleanser", "Toner", "Serum", "Treatment", "Moisturizer", "Sunscreen"];
+  const steps = SKIN4 ? ROUTINE.flatMap(shape => { const tp = (niche.typePages ?? []).find(t => t.shape === shape);
+    const rs = all.filter(r => r.shape === shape && r.current !== false); if (!tp || rs.length === 0) return [];
+    const top = [...rs].sort((a, b) => b.pos - a.pos || b.n - a.n)[0]!; return [{ tp, n: rs.length, top }]; }).slice(0, 6) : [];
+  const routine = SKIN4 && steps.length > 0 ? <section key="rs" className="v4h-picks v4s-steps">
+    <div className="v4h-picks-h"><h2>Step by step</h2><span>The most loved product in each routine step</span></div>
+    <div className="v4s-grid">{steps.map((x, i) => <a key={x.tp.slug} className="v4s-step" href={th(`/${x.tp.slug}`)}>
+      <span className="k"><b>{`STEP ${i + 1}`}</b><span>{`${x.n} ${x.n === 1 ? "product" : "products"}`}</span></span>
+      <strong>{x.tp.label}</strong>
+      <span className="ph">{x.top.pic ? <img src={x.top.pic} alt="" loading="lazy"/> : null}</span>
+      <span className="nm"><i>#1</i>{withoutYear(x.top.name)}</span></a>)}</div>
+  </section> : null;
+  const skinNote = SKIN4 ? <section key="mn" className="v4s-note"><b>Experiences, not medical advice</b>
+    <span>Rankings reflect what people report. For persistent acne, rashes or reactions, see a dermatologist. Patch-test anything new.</span></section> : null;
+
   return <Shell search={!V4}>
     <main className="tch">
-      <CreatorsHomeTop before={picksV4} said={V4 ? picks.total : 0} rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.running ? { running: d.running } : {})} {...(d.keyboard ? { keyboard: d.keyboard } : {})} {...(d.monitor ? { monitor: d.monitor } : {})} {...(d.camera ? { camera: d.camera } : {})}
+      <CreatorsHomeTop before={SKIN4 ? routine : picksV4} said={V4 ? picks.total : 0} rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.running ? { running: d.running } : {})} {...(d.keyboard ? { keyboard: d.keyboard } : {})} {...(d.monitor ? { monitor: d.monitor } : {})} {...(d.camera ? { camera: d.camera } : {})}
         after={<>
           {COMMUNITY && <HomeCommunity key="fc" posts={community} v4={V4}/>}
           {!V4 && bd.length > 0 && <section key="tp" className="tch-card tch-sec">
@@ -166,6 +187,7 @@ export async function CreatorsHomeBody() {
 
           {/* The community home (owner 2026-12-03) drops "Latest YouTube review summaries" and "Latest questions". */}
           {!COMMUNITY && <LatestQuestions key="lq"/>}
+          {skinNote}
         </>}
         side={<aside className="tch-side">
           {said.length > 0 && <section key="cm" className="tch-card tch-sbox">

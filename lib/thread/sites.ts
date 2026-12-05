@@ -215,5 +215,6 @@ export const creatorPlainSite = (nicheId: string) => CREATOR_PLAIN_SITES.include
 // PadelRecs next (owner 2026-12-05: "make the switch for other sites", padel first, each site keeps its own accent).
 // RunningRecs next (owner 2026-12-05): it keeps the sport home. The non-sport sites (SkinRecs, CoffeeRecs, AudioRecs) wait for
 // their own v4 template (owner mock "SkinRecs Home"); the code for them (grouped rankings hub, site fit checks) is ready.
-export const V4_SITES = ["pickleball", "padel", "running"];
+// SkinRecs (owner 2026-12-05): v4 with its own home (the "SkinRecs Home" mock: skin hero, Shop by routine step, medical note).
+export const V4_SITES = ["pickleball", "padel", "running", "skin"];
 export const v4Site = (id: string) => V4_SITES.includes(id);
