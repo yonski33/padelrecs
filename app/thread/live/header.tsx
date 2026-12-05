@@ -63,8 +63,9 @@ export function ThreadHeader({ active, stories = false, cta: pageCta }: { active
   }, [open]);
   return <header className="th-head">
     <div className="th-head-in">
-      {/* The ball dot + site name on v4 too (owner 2026-12-05: the lowercase "recs"-marker logo was not meant to replace it). */}
-      <a className="th-logo" href={th("/")}><SiteMark/>{niche.site.name}</a>
+      {/* v4 (owner 2026-12-05): the ball dot, then the mock's lowercase name with "recs" on the yellow marker. */}
+      {V4 ? <a className="th-logo th-logo4" href={th("/")} aria-label={niche.site.name}><SiteMark/><span className="nm">{niche.site.name.replace(/Recs$/, "").toLowerCase()}<span>recs</span></span></a>
+        : <a className="th-logo" href={th("/")}><SiteMark/>{niche.site.name}</a>}
       <nav className="th-nav" aria-label="Main">{NAV.map(([k, label, href]) => <a key={k} href={th(href)} aria-current={active === k ? "page" : undefined}>{label}</a>)}</nav>
       <span className="th-grow"/>
       <Search id="th-q"/>
