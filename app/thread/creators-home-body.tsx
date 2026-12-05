@@ -108,7 +108,7 @@ export async function CreatorsHomeBody() {
   // Listed paddles only, four (Grok audit 2026-11-24: two linked unlisted pages without a photo); LaptopRecs: current only.
   const latest = (home?.latest ?? []).filter(c => bySlug.has(c.slug) && (!LT || bySlug.get(c.slug)?.current)).slice(0, 4);
   const cut = (t: string, n: number) => t.length > n ? `${t.slice(0, t.lastIndexOf(" ", n - 3))}...` : t;
-  // The v4 home (owner mock "PickleballRecs Home v4", 2026-12-05): Top picks as cards between the quick match and the list,
+  // The v4 home (owner mock "PickleballRecs Home v4", 2026-12-05): Top picks as cards (below the list since 2026-12-05),
   // each with its top rows and a bar against the first; the side and community sections in the mock's words.
   const V4 = v4Site(niche.id);
   const picksV4 = V4 && bd.length > 0 ? <section key="tp4" className="v4h-picks">
@@ -150,8 +150,10 @@ export async function CreatorsHomeBody() {
 
   return <Shell search={!V4}>
     <main className="tch">
-      <CreatorsHomeTop before={TILES4 ? routine : picksV4} said={V4 ? picks.total : 0} rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.wire && niche.id === "audio" ? { audio: d.wire } : {})} {...(d.running ? { running: d.running } : {})} {...(d.keyboard ? { keyboard: d.keyboard } : {})} {...(d.monitor ? { monitor: d.monitor } : {})} {...(d.camera ? { camera: d.camera } : {})}
+      <CreatorsHomeTop before={TILES4 ? routine : null} said={V4 ? picks.total : 0} rows={rows} extra={extra} curated={curated} added={d.added} total={total} brands={brands} {...(d.laptop ? { laptop: d.laptop } : {})} {...(d.skin ? { skin: d.skin } : {})} {...(d.coffee ? { coffee: d.coffee } : {})} {...(d.wire && niche.id === "audio" ? { audio: d.wire } : {})} {...(d.running ? { running: d.running } : {})} {...(d.keyboard ? { keyboard: d.keyboard } : {})} {...(d.monitor ? { monitor: d.monitor } : {})} {...(d.camera ? { camera: d.camera } : {})}
         after={<>
+          {/* Sport sites (owner 2026-12-05): the list sits right under the quick match it re-ranks; the vote boards follow it. */}
+          {!TILES4 && picksV4}
           {COMMUNITY && <HomeCommunity key="fc" posts={community} v4={V4}/>}
           {!V4 && bd.length > 0 && <section key="tp" className="tch-card tch-sec">
             <div className="tch-sec-h"><h2><svg width="28" height="26" viewBox="0 0 30 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M15 3C8 3 3 7.3 3 12.5c0 2.6 1.3 5 3.4 6.7L5 25l6.3-3.2c1.2.3 2.4.5 3.7.5 7 0 12-4.3 12-9.8S22 3 15 3z"/><g fill="currentColor" stroke="none"><circle cx="10" cy="12.5" r="1.5"/><circle cx="15" cy="12.5" r="1.5"/><circle cx="20" cy="12.5" r="1.5"/></g></svg>{`Top picks by ${W.people}`}
