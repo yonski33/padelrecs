@@ -13,6 +13,8 @@ import { Av, FLAIR, FLAIR_FILTER, FLAIR_PICK, MoreMenu, PaddleTags, RULES, Repli
 import { niche } from "../../../lib/niche";
 import { v4Site } from "../../../lib/thread/sites";
 import { useOwner } from "./community-mod";
+import { Editor } from "./editor";
+import { plainText } from "../../../lib/thread/rich";
 export { avOf, ini } from "./community-ui";
 
 export type HubPost = { slug: string; flair: ForumKind | null; title: string; excerpt: string; who: string; ago: string; playsIt: boolean;
@@ -110,12 +112,12 @@ function Composer({ paddles, toast, onPosted }: { paddles: TagPaddle[]; toast: (
   const me = useAccountState(), out = me === null, token = useRef("");
   const [open, setOpen] = useState(false), [name, setName] = useState(""), [title, setTitle] = useState(""), [body, setBody] = useState("");
   const [kind, setKind] = useState<ForumKind | null>(null), [tags, setTags] = useState<TagPaddle[]>([]), [busy, setBusy] = useState(false), [msg, setMsg] = useState("");
-  const [signIn, setSignIn] = useState("/account");
+  const [signIn, setSignIn] = useState("/account"), [fl, setFl] = useState(false), [pt, setPt] = useState(false);
   useEffect(() => { setName(savedName()); setSignIn(signInHref()); }, []);
   const start = (k?: ForumKind) => { setOpen(true); if (k) setKind(k); if (!token.current) fetch("/api/forum?token=1", { cache: "no-store" }).then(r => r.ok ? r.json() : null)
     .then((b: { token?: string } | null) => { token.current = b?.token ?? ""; }).catch(() => {});
     setTimeout(() => document.getElementById(out && !name ? "cn" : "ct")?.focus(), 0); };
-  const reset = () => { setTitle(""); setBody(""); setKind(null); setTags([]); setMsg(""); setOpen(false); };
+  const reset = () => { setTitle(""); setBody(""); setKind(null); setTags([]); setMsg(""); setOpen(false); setFl(false); setPt(false); };
   const send = async () => {
     if (busy) return;
     if (out && name.trim().length < NAME_MIN) { document.getElementById("cn")?.focus(); toast("Add your name first"); return; }
@@ -128,7 +130,7 @@ function Composer({ paddles, toast, onPosted }: { paddles: TagPaddle[]; toast: (
       if (r.ok && out) saveName(name);
       if (r.ok && b.status === "live" && b.slug) {
         const p = tags[0] ? paddles.find(x => x.id === tags[0]!.id) as HubPaddle | undefined : undefined;
-        onPosted({ slug: b.slug, flair: kind, title: title.trim(), excerpt: body.trim(), who: me && me !== "checking" ? me.name : name.trim(), ago: "just now", playsIt: false,
+        onPosted({ slug: b.slug, flair: kind, title: title.trim(), excerpt: plainText(body.trim()), who: me && me !== "checking" ? me.name : name.trim(), ago: "just now", playsIt: false,
           paddle: p ? { name: p.name, pic: p.pic, href: p.href } : null, replies: 0 });
         reset(); toast("Posted"); return;
       }
@@ -140,6 +142,24 @@ function Composer({ paddles, toast, onPosted }: { paddles: TagPaddle[]; toast: (
     <input placeholder="Share a review, a tip or a question…" aria-label="Start a post" onFocus={() => start()} readOnly/>
     <span className="fd-ks">{(["review", "tip", "question"] as ForumKind[]).map(k => <button key={k} type="button" onClick={() => start(k)}>{KIND[k].label.replace(/^Player /, "").replace(/^./, c => c.toUpperCase())}</button>)}</span>
     <button type="button" className="fd-post-b" onClick={() => start()}>Post</button></div>;
+  // v4 (owner 2026-12-05): the same Reddit-style form as /discussions/new, one white card.
+  if (V4) return <div className="d4-card d4c">
+    <div className="d4n-who">{out ? <><span>Posting as</span><input id="cn" value={name} onChange={e => setName(e.target.value)} maxLength={NAME_MAX} placeholder="Your name" aria-label="Your name" autoComplete="nickname"/>
+      <small>No account needed · <a href={signIn}>Sign in</a></small></> : <><span>Posting as</span><b>{me === "checking" ? "…" : me.name}</b></>}</div>
+    <div className="d4n-title"><input id="ct" value={title} onChange={e => setTitle(e.target.value)} placeholder="Title" maxLength={FORUM_TITLE.max} aria-label="Title"/></div>
+    <div className="d4n-meta"><span>{CW.hint[kind ?? "question"]}</span><span>{`${title.length}/${FORUM_TITLE.max}`}</span></div>
+    <div className="d4n-pills">
+      <span className={`d4n-pill${kind ? " on" : ""}`}><button type="button" aria-expanded={fl} onClick={() => setFl(!fl)}>{kind ? FLAIR[kind] : "Add flair"}</button>
+        {kind && <button type="button" className="x" aria-label="Remove flair" onClick={() => setKind(null)}>×</button>}</span>
+      <button type="button" className={`d4n-pill${tags.length ? " on" : ""}`} aria-expanded={pt || tags.length > 0} onClick={() => setPt(!pt)}><span aria-hidden="true">{CW.icon}</span>{tags.length ? tags[0]!.name : `Tag a ${CW.item}`}</button>
+    </div>
+    {fl && <div className="d4n-flair" role="group" aria-label="Flair">{FLAIR_PICK.map(k => <button key={k} type="button" aria-pressed={kind === k} onClick={() => { setKind(kind === k ? null : k); setFl(false); }}>{FLAIR[k]}</button>)}</div>}
+    {(pt || tags.length > 0) && <div className="d4n-pt"><PaddleTags paddles={paddles} tags={tags} setTags={setTags} max={1} placeholder={`Search ${CW.items}…`}/></div>}
+    <Editor value={body} onChange={setBody} placeholder="Body text (optional)" bar="always" maxLength={FORUM_BODY.max} rows={4}/>
+    {msg && <p className="err" role="alert" style={{ margin: 0, fontSize: 14 }}>{msg}</p>}
+    <div className="d4n-foot"><button type="button" className="ed-btn" onClick={reset}>Cancel</button>
+      <button type="button" className="ed-btn pri" disabled={busy} onClick={send}>{busy ? "Posting…" : "Post"}</button></div>
+  </div>;
   return <div className="cform">
     <div className="who"><span>Posting as</span>{out ? <><input id="cn" value={name} onChange={e => setName(e.target.value)} placeholder="Your name" maxLength={NAME_MAX} aria-label="Your name" autoComplete="nickname"/>
       <small>No account needed · <a href={signIn}>Sign in</a></small></> : <b style={{ color: "var(--ink)" }}>{me === "checking" ? "…" : me.name}</b>}</div>
