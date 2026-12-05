@@ -218,6 +218,8 @@ export function th(href: string, catalog = catalogPath, preview = !THREAD_DEFAUL
 export function forumMove(p: string, nicheId: string): string | null {
   if (!forumSite(nicheId)) return null;
   if (p === "/forum" || p === "/forum/") return "/discussions";
+  // PadelRecs' member stories became its discussions (owner 2026-12-05; the forum reads the same stories table, same slugs).
+  if (nicheId === "padel") { const st = /^\/stories(?:\/([a-z0-9-]{1,100}))?(?:\/edit)?\/?$/.exec(p); if (st) return st[1] ? `/discussions/${st[1]}` : "/discussions"; }
   const m = /^\/forum(\/[a-z0-9-]{1,100}(?:\/[a-z0-9-]{1,60})?)\/?$/.exec(p);
   return m ? `/discussions${m[1]}` : null;
 }

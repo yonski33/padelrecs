@@ -29,8 +29,9 @@ export const THREAD_MOVED: { from: string; to: string }[] = [
 // CameraRecs (owner 2026-12-04, the redesign port): the same; needs 0028 + 0030 on camerarecs first.
 // CoffeeRecs (owner 2026-12-04, the community port): the same; needs 0028 + 0030 on coffeerecs first.
 export const ACCOUNT_SITES = ["padel", "pickleball", "skin", "discgolf", "running", "keyboard", "monitor", "coffee", "camera"];
-/** Member stories (owner 2026-11-20): a PadelRecs pilot. */
-export const storiesSite = (nicheId: string) => nicheId === "padel";
+/** Member stories (owner 2026-11-20): a PadelRecs pilot, ended 2026-12-05 when padel got Discussions (the forum shows the same
+ *  stories rows; /stories redirects there, lib/thread/look.ts forumMove). No site has the stories pages now. */
+export const storiesSite = (_nicheId: string) => false;
 /** Following a racket page with a daily email (drizzle/0034, owner 2026-11-21): PadelRecs first. Another site needs 0034 on
  *  its schema, then its id here. */
 export const FOLLOW_SITES = ["padel"];
@@ -53,7 +54,9 @@ export const accountSite = (nicheId: string) => ACCOUNT_SITES.includes(nicheId);
 // MonitorRecs (owner 2026-12-03): Discussions as on KeyboardRecs; needs 0025, 0031-0033, 0035, 0038, 0042-0046 on monitorrecs.
 // CameraRecs (owner 2026-12-04): the same; needs 0025, 0031-0033, 0035, 0038, 0042-0046 on camerarecs.
 // CoffeeRecs (owner 2026-12-04): Discussions as on MonitorRecs; see the migration list in the PR.
-export const FORUM_SITES = ["pickleball", "skin", "discgolf", "audio", "running", "keyboard", "simracing", "tennis", "monitor", "coffee", "camera"];
+// PadelRecs (owner 2026-12-05): Discussions as on PickleballRecs; needs 0042-0046 on padelrecs (0025, 0031-0038 already there).
+// The forum shares the stories table, so the member-stories pages move to /discussions (storiesSite off, look.ts redirect).
+export const FORUM_SITES = ["padel", "pickleball", "skin", "discgolf", "audio", "running", "keyboard", "simracing", "tennis", "monitor", "coffee", "camera"];
 export const forumSite = (nicheId: string) => FORUM_SITES.includes(nicheId);
 /** Forum sites whose product pages use the community page (app/thread/community-paddle-body.tsx). PickleballRecs went back
  *  to the PadelRecs-style v13 page on 2026-12-04 (owner), SkinRecs, DiscGolfRecs and AudioRecs the same day, RunningRecs once its creator reviews landed (#886), CoffeeRecs on 2026-12-05 once its creator cards (#900) and page text (#903) landed, all keeping their discussion: re-add it here to bring the community page back. */
