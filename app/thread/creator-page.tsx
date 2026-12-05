@@ -483,7 +483,6 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
               {page.prices && <span className="note">{`Checked ${shortDay(page.prices.checked)}.${amazonAsOf ? ` Amazon price as of ${amazonAsOf} UTC.` : ""}`}</span>}</details>}
           </section>}
         </header>
-        <CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want." v4/>
         {stick && <StickyPrice name={name} pic={pic} price={stick.price} priceWord={stick.word} cta={stick.cta}/>}
 
         <section className="v4p-card v4p-bl" aria-label="The bottom line">
@@ -498,6 +497,8 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
             {pick4 && stat(`${W.People} pick it for`, pick4.label, `${pick4.n.toLocaleString("en-US")} of ${pick4.total.toLocaleString("en-US")} votes`, one(pick4.n, pick4.total))}
             {lvl4 && lvlWord && stat("Most popular with", lvlWord, `${lvl4.n.toLocaleString("en-US")} of ${lvl4.total.toLocaleString("en-US")} level votes`, one(lvl4.n, lvl4.total))}
           </div>
+          {/* Is it right for me? closes The bottom line (owner 2026-12-05), not a card of its own. */}
+          <CompactFit id={r.id} title="Is it right for me?" sub="Pick your level and what you want." v4/>
         </section>
 
         <MentionsProvider {...mxProps}>
@@ -505,7 +506,6 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
             sub={`${plural(rs.length, "reviewer")}${rdTone && redditCard ? " and Reddit & forum posts" : ""} · tap a row for the full summary`} head={null} rows={rows4} first={4} step={10}/></VideoProvider>
         </MentionsProvider>
 
-        {/* How players say it plays (design 03): the three takes as chips, then the vote boxes in a grid. */}
         {/* How players say it plays (owner 2026-12-05 look): heading and tap note, a one-line read of the style and level votes,
             the three chips with bare counts, then the vote boxes with a full-width track and the top option's bar in green. */}
         <section id="vote" className="v4p-card v4p-vote">

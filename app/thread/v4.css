@@ -743,3 +743,5 @@ body:has(.th-v4), body:has(.th-v4) .th { background: #f3f1ea; }
 /* How players say it plays (owner 2026-12-05): the card's own heading replaces the poll head; chip counts in the mock's grey. */
 .th-v4:not(#_) .v4p-vote .th-poll > .th-poll-head { display: none; }
 .th-v4:not(#_) .v4p-vote .th-popt em, .th-v4:not(#_) .v4p-vote .th-popt em span { color: #6b706a; }
+/* Is it right for me? inside The bottom line (owner 2026-12-05): no frame of its own, a divider above it. */
+.th-v4:not(#_) .v4p-bl .v4f { border: 0; border-top: 1px solid var(--v4-div); border-radius: 0; padding: 18px 0 0; margin-top: 4px; background: none; }
