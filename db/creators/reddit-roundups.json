@@ -39034,5 +39034,1704 @@
     }
    ]
   }
+ },
+ "keyboard": {
+  "aula-f75": {
+   "posts": 17,
+   "threads": 14,
+   "at": "2026-11-08",
+   "headline": "People find it far better than its price suggests, with a few faults",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great value for the money",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Pleasant sound and feel",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Beats other budget boards",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Input bugs and defects",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most people like it for the price. Some compare it favourably with other budget boards and with gaming brand keyboards, and several like the sound, with one person hearing a thocky creamy sound after a year of use. One person says it is way better in all aspects than another budget board they own, a few like the build quality, and one charged it only twice in a month on 2.4 GHz.",
+    "Complaints are fewer. One person had a random miss input bug that needed replugging or switching modes, and another got a defective unit and is returning it. A couple of people find it a bit loud in quiet places."
+   ],
+   "highlights": [
+    {
+     "text": "thocky creamy sound",
+     "url": "https://www.reddit.com/r/keyboards/comments/1pvlium/aula_f75_max_or_basic/nvxoxv6/"
+    },
+    {
+     "text": "way better in all aspects",
+     "url": "https://www.reddit.com/r/keyboards/comments/1oo2w1n/aula_f75_max_or_ajazz_ak820_pro/nn1gl2k/"
+    },
+    {
+     "text": "random miss input bug",
+     "url": "https://www.reddit.com/r/BudgetKeebs/comments/1vtufvx/whats_with_the_aula_hate/p4wxavx/"
+    }
+   ]
+  },
+  "aula-f75-max": {
+   "posts": 30,
+   "threads": 18,
+   "at": "2026-11-02",
+   "headline": "People love the sound and value, but battery, software and screen draw complaints",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great sound for the price",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Battery wears out",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Software crashes or feels poor",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Screen seen as a gimmick",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most people who post like the AULA F75 Max, mainly for the sound and typing feel at a low cost. One person calls it great for the price, and others say the Reaper switches are very satisfying or that the board feels and sounds criminally good for the price.",
+    "The complaints are mixed. Some people find the screen kind of useless or a gimmick, a few people had the driver software crash or fail to connect, and a few people report that the battery dies after a few months or dropped sharply. One person found the build cheaper than expected, with a crooked screen and a wobbly knob, and another had function keys stop working. A couple of people also say the stock switches feel a bit light or the keycaps get boring."
+   ],
+   "highlights": [
+    {
+     "text": "great for the price",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/1s34t7h/aula_f75_max_with_leobog_reaper_switches/"
+    },
+    {
+     "text": "kind of useless",
+     "url": "https://www.reddit.com/r/keyboards/comments/1hnj4ta/aula_f75_max/m62kg4u/"
+    },
+    {
+     "text": "battery dies after a few months",
+     "url": "https://www.reddit.com/r/keyboards/comments/1tn5ilx/what_do_you_think_about_the_aula_f75_max_keyboard/onv2hvr/"
+    },
+    {
+     "text": "criminally good for the price",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/1neglnl/i_get_the_hype_of_the_aula_f75_max/nxo56j2/"
+    }
+   ]
+  },
+  "aula-f87-pro": {
+   "posts": 15,
+   "threads": 12,
+   "at": "2026-08-20",
+   "headline": "Many people love it for the price and modding, but RGB faults appear",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great value for beginners",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Good base for modding",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Dead or faulty RGB",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Weak software",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most people are happy with it, and many are new to keyboards. One person calls it the best keyboard they have used, another is truly impressed with the overall quality, and several swapped switches, stabilizers or keycaps to get a sound they love.",
+    "Complaints are mainly about reliability and software. Some people had a switch LED or key RGB die, a lightbar that flashes on every restart, or a board stuck in 2.4g mode, and one person finds the software really bad. One person says it is a little loud for office work and another returned it over many little things, including a taller case."
+   ],
+   "highlights": [
+    {
+     "text": "the best keyboard they have used",
+     "url": "https://www.reddit.com/r/keyboards/comments/1oc3q8y/unsync_rgb_in_my_aula_f87_pro/nkrnap1/"
+    },
+    {
+     "text": "truly impressed with the overall quality",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/1qb7ema/aula_f87_pro/"
+    },
+    {
+     "text": "the software really bad",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/1kajbaa/my_first_hot_swappable_mechanical_keyboard/mpn8thg/"
+    }
+   ]
+  },
+  "aula-f99": {
+   "posts": 19,
+   "threads": 7,
+   "at": "2026-10-13",
+   "headline": "Love for the sound and sturdy feel, with some switch and software problems",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Sound and feel out of the box",
+     "n": 6
+    },
+    {
+     "tone": "pos",
+     "text": "Good for work use",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Switch will not seat",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Hard to open and mod",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Software and remapping limits",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most people love it, mostly for the thocky creamy sound, the heavy sturdy feel and how good it is out of the box, and many use it for work.",
+    "Problems are mostly small. A few people had a switch that would not lock in properly, and some find the software limited for macros and remapping. A couple of people found the case hard to open for mods, and one person said the keys stopped working after switching from Bluetooth back to wired."
+   ],
+   "highlights": [
+    {
+     "text": "thocky creamy sound",
+     "url": "https://www.reddit.com/r/keyboards/comments/1cipycs/any_use_the_aula_f99/ldlkxgy/"
+    },
+    {
+     "text": "would not lock in",
+     "url": "https://www.reddit.com/r/keyboards/comments/1iya2oc/aula_f99_switch_problem/metwj98/"
+    }
+   ]
+  },
+  "corsair-k100-rgb": {
+   "posts": 17,
+   "threads": 10,
+   "at": "2026-10-15",
+   "headline": "People love it as a gaming flagship, but some hear key ping or freezes",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Best or favourite keyboard",
+     "n": 9
+    },
+    {
+     "tone": "neg",
+     "text": "Metallic ping from keys",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Freezes and disconnects",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Too sensitive or too big",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many people love it, and a couple call it their favourite or the best keyboard they have used. One person calls it the best board Corsair has made, and a couple of people like the sound and the optical switches.",
+    "Complaints are scattered. A couple of people hear a metallic ping from keys, and one person says new firmware made it completely freeze until it was unplugged and reconnected. One person had a key sensor die after a year and a half. Others find the board too big, the keycaps too small or the keys more sensitive than they can stomach, and one person says the optical switches are poor for anything but gaming."
+   ],
+   "highlights": [
+    {
+     "text": "best board Corsair has made",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/11h1dwq/corsair_k100_opx_because_no_custom_was_right_for/jnl1zjc/"
+    },
+    {
+     "text": "metallic ping",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/11h1dwq/corsair_k100_opx_because_no_custom_was_right_for/juga9xf/"
+    },
+    {
+     "text": "completely freeze",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/11jcnqu/i_would_highly_avoid_the_corsair_k100_rgb_broken/"
+    }
+   ]
+  },
+  "drunkdeer-a75-pro": {
+   "posts": 16,
+   "threads": 12,
+   "at": "2026-07-08",
+   "headline": "People like the build but many report bricked boards after firmware updates",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Happy with build and feel",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Bricked boards and firmware bugs",
+     "n": 7
+    },
+    {
+     "tone": "neg",
+     "text": "Stuck or repeating keys",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many people who kept it like it, calling it great or saying they love it, and one person says they are never looking back after choosing it for its build quality. One person had no real issues in a year of use.",
+    "The big complaint is bricking. Many people report a board that died or stopped responding, some after a firmware update and others after booting the PC, and in one case support offered no fix outside warranty. One person said a firmware update bricked it after keys got stuck, and a couple of people had keys stuck or repeating. One person found the lack of software and heavier build a pain, and one person felt input lag next to their old keyboard."
+   ],
+   "highlights": [
+    {
+     "text": "never looking back",
+     "url": "https://www.reddit.com/r/keyboards/comments/1mzl2qa/razer_huntsman_v3_pro_worth_the_price/namfy0k/"
+    },
+    {
+     "text": "firmware update bricked it",
+     "url": "https://www.reddit.com/r/keyboards/comments/1j40f3m/drunkdeer_a75_pro_help/"
+    },
+    {
+     "text": "support offered no fix outside warranty",
+     "url": "https://www.reddit.com/r/keyboards/comments/1foxp78/bricked_drunkdeer_a75pro/"
+    }
+   ]
+  },
+  "hyperx-alloy-origins-core": {
+   "posts": 18,
+   "threads": 15,
+   "at": "2025-10-02",
+   "headline": "Solid build and RGB for the price, but stabilizers and dead keys come up",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Good value and feel",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Keys stop working",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Spacebar and stabilizer problems",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Soldered switches",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "People who like it call it a solid first or daily keyboard with smooth switches, strong RGB and a sturdy build, and a couple of people say they love it and definitely recommend it.",
+    "Complaints are mostly about the spacebar and stabilizers, where some say the stabilizers are bad, and about keys that stop working on a few boards, including a Shift key that died after three years. A couple of people dislike the soldered switches that cannot be swapped, and a couple of people find the stock ABS keycaps shiny or crappy."
+   ],
+   "highlights": [
+    {
+     "text": "love it and definitely recommend it",
+     "url": "https://www.reddit.com/r/keyboards/comments/k28f5w/trouble_finding_a_keyboard/"
+    },
+    {
+     "text": "stabilizers are bad",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/lwt4ln/hyperx_alloy_origins_core_vs_razer_huntsman_te/gul216u/"
+    }
+   ]
+  },
+  "keychron-k10-he": {
+   "posts": 31,
+   "threads": 28,
+   "at": "2026-10-27",
+   "headline": "People love the feel and sound, but misfiring keys and wireless issues recur",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Love the feel and sound",
+     "n": 10
+    },
+    {
+     "tone": "neg",
+     "text": "Keys misfiring or dead",
+     "n": 9
+    },
+    {
+     "tone": "neg",
+     "text": "Wireless and sleep problems",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Spacebar louder or stiffer",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Many people who bought it love it, calling it smooth and solid, and one person called it one of the best keyboards they have had. The sound is often described as creamy or warm, and one person says it feels like driving a new car after an old board.",
+    "Complaints are mostly about reliability. Many people report keys that repeat, stick or stop working, and one person returned theirs because the space bar and left alt key never actuated on arrival. Some people hit wireless trouble, such as not waking from sleep, Bluetooth not working or the dongle failing. A few people find the spacebar louder or stiffer than the other keys, and one person finds it too heavy to use in the living room. Some people want more from the Launcher, such as layered RGB effects or wireless connection."
+   ],
+   "highlights": [
+    {
+     "text": "one of the best keyboards they have had",
+     "url": "https://www.reddit.com/r/Keychron/comments/1p0b645/k10_he_automatic_start_with_windows/"
+    },
+    {
+     "text": "never actuated on arrival",
+     "url": "https://www.reddit.com/r/keyboards/comments/1sbwj6p/keychron_k10_he/oehyhfj/"
+    },
+    {
+     "text": "too heavy to use in the living room",
+     "url": "https://www.reddit.com/r/Keychron/comments/1towzmf/keychron_v6_ultra_8k_vs_k10_he/oo5q3oe/"
+    }
+   ]
+  },
+  "keychron-k2-he": {
+   "posts": 22,
+   "threads": 17,
+   "at": "2026-08-25",
+   "headline": "People love the sound and build, but some hit defective keys and wireless faults",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great sound and feel",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Premium build for the money",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Defective or spamming keys",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Battery and wireless trouble",
+     "n": 5
+    }
+   ],
+   "paras": [
+    "Most people who like it talk about the sound and the build. Some call it one of their best-sounding boards, with one person noting a really good thocky sound and another saying it feels amazing and premium, and some say it beats their earlier gaming or Keychron boards. A few have used it for months or a year with no problems at all.",
+    "The other big group of posts is about faults. Some people say their board arrived with a defective key that spams or stays pressed, and one spent a week going back and forth with support. Wireless complaints include short battery life, the 2.4 GHz dongle not pairing, a unit that lost all wireless functionality, and only the spacebar wakes it from sleep."
+   ],
+   "highlights": [
+    {
+     "text": "really good thocky sound",
+     "url": "https://www.reddit.com/r/keyboards/comments/1v9o5c0/keychron_k3_he_vs_k3_ultra_sound/p0ff325/"
+    },
+    {
+     "text": "feels amazing and premium",
+     "url": "https://www.reddit.com/r/keyboards/comments/1vyaon7/iso_he_keyboard_options/p5wqoyz/"
+    },
+    {
+     "text": "arrived with a defective key",
+     "url": "https://www.reddit.com/r/Keychron/comments/1geknuk/k2_he_arrived_with_defective_w_key/luangll/"
+    },
+    {
+     "text": "only the spacebar wakes it from sleep",
+     "url": "https://www.reddit.com/r/Keychron/comments/1hbn3r4/keychron_k2_he/m7tpwtk/"
+    }
+   ]
+  },
+  "keychron-k2-he-special-edition": {
+   "posts": 7,
+   "threads": 7,
+   "at": "2026-02-18",
+   "headline": "People love how it looks, sounds and feels, with little reported trouble",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Premium look and build",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Quiet, good sound",
+     "n": 2
+    },
+    {
+     "tone": "pos",
+     "text": "Few reliability problems",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "People who bought it are very happy. One person calls it an amazing board that feels great, sounds great and has a premium build, and another still loves a Kickstarter unit after about a year and a half with zero issues. Others like the minimalist design with wooden elements and find it particularly quiet for a linear switch.",
+    "Complaints are few. One person's first unit had defective keys and was replaced, and the new one had a tab key that glows white. Another finds Bluetooth pretty good but a bit behind ZMK boards, though it connects quickly and has worked on several corporate Windows devices without driver issues. Early signal from a small number of posts."
+   ],
+   "highlights": [
+    {
+     "text": "amazing board that feels great",
+     "url": "https://www.reddit.com/r/keyboards/comments/1pyo2jv/anyone_got_any_good_ios_uk_layout_keyboard/nwl34oo/"
+    },
+    {
+     "text": "zero issues",
+     "url": "https://www.reddit.com/r/Keychron/comments/1mxzopx/keychron_k2_he_or_lemokey_p1_he/na8tz76/"
+    },
+    {
+     "text": "a bit behind ZMK boards",
+     "url": "https://www.reddit.com/r/Keychron/comments/1r7wdwg/a_few_questions/o60mpl8/"
+    }
+   ]
+  },
+  "keychron-k2-max": {
+   "posts": 25,
+   "threads": 22,
+   "at": "2026-10-11",
+   "headline": "Many love the feel and sound, but spacebar noise and faulty keys come up",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Typing feel and sound",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Step up from older boards",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Loud, clangy spacebar",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Keys that double register",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Bluetooth goes unresponsive",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many people are happy with it, with one person saying the typing feel and sound are fantastic and a few people calling it a clear step up from an older board. A couple of people like the 2.4 GHz wireless option and the sturdy build, and one person rates it 9/10 after two months.",
+    "Complaints are about quality control and wireless behavior. A few people complain about a clangy spacebar or an awful spacebar sound, one fixing it with painters tape and foam, and a few report keys that register twice or need several presses, including frequent double key presses on one unit. A few people also say the keyboard sometimes goes unresponsive over Bluetooth, with a firmware update helping in one case and not in another, and others mention that per-key RGB colors cannot be set in the launcher."
+   ],
+   "highlights": [
+    {
+     "text": "typing feel and sound are fantastic",
+     "url": "https://www.reddit.com/r/Keychron/comments/1gcr7wi/k2_max_24_ghz_nkey_rollover_bug/"
+    },
+    {
+     "text": "clangy spacebar",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/1hgl84u/space_bar_top_loud/"
+    },
+    {
+     "text": "double key presses",
+     "url": "https://www.reddit.com/r/Keychron/comments/1llfohb/this_has_been_the_worst_keyboard_and_support/"
+    },
+    {
+     "text": "the keyboard sometimes goes unresponsive",
+     "url": "https://www.reddit.com/r/Keychron/comments/1n57nwr/k2_max_bluetooth_issue/"
+    }
+   ]
+  },
+  "keychron-k3-he": {
+   "posts": 13,
+   "threads": 10,
+   "at": "2026-09-09",
+   "headline": "People love the feel and sound; wireless glitches and heavy switches come up",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Love the feel and sound",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Wireless and firmware problems",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Switches feel heavy",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many people call it a great keyboard and like the feel, the sound and the solid build with wood accents. A couple of people say it replaced another keyboard on their desk, and one finds it far better for gaming.",
+    "Complaints are mixed. A few people hit wireless problems, such as the mode switch landing on 2.4 GHz instead of Bluetooth, and one person was told their board was bricked after a firmware update. A couple of people find the switches rather heavy. One person found the spacebar sits significantly higher than the other keys, which support called normal. Another person found dim RGB and short battery life, and one person misses mod tap and a caps lock option in the stock setup."
+   ],
+   "highlights": [
+    {
+     "text": "great keyboard",
+     "url": "https://www.reddit.com/r/Keychron/comments/1v8l103/k3_he_k3_8k_or_k3_max/p07xihd/"
+    },
+    {
+     "text": "rather heavy",
+     "url": "https://www.reddit.com/r/Keychron/comments/1ucubfw/k3_he_compatible_switches/"
+    },
+    {
+     "text": "sits significantly higher than the other keys",
+     "url": "https://www.reddit.com/r/Keychron/comments/1v0lxdk/this_is_normal_according_to_keychron_support/"
+    }
+   ]
+  },
+  "keychron-k3-max": {
+   "posts": 11,
+   "threads": 10,
+   "at": "2026-10-17",
+   "headline": "People like the feel and size, though some report chatter and switch faults",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Liked overall",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Satisfying feel and sound",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Switch faults and chatter",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most people like it. They like the typing feel, the look and the low-profile 75% size, with one person calling it nothing short of amazing and another saying they keep going back to it over a Wooting 80HE. One person has used it as their only keyboard for months with no problems, and another found it hard to match the ISO, brown-switch, low-profile combination elsewhere.",
+    "The complaints are about hardware faults and limits. One person had a switch fail early and fixed it with a spare, and another reported double and chatter of keystrokes, slow wake-up and repeated resets. One person says customisation is limited by the low-profile switch choice, and another says it sometimes drives them mad."
+   ],
+   "highlights": [
+    {
+     "text": "nothing short of amazing",
+     "url": "https://www.reddit.com/r/Keychron/comments/1gnzjpx/experience_with_keychron_k3_max/niie5c1/"
+    },
+    {
+     "text": "double and chatter of keystrokes",
+     "url": "https://www.reddit.com/r/Keychron/comments/1p9l6rd/almost_2_years_of_using_the_keychron_k3_max/ocbm45b/"
+    }
+   ]
+  },
+  "keychron-k8-he": {
+   "posts": 18,
+   "threads": 16,
+   "at": "2026-11-01",
+   "headline": "People like how it feels, but stuck keys and software trouble come up often",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Feels and sounds great",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Stuck or missed keys",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Launcher and firmware trouble",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Louder or rattly sound",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many people like how it feels and sounds, with a few saying they absolutely love it or that it blew their mind, and one person finding it more thocky than a Wooting 80HE.",
+    "Many people report reliability problems, such as keys that stick, miss inputs or behave as if Ctrl was held down, in some cases within days of buying it. A few people had trouble with Keychron Launcher or firmware updates, and a few find the board loud or rattly, including a clacky spacebar. Stuck keys also showed up for people who used it on top of a laptop."
+   ],
+   "highlights": [
+    {
+     "text": "absolutely love it",
+     "url": "https://www.reddit.com/r/Keychron/comments/1tldyiu/see_through/"
+    },
+    {
+     "text": "as if Ctrl was held down",
+     "url": "https://www.reddit.com/r/Keychron/comments/1svsz05/k8_he_stuck_in_shortcut_mode/"
+    }
+   ]
+  },
+  "keychron-k8-max": {
+   "posts": 11,
+   "threads": 11,
+   "at": "2026-11-01",
+   "headline": "Most people love the K8 Max, but setup and wireless hiccups come up",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Happy with sound and feel",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Software and connection problems",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most people who wrote about the K8 Max are happy with it. Some are new to keyboards and fell in love with their K8 Max, others like how the switches feel and sound, and one person says battery life is much better than expected.",
+    "The complaints are mostly about software and wireless. A few people had trouble with the function-key toggle, the web launcher or Bluetooth dropping out, and one person says the board died. One person misses a numpad, and one person dislikes the lack of shine-through legends on the keycaps."
+   ],
+   "highlights": [
+    {
+     "text": "fell in love with their K8 Max",
+     "url": "https://www.reddit.com/r/keyboards/comments/1k7sgkd/upgrade_paths/mp0wp9m/"
+    },
+    {
+     "text": "lack of shine-through legends",
+     "url": "https://www.reddit.com/r/Keychron/comments/1xl8i93/shinethrough_keycaps_for_keychron_k8_max_tlk/"
+    }
+   ]
+  },
+  "keychron-k8-pro": {
+   "posts": 8,
+   "threads": 8,
+   "at": "2026-10-15",
+   "headline": "Liked as quiet and solid, but some report disconnects and a tall body",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Happy after years of use",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Wireless disconnects",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Keycap and lighting complaints",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "People who have used the K8 Pro for a year or more are mostly happy with it. One person calls it quiet and solidly built after two years, and another has used it for a few years, though they later swapped in quieter keys because the clacking and the different-sounding spacebar bothered their spouse.",
+    "Complaints are scattered. One person says it randomly disconnects every couple of days, and another found Bluetooth fine at home but ordered a different keyboard after communication issues in an office. One person's right arrow key suddenly started registering many keys at once after about four years. Some find the keycap profile small or the lighting poor with most keycaps, and one person sold it for being too tall. Early signal from a small number of posts."
+   ],
+   "highlights": [
+    {
+     "text": "quiet and solidly built",
+     "url": "https://www.reddit.com/r/Keychron/comments/1oc10nc/need_buying_recommendation_for_my_first/nkqe9ac/"
+    },
+    {
+     "text": "randomly disconnects every couple of days",
+     "url": "https://www.reddit.com/r/Keychron/comments/1x68291/random_disconnection_keychron_k8_pro/"
+    },
+    {
+     "text": "registering many keys at once",
+     "url": "https://www.reddit.com/r/Keychron/comments/1itmes8/k8_pro_right_arrow_key_glitching/"
+    },
+    {
+     "text": "too tall",
+     "url": "https://www.reddit.com/r/delhimarketplace/comments/1vo0rc7/selling_keychron_k8_pro_mechanical_keyboard_brand/"
+    }
+   ]
+  },
+  "keychron-q1-he": {
+   "posts": 33,
+   "threads": 29,
+   "at": "2026-10-09",
+   "headline": "People love the weight, feel and sound, but report wake, controller and quality problems",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Premium, heavy build and sound",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Sleep and wake trouble",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Dead or faulty units",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Seen as a game controller",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Only Keychron switches fit",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many people who post love the Keychron Q1 HE, with one calling it ridiculously solid and another saying it feels like typing on a cloud. Some like the weight, the metal case and the quiet but thocky sound, and a couple of people prefer it to a Wooting 80HE for build, comfort or wireless.",
+    "Problems are mostly about reliability and software. Some people report trouble waking from sleep, for example the board wakes only with the spacebar, and some say firmware updates erased settings or left the board unable to pair. A few people got a unit with a dead key or one that arrived dead, and one person waited nearly four weeks for support to agree to send a replacement board. A few people say the board registers as a joystick or controller and interferes with games. A couple of people mention stabilizers that are not good enough or a ticking spacebar, and a couple found that only the Keychron magnetic switches work."
+   ],
+   "highlights": [
+    {
+     "text": "ridiculously solid",
+     "url": "https://www.reddit.com/r/Keychron/comments/1edgz4z/q1he_or_razer_huntsman_v3_pro/lfbq30p/"
+    },
+    {
+     "text": "typing on a cloud",
+     "url": "https://www.reddit.com/r/Keychron/comments/1cdla2r/when_is_q1_he_getting_profile_switching_support/l1cqqzg/"
+    },
+    {
+     "text": "wakes only with the spacebar",
+     "url": "https://www.reddit.com/r/Keychron/comments/1sfcih4/keychron_hides_negative_reviews_on_their_website/"
+    },
+    {
+     "text": "registers as a joystick",
+     "url": "https://www.reddit.com/r/Keychron/comments/1ltaxbl/keychron_q1_he_detected_as_joystick_on_arch_linux/"
+    }
+   ]
+  },
+  "keychron-q3-he": {
+   "posts": 24,
+   "threads": 19,
+   "at": "2026-11-05",
+   "headline": "People love the build and typing feel but report wireless, software and reliability problems",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Build quality and typing feel",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Wireless and sleep problems",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Launcher software problems",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Failures after some months",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most people like the Q3 HE a lot. Many people point to the build quality and the typing feel, and one person calls it a dream to type on. Others like the heavy weight, the quiet Hall effect switches and the knob, and one person says they love the build quality even though a few keys sound tacky.",
+    "Wireless is the most common complaint: one person says wireless is horrible, with lost keystrokes on 2.4 GHz and slow Bluetooth connections, and a couple of people say it fails to wake in Bluetooth mode. Some people could not get the Keychron Launcher or VIA to connect, and one person had firmware 1.1.1 show no numbers in HE Mode. There are also failures after some months, such as one person whose Q3 HE lost its W key entirely, and a few people got little help from support, while one person had a new PCB sent quickly."
+   ],
+   "highlights": [
+    {
+     "text": "dream to type on",
+     "url": "https://www.reddit.com/r/keyboards/comments/1p3buqy/is_keychron_a_good_brand/nq5ar4c/"
+    },
+    {
+     "text": "love the build quality",
+     "url": "https://www.reddit.com/r/Keychron/comments/1ivw543/tacky_key_sounds_new_keyboard_advice_needed/"
+    },
+    {
+     "text": "wireless is horrible",
+     "url": "https://www.reddit.com/r/Keychron/comments/1je6ygw/looking_for_feedback_on_the_q3_he/19s6rqmoaqc3m/"
+    },
+    {
+     "text": "lost its W key entirely",
+     "url": "https://www.reddit.com/r/Keychron/comments/1x2kx8u/how_reliable_are_keychron_keyboards/phkvbdt/"
+    }
+   ]
+  },
+  "keychron-q5-he": {
+   "posts": 21,
+   "threads": 19,
+   "at": "2026-10-21",
+   "headline": "People love the build and feel, but report controller and wireless glitches",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Premium, heavy build",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Smooth, muted sound",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Controller input problems",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Wireless and wake issues",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most people who post are very happy with the Keychron Q5 HE, with some saying it is built like a tank, and some call it the best keyboard they have used. Many like the smooth linear feel and the adjustable actuation, and one person with arthritis set a shallow actuation to type with less pain.",
+    "Sound gets a mostly warm response, with a muted thock and a soft sound described, though one person still wants a quieter switch. The complaints are mostly software and connection issues. A couple of people had trouble using a game controller while the keyboard is plugged in, one person's 2.4 GHz dongle disconnects mid-typing, and one person got a loud clacking noise on several keys. Switch compatibility was a downside for one person, and the Mac/Windows layer switch confused another."
+   ],
+   "highlights": [
+    {
+     "text": "built like a tank",
+     "url": "https://www.reddit.com/r/Keychron/comments/1jpg2ne/my_first_keychron_q5_he_initial_thoughts/"
+    },
+    {
+     "text": "best keyboard they have used",
+     "url": "https://www.reddit.com/r/keyboards/comments/1gufrqe/questions_regarding_the_keychron_he_switches_q5/m0td37p/"
+    },
+    {
+     "text": "disconnects mid-typing",
+     "url": "https://www.reddit.com/r/Keychron/comments/1hnzsgu/q5_he_connection_issue_24_ghz/"
+    },
+    {
+     "text": "muted thock",
+     "url": "https://www.reddit.com/r/keyboards/comments/1gufrqe/questions_regarding_the_keychron_he_switches_q5/m0td37p/"
+    }
+   ]
+  },
+  "keychron-q6-max": {
+   "posts": 8,
+   "threads": 7,
+   "at": "2026-08-22",
+   "headline": "People love how it types, but double presses and faulty units come up",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Typing feel loved",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Double keystrokes",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Faulty units",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "People who like it like it a lot. One person says they absolutely adore their Q6 Max, and a couple of people say it feels great with the switches they chose, with plenty of switch options.",
+    "The main complaints are reliability. A few people hit double keystroke problems, and one fixed it with the debounce time while another is returning the board over double-clicking issues. A couple of people had a faulty unit replaced, and one had a bad time with the PCB and chose the HE version instead. Early signal from a small number of posts."
+   ],
+   "highlights": [
+    {
+     "text": "absolutely adore their Q6 Max",
+     "url": "https://www.reddit.com/r/Keychron/comments/1hat5c1/q1_he_what_a_pleasant_surprise/"
+    },
+    {
+     "text": "double keystroke",
+     "url": "https://www.reddit.com/r/Keychron/comments/1vvlifs/avoid_keychron_q6_max/"
+    },
+    {
+     "text": "double-clicking issues",
+     "url": "https://www.reddit.com/r/keyboards/comments/1vqungd/looking_for_a_100_fullsize_alternative_to/"
+    }
+   ]
+  },
+  "keychron-v1-max": {
+   "posts": 10,
+   "threads": 9,
+   "at": "2026-10-31",
+   "headline": "Many people are happy with it, but some report keys that stop registering",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Solid and trouble free for many",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Keys stop registering",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many people are happy with the V1 Max, often as a first or daily keyboard. One person writes \"it's perfect for me\", another loves it after a week of use, and one person likes it for work because it is light, though plastic is not what they prefer for a main keyboard.",
+    "Problems are mostly keys that stop registering. One person has a few keys that need to be pressed much harder than the other keys, another got a new PCB that helped only partly, and one person had several units develop key registration problems after about a month. One person's board failed within the Amazon return window, and one person finds the macro memory through Keychron and VIA very small."
+   ],
+   "highlights": [
+    {
+     "text": "it's perfect for me",
+     "url": "https://www.reddit.com/r/keyboards/comments/1pg0gin/experiences_with_keychron_v1_max/nsqku5w/"
+    },
+    {
+     "text": "need to be pressed much harder",
+     "url": "https://www.reddit.com/r/Keychron/comments/1xklc3k/keychron_v1_max_keyboard_not_always_registering/"
+    },
+    {
+     "text": "failed within the Amazon return window",
+     "url": "https://www.reddit.com/r/Keychron/comments/1f5lhw3/k2_v2_vs_k2_max_vs_k2_pro_vs_v1_max/lkvfq40/"
+    }
+   ]
+  },
+  "keychron-v6-max": {
+   "posts": 8,
+   "threads": 8,
+   "at": "2026-09-20",
+   "headline": "People love it, with a few complaints about double inputs and stabilizer fit",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Loved it",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Works fine long term",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Double inputs and missing lock lights",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "People who bought the V6 Max like it a lot, and a couple of people call it their first mechanical keyboard and like it a lot, with one saying they absolutely love it. One person uses it at work and loves it, swapping the stock Jupiter Red switches for aftermarket ones, and another says it has been working great after a few months.",
+    "Complaints are small. One person had many double inputs after a couple of months, which a software update patched but did not fully fix, and another cannot see when caps lock or Number lock is on. One person says the plate does not fit over several third-party stabilizers despite the advertised compatibility. Early signal from a small number of posts."
+   ],
+   "highlights": [
+    {
+     "text": "absolutely love it",
+     "url": "https://www.reddit.com/r/keyboards/comments/1r9msyo/are_keychron_special_editions_limited/"
+    },
+    {
+     "text": "working great",
+     "url": "https://www.reddit.com/r/Keychron/comments/1leemcw/k8_he_broken_after_a_week/myi8iyd/"
+    },
+    {
+     "text": "many double inputs",
+     "url": "https://www.reddit.com/r/Keychron/comments/1raif8i/almost_bought_one_but_saw_this_reddit/o6kiubf/"
+    }
+   ]
+  },
+  "lemokey-p1-he": {
+   "posts": 22,
+   "threads": 21,
+   "at": "2026-10-21",
+   "headline": "Most people love the sound and build, but some report wireless and stuck-key failures",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great sound and feel",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Heavy, premium build",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Wireless dropouts and failures",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Stuck or phantom keys",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Launcher software bugs",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most people are happy with the P1 HE, with one person calling it a phenomenal keyboard and others pointing to the heavy, premium build and the satisfying knob. Many love the sound out of the box, and one person says it gets even better after lubing. The gaming side gets good words too, including granular HE settings that make a difference in responsiveness.",
+    "Complaints are mostly about reliability and software. Some people report wireless that suddenly stopped working or would not connect, and one person's board began pressing keys on its own; a few ended up with a replacement board or a warranty claim. One person says a redesign of the Launcher made it buggy, and others note ticking or wobbly stabilizers, and a couple of people dislike or move away from the stock switches."
+   ],
+   "highlights": [
+    {
+     "text": "a phenomenal keyboard",
+     "url": "https://www.reddit.com/r/keyboards/comments/1nht6wh/is_the_keychron_q1_he_worth_it/nehtvov/"
+    },
+    {
+     "text": "granular HE settings",
+     "url": "https://www.reddit.com/r/keyboards/comments/1ux81n1/best_gaming_keyboard_for_the_money_in_2026_price/oxrgto6/"
+    },
+    {
+     "text": "a redesign of the Launcher made it buggy",
+     "url": "https://www.reddit.com/r/Keychron/comments/1nowqf0/what_happened_to_the_he_software/"
+    },
+    {
+     "text": "began pressing keys on its own",
+     "url": "https://www.reddit.com/r/Keychron/comments/1qnpv8r/lemokey_p1_he_pressing_keys_on_its_own/"
+    }
+   ]
+  },
+  "nuphy-air60-he": {
+   "posts": 22,
+   "threads": 17,
+   "at": "2026-03-14",
+   "headline": "Many love the feel for gaming, but some report dead units and software gaps",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great feel and sound",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Good for gaming",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Dead or glitchy units",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Wake-from-sleep problems",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Software and layout gaps",
+     "n": 5
+    }
+   ],
+   "paras": [
+    "Many people love the Air60 HE, with one person calling it the best typing experience since the Apple Extended II and another saying the sound and feel are amazing. People who play shooters like the rapid trigger, with one person saying it is barely noticeable when typing but a game changer in shooters. One person chose it for its pre-installed dampening.",
+    "Complaints center on reliability and software. Some people report units that would not power on or lost recognition within days, and a couple of people report keys that stick or send phantom presses until the board is unplugged. Some hit wake-from-sleep glitches, such as repeated inputs or slow Windows logins, and some find NuPhyIO lacking, since macros cannot be assigned to magnetic-mode keys like Toggle or Mod Tap or a tilde is hard to map. One person was disappointed that it has neither wireless nor arrow keys."
+   ],
+   "highlights": [
+    {
+     "text": "best typing experience",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1i7zahn/guide_to_using_nuphyiocreating_macros/m92nw5u/"
+    },
+    {
+     "text": "a game changer in shooters",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1hdx6hs/rapid_trigger_air60he/mgc8tra/"
+    },
+    {
+     "text": "would not power on",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1i1wpoa/issues_with_air60he_not_turning_on/"
+    },
+    {
+     "text": "macros cannot be assigned to magnetic-mode keys",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1i7zahn/guide_to_using_nuphyiocreating_macros/mmfarg7/"
+    }
+   ]
+  },
+  "nuphy-air75-he": {
+   "posts": 25,
+   "threads": 19,
+   "at": "2026-10-19",
+   "headline": "People love the feel and low profile, but dropouts and firmware bugs come up",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great typing feel and sound",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Low profile is comfortable",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Keys stop registering",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Not detected in the BIOS",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Wired only",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most people love the typing feel, the quiet and soft sound and the low profile, and one person calls it the best low-profile keyboard they have tried. A few people say the low profile helps with wrist, arthritis or shoulder problems.",
+    "The common complaints are reliability and firmware. Many people describe keys that stop registering or the board dropping out until it is replugged, and a few say it is not detected in the BIOS at boot, where a USB-C to USB-C cable helped some. A few people also dislike that it is wired only, and a couple of people find the stock keycaps too flat."
+   ],
+   "highlights": [
+    {
+     "text": "best low-profile keyboard",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1kxsnlg/nuphy_air_75_he_sounds_like_a_dream_come_true/"
+    },
+    {
+     "text": "quiet and soft sound",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1k6uogj/this_keyboard_is_fire_air75_he/mosxvp4/"
+    },
+    {
+     "text": "stop registering",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1sn6gzi/nuphy_air75_he_key_stops_registering_after/"
+    },
+    {
+     "text": "wired only",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/1l2ppjz/nuphy_air75_he_unboxing_second_fastest_keyboard/mw05vjn/"
+    }
+   ]
+  },
+  "nuphy-air75-v2": {
+   "posts": 14,
+   "threads": 11,
+   "at": "2026-06-29",
+   "headline": "Liked for typing, but dongle, backlight and gaming reliability complaints come up",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Nice for typing",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Keycaps feel nice",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "2.4 GHz dongle problems",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Battery and typing feel complaints",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Views are mixed. Several people like it for typing, especially as a first mechanical board with Brown or Chocolate switches, and one person really liked it but returned it while testing other low profile boards. A couple of people also like the keycaps.",
+    "The complaints are about reliability and sound. A couple of people say the 2.4 GHz dongle is useless and had to use Bluetooth, and one person hit random backlight flickering. One person hated the cheap high pitched clicking sound of the blue switches, a couple of people are unhappy with the battery or the typing feel, and one person finds it good for typing but inconsistent for gaming."
+   ],
+   "highlights": [
+    {
+     "text": "really liked it",
+     "url": "https://www.reddit.com/r/keyboards/comments/1uj5r27/anyone_own_a_nuphy_air75_v2_and_a_lofree_flow/"
+    },
+    {
+     "text": "the 2.4 GHz dongle is useless",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1tulohs/rare_breed_of_garbage_nuphy_air75_v3/opaeehn/"
+    },
+    {
+     "text": "random backlight flickering",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1oq8miw/nuphy_air75_v2_rgb_problem/"
+    },
+    {
+     "text": "cheap high pitched clicking sound",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1o7sb86/nuphy_air75_v2_silent_switches_gateron_ks33_low/nu798gf/"
+    }
+   ]
+  },
+  "nuphy-air75-v3": {
+   "posts": 26,
+   "threads": 11,
+   "at": "2026-10-07",
+   "headline": "Quiet, comfortable and loved by many, but some report double typing and pingy switches",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Quiet and comfortable to type on",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Fine for months of daily use",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Double typing and key chatter",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Scratchy or pingy switches",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Many people say the Blush Nano version is extremely quiet and comfortable to type on, and one person with the silver switches describes the sound as creamy and poppy. A few people use it daily at work over Bluetooth, wired or the dongle and report months without trouble, and a couple of people replaced another keyboard with it and are happy.",
+    "The complaints are about reliability and switch quality. A few people report double typing or key chatter, sometimes within weeks and sometimes after most of a year, and a few hear scratchy or pingy switches. Others mention a failed firmware update, interference on the 2.4 GHz dongle, a wobbly knob and software that feels limited, and a couple of people say support only asked for a video."
+   ],
+   "highlights": [
+    {
+     "text": "extremely quiet and comfortable to type on",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1wdqh3o/nuphy_air75_v3_blush_nano_double_typing_on/"
+    },
+    {
+     "text": "creamy and poppy",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1nkwb1v/can_i_use_orings_to_make_my_wooting_feel/niol2vk/"
+    },
+    {
+     "text": "double typing",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1tulohs/rare_breed_of_garbage_nuphy_air75_v3/oq8d1wo/"
+    },
+    {
+     "text": "key chatter",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1tulohs/rare_breed_of_garbage_nuphy_air75_v3/opb0qgf/"
+    }
+   ]
+  },
+  "nuphy-air96-v2": {
+   "posts": 13,
+   "threads": 13,
+   "at": "2026-08-11",
+   "headline": "People like the layout and typing feel, but some hit firmware and key faults",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Good typing feel and sound",
+     "n": 2
+    },
+    {
+     "tone": "pos",
+     "text": "Fine as a daily driver",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Firmware and key faults",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most people are happy with it. They like the full-size low-profile layout with a ten key, and several use it daily for work, school or gaming. A programmer loved the feel and sound of the Gateron Brown switches, and one person swapped the stock switches to cut incorrect keypresses.",
+    "The complaints are about reliability and fit. One person saw a unit bricked after a firmware update and was refused a refund, another had keys that stopped working or repeated, and one person mentioned a high-pitched squeaky sound on some keys. One person kept mistyping because of the narrower keys even after weeks of use, and a couple of people had trouble with NuPhy support."
+   ],
+   "highlights": [
+    {
+     "text": "loved the feel and sound",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1i6plo7/air75_v2_gateron_brown_vs_air75_he/m8e6vf5/"
+    },
+    {
+     "text": "bricked after a firmware update",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1hsaarx/air96_v2_bricked_after_firmware_update/"
+    },
+    {
+     "text": "high-pitched squeaky sound",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1fww1j9/highpitched_squeak_on_certain_keys_of_my_new/"
+    }
+   ]
+  },
+  "nuphy-field75-he-v2": {
+   "posts": 16,
+   "threads": 8,
+   "at": "2026-10-16",
+   "headline": "People like the design, but RGB flickering is the big recurring complaint",
+   "tags": [
+    {
+     "tone": "neg",
+     "text": "RGB flickering",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "G key delay or macro trouble",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Love the design",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Some people love the design and the feel of the board, and a few say it is great apart from one problem. One person enjoys it for gaming as much as typing and found the 0.1mm actuation setting very sensitive.",
+    "The main complaint is RGB that flickers constantly, often on the bottom rows, which many people report and which comes back after firmware updates or software use. A few people had the G keys delay or fail to hold, and firmware v111 fixed it for some, while others got a replacement board or a new PCB that works perfectly. One person has never seen flicker on theirs."
+   ],
+   "highlights": [
+    {
+     "text": "flickers constantly",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1v3iz4p/nuphy_field75_he_v2/p49pohn/"
+    },
+    {
+     "text": "love the design",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1v3iz4p/nuphy_field75_he_v2/oz4nggp/"
+    },
+    {
+     "text": "firmware v111 fixed it",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1t9fvnj/nuphy_field75_he_v2_gbuttons_hold_down/"
+    },
+    {
+     "text": "new PCB that works perfectly",
+     "url": "https://www.reddit.com/r/NuPhy/comments/1uvm87l/lights_flickering_rgb/"
+    }
+   ]
+  },
+  "razer-blackwidow-v4-75": {
+   "posts": 19,
+   "threads": 14,
+   "at": "2026-01-03",
+   "headline": "People like the sound and feel, but many report double typing keys",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great sound and feel",
+     "n": 7
+    },
+    {
+     "tone": "neg",
+     "text": "Double typing and dead keys",
+     "n": 7
+    },
+    {
+     "tone": "pos",
+     "text": "Still working after a long time",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many people like it, with some saying they are enjoying the board or that it feels good to type on. One person says it sounds so smooth and quiet with the foam and tape mods already in the board, and another says it feels and sounds similar or better with no mods at all.",
+    "The main complaint is reliability. Many people report keys that started double typing or not working at all, and a couple of people lost a board to it or got their money back. One person blames the Orange tactile switches, and a few people swapped to other switches. One person called the software abysmal, while another says theirs is still flawless."
+   ],
+   "highlights": [
+    {
+     "text": "sounds so smooth and quiet",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/1mekhch/razer_blackwidow_v4_75/"
+    },
+    {
+     "text": "still flawless",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/1alazoj/razer_blackwidow_v4_75_three_keyboards_in_6/kpdn091/"
+    }
+   ]
+  },
+  "razer-huntsman-v3-pro-tenkeyless": {
+   "posts": 12,
+   "threads": 10,
+   "at": "2026-05-12",
+   "headline": "Fast and precise for gaming, but loud and not as nice to type on",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Fast and precise for gaming",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "No big issues over time",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Loud sound",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Rivals feel and sound better",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many people like it for gaming, with one person calling the 0.1mm actuation point and rapid trigger great, and a few people saying they have had no real problems and one has zero complaints. One person bought it after hating another keyboard and so far really likes it.",
+    "Sound is the most common complaint, with a couple of people saying it is loud, and one finds it very loud even after foam, tape and O-rings. A couple of people prefer the touch of other boards, one saying it felt like Amazon Basics next to a Hall effect keyboard, and one person found the long travel and light actuation floaty. One person says settings sometimes stopped working until the software was reinstalled."
+   ],
+   "highlights": [
+    {
+     "text": "0.1mm actuation point",
+     "url": "https://www.reddit.com/r/MechanicalKeyboards/comments/1i1zd77/first_mechanical_keyboard/"
+    },
+    {
+     "text": "finds it very loud",
+     "url": "https://www.reddit.com/r/keyboards/comments/1g989eh/razer_huntsman_v3_pro_modding_tips/"
+    },
+    {
+     "text": "felt like Amazon Basics",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1ex7dta/does_anyone_know_the_cost_for_returning_a_wooting/lj79qgj/"
+    },
+    {
+     "text": "zero complaints",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1ed0jp5/i_have_an_huntsman_v3_pro_would_wooting_still_be/linmaiv/"
+    }
+   ]
+  },
+  "steelseries-apex-pro-mini": {
+   "posts": 18,
+   "threads": 13,
+   "at": "2026-10-04",
+   "headline": "People like the speed, but some report stuck keys and software trouble",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Fast, instant-feeling switches",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Stuck or stopped keys",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Bloated, buggy software",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Some people love how fast it feels, with one saying everything seems instant and another preferring its switches over a Wooting for Fortnite. A couple of people like the stock build quality and the per-key customisation, and one person still calls it an amazing keyboard after months of use.",
+    "Many posts are about faults and software. One person calls it the worst keyboard they have ever used, and several describe keys that stop registering, get stuck or fire twice, while one had actuation settings that reset and LEDs that died. A few people had software trouble, and one describes a key-spamming software issue that lasted for months, and a few moved to the Wooting 60HE V2, Wooting 60HE+ or Wooting 80HE for better sound, performance or reliability."
+   ],
+   "highlights": [
+    {
+     "text": "worst keyboard they have ever used",
+     "url": "https://www.reddit.com/r/keyboards/comments/1wqgh50/hall_effect_keyboard_recommendations/"
+    },
+    {
+     "text": "key-spamming software issue",
+     "url": "https://www.reddit.com/r/keyboards/comments/1haw63g/apex_pro_mini_is_a_beauty/m1k128f/"
+    },
+    {
+     "text": "amazing keyboard",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1dix2j9/wooting_60he_vs_apex_pro_mini/l97vfqq/"
+    }
+   ]
+  },
+  "wooting-60he": {
+   "posts": 10,
+   "threads": 10,
+   "at": "2026-03-04",
+   "headline": "People like how it feels and builds, but miss keys on a 60% layout",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Good build and feel",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "60% size misses keys",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most people who wrote about the 60HE+ are happy with it. Some talk up the build quality and attention to detail, and one person liked the Hall effect switches more than expected for general typing. One person says it has run for about a year and a half with no issues, and another says the plus fixes most problems of the older 60HE.",
+    "The complaints are mostly about size and use case. A couple of people miss arrow and function keys, one person calls it not ideal for coding, and one returned it because it was too small for them. One person says it is not game-changing for casual play."
+   ],
+   "highlights": [
+    {
+     "text": "build quality and attention to detail",
+     "url": "https://www.reddit.com/r/keyboards/comments/1krqxb8/logitech_pro_x_tkl_or_wooting_80he/mtg0uk0/"
+    },
+    {
+     "text": "not game-changing for casual play",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1gpotaq/any_difference_between_apex_pro_tkl_2023_and_60he/lxee6gd/"
+    },
+    {
+     "text": "too small for them",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1b883ze/wooting_60he_is_amazing/ktohi31/"
+    }
+   ]
+  },
+  "wooting-60he-v2": {
+   "posts": 20,
+   "threads": 14,
+   "at": "2026-10-24",
+   "headline": "Most people love it, but the split spacebar and missing arrow keys divide them",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Build and software liked",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Split spacebar loved",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Split spacebar did not suit",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Stuck keys on new units",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Missing arrow keys",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most people are very happy with the 60HE v2. Many love the aluminum case, the software and the split spacebar, using the middle key for crouching, shortcuts or an Fn layer, and one person calls it the best keyboard they have ever had.",
+    "The split spacebar divides people, since some returned or traded the board because the split spacebar did not suit them while others could not go back. Missing arrow keys bothered a couple of people, and one returned the board for a Wooting 80HE. A few people had new units with keys that stay pressed at low travel until a firmware rollback or a PCB replacement, and a couple of people found switches hard to remove with the included plastic puller."
+   ],
+   "highlights": [
+    {
+     "text": "the best keyboard they have ever had",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1vqnq14/is_the_60he_v2_worth_buying/p548lyv/"
+    },
+    {
+     "text": "the split spacebar did not suit them",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1xd6gt0/60he_v2_split_spacebar/"
+    },
+    {
+     "text": "keys that stay pressed at low travel",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1vh5sx0/wooting_60he_v2_phantom_key_presses_with_very/p2fl82t/"
+    },
+    {
+     "text": "hard to remove with the included plastic puller",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1s1xs8s/60he_v2_trying_to_swap_switches_for_the_first/"
+    }
+   ]
+  },
+  "wooting-80he": {
+   "posts": 38,
+   "threads": 27,
+   "at": "2026-09-18",
+   "headline": "People love its gaming feel and software, but report paint wear and spacebar problems",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Software people rate highly",
+     "n": 6
+    },
+    {
+     "tone": "pos",
+     "text": "Fast and responsive in games",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Zinc paint wearing off",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Spacebar and stabilizer problems",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Wobbly stock Lekker switches",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most people are happy with the 80HE, mainly for gaming. Many people like the software, and one person says they have never seen better software for peripherals, while many like the fast, responsive feel from rapid trigger and adjustable actuation. One person calls the build, sound and feel genuinely premium out of the box, others describe the zinc case as heavy and very quiet, and a few like the 80% layout with arrow keys and a function row.",
+    "Complaints are mostly about hardware. A few people with the zinc case report paint wearing off or peeling, and one person says the paint on their zinc frame has worn through at the wear spots after fifteen months, with support offering a free replacement. Many people report spacebar and stabilizer trouble, including one person whose spacebar is rattly, hollow and double clicks, and some people find the stock Lekker switches wobbly. A few people report keys that actuate on their own, in one case fixed by a replacement PCB, and a couple of people call the board overpriced for the plastic case."
+   ],
+   "highlights": [
+    {
+     "text": "never seen better software for peripherals",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1wjqf3q/wooting_80he_buy_or_not_advice_pls/palmfqi/"
+    },
+    {
+     "text": "genuinely premium out of the box",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1qzi8gc/community_check_does_the_80he_improve_your/"
+    },
+    {
+     "text": "worn through at the wear spots",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1vozlke/my_gorgeous_zinc_wooting_80he_after_fifteen_months/"
+    },
+    {
+     "text": "spacebar is rattly, hollow and double clicks",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1ivptnc/day_10_w_wooting_80he_no_response_from_reps_on/"
+    }
+   ]
+  },
+  "wooting-two-he": {
+   "posts": 21,
+   "threads": 17,
+   "at": "2026-09-22",
+   "headline": "People love the typing feel and software, but report phantom presses and clacky sound",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Love the feel and software",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Random or phantom key presses",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Profile resets at startup",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Clacky sound, plastic case",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many people who post are happy with the Wooting Two HE, and one person says they are in love with it after two weeks. Some mention a very fast response time, a lovely typing feel and good software, and one person uses the numpad for programming and spreadsheets.",
+    "The recurring problems are with accidental or phantom key presses, such as keys that register on their own or on the spacebar, and a few people say updates or changing the actuation point did not fix it. A couple of people had the keyboard reset to a different profile at startup. On sound, one person finds the stock switches very clacky, another calls it louder and less thocky than other boards, and one person dislikes the plastic case. One person also calls the software bad."
+   ],
+   "highlights": [
+    {
+     "text": "in love with it",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1w4c167/wooting_two_he/p77n5fa/"
+    },
+    {
+     "text": "very fast response time",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1ibaqex/im_looking_to_buy_a_wooting_two_he_is_there/m9gkkkr/"
+    },
+    {
+     "text": "very clacky",
+     "url": "https://www.reddit.com/r/WootingKB/comments/1bnr32i/is_the_wooting_two_he_worth_it/kwnulmv/"
+    },
+    {
+     "text": "plastic case",
+     "url": "https://www.reddit.com/r/WootingKB/comments/15p6dft/wooting_two_he_metal_baseplates_interested/kf45u8p/"
+    }
+   ]
+  },
+  "zsa-voyager": {
+   "posts": 12,
+   "threads": 6,
+   "at": "2026-11-11",
+   "headline": "People like the build and comfort, but the thumb cluster and layout divide opinion",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Comfortable daily driver",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Build and software",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Thumb cluster and layout",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Sold it after trying",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many people who use it daily like it, saying the build quality is really good, it is easy to use and it is comfortable even with smaller hands.",
+    "Complaints centre on the layout, where a few people struggled to adjust, and a couple of people sold it after trying it, with one person saying the thumb cluster was lackluster. One person finds it cramped with larger hands."
+   ],
+   "highlights": [
+    {
+     "text": "build quality is really good",
+     "url": "https://www.reddit.com/r/ErgoMechKeyboards/comments/1vh5a2p/cheaper_alternatives_to_zsa_voyager_im_in/p26saw6/"
+    },
+    {
+     "text": "thumb cluster was lackluster",
+     "url": "https://www.reddit.com/r/ErgoMechKeyboards/comments/1vg7cyi/looking_to_buy_a_zsa_voyager_but_doubtful/p1urv9s/"
+    }
+   ]
+  }
  }
 }
