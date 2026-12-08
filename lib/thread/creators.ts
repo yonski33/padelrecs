@@ -38,27 +38,35 @@ const AUDIO_ATTRS = [["bass", "Bass"], ["mids", "Mids"], ["treble", "Treble"], [
  *  the shoe in use. "Energy" is bounce and responsiveness; "Grip" is outsole traction on road or trail. */
 const RUNNING_ATTRS = [["cushion", "Cushion"], ["energy", "Energy"], ["stability", "Stability"], ["fit", "Fit"], ["traction", "Grip"],
   ["weight", "Weight"], ["durability", "Durability"], ["value", "Value"]] as const;
+/** MonitorRecs' words (the monitor card brief, 2026-12-08): how the reviewer rated the picture and the monitor in use.
+ *  "Picture" is contrast, blacks and the overall image; "Motion" is refresh, response and input lag; "Text" is text clarity
+ *  for work; "Features" covers ports, KVM, the menu and burn-in care. */
+const MONITOR_ATTRS = [["picture", "Picture"], ["hdr", "HDR"], ["motion", "Motion"], ["text", "Text clarity"], ["colour", "Colour"],
+  ["build", "Build"], ["features", "Features"], ["value", "Value"]] as const;
 /** CameraRecs' words (the camera card brief, 2026-12-09): how the reviewer rated the camera in use. "Image" is stills image
  *  quality and colour; "Low light" is high ISO and noise; "Stabilisation" is IBIS or the gimbal/digital kind on action cameras. */
 const CAMERA_ATTRS = [["image", "Image"], ["autofocus", "Autofocus"], ["video", "Video"], ["lowlight", "Low light"],
   ["stabilisation", "Stabilisation"], ["handling", "Handling"], ["portability", "Portability"], ["battery", "Battery"], ["value", "Value"]] as const;
 export type AttrKey = (typeof PICKLEBALL_ATTRS)[number][0] | (typeof SKIN_ATTRS)[number][0] | (typeof PADEL_ATTRS)[number][0]
   | (typeof LAPTOP_ATTRS)[number][0] | (typeof DISCGOLF_ATTRS)[number][0] | (typeof COFFEE_ATTRS)[number][0] | (typeof AUDIO_ATTRS)[number][0]
-  | (typeof RUNNING_ATTRS)[number][0] | (typeof CAMERA_ATTRS)[number][0];
+  | (typeof RUNNING_ATTRS)[number][0] | (typeof MONITOR_ATTRS)[number][0]
+  | (typeof CAMERA_ATTRS)[number][0];
 /** Each site's attribute set (pickleball's paddle words unless a site has its own). */
 const SITE_ATTRS: Record<string, readonly (readonly [AttrKey, string])[]> = { skin: SKIN_ATTRS, padel: PADEL_ATTRS, laptop: LAPTOP_ATTRS,
-  discgolf: DISCGOLF_ATTRS, coffee: COFFEE_ATTRS, audio: AUDIO_ATTRS, running: RUNNING_ATTRS, camera: CAMERA_ATTRS };
+  discgolf: DISCGOLF_ATTRS, coffee: COFFEE_ATTRS, audio: AUDIO_ATTRS, running: RUNNING_ATTRS,
+  monitor: MONITOR_ATTRS, camera: CAMERA_ATTRS };
 export const attrsFor = (site: string): readonly (readonly [AttrKey, string])[] => SITE_ATTRS[site] ?? PICKLEBALL_ATTRS;
 /** The site's own set: NICHE is inlined at build (next.config env), so the browser cards get the same list (padel when unset,
  *  the niche default). */
 export const ATTRS: readonly (readonly [AttrKey, string])[] = attrsFor(process.env.NICHE || "padel");
 /** The heading over the per-attribute words ("How it plays"), per site. */
 const HOW_TITLE: Record<string, string> = { skin: "How it works", laptop: "How it holds up", discgolf: "How it flies", coffee: "How it works",
-  audio: "How it sounds", running: "How it runs" };
+  audio: "How it sounds", running: "How it runs",
+  monitor: "How it looks" };
 export const howTitleFor = (site: string) => HOW_TITLE[site] ?? "How it plays";
 /** The fewest rated traits a page needs before the row shows (owner 2026-11-27: disc golf shows it only with 3 or more, so
  *  thin one- or two-word rows stay off). */
-const HOW_MIN: Record<string, number> = { discgolf: 3, coffee: 3, audio: 3, running: 3 };
+const HOW_MIN: Record<string, number> = { discgolf: 3, coffee: 3, audio: 3, running: 3, monitor: 3 };
 export const howMinFor = (site: string) => HOW_MIN[site] ?? 1;
 export type Stance = "pos" | "mix" | "neg";
 export const STANCE_LABEL: Record<Stance, string> = { pos: "Loved it", mix: "Mixed", neg: "Not for me" };
@@ -311,6 +319,8 @@ const LIKE: Record<AttrKey, string> = { power: "Strong power", control: "Strong 
   mic: "Clear mic",
   cushion: "Well cushioned", energy: "Bouncy and lively", stability: "Stable underfoot", fit: "Comfortable fit", traction: "Grips well",
   weight: "Light on foot",
+  picture: "A great picture", hdr: "Strong HDR", motion: "Smooth, fast motion", text: "Sharp text", colour: "Accurate colour",
+  features: "Useful features",
   image: "Great image quality", autofocus: "Reliable autofocus", video: "Strong video", lowlight: "Good in low light",
   stabilisation: "Steady stabilisation", handling: "Handles well" };
 const CONCERN: Record<AttrKey, string> = { power: "Low on power for some", control: "Harder to control for some", spin: "Less spin than some rivals",
@@ -328,6 +338,8 @@ const CONCERN: Record<AttrKey, string> = { power: "Low on power for some", contr
   anc: "Weaker noise cancelling for some", mic: "Weak mic for some",
   cushion: "Too firm or too soft for some", energy: "Flat ride for some", stability: "Unstable for some", fit: "Fit issues for some",
   traction: "Slippery for some", weight: "Heavy for some",
+  picture: "Picture gripes for some", hdr: "Weak HDR for some", motion: "Motion gripes for some", text: "Fuzzy text for some",
+  colour: "Colour gripes for some", features: "Missing features for some",
   image: "Image doubts for some", autofocus: "Autofocus misses for some", video: "Video limits for some", lowlight: "Noisy in low light for some",
   stabilisation: "Shaky footage for some", handling: "Awkward handling for some" };
 /** Site wording where the shared phrase reads wrong (padel's "Easy on the arm" on a headphone). */
