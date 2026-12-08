@@ -47,14 +47,19 @@ const MONITOR_ATTRS = [["picture", "Picture"], ["hdr", "HDR"], ["motion", "Motio
  *  quality and colour; "Low light" is high ISO and noise; "Stabilisation" is IBIS or the gimbal/digital kind on action cameras. */
 const CAMERA_ATTRS = [["image", "Image"], ["autofocus", "Autofocus"], ["video", "Video"], ["lowlight", "Low light"],
   ["stabilisation", "Stabilisation"], ["handling", "Handling"], ["portability", "Portability"], ["battery", "Battery"], ["value", "Value"]] as const;
+/** KeyboardRecs' words (the keyboard card brief, grok-share/jobs/keyboard-cards-write, 2026-12-04): how the reviewer rated the
+ *  board in use. "Wireless" takes in connection and battery; "Rapid trigger" applies to magnetic (Hall effect) boards only. */
+const KEYBOARD_ATTRS = [["feel", "Typing feel"], ["sound", "Sound"], ["build", "Build"], ["software", "Software"],
+  ["rapid_trigger", "Rapid trigger"], ["stabilizers", "Stabilizers"], ["comfort", "Comfort"], ["wireless", "Wireless"],
+  ["keycaps", "Keycaps"], ["value", "Value"]] as const;
 export type AttrKey = (typeof PICKLEBALL_ATTRS)[number][0] | (typeof SKIN_ATTRS)[number][0] | (typeof PADEL_ATTRS)[number][0]
   | (typeof LAPTOP_ATTRS)[number][0] | (typeof DISCGOLF_ATTRS)[number][0] | (typeof COFFEE_ATTRS)[number][0] | (typeof AUDIO_ATTRS)[number][0]
   | (typeof RUNNING_ATTRS)[number][0] | (typeof MONITOR_ATTRS)[number][0]
-  | (typeof CAMERA_ATTRS)[number][0];
+  | (typeof CAMERA_ATTRS)[number][0] | (typeof KEYBOARD_ATTRS)[number][0];
 /** Each site's attribute set (pickleball's paddle words unless a site has its own). */
 const SITE_ATTRS: Record<string, readonly (readonly [AttrKey, string])[]> = { skin: SKIN_ATTRS, padel: PADEL_ATTRS, laptop: LAPTOP_ATTRS,
   discgolf: DISCGOLF_ATTRS, coffee: COFFEE_ATTRS, audio: AUDIO_ATTRS, running: RUNNING_ATTRS,
-  monitor: MONITOR_ATTRS, camera: CAMERA_ATTRS };
+  monitor: MONITOR_ATTRS, camera: CAMERA_ATTRS, keyboard: KEYBOARD_ATTRS };
 export const attrsFor = (site: string): readonly (readonly [AttrKey, string])[] => SITE_ATTRS[site] ?? PICKLEBALL_ATTRS;
 /** The site's own set: NICHE is inlined at build (next.config env), so the browser cards get the same list (padel when unset,
  *  the niche default). */
@@ -62,11 +67,11 @@ export const ATTRS: readonly (readonly [AttrKey, string])[] = attrsFor(process.e
 /** The heading over the per-attribute words ("How it plays"), per site. */
 const HOW_TITLE: Record<string, string> = { skin: "How it works", laptop: "How it holds up", discgolf: "How it flies", coffee: "How it works",
   audio: "How it sounds", running: "How it runs",
-  monitor: "How it looks" };
+  monitor: "How it looks", keyboard: "How it types" };
 export const howTitleFor = (site: string) => HOW_TITLE[site] ?? "How it plays";
 /** The fewest rated traits a page needs before the row shows (owner 2026-11-27: disc golf shows it only with 3 or more, so
  *  thin one- or two-word rows stay off). */
-const HOW_MIN: Record<string, number> = { discgolf: 3, coffee: 3, audio: 3, running: 3, monitor: 3 };
+const HOW_MIN: Record<string, number> = { discgolf: 3, coffee: 3, audio: 3, running: 3, monitor: 3, keyboard: 3 };
 export const howMinFor = (site: string) => HOW_MIN[site] ?? 1;
 export type Stance = "pos" | "mix" | "neg";
 export const STANCE_LABEL: Record<Stance, string> = { pos: "Loved it", mix: "Mixed", neg: "Not for me" };
@@ -322,7 +327,9 @@ const LIKE: Record<AttrKey, string> = { power: "Strong power", control: "Strong 
   picture: "A great picture", hdr: "Strong HDR", motion: "Smooth, fast motion", text: "Sharp text", colour: "Accurate colour",
   features: "Useful features",
   image: "Great image quality", autofocus: "Reliable autofocus", video: "Strong video", lowlight: "Good in low light",
-  stabilisation: "Steady stabilisation", handling: "Handles well" };
+  stabilisation: "Steady stabilisation", handling: "Handles well",
+  feel: "Great typing feel", sound: "Sounds good", software: "Good software", rapid_trigger: "Strong rapid trigger",
+  stabilizers: "Smooth stabilizers", wireless: "Reliable wireless", keycaps: "Good keycaps" };
 const CONCERN: Record<AttrKey, string> = { power: "Low on power for some", control: "Harder to control for some", spin: "Less spin than some rivals",
   pop: "Muted pop for some", sweet: "Smaller sweet spot for some", comfort: "Firm on the arm for some", durability: "Durability doubts",
   maneuver: "Heavy or slow to move for some",
@@ -341,10 +348,14 @@ const CONCERN: Record<AttrKey, string> = { power: "Low on power for some", contr
   picture: "Picture gripes for some", hdr: "Weak HDR for some", motion: "Motion gripes for some", text: "Fuzzy text for some",
   colour: "Colour gripes for some", features: "Missing features for some",
   image: "Image doubts for some", autofocus: "Autofocus misses for some", video: "Video limits for some", lowlight: "Noisy in low light for some",
-  stabilisation: "Shaky footage for some", handling: "Awkward handling for some" };
+  stabilisation: "Shaky footage for some", handling: "Awkward handling for some",
+  feel: "Feel not for everyone", sound: "Sound gripes for some", software: "Software gripes", rapid_trigger: "Rapid trigger doubts",
+  stabilizers: "Rattly stabilizers for some", wireless: "Wireless or battery gripes", keycaps: "Keycap gripes" };
 /** Site wording where the shared phrase reads wrong (padel's "Easy on the arm" on a headphone). */
-const SITE_LIKE: Record<string, Partial<Record<AttrKey, string>>> = { audio: { comfort: "Comfortable", durability: "Built to last" } };
-const SITE_CONCERN: Record<string, Partial<Record<AttrKey, string>>> = { audio: { comfort: "Uncomfortable for some" } };
+const SITE_LIKE: Record<string, Partial<Record<AttrKey, string>>> = { audio: { comfort: "Comfortable", durability: "Built to last" },
+  keyboard: { comfort: "Comfortable to type on" } };
+const SITE_CONCERN: Record<string, Partial<Record<AttrKey, string>>> = { audio: { comfort: "Uncomfortable for some" },
+  keyboard: { comfort: "Uncomfortable for some" } };
 const likeFor = (k: AttrKey) => SITE_LIKE[process.env.NICHE || "padel"]?.[k] ?? LIKE[k];
 const concernFor = (k: AttrKey) => SITE_CONCERN[process.env.NICHE || "padel"]?.[k] ?? CONCERN[k];
 export function agreeChips(rs: Pick<CreatorReview, "attrs">[], max = 3) {

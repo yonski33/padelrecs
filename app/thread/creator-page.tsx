@@ -124,7 +124,9 @@ const AU = niche.id === "audio";
 const RN = niche.id === "running";
 /** CoffeeRecs on this page (2026-12-05): its rows' pos/mix/neg also come from the Reddit and web sweeps, so it counts real site
  *  votes only, like AudioRecs and RunningRecs; it keeps its own coffee fit card in the fit row. */
-const SWEPT = AU || RN || CF;
+/** KeyboardRecs on this page (2026-12-08): its rows' pos/mix/neg come from the Reddit sweeps too, so it counts real site votes
+ *  only; it keeps its own keyboard fit card in the fit row. */
+const SWEPT = AU || RN || CF || KB;
 const CONFIGS = configSite(niche.id);
 /** PadelRecs (2026-11-24, onto this page from its v7b racket page): the padel shops' own prices in the price box (lib/padel-offers.ts, from
  *  padelrecs.creator_prices since 2026-11-26), the Follow button in the head and the member stories that name the racket. */
