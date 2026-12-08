@@ -31319,5 +31319,1272 @@
     }
    ]
   }
+ },
+ "keyboard": {
+  "aula-f75": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the creamy, well dampened sound from the pre-lubed switches and foam, the solid weight, the volume knob, the bright RGB and tri-mode wireless at a low price."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The software is called clunky, limited or Windows-only in many reviews, the case is hard to open for modding, and the layout lacks a right Alt key. Some find the plastic less premium."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits first-time mechanical keyboard buyers and budget shoppers who want a good-sounding board stock. It fits less well people who want to mod it, need rapid trigger, or rely on the Mac or Korean layouts."
+    }
+   ],
+   "paras": [
+    "Reviewers like this budget 75% board for its creamy, well dampened sound out of the box, its solid weight and its useful volume knob, and it suits first-time mechanical buyers and anyone who will use it stock. Opinions split on the plastic case and feel, since Switch and Click finds it never as premium as aluminium and Ultra Value Tech returned it for another 75% board, while many others call the build surprisingly solid. Teoh on Tech found the Mac mode lacks a right Command key, and several reviewers note a missing right Alt key and a Delete key next to Backspace."
+   ],
+   "highlights": [
+    {
+     "text": "creamy, well dampened sound",
+     "tone": "pos"
+    },
+    {
+     "text": "surprisingly solid",
+     "tone": "pos"
+    }
+   ]
+  },
+  "aula-f75-max": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree the gasket-mount typing feel and creamy sound are very good for the money. The small screen, knob and solid weight add to it, and the 2.4 GHz connection and battery hold up well."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The software is called hard to use, and it needs a USB cable for GIFs. The knob is often too sensitive, the screen can be dim, and the stock keycaps are side-printed or not shine-through."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits budget buyers and beginners who want a compact 75% board that sounds good out of the box. It does not suit people who need a numpad, shine-through legends or easy software."
+    }
+   ],
+   "paras": [
+    "Reviewers like the AULA F75 Max as a budget 75% board with a cushioned, creamy typing sound that stays the same over months, plus a handy screen and knob. Opinions differ on the extras, since some find the small screen useful for battery and connection status while others call it dim or more decoration than anything. Several reviewers find the software clunky, and they note that GIF uploads need a USB cable, while しるガジェ prefers the deeper thock of the AULA F75 over this one."
+   ],
+   "highlights": [
+    {
+     "text": "creamy typing sound",
+     "tone": "pos"
+    },
+    {
+     "text": "budget 75% board",
+     "tone": "pos"
+    },
+    {
+     "text": "software clunky",
+     "tone": "neg"
+    }
+   ]
+  },
+  "aula-f87-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the soft, bouncy gasket typing feel, the clean and consistent stabilizers, the pre-lubed switches and the build quality for the money, along with the wireless options and side light bar."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The sound is clacky and loud for offices, and some reviewers find the board tall without a palm rest. Others note thick or hard-to-read legends."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits beginners and budget buyers who want a wireless TKL with a soft, thocky feel at a desk at home. It is a poor fit for quiet offices or serious competitive gaming."
+    }
+   ],
+   "paras": [
+    "Reviewers like the AULA F87 Pro for its soft, bouncy typing feel, well-tuned stabilizers and build that feels better than most budget plastic boards, and it suits beginners and anyone wanting a wireless TKL on a small budget. Mixed takes mostly concern sound and switches: some find the Greywood and Gray switches loud for an office, and KeyC and SULCE say the stock sound does not match the AULA F75. Some find it tall, and a few say the legends are thick or hard to see."
+   ],
+   "highlights": [
+    {
+     "text": "soft, bouncy typing feel",
+     "tone": "pos"
+    },
+    {
+     "text": "well-tuned stabilizers",
+     "tone": "pos"
+    },
+    {
+     "text": "loud for an office",
+     "tone": "neg"
+    }
+   ]
+  },
+  "aula-f99": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the soft, creamy typing sound, the heavy sturdy case with a bouncy gasket feel, and the hot-swap sockets, wireless modes and numpad at a low price. Stabilizers are often called well tuned."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The numpad zero key is small, the volume knob found on the AULA F75 is gone, and the software is basic. Several reviewers also say the compact layout takes some adjusting to."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a numpad in a compact footprint for office work or gaming, with wireless and a soft sound. It does not suit heavy numpad users who need a full-size zero key."
+    }
+   ],
+   "paras": [
+    "Reviewers like the soft, creamy typing sound, the heavy sturdy build and the low price for a board with a numpad, wireless and hot-swap sockets. Complaints are the small numpad zero key, the missing volume knob found on the AULA F75 and basic software. Sound varies by switch and plate, with 다나와 finding the FR4-plate version loud, and ShopAbroad and MechTech Keyboards both think the regular price is a little high compared with sale prices."
+   ],
+   "highlights": [
+    {
+     "text": "soft, creamy typing sound",
+     "tone": "pos"
+    },
+    {
+     "text": "heavy sturdy build",
+     "tone": "pos"
+    },
+    {
+     "text": "small numpad zero key",
+     "tone": "neg"
+    },
+    {
+     "text": "missing volume knob",
+     "tone": "neg"
+    }
+   ]
+  },
+  "corsair-k100-rgb": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the sturdy aluminium build, the soft magnetic wrist rest, the bright RGB and the iCUE software. Many also like the fast, light switches for gaming and the textured gaming keycaps."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The cable is thick, stiff and fixed, and the full-size board takes a lot of desk space. The very light switches register on a touch, and several reviewers disliked the left macro keys or the control wheel."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits gamers and streamers who want a feature-rich flagship for a fixed setup and are happy to pay for it. Not for anyone wanting wireless, a compact board or a tactile switch."
+    }
+   ],
+   "paras": [
+    "Reviewers like the premium aluminium build, the comfortable magnetic wrist rest, the iCUE software and the fast, light switches, and say it suits gamers and streamers who want a feature-rich flagship. Mixed takes come from the control wheel and left-side macro keys, which GreanTech, Hardware Canucks and CNET Korea found unresponsive, wobbly or typo-prone, and from the price, which Super Papa Geek and Tech_Sama call expensive. Chyrosran22 and Brainbean found the very light switches easy to set off by accident, while KreativEcke and Kane's Observations liked the sensitivity for gaming."
+   ],
+   "highlights": [
+    {
+     "text": "premium aluminium build",
+     "tone": "pos"
+    },
+    {
+     "text": "comfortable magnetic wrist rest",
+     "tone": "pos"
+    },
+    {
+     "text": "easy to set off by accident",
+     "tone": "neg"
+    },
+    {
+     "text": "unresponsive, wobbly or typo-prone",
+     "tone": "neg"
+    }
+   ]
+  },
+  "drunkdeer-a75-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the solid, heavy build, the cushioned feet, the soft typing sound and the silent switch option. Rapid trigger and adjustable actuation work well for shooters and rhythm games."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The software runs in a browser and some find it rough or limited. Two reviewers found the case feels more plastic than metal, and a few dislike the volume knob."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits gamers, especially FPS players, who want rapid trigger on a sturdy wired board, and people who need quiet switches. Not for anyone who wants a compact board to carry around."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the solid, heavy build, the cushioned feet and the quiet typing, especially on the silent switch version, and say rapid trigger works well for shooters. Mixed takes cover the case material, where CallumAFK and AimAdapt found the case or bottom piece feeling more plastic than metal, and the software, which Uryftw and zonelouise found rough or limited. Against the standard A75 the Pro wins on case and build for Spazza17 and sst3w, though SASSAN notes the switches are unchanged."
+   ],
+   "highlights": [
+    {
+     "text": "solid, heavy build",
+     "tone": "pos"
+    },
+    {
+     "text": "quiet typing",
+     "tone": "pos"
+    },
+    {
+     "text": "more plastic than metal",
+     "tone": "neg"
+    },
+    {
+     "text": "rough or limited",
+     "tone": "neg"
+    }
+   ]
+  },
+  "hyperx-alloy-origins-core": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the heavy, rigid aluminum body, the very bright per-key RGB from exposed LEDs, the smooth Red switches and the detachable braided USB-C cable. Many call it good value for the build."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The stock ABS keycaps shine, wear and show grease quickly, and several reviewers report spacebar rattle. The NGENUITY software is beta, and several dislike the right-side USB-C port and the soldered switches."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a compact aluminum TKL for gaming or as a first mechanical board, with Red for fast play and Aqua for a mild bump. It does not suit numpad users or anyone wanting hot-swap switches."
+    }
+   ],
+   "paras": [
+    "Reviewers like the rigid all-aluminum body, the very bright exposed-LED lighting and the smooth switches for the price, and often suggest it for a first gaming board or a small desk. Common complaints are ABS keycaps that shine and show grease, a rattly spacebar, the right-side USB-C port and NGENUITY software that is still beta and comes through the Microsoft Store. Switch opinions differ: Switch and Click types almost 10 WPM faster on the Aqua tactile version, while kephrenTV finds the Red switches so soft they cause extra typos."
+   ],
+   "highlights": [
+    {
+     "text": "rigid all-aluminum body",
+     "tone": "pos"
+    },
+    {
+     "text": "very bright exposed-LED lighting",
+     "tone": "pos"
+    },
+    {
+     "text": "ABS keycaps that shine and show grease",
+     "tone": "neg"
+    },
+    {
+     "text": "a rattly spacebar",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-k10-he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the premium build with wood accents, the smooth and fairly quiet typing, and the deep per-key settings in the browser launcher. Several also like how rapid trigger feels in games."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The launcher is web-based and some dislike that it needs a cable or does not connect over Bluetooth. Two reviewers found the board heavy to carry, and one found rapid trigger less accurate than expected."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits people who need a full-size layout with a numpad, for work, data entry and gaming, and want a premium desk board. Not for anyone on a budget or who carries a keyboard around."
+    }
+   ],
+   "paras": [
+    "Reviewers like the premium build, the wood accents, the smooth quiet typing and the deep browser settings, and point it at people who need a full-size layout with a numpad. Mixed takes come from price and competition, where Alister Christie calls it perhaps excessive and Switch and Click says cheaper options now overshadow it. Ponnie Review found rapid trigger not very accurate, while Bored Minds Think Alike and ThePeak Channel found it very good for FPS games."
+   ],
+   "highlights": [
+    {
+     "text": "premium build",
+     "tone": "pos"
+    },
+    {
+     "text": "smooth quiet typing",
+     "tone": "pos"
+    },
+    {
+     "text": "perhaps excessive",
+     "tone": "neg"
+    },
+    {
+     "text": "not very accurate",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-k2-he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews like the metal frame with little flex, the quiet, smooth sound, the pleasant PBT keycaps and the responsive Hall effect switches with easy web-based settings."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Wireless takes the hits: short battery life with the backlight on, lag or stuck keys on the dongle for one reviewer, and slow wake from sleep. One reviewer also disliked the standard keycaps."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits gamers and typists who want a compact 75% board with a premium feel, mostly used over Bluetooth or a cable. It fits less well anyone relying on the 2.4 GHz dongle alone."
+    }
+   ],
+   "paras": [
+    "Reviewers like this standard K2 HE for its premium-feeling metal frame, its quiet, smooth sound and responsive rapid trigger, and it suits gamers and typists who want a compact wireless board. The mixed takes come from wireless use: Diamond Dog Tech got only about a week of battery with the backlight on, and Thunderfast saw lag and stuck keys on the 2.4 GHz dongle that went away on Bluetooth. Jeevanadalli also disliked the standard keycaps and planned to return the board."
+   ],
+   "highlights": [
+    {
+     "text": "premium-feeling metal frame",
+     "tone": "pos"
+    },
+    {
+     "text": "quiet, smooth sound",
+     "tone": "pos"
+    },
+    {
+     "text": "lag and stuck keys on the 2.4 GHz dongle",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-k2-he-special-edition": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the real wood side panels on a solid frame, the smooth and consistent magnetic switches and a soft, fairly quiet sound. The browser-based software and the wired, Bluetooth and 2.4 GHz connections also get good words."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The web launcher needs a USB cable, and the keycaps do not let the backlight shine through. Several reviewers find the board tall enough to want a wrist rest, some find it pricey, and only the maker's own switches fit."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a good-looking, premium work keyboard that can also game, and people curious about Hall effect switches. It fits less well anyone who wants a top competitive gaming board or wide switch choice."
+    }
+   ],
+   "paras": [
+    "Reviewers like the real wood side panels, the smooth magnetic switches and a soft, fairly quiet sound, and many see it as a premium all-rounder rather than a pure gaming board. Mixed takes center on value and gaming, where Yev found the specs equal to the Wooting 80HE and techless called it more premium than the plastic-case Wooting 80HE, while Switch and Click says the Wooting 80HE is better for pure gaming. Wireless gets split reports, with IMartz noting latency spikes and SemiPro Tech+Gear seeing missed inputs over 2.4 GHz, while Yev found 2.4 GHz trouble free."
+   ],
+   "highlights": [
+    {
+     "text": "real wood side panels",
+     "tone": "pos"
+    },
+    {
+     "text": "smooth magnetic switches",
+     "tone": "pos"
+    },
+    {
+     "text": "missed inputs over 2.4 GHz",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-k2-max": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the sturdy, weighty build, the soft and fairly quiet typing sound and the web-based configurator that needs no install, along with wireless modes that worked without noticeable lag."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The board is tall, which tired two reviewers when typing, and the spacebar sounded loud and rattly in one review."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits people who want a sturdy 75% wireless board that is quiet enough for shared spaces. Some reviewers found the Banana switches awkward for gaming, and those sensitive to height may want a wrist rest."
+    }
+   ],
+   "paras": [
+    "Reviewers like the sturdy build, the soft and fairly quiet typing sound and the browser-based setup tool, with a few calling it quiet enough for an office. Views split on the stabilizers and the frame, since Cameron Dougherty Tech finds the spacebar loud and rattly and the aluminum plates tacked onto plastic, while NativeSpectre hears no rattle and Tech Guy Beau calls the plastic version very sturdy and premium. Height also comes up, as Game's On and Cameron Dougherty Tech both found it tall for long typing, and the reviewed versions differ in frame and switches."
+   ],
+   "highlights": [
+    {
+     "text": "sturdy build",
+     "tone": "pos"
+    },
+    {
+     "text": "soft and fairly quiet typing sound",
+     "tone": "pos"
+    },
+    {
+     "text": "spacebar loud and rattly",
+     "tone": "neg"
+    },
+    {
+     "text": "found it tall for long typing",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-k3-he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree the build feels solid, with wood side accents, and that rapid trigger works well for competitive gaming. Several also like how light and portable it is, with no palm rest needed."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find the magnetic switches fairly heavy, and some want the built-in feet to lift higher. Stabilizer reports differ, with one reviewer hearing rattle and two others calling them quiet."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits gamers and typists who want a light, slim 75% with rapid trigger and a web configurator. Less suited to anyone who wants light switches."
+    }
+   ],
+   "paras": [
+    "Most reviewers like the solid build, the real wood side accents and the responsive rapid trigger, and several find it light enough to carry. Mixed takes come from switch weight, which GoodStuff ID, CobaTech and Ayaiinu ASMR all call fairly heavy, and from Exist To Resist, whose unit had misaligned keys and a sticking shift key. Tech Brothers prefers another board from the same brand for battery life, while Hamaji Neo heard stabilizer rattle that Ayaiinu ASMR and Haranero Studios did not."
+   ],
+   "highlights": [
+    {
+     "text": "solid build",
+     "tone": "pos"
+    },
+    {
+     "text": "responsive rapid trigger",
+     "tone": "pos"
+    },
+    {
+     "text": "fairly heavy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-k3-max": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Many reviews like the aluminium build, the thin and light body, the quiet and satisfying sound, and the browser-based Launcher or VIA tool for remapping with no install."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Battery life is short with the backlight on, and the space bar and stabilizers rattle for some. A few note awkward key placement such as Print Screen next to Delete and a small hot-swap choice."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a compact, light low-profile board for desk work and travel, including Mac users. It fits less well anyone wanting a premium thock, a large battery or lots of switch options."
+    }
+   ],
+   "paras": [
+    "Reviewers like this slim 75% board for its aluminium build, quiet and satisfying typing and easy remapping in the browser, and it suits people who want a portable first mechanical keyboard for work or travel. Opinions split on switch feel: SemiPro Tech+Gear finds the stabilizers rattly next to the NuPhy Air75 V2, and That Mark Gilroy finds the keys plasticky next to the Keychron V1 Max, while many others call the Brown and Red switches smooth and satisfying. Battery life is the most repeated complaint, with several reviewers getting only a couple of days with RGB on."
+   ],
+   "highlights": [
+    {
+     "text": "aluminium build",
+     "tone": "pos"
+    },
+    {
+     "text": "easy remapping in the browser",
+     "tone": "pos"
+    },
+    {
+     "text": "Battery life is the most repeated complaint",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-k8-he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the sturdy, weighty build, the soft and quiet typing sound, and the easy rapid trigger and per-key actuation settings. The black and wood design also stands out for several of them."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It is heavy to carry, and several reviewers prefer a cable for gaming because wireless is limited. The tall body and deep key travel also take some getting used to."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want one Hall effect board for gaming and work, with Bluetooth, 2.4 GHz and wired use. It does not suit anyone who wants a light board to carry around."
+    }
+   ],
+   "paras": [
+    "Reviewers like the sturdy build, the soft quiet sound and the easy rapid trigger settings, and several like the black and wood design. Complaints are that it is heavy to carry, that wireless is limited with a lower polling rate and weaker battery life, and that the tall body with deep key travel can tire the wrists without a rest. Reviewers differ on the case: Jacob Gago calls it hard plastic and wishes for aluminum, while Ulf and Isaacery describe a metal frame and plate."
+   ],
+   "highlights": [
+    {
+     "text": "sturdy build",
+     "tone": "pos"
+    },
+    {
+     "text": "soft quiet sound",
+     "tone": "pos"
+    },
+    {
+     "text": "heavy to carry",
+     "tone": "neg"
+    },
+    {
+     "text": "wireless is limited",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-k8-max": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers find the frame sturdy and well finished, the typing feel firm with a pleasant sound, and the custom keys and layers useful for work shortcuts."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The board sits tall, and the aluminium version is heavy. Smaller gripes are the 15-macro limit and keycaps that block the RGB glow through the legends."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a well-made wireless TKL for work or editing with programmable shortcuts. It is less ideal for anyone who wants a low, light board."
+    }
+   ],
+   "paras": [
+    "Reviewers like the K8 Max most for its solid build, quiet but firm typing feel and the custom key and layer options that suit work such as video editing. Opinions differ mainly on the frame: the aluminium version is described as heavy and tall, while the wood-grain edition is liked for looks and low fatigue. Smaller complaints are a slightly unsteady space bar, a limit of 15 simple macros, and PBT keycaps that hide the see-through RGB glow."
+   ],
+   "highlights": [
+    {
+     "text": "solid build",
+     "tone": "pos"
+    },
+    {
+     "text": "quiet but firm typing feel",
+     "tone": "pos"
+    }
+   ]
+  },
+  "keychron-k8-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the heavy, solid build, the quiet typing and the easy VIA remapping. Bluetooth switching between several computers and hot-swap sockets for changing switches also come up."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The body is tall, so many reviewers want a wrist rest, and the space bar and stabilizers are called loud, rattly or wobbly. Wireless is Bluetooth only, and some find the keycaps block the backlight."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits desk users who want a quiet, heavy tenkeyless board to customize, including people new to mechanical keyboards. It is a poor fit for carrying around or for anyone who wants a low-profile board."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it for the quiet, solid, heavy build, easy VIA remapping and good sound for a ready-made board, and many call it a good entry point to custom keyboards. Mixed takes come from the space bar and stabilizers, which several find loud or wobbly, and from the keycaps, where Stuff Around got broken stems and cracked shift keys on a Blue switch unit while others find the PBT caps a clear upgrade over ABS. Wireless is Bluetooth only, and reviewers split on gaming, since Ahnestly felt no latency in FPS games while Mobile Photographer found it not fast enough."
+   ],
+   "highlights": [
+    {
+     "text": "quiet, solid, heavy build",
+     "tone": "pos"
+    },
+    {
+     "text": "loud or wobbly",
+     "tone": "neg"
+    },
+    {
+     "text": "not fast enough",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-q1-he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree the heavy aluminum case and gasket mount feel premium, and that the smooth switches sound quiet and cushioned. The browser-based software with per-key actuation is easy to use and needs no download."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Only compatible magnetic switches fit the hot-swap sockets, so many third-party Hall effect switches do not work. The board is very heavy, the tall case wants a wrist rest, and the stabilizers can rattle."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits desk-based typists and gamers who want a heavy, quiet, premium board with wireless. It is less suited to anyone who travels with a keyboard or wants to swap in other switches."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Keychron Q1 HE for its heavy, premium aluminum build, smooth Nebula switches and a typing sound that is quieter and softer than most mechanical boards. Reviewers split on the switches and software, since a few find the stock switches heavy, and several say the web software needs a cable and a firmware update can wipe saved settings. Others, including KoiFishu and Jaeky, find rapid trigger as good as on a 60% board, and TheAdept calls the south-facing magnet polarity the biggest letdown because few third-party switches fit."
+   ],
+   "highlights": [
+    {
+     "text": "heavy, premium aluminum build",
+     "tone": "pos"
+    },
+    {
+     "text": "quieter and softer",
+     "tone": "pos"
+    },
+    {
+     "text": "firmware update can wipe saved settings",
+     "tone": "neg"
+    },
+    {
+     "text": "few third-party switches fit",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-q3-he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews agree on a heavy aluminum body that feels solid, a soft and fairly quiet sound, and web software with per-key actuation and rapid trigger."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Hot-swap only takes compatible Gateron magnetic switches, and the price is high, which several reviewers say makes it a poor fit for budget buyers."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Gamers, typists and office workers who want a solid wireless TKL with adjustable actuation. Not for budget-conscious buyers or anyone who wants to use other switch types."
+    }
+   ],
+   "paras": [
+    "Reviewers like it for the heavy aluminum build, the quiet, soft sound and the browser software for per-key actuation and rapid trigger, and it suits gamers and office workers who want a solid wireless TKL. Most complaints are about limits: switch support is restricted to Gateron magnetic switches, and the price is high enough that PC Crazy would not call it a best buy. Tefty also found Bluetooth reconnecting a few times on early firmware."
+   ],
+   "highlights": [
+    {
+     "text": "heavy aluminum build",
+     "tone": "pos"
+    },
+    {
+     "text": "quiet, soft sound",
+     "tone": "pos"
+    },
+    {
+     "text": "restricted to Gateron magnetic switches",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-q5-he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree the heavy full aluminum body feels premium, and that the switches are smooth with a quiet, muted sound. The browser-based Launcher software is called intuitive and easy to update."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Only a few proprietary Keychron switches fit, so standard Hall effect switches do not work. It is also called pricey, and the Launcher needs the USB cable plugged in."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a heavy, premium 96% board for typing and casual or hybrid gaming. Anyone who wants to swap in other Hall effect switches will find it limiting."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Keychron Q5 HE for its tank-like aluminum build, smooth and muted typing feel, and web Launcher software that covers actuation, rapid trigger and macros. Takes split on gaming speed, since Hall Effect Controllers and Keyboards found latency behind the Wooting 80HE yet no noticeable difference in shooters, while ZXTech finds the 0.2 mm minimum actuation a tad slower than most Hall effect rivals. The shared complaint is the proprietary magnetic switches, which rule out other Hall effect switches, and TheAdept had a defective Z key sensor on the first board."
+   ],
+   "highlights": [
+    {
+     "text": "tank-like aluminum build",
+     "tone": "pos"
+    },
+    {
+     "text": "smooth and muted typing feel",
+     "tone": "pos"
+    },
+    {
+     "text": "proprietary magnetic switches",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-q6-max": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the solid aluminium body, the comfortable gasket typing feel, the sound with Banana, Brown and Red switches, and the easy web launcher with hot-swap sockets."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The board is very heavy and the price is high. Some reviewers found the space bar and stabilizers wobbly or hollow, or the RGB dim."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a full-size board with a numpad for typing, programming or gaming and who keep it on one desk. It is a poor fit for anyone who carries a board around."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Q6 Max for its metal build, comfortable gasket typing feel and good sound, and it suits people who type, code or game and want a full 100% layout. Takes differ on the details: some find the stock switches a little clicky or loud, and a few mention wobble or hollow sound on the space bar and stabilizers. Several find it too heavy to move around and too expensive, and Bjørnar Kibsgaard returned theirs over a double-pressing space bar."
+   ],
+   "highlights": [
+    {
+     "text": "comfortable gasket typing feel",
+     "tone": "pos"
+    }
+   ]
+  },
+  "keychron-v1-max": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews agree on a solid, sturdy plastic build, a quiet and soft typing sound, and good value, with a knob and a launcher for remapping keys."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Stock stabilizers rattle a little for several reviewers, and the all plastic body feels light and less premium than aluminum. Some reviewers found the Banana tactile switches on the heavy side."
+    },
+    {
+     "label": "Who it suits",
+     "text": "People new to mechanical keyboards, and writers, coders and office workers who want a quiet 75%. Not for anyone who wants a premium aluminum case or a very heavy board."
+    }
+   ],
+   "paras": [
+    "Reviewers like the solid plastic build, the quiet sound and the value, and it suits people starting with mechanical keyboards or typing all day. Mixed takes come from the stabilizers, where Jake Reeves heard more rattle than on the Keychron Q1 Max, and from the Banana tactile switches, which The Manic Geek found a disappointing stock switch while others liked the crisp bump. Things and stuff had a row of keys fail within a week and called it not worth buying, and Alex Talks Tech had one key start to double press."
+   ],
+   "highlights": [
+    {
+     "text": "solid plastic build",
+     "tone": "pos"
+    },
+    {
+     "text": "quiet sound",
+     "tone": "pos"
+    },
+    {
+     "text": "heard more rattle",
+     "tone": "neg"
+    }
+   ]
+  },
+  "keychron-v6-max": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like how quiet it is, the solid gasket-mount build and the easy web software. The included dongles and the long battery life also come up."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find the stabilizers rattly or in need of modding, and the tall OSA keycap profile tires some. Switch feel splits, with Jupiter Red very light for some and Banana tactile bumpy for others."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a quiet, full-size wireless board with a number pad and a gasket mount, for home or office. It is a weaker fit for anyone who wants great sound and feel without modding."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a quiet, convenient full-size board with a gasket mount, two included dongles and easy software. Mixed takes come from sound and feel out of the box, where Switch and Click says the stabilizers usually need a little modding, and from the switches, where KeebWorks found Jupiter Red so light it caused accidental presses while another reviewer found the Banana tactile switches too bumpy. HundertachtTechnikTipps also finds the OSA keycaps tiring to type on."
+   ],
+   "highlights": [
+    {
+     "text": "quiet, convenient full-size board",
+     "tone": "pos"
+    },
+    {
+     "text": "need a little modding",
+     "tone": "neg"
+    },
+    {
+     "text": "caused accidental presses",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lemokey-p1-he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the heavy all-aluminum case with no flex, the pre-lubed Gateron Nebula switches and the fast rapid trigger settings. Tri-mode wireless and a browser-based web app also get good words."
+    },
+    {
+     "label": "Watch out for",
+     "text": "A few reviewers find the switches stiff or heavier than they would like, and only the maker's own switches fit. The web app needs a USB cable, and there are no flip-out feet for a steeper angle."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It fits gamers and typists who want a wireless 75% board with a premium metal case and per-key rapid trigger. It fits less well anyone who wants to swap in other switch brands or tilt the board higher."
+    }
+   ],
+   "paras": [
+    "Reviewers all like it, calling the full aluminum case rock solid and the Gateron Nebula switches pleasant for both gaming and typing. Mixed takes come from the switch weight, which io-tech finds a little stiff at first and Seamus Creates finds heavier than preferred, and from the software, where SemiPro Tech+Gear finds the web app good but less polished than the Wooting 80HE's. It is also compared favorably on value with the Keychron Q1 HE and the Wooting 80HE."
+   ],
+   "highlights": [
+    {
+     "text": "rock solid",
+     "tone": "pos"
+    },
+    {
+     "text": "pleasant for both gaming and typing",
+     "tone": "pos"
+    },
+    {
+     "text": "a little stiff at first",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nuphy-air60-he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the thin, light aluminum-top build, the very fast rapid trigger and actuation settings, and web software that needs no download. Many also find the sound good and the low profile comfortable for wrists."
+    },
+    {
+     "label": "Watch out for",
+     "text": "There are no arrow keys or function row and no wireless, and the USB-C port sits on the left side, which many find awkward. Some find the 3.3 mm travel long for low profile and the keycaps thin or slippery."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits gamers, especially FPS players, and travelers who want a light, compact 60% board with fast rapid trigger. It is a weaker fit as an everyday work keyboard or for anyone who wants wireless or arrow keys."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a very thin, solid-feeling gaming board with fast rapid trigger and a web app they rate highly, and many find the sound better than most Hall effect boards. Mixed takes come from the 3.3 mm travel and firmer Jade Pro switches, which Crafting Worlds says defeats the reason for choosing low profile and Yukio_Clyks found tiring for the fingers, and from typing, where IMartz had misclicks as fingers slipped on the low keys. Value splits too, since TechteamGB calls it an absolute bargain next to pricier rivals while Colin Kilday finds another 60% board more versatile and better value."
+   ],
+   "highlights": [
+    {
+     "text": "fast rapid trigger",
+     "tone": "pos"
+    },
+    {
+     "text": "defeats the reason for choosing low profile",
+     "tone": "neg"
+    },
+    {
+     "text": "misclicks as fingers slipped on the low keys",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nuphy-air75-he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the quiet, solid typing sound, the sturdy metal-and-plastic build and the browser-based software that needs no download. Rapid Trigger tested stable and responsive in games."
+    },
+    {
+     "label": "Watch out for",
+     "text": "There is no wireless, so a cable stays on the desk. The 3.3 mm travel is deeper than the low profile suggests, and the flat keycaps lead to mispresses for several reviewers."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits gamers and typists who want a thin wired 75% board with arrow and function keys. It does not suit people who need wireless or want a short-stroke keyboard."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the sound, build and easy web software, along with Rapid Trigger holding up well in games from such a slim body. Complaints are the lack of wireless, key travel that feels deep for a low-profile board, and flat keycaps that cause mispresses, which Jim's Tech World and The Techne both ran into. Typing opinions split: SPEC calls it the best-feeling Hall Effect keyboard, while Crafting Worlds finds it a little clunky for everyday typing."
+   ],
+   "highlights": [
+    {
+     "text": "easy web software",
+     "tone": "pos"
+    },
+    {
+     "text": "Rapid Trigger holding up well",
+     "tone": "pos"
+    },
+    {
+     "text": "lack of wireless",
+     "tone": "neg"
+    },
+    {
+     "text": "key travel that feels deep",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nuphy-air75-v2": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like QMK and VIA support, the built-in fold-out feet that replace the old magnetic ones, the larger battery and the thick double-shot PBT keycaps, in a light board that sits well on a laptop."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Some reviewers hear a hollow or plasticky sound, and the stock keycaps leave the backlight dim. A few had trouble with the 2.4 GHz dongle or with setting up VIA."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits Mac and Windows users who want a light, portable 75% low-profile board with VIA remapping. Anyone chasing a deep thock or a gasket-style feel may prefer the NuPhy Air75 V3."
+    }
+   ],
+   "paras": [
+    "Most reviewers like the built-in fold-out feet, QMK and VIA support, the larger battery and the double-shot PBT keycaps, and many call it a clear step over the first Air75. Sound is where views split: Lattech 라떼크 and SemiPro Tech+Gear find the dampening improved, while Switch and Click and Preston's Thoughts hear a hollow or dead sound, and James Lee Shin finds it less creamy than the NuPhy Air75 V3. Other repeat complaints are a dim backlight behind the stock keycaps and a 2.4 GHz connection that some reviewers had trouble with."
+   ],
+   "highlights": [
+    {
+     "text": "built-in fold-out feet",
+     "tone": "pos"
+    },
+    {
+     "text": "larger battery",
+     "tone": "pos"
+    },
+    {
+     "text": "hollow or dead sound",
+     "tone": "neg"
+    },
+    {
+     "text": "a dim backlight",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nuphy-air75-v3": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the solid aluminum top, the soft gasket-mounted typing feel and a deeper, less hollow sound than the NuPhy Air75 V2, plus the built-in dongle storage and the long battery life."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The tall knob is wobbly and can pop off, the snap-fit case is hard to open without damage, QMK and VIA support is gone, and some reviewers find 724 g heavy for travel."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits typists and casual gamers who want a compact low-profile board with a function row, especially MacBook users who like quiet Blush Nano switches. Competitive gamers and modders are less well served."
+    }
+   ],
+   "paras": [
+    "Reviewers like the aluminum top, the gasket-mounted feel and a sound that is much less hollow than the NuPhy Air75 V2, with the silent Blush Nano switches the usual pick for shared rooms. Complaints repeat across reviews: the tall knob wobbles or pops off, the snap-fit case is hard to open for modding, and QMK and VIA are gone in favor of the browser-based NuPhyIO. Battery claims get mixed handling: Switch and Click measured about 400 hours against the 1,200 claimed, while Jake Reeves stopped a worst-case full-brightness test after 51 hours."
+   ],
+   "highlights": [
+    {
+     "text": "gasket-mounted feel",
+     "tone": "pos"
+    },
+    {
+     "text": "much less hollow",
+     "tone": "pos"
+    },
+    {
+     "text": "tall knob wobbles or pops off",
+     "tone": "neg"
+    },
+    {
+     "text": "QMK and VIA are gone",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nuphy-air96-v2": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Several reviews like the premium-feeling aluminium top, the low-profile typing feel and sound, and the QMK and VIA customisation."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The 2.4 GHz dongle dropped out or missed keys for several reviewers, and a couple noted feet that collapse or do not lock. One reviewer found the dongle the best connection."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a light, near full-size board with a number pad for office work or travel, ideally using Bluetooth or a cable. It fits less well anyone who needs flawless 2.4 GHz wireless."
+    }
+   ],
+   "paras": [
+    "Reviewers like this light low-profile board for its aluminium-topped build, its sound and feel, and the web-based VIA customisation, and it suits people who want a number pad in a portable, Mac-friendly package. The disagreement is about wireless: one reviewer found the 2.4 GHz dongle the best connection, while others saw dropped connections, missed key presses or had to move the receiver closer or use a USB extension cable. FreshZ also notes a dim backlight in bright rooms, and RJ Baculo found the plastic bottom case slightly cheap."
+   ],
+   "highlights": [
+    {
+     "text": "aluminium-topped build",
+     "tone": "pos"
+    },
+    {
+     "text": "web-based VIA customisation",
+     "tone": "pos"
+    },
+    {
+     "text": "dropped connections, missed key presses",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nuphy-field75-he-v2": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the responsive switches, the web software that is easy to use, and the tactile volume knob and macro keys. The heavy, rigid case also gets a good word."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The space bar is the weakest sounding or loudest part of the board, and the cable is not braided or very flexible. Reviewers do not agree on how loud the board is overall."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits gamers who want rapid trigger and extra macro keys on a 75% board that also types well. It is less suited to anyone who wants a quiet, even sound."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the NuPhy Field75 HE V2 for responsive switches, easy web software and tactile volume knob and macro keys, and for how solid the case feels. The sound is where takes differ, since Black Sheep Tech calls the space bar the weakest part while しるガジェ finds it quite loud next to quiet, cushioned Backspace and Enter. Jaeky found almost no gameplay difference against the Wooting 80HE, and Тим the нытик had extra keys lag until a firmware update."
+   ],
+   "highlights": [
+    {
+     "text": "responsive switches",
+     "tone": "pos"
+    },
+    {
+     "text": "easy web software",
+     "tone": "pos"
+    },
+    {
+     "text": "space bar",
+     "tone": "neg"
+    }
+   ]
+  },
+  "razer-blackwidow-v4-75": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the typing feel and the quiet, dampened factory sound from the gasket mount and foam, the plush magnetic wrist rest and the easy hot-swap switch changes. Many also like the bright RGB and the Orange tactile switch."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers had switches develop chatter or double presses within weeks, and some found the plastic bottom case and ABS keycaps disappointing. It is wired only, and the USB-C port is recessed."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits gamers and typists who want a prebuilt board with a custom-like sound and feel, and are happy to swap switches if needed. Less suited to anyone who needs wireless, a numpad or Hall effect rapid trigger."
+    }
+   ],
+   "paras": [
+    "Reviewers like the typing feel and factory sound, the plush magnetic wrist rest and the easy hot-swap sockets, and say it suits gamers who want a prebuilt board with a custom-like feel. Mixed takes come from reliability, where Azmø - 105, RevuNexus, messerszmit and maru drawing hit key chatter or double presses, or keys that stopped registering, on their units while others had no problems, and from the plastic bottom case and ABS keycaps that several reviewers criticise. Price is the other split: most call it expensive, though てるしゃん says it is cheap next to building a custom board with similar sound mods."
+   ],
+   "highlights": [
+    {
+     "text": "typing feel and factory sound",
+     "tone": "pos"
+    },
+    {
+     "text": "plush magnetic wrist rest",
+     "tone": "pos"
+    },
+    {
+     "text": "key chatter or double presses",
+     "tone": "neg"
+    },
+    {
+     "text": "plastic bottom case",
+     "tone": "neg"
+    }
+   ]
+  },
+  "razer-huntsman-v3-pro-tenkeyless": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the very responsive rapid trigger and adjustable actuation, onboard controls that work without the software, the brushed metal top plate and the double-shot PBT keycaps."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Many reviewers find the typing sound loud, hollow or plasticky, and some find the build light for the price. Several call the price high, and a few found lighting settings are not saved to the board."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Suits competitive shooter players who care about rapid trigger and snap tap more than sound. People who type a lot or want a quiet board are better served elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a fast, customizable gaming board, with rapid trigger, snap tap and onboard actuation controls getting the most attention, and Ryan TM and Gamers Gear love it. The split is about everything outside gaming: Wasabi, Euphrao's stuff and Jaeky find typing and sound poor, while Mash IT calls the sound average and The Provoked Prawn finds it quieter than traditional Razer switches. Price and software also come up, since several reviewers think the price is high and a few found that lighting settings do not stick without Synapse."
+   ],
+   "highlights": [
+    {
+     "text": "fast, customizable gaming board",
+     "tone": "pos"
+    },
+    {
+     "text": "onboard actuation controls",
+     "tone": "pos"
+    },
+    {
+     "text": "find typing and sound poor",
+     "tone": "neg"
+    },
+    {
+     "text": "think the price is high",
+     "tone": "neg"
+    }
+   ]
+  },
+  "steelseries-apex-pro-mini": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the fast, responsive feel, the compact 60% size that keeps the mouse close, and the grippy matte keycaps with a handy keycap puller stored underneath."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The software is called cluttered or buggy in several reviews, the price is called too high by many, and the shallowest settings cause accidental presses. Build quality gets mixed opinions."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits gamers who want very fast response in a small board and will tune the actuation. It fits less well people who type a lot or need arrow and function keys."
+    }
+   ],
+   "paras": [
+    "Reviewers like this wired 60% board for its fast, responsive switches and small body that leaves room for the mouse, and it suits gamers who play shooters or Fortnite. Opinions split on value and build: UZUMAX and khensationalreviews call it sturdy and premium, while SML Tech and TAKOMARU find it plastic and cheap-feeling. Several reviewers also warn that the shallowest settings cause accidental inputs and that the dual action feature is hard to use well."
+   ],
+   "highlights": [
+    {
+     "text": "fast, responsive switches",
+     "tone": "pos"
+    },
+    {
+     "text": "small body that leaves room for the mouse",
+     "tone": "pos"
+    },
+    {
+     "text": "accidental inputs",
+     "tone": "neg"
+    }
+   ]
+  },
+  "wooting-60he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the instant response from rapid trigger and adjustable actuation, the easy browser software with no download, and the smooth pre-lubed Lekker switches in a compact size."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The price is high for an all-plastic case, and the stock spacebar and stabilizers often rattle or tick. Arrow and function keys sit on a layer, which some find a nuisance for work."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits competitive gamers who want the fastest input and a small footprint. It suits casual players and office typists less, since the gain is small and the layout is cramped."
+    }
+   ],
+   "paras": [
+    "Reviewers like the 60HE+ most for its fast rapid trigger, per-key actuation and the browser-based software, and it suits competitive players in games such as Valorant and Counter-Strike. Takes are mixed on the plastic case and stabilizers: Toasty DIY finds the typing feel behind the Wooting 60HE v2, and several reviewers hear spacebar rattle or a hollow, cheap sound. The missing arrow and function keys on a 60% layout are the most common reason it falls short for office work, and the high price comes up often."
+   ],
+   "highlights": [
+    {
+     "text": "fast rapid trigger, per-key actuation",
+     "tone": "pos"
+    },
+    {
+     "text": "browser-based software",
+     "tone": "pos"
+    },
+    {
+     "text": "spacebar rattle or a hollow, cheap sound",
+     "tone": "neg"
+    }
+   ]
+  },
+  "wooting-60he-v2": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the solid aluminum case, the smooth, less wobbly switches, the quieter and deeper stock sound, the screwless friction-fit mount and the browser software that most call the best on the market."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The price is high, and some reviewers find the stabilizers still rattly, the case prone to fingerprints and the switches heavy. The split spacebar needs time to learn, and a few reviewers say performance barely changed from the first version."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits gamers and tinkerers who want a compact, well-built Hall effect board with the best software. Anyone who needs dedicated arrow keys or wants the lowest price should look elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers like the 60HE v2 most for its heavy aluminum case, smoother closed-bottom Lekker Tikken switches, better stock sound and the browser-based software, and it suits competitive gamers who want a compact board. Mixed takes come from the price, with Hipyo Tech and Squashy Boy calling it poor value next to cheaper Hall effect boards, and from performance that several reviewers find practically identical to the first version. Opinions on the split spacebar differ, since some find the extra thumb key a game-changer while others slip into the gap or find it awkward for typing."
+   ],
+   "highlights": [
+    {
+     "text": "heavy aluminum case",
+     "tone": "pos"
+    },
+    {
+     "text": "browser-based software",
+     "tone": "pos"
+    },
+    {
+     "text": "poor value next to cheaper Hall effect boards",
+     "tone": "neg"
+    }
+   ]
+  },
+  "wooting-80he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews agree on very fast, precise input from rapid trigger and per-key actuation, software that runs in the browser and is called the best around, and an 80% layout with arrow keys and a function row."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The plastic case flexes and feels light or cheap, the zinc case costs far more and some paint scratches easily, and the stock Lekker switches sound scratchy or chattery to some."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Competitive gamers in shooters and rhythm games who also want a keyboard for typing and work. Not for budget shoppers, anyone wanting wireless, or people who only play casually."
+    }
+   ],
+   "paras": [
+    "Reviewers like the 80HE for its fast, adjustable rapid trigger, its browser software and its 80% layout with arrow keys and a function row, and it suits gamers, especially in Geometry Dash and Valorant, who also type. Opinions split on the case: zinc is called heavy and premium, while the plastic is called light, flexy or cheap by reviewers such as techless and Preston's Thoughts. A few reviewers, including Yev and Hipyo Tech, found it overpriced, and the stock Lekker switches were called scratchy or chattery by some."
+   ],
+   "highlights": [
+    {
+     "text": "fast, adjustable rapid trigger",
+     "tone": "pos"
+    },
+    {
+     "text": "heavy and premium",
+     "tone": "pos"
+    },
+    {
+     "text": "light, flexy or cheap",
+     "tone": "neg"
+    }
+   ]
+  },
+  "wooting-two-he": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree the switches are smooth, Rapid Trigger helps in fast games, and the browser-based software is easy to use with many options. The aluminum top plate and detachable cable also get good words."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The full-size layout is big and hard to place for mouse-heavy gaming, and hot-swap only takes Lekker switches. Analog features are not supported in every game, and some hear ping from the spacebar."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits competitive players and people who want a numpad and a full set of keys on a gaming board. It is a weaker fit for anyone who prefers a compact layout or wants standard switches."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Wooting Two HE for its smooth Lekker switches, Rapid Trigger that makes strafing and stopping feel quicker, and software described as easy and full of features. The main disagreement is the form factor, since Kluthai likes the numpad while others, including TheWhale ENG and justnvc, say the full-size board is too big for gaming. Reviews are also mixed on build and sound, with ChadAltDelete reporting creaking and flex on the review unit while RTINGS Home Theater found no flex in the top plate, and several reviewers hearing some ping from the spacebar."
+   ],
+   "highlights": [
+    {
+     "text": "smooth Lekker switches",
+     "tone": "pos"
+    },
+    {
+     "text": "Rapid Trigger",
+     "tone": "pos"
+    },
+    {
+     "text": "too big for gaming",
+     "tone": "neg"
+    },
+    {
+     "text": "creaking and flex",
+     "tone": "neg"
+    }
+   ]
+  },
+  "zsa-voyager": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the solid, thin build with a metal back plate, the portability, and the Oryx configurator, which they find easy to use and thorough. Several also call it comfortable for long typing."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It is wired only, has just two thumb keys per side, and the column layout takes weeks to learn. Low-profile switch choice is limited, and a few reviewers still felt discomfort or RSI symptoms."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a small, portable, prebuilt split board and are fine with a cable. It does not suit anyone who needs wireless or wants a third thumb key."
+    }
+   ],
+   "paras": [
+    "Reviewers like the solid build, the portability and the easy-to-use Oryx configurator, and several find it comfortable for long typing sessions. Complaints are the wired-only connection, two thumb keys per side, a weeks-long learning curve for the column layout and a limited choice of low-profile switches. Comfort results are mixed: Mostly Average and Dan Yoo say pain came back or got slightly worse, while Michael Without A (Path) and The OCD Room report less strain."
+   ],
+   "highlights": [
+    {
+     "text": "solid build",
+     "tone": "pos"
+    },
+    {
+     "text": "easy-to-use Oryx configurator",
+     "tone": "pos"
+    },
+    {
+     "text": "wired-only connection",
+     "tone": "neg"
+    },
+    {
+     "text": "two thumb keys per side",
+     "tone": "neg"
+    }
+   ]
+  }
  }
 }
