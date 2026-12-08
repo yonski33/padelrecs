@@ -36971,5 +36971,2068 @@
     }
    ]
   }
+ },
+ "monitor": {
+  "alienware-aw2725df": {
+   "posts": 28,
+   "threads": 26,
+   "at": "2026-10-17",
+   "headline": "Players like the picture and 360 Hz speed, but report failures and fringing",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "360 Hz and motion clarity",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Strong picture and HDR",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "No burn-in after long use",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Some units died or went black",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Text fringing bothers some",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players like the picture and the speed. Several call 360 Hz and motion clarity great for competitive shooters, and some say the contrast difference is so insane next to their old panel. Others report long daily use with 0 burn in.",
+    "On durability, a few units died or kept cutting to black, including a unit that died at little more than one year old. Text fringing splits players: it goes unnoticed for some, while others say in-game fringing was awful. Some find it too dim in bright rooms. Players also mention eye strain, a pink tint in bright rooms, and fan noise on some units."
+   ],
+   "highlights": [
+    {
+     "text": "contrast difference is so insane",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1lxgwpo/finally_got_my_first_oledaw2725df/"
+    },
+    {
+     "text": "0 burn in",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1tc13ul/its_almost_like_you_guys_hate_oleds/olq2eiu/"
+    },
+    {
+     "text": "little more than one year old",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1s8d5pj/aw2725df_firmware_update_hdr_peak_1000_bright_mode/p2q2org/"
+    },
+    {
+     "text": "in-game fringing was awful",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1hrtl0h/27inch_4k_240hz_oled_is_here_asus_rog_swift/mvw326f/"
+    }
+   ]
+  },
+  "alienware-aw2725q": {
+   "posts": 33,
+   "threads": 22,
+   "at": "2026-10-02",
+   "headline": "Players love the sharp 4K picture, but many report black-screen failures and weak HDR",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Very sharp 4K and text",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Coating handles reflections",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Black screen, unit dies",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Raised blacks in HDR",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Fan noise on some units",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most players like the picture, calling it extremely sharp with crisp text and a beautiful image. A player calls it the best bang for the buck among 4K 27-inch OLEDs, another says it is the best monitor they have owned, and a few like the coating for handling reflections.",
+    "Durability is the main worry. Many posts describe the screen going black with the power LED still lit, often within months, and some units end up completely dead, with replacements failing too; Dell later contacted some players about a proactive swap. HDR draws the other complaint, with washed-out colour and raised blacks in HDR, though a few players see no problem. Fan noise is reported on some units while others never hear it, and a player reports a burned-in taskbar. A player who swapped prefers the ASUS ROG Swift OLED PG27UCDM."
+   ],
+   "highlights": [
+    {
+     "text": "extremely sharp",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1jx5niz/the_4k27_aw2725q_is_beyond_amazing/"
+    },
+    {
+     "text": "best bang for the buck",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1jx5niz/the_4k27_aw2725q_is_beyond_amazing/mvzlbgy/"
+    },
+    {
+     "text": "completely dead",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1npufkg/do_not_buy_aw2725q/osdwhue/"
+    },
+    {
+     "text": "raised blacks in HDR",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1p5hjt4/dell_alienware_aw2725q_question_regarding_if_its/nucv3lh/"
+    }
+   ]
+  },
+  "alienware-aw3225qf": {
+   "posts": 30,
+   "threads": 28,
+   "at": "2026-10-29",
+   "headline": "Players love the 4K picture and see little burn-in, but flicker and scratches",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "No burn-in after years",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Curve is not noticed",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "VRR flicker",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Coating scratches and smudges",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Eye strain for some",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most players are happy with it. Several describe a big step up from IPS or 1440p screens, and several say they forget it's even curved. Long-term players often report no burn-in after years of daily use for work and play.",
+    "Durability reports are mostly good, though a few players hit white spots, a burn-in case or a failed power supply, and some needed replacements. Complaints that repeat are VRR flicker on dark games, white flashing over HDMI with G-Sync, and micro scratches on the glossy coating that are hard to clean. A few players also mention eye strain, and some find ABL dimming or HDR in bright games weaker than mini LED."
+   ],
+   "highlights": [
+    {
+     "text": "forget it's even curved",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1wqas5b/choose_your_curve_wisely_1800r_vs_800r/pc3bt8c/"
+    },
+    {
+     "text": "VRR flicker",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1ucx7jq/lg_39gx950bb_rtings_review/ot7ne86/"
+    },
+    {
+     "text": "micro scratches",
+     "url": "https://www.reddit.com/r/Monitors/comments/1uudzay/just_got_an_aw2725df_and_it_scratched_after_the/ox2naei/"
+    },
+    {
+     "text": "white flashing",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1jo2tu3/alienware_aw3225qf_white_flashing_on_the_bottom/o2l2xmj/"
+    }
+   ]
+  },
+  "alienware-aw3423dwf": {
+   "posts": 24,
+   "threads": 17,
+   "at": "2026-11-02",
+   "headline": "Players love the picture and speed, but argue over burn-in, text clarity and flicker",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Best picture they have owned",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "No burn-in after long use",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Burn-in after months of use",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Text fringing for coding",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Coil whine or VRR flicker",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players love it, calling it the best monitor they have owned and pointing to the picture quality, HDR and the ultrawide immersion. Many report no burn-in after long use, often with a hidden taskbar or a black wallpaper.",
+    "Durability is mixed. Some players report burn-in on the taskbar, a game HUD or elsewhere, and some mention coil whine or spots on the screen. Text clarity splits players: some say the fringing was so bad they noticed it in games or returned it over coding, while others say the text clarity does not bother them. VRR flicker and HDR setup also come up, and a couple say HDR never looks good to them."
+   ],
+   "highlights": [
+    {
+     "text": "ultrawide immersion",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1x1fybb/27_1440p_vs_34_ultrawide_oled_what_would_you/pevr2yx/"
+    },
+    {
+     "text": "coil whine",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1kaohf1/dell_alienware_aw3425dw_unboxing_mini_review/mq335qs/"
+    },
+    {
+     "text": "the fringing was so bad",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1x1g5g0/aw3225qf_monitor_causing_eye_strain/pet9tnh/"
+    },
+    {
+     "text": "never looks good",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1gd2jc3/finally_got_the_aw3423dwf_was_supposed_arrive/lu0qg3t/"
+    }
+   ]
+  },
+  "alienware-aw3425dw": {
+   "posts": 29,
+   "threads": 27,
+   "at": "2026-10-26",
+   "headline": "Players love the QD OLED picture; VRR flicker and text fringing are the drawbacks",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Vivid picture and fast response",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "No burn-in after heavy use",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "VRR flicker bothers some",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Text fringing bothers some",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Burn-in within months for some",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players are happy with it. They describe an impressive improvement as far as pixel response and contrast go over an older VA screen, with incredibly vibrant and sharp image quality, and a few call it phenomenal, endgame or the best purchase they made. One notes HDR at the 1000 nits setting does not get very bright full screen, and one misses a headphone jack.",
+    "Durability reports are split. Some players report no burn-in after a year or more of heavy use and say the panel is still good as new, while others saw burn-in within months, and one needed a replacement after a few months. The subtle flickering with VRR and dark scenes is a common complaint, and some turned G-Sync off. Text fringing is the other split: a few see none, while one returned the monitor over bad text fringing and another planned to. One player says HDMI is the only way to get full 10 bit 240 Hz without DSC, and one cured a high pitch coil whine."
+   ],
+   "highlights": [
+    {
+     "text": "still good as new",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1uldhxk/msi_341cqpx_burn_in_after_7_days/ovabfk5/"
+    },
+    {
+     "text": "incredibly vibrant and sharp",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1l2ls97/got_upgraded_from_aw3423dw_to_aw3425dw_my/"
+    },
+    {
+     "text": "subtle flickering with VRR and dark scenes",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1rfe5jm/i_owe_you_guys_an_apology/o7rrym3/"
+    },
+    {
+     "text": "bad text fringing",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1nqj4zc/alienware_aw3425dw_vs_msi_341cqpx_mixed_work/ng8r5d5/"
+    }
+   ]
+  },
+  "alienware-aw3926qw": {
+   "posts": 33,
+   "threads": 28,
+   "at": "2026-11-12",
+   "headline": "Players like the sharp text and HDR but dislike the edge dimming and early failures",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Sharp text for work",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Glossy coating, deep blacks",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Edge dimming and uniformity",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Too dim for some",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Dead or failing units",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most players who like it point to the text and the glossy coating, with one calling the result crisp text, amazingly deep blacks. A few also like the built-in KVM switch for sharing one monitor between two computers, and some say HDR games look excellent on it. Several note that the resolution needs a strong graphics card and lean on DLSS.",
+    "Durability is the main worry. A few players report units that were dead on arrival or failed within days or weeks, and some mention gaps in the casing, with one saying the build quality is abysmal. Edge dimming and uniformity split players: some cannot see it in games, while others are tired of the washed out saturation on the edges or sent it back. Some find it dimmer than the LG UltraGear 39GX950B-B, and a few returned it for brightness. A few also report eye strain or headaches."
+   ],
+   "highlights": [
+    {
+     "text": "crisp text, amazingly deep blacks",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1x95gql/aw3926qw_replaced_how_is_my_uniformity/phlzc7t/"
+    },
+    {
+     "text": "washed out saturation on the edges",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1wzrpbz/i_have_the_aw3926qw_but_am_considering_returning/"
+    },
+    {
+     "text": "build quality is abysmal",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1ws0641/i_bought_both_aw3926qw_and_u4025qw/pgzdyln/"
+    }
+   ]
+  },
+  "aoc-q27g3xmn": {
+   "posts": 29,
+   "threads": 24,
+   "at": "2026-08-26",
+   "headline": "Players like the HDR for the money; flicker and dull HDR bother some",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Strong HDR and local dimming",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Great picture for the money",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "HDR looks dull on some setups",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Flicker reports",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Some units failed early",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players are very happy for the money. They say HDR looks incredible, that the blacks are really good with its local dimming and that HDR is fantastic, and several moved up from a 1080p or IPS screen. One calls it excellent and keeps it as a main monitor.",
+    "Reliability reports are mixed. A few players had a unit that died after a month to five months or showed a fault a replacement did not fix, while one reports about two years of heavy daily use with no problems. Flicker is a common complaint, and one player says the monitor randomly flickers. Some find HDR dull or washed out, especially on Nvidia cards or a PS5. Ghosting and black smearing split players: a few see none, one finds too much. Viewing angles split too, with one calling them awful and another calling them solid, and one player says the VRR flicker is mostly fixed by setting the minimum refresh to 72Hz."
+   ],
+   "highlights": [
+    {
+     "text": "HDR looks incredible",
+     "url": "https://www.reddit.com/r/buildapc/comments/1ftnyzx/not_sure_which_27_2k_monitor_to_buy_as_a_gamer/lpu5bjm/"
+    },
+    {
+     "text": "HDR is fantastic",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1h5alk6/i_was_gifted_a_aw3225qf_but_have_a_7800_xt_what/"
+    },
+    {
+     "text": "randomly flickers",
+     "url": "https://www.reddit.com/r/Monitors/comments/1vq30gt/aocq27g3xmn_flickers/"
+    },
+    {
+     "text": "mostly fixed by setting the minimum refresh",
+     "url": "https://www.reddit.com/r/Monitors/comments/1ml4bu2/aoc_q27g40xmn_or_q27g3xmn_or_is_there_a_better/n7onurc/"
+    }
+   ]
+  },
+  "apple-studio-display-xdr": {
+   "posts": 12,
+   "threads": 9,
+   "at": "2026-09-19",
+   "headline": "Players love the picture and Mac fit; price and PC setup are the drawbacks",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Impressed by the picture",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Works well with Mac and PC",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Hard to justify the price",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "PC setup can be fiddly",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Players who bought it are happy with the picture. Some say they are really impressed and that it has been incredible for months, one says it works flawlessly with both a gaming PC and a MacBook, and another says they cannot hear the fan at all. One player runs it at 120 Hz from a Mac mini with a Studio Display (2022) daisy chained at 60 Hz.",
+    "The main complaints are price and PC setup. Players call it overpriced or hard to stomach, though one found no comparable alternative with an integrated mic, speakers and webcam. Getting 5K, 120 Hz and HDR from a PC can need a workaround or a bidirectional DisplayPort 2.1 to USB-C cable, and one player could not get HDR working over an Intel iGPU."
+   ],
+   "highlights": [
+    {
+     "text": "really impressed",
+     "url": "https://www.reddit.com/r/Monitors/comments/1s34hup/pg32ucdm_vs_studio_display_xdr/"
+    },
+    {
+     "text": "works flawlessly",
+     "url": "https://www.reddit.com/r/buildapc/comments/1wki1qs/gaming_pc_5080_vs_mac_studio_m5/"
+    },
+    {
+     "text": "hear the fan at all",
+     "url": "https://www.reddit.com/r/Monitors/comments/1rq07yd/apple_studio_display_xdr_white_paper/ocarz8b/"
+    }
+   ]
+  },
+  "asus-proart-pa278qv": {
+   "posts": 23,
+   "threads": 18,
+   "at": "2026-06-02",
+   "headline": "Players like the colour and sharpness but report tint, dead pixels and sleep problems",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Good colour out of the box",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Yellow or green tint",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Dead pixels and dark spots",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Will not stay asleep",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Players who like it talk about colour and sharpness. One found it brighter, sharper and with whiter whites than a pricier monitor, another said the colour calibration was perfect, and others called it excellent or a great monitor for the money.",
+    "The complaints are more varied. Some players got a yellow tint or a green cast that settings would not fix, and others hit dead pixels, dark spots or a backlight that broke down along the bottom edge. Several monitors would not stay asleep, with a perpetual sleep/wake/sleep/wake loop, and some players see IPS glow, bleed and haze next to newer panels."
+   ],
+   "highlights": [
+    {
+     "text": "brighter, sharper and with whiter whites",
+     "url": "https://www.reddit.com/r/Monitors/comments/1pg75xt/problems_with_asus_proart_display_pa279cv_27/"
+    },
+    {
+     "text": "yellow tint",
+     "url": "https://www.reddit.com/r/Monitors/comments/1tv2yaj/new_proart_display_pa278qv_out_of_the_box_yellow/"
+    },
+    {
+     "text": "perpetual sleep/wake/sleep/wake loop",
+     "url": "https://www.reddit.com/r/Monitors/comments/hgydke/asus_pa278qv_wont_go_into_sleep_mode/gfhksp8/"
+    }
+   ]
+  },
+  "asus-proart-pa27jcv": {
+   "posts": 21,
+   "threads": 18,
+   "at": "2026-11-08",
+   "headline": "Players like the sharp 5K picture but report bleed, grainy coating and failures",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Sharp 5K and good colour",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Grainy matte coating",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Backlight bleed and colour casts",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Failures and black screens",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Players who keep it mostly use it with a Mac for text work and colour. One said it runs 5K at 60Hz with no issues, another said they never had a print match like with this monitor, and others said they like it or found it fine after a while.",
+    "The criticism centres on the panel and reliability. Players describe terrible backlight bleeding, a pink cast on one side and a green one on the other, and a color shift when moving side to side. The coating can make white look dirty and grainy, and some players report black screens, a thin line across the picture, or a unit that failed and could not be repaired. One player found the Dells they also use handle reflected light better."
+   ],
+   "highlights": [
+    {
+     "text": "60Hz with no issues",
+     "url": "https://www.reddit.com/r/Monitors/comments/1w5c8vu/whats_a_4k_pc_display_look_like_on_a_5k_monitor/p8bobzm/"
+    },
+    {
+     "text": "never had a print match",
+     "url": "https://www.reddit.com/r/Monitors/comments/1jl7agh/asus_proart_5k_pa27jcv_3rd_usb_port_mistery/ml365pv/"
+    },
+    {
+     "text": "terrible backlight bleeding",
+     "url": "https://www.reddit.com/r/Monitors/comments/1jd3iha/comparing_new_5k_monitors_benq_pd2730s_and_asus/mihqjp8/"
+    },
+    {
+     "text": "dirty and grainy",
+     "url": "https://www.reddit.com/r/Monitors/comments/1i9sopq/pa27jcv_owners_opinion_compared_to_apple_studio/npn5rhq/"
+    }
+   ]
+  },
+  "asus-proart-pa32ucdm": {
+   "posts": 16,
+   "threads": 13,
+   "at": "2026-11-01",
+   "headline": "Players like it for colour work but report fan noise, fringing and heat",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Fantastic for colour work",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Audible fan noise",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Oversaturated until adjusted",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Heat and early burn-in",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Players who own it call it absolutely fantastic for colour work, and one uses it as an SDR reference monitor once calibrated. Another keeps a saved calibration as a user setting instead of the factory mode.",
+    "The complaints are mostly practical. Players report an audible fan, which went away for one after a firmware update, colours that look oversaturated from the box and need adjustment, and software calibration that gave poor results. Some mention overheating during HDR grading, the first traces of burn-in, text fringing that hurts the eyes, and a monitor that flashed colours or turned itself off."
+   ],
+   "highlights": [
+    {
+     "text": "absolutely fantastic",
+     "url": "https://www.reddit.com/r/Monitors/comments/1sj4u12/asus_pa32ucdm_fan_noise/"
+    },
+    {
+     "text": "audible fan",
+     "url": "https://www.reddit.com/r/Monitors/comments/1wqpteq/pa32ucdm_audible_fan_noise_after_23_minutes/"
+    },
+    {
+     "text": "oversaturated",
+     "url": "https://www.reddit.com/r/Monitors/comments/1mzrbt4/asus_pa32ucdm_colors_are_oversaturated/"
+    },
+    {
+     "text": "text fringing",
+     "url": "https://www.reddit.com/r/Monitors/comments/1utqvst/asus_pro_art_pa32ucdm_is_not_it/"
+    }
+   ]
+  },
+  "asus-rog-strix-oled-xg27acdng": {
+   "posts": 27,
+   "threads": 20,
+   "at": "2026-08-15",
+   "headline": "Players love the colors, but text, VRR flicker and coil whine draw complaints",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Vivid colors, big upgrade",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "USB-C 90W and KVM",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Soft or fringed text",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "VRR flicker and black screens",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Coil whine on some units",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players love the colors and call the monitor a massive upgrade over older IPS panels. Some also like the 90W USB C PD charging and the KVM switch.",
+    "Durability reports are mixed. Some players have no wear after many months, while a few saw a dead pixel, grid banding or constant pixel cleaning. The main complaints are soft text, with one player calling it awful next to IPS, VRR flicker with brief black screens when anti-flicker is on, and coil whine on some units."
+   ],
+   "highlights": [
+    {
+     "text": "massive upgrade",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1gppybg/decisions_decisions_rog_strix_oled_xg27aqdmgz_or/nqwmos2/"
+    },
+    {
+     "text": "90W USB C PD",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1m7fc86/rog_x_roled_gaming_upgrade2oled_giveaway/n4rj6o8/"
+    },
+    {
+     "text": "coil whine",
+     "url": "https://www.reddit.com/r/Monitors/comments/1pp9e2i/tried_oled_monitor_for_first_time_asus_xg27acdng/nuoq02k/"
+    },
+    {
+     "text": "VRR flicker",
+     "url": "https://www.reddit.com/r/Monitors/comments/1gtheza/thoughts_on_asus_xg27acdng_27_360hz_qdoled/n0wdd1i/"
+    }
+   ]
+  },
+  "asus-rog-strix-oled-xg27aqdmg": {
+   "posts": 32,
+   "threads": 31,
+   "at": "2026-11-11",
+   "headline": "Players love the glossy picture but split on text fringing, banding and image retention",
+   "tags": [
+    {
+     "tone": "neg",
+     "text": "Text fringing and blur",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Picture quality loved",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Image retention reports",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Banding and gradients",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Fine after long use",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Players who like it say the glossy screen is perfection, and some would not go back to matte. The strongest complaint is text: a player says text fringing is still terrible even with the clear text setting, and a few returned it or swapped it for that or call it a poor fit for office and writing work.",
+    "Durability reports split. Some players have used it for a year or more without problems, while others saw severe image retention or burn-in within days or weeks, and some report that it randomly goes black or shows banding. A player found HDR looks worse than on a QD-OLED, another prefers SDR, one mentions reflections from a window and another says to update the firmware."
+   ],
+   "highlights": [
+    {
+     "text": "text fringing is still terrible",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1ixgeq1/pg27ucdm_eye_strain/meomsok/"
+    },
+    {
+     "text": "glossy screen is perfection",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1noy74w/xg32ucwg_trueblack_glossy_vs_pg32ucdm_vs/nfydd2y/"
+    },
+    {
+     "text": "severe image retention",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1egtfty/severe_image_retention_on_asus_rog_strix_oled/"
+    },
+    {
+     "text": "randomly goes black",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1ubpbjc/asus_xg27aqdmg_random_black_screen_signal_loss/"
+    }
+   ]
+  },
+  "asus-rog-strix-oled-xg27aqdmgr": {
+   "posts": 28,
+   "threads": 24,
+   "at": "2026-10-31",
+   "headline": "Players love the glossy true black look but report grey banding on some units",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Big upgrade from IPS or VA",
+     "n": 2
+    },
+    {
+     "tone": "pos",
+     "text": "Glossy true black finish",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Grey banding on some units",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Text fringing and blur",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Cracked screens on arrival",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most players are happy with it, and many call it a big upgrade from an IPS or VA screen. They like the glossy true black finish, with a player saying black is true black and another saying they are beyond happy with it, and some like the HDR brightness. Text clarity gets mixed comments, as some are bothered by fringing and one finds it barely noticeable.",
+    "Grey banding is the most common complaint, with several players seeing it on grey screens or in dark mode apps and a player saying the banding is a travesty, while others find it minor in games. A few received screens that were cracked on arrival, and some hit firmware update problems, including a unit reported bricked. A player returned it because the coating reflects like a mirror on dark themes, and another is bothered by VRR flicker when frame rates drop."
+   ],
+   "highlights": [
+    {
+     "text": "beyond happy with it",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1x7qigv/purple_tint_on_asus_rog_xg27aqdmgr_woled/ph7h5xa/"
+    },
+    {
+     "text": "black is true black",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1wp9hs4/hollow_knight_silksong_on_my_oled_xg27aqdmgr/"
+    },
+    {
+     "text": "a travesty",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1vnduhx/i_bought_a_woled_and_a_qdoled_monitor_my/p3h8kze/"
+    },
+    {
+     "text": "reflects like a mirror",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1ufrf95/my_first_oled_ever_asus_xg27aqdmgr/"
+    }
+   ]
+  },
+  "asus-rog-strix-oled-xg27aqwmg": {
+   "posts": 26,
+   "threads": 26,
+   "at": "2026-11-11",
+   "headline": "Players love the glossy coating and brightness; gray banding varies from unit to unit",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Bright, glossy, strong HDR",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Banding often invisible in games",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Gray banding and uniformity luck",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Some players returned it",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players love the glossy coating and the brightness, and some call it one of the brightest OLED monitors they have used. One player says HDR is simply amazing in games, and another kept it over the ASUS ROG Strix OLED XG27AQDPG for the true black gloss. Some say the gray banding is a non issue for them in games.",
+    "Gray banding and uneven uniformity are the main complaint, and they vary from unit to unit: some players went through several units, while others saw it ease after pixel cleans or a firmware update. One player returned it when 100 hours of use did not help, and another returned it because the reflections from the glossy coating were just too much. One player stopped flicker by turning off VRR."
+   ],
+   "highlights": [
+    {
+     "text": "one of the brightest OLED monitors",
+     "url": "https://www.reddit.com/r/Monitors/comments/1w63uhb/asus_rog_strix_oled_xg27aqwmg_my_experience_after/"
+    },
+    {
+     "text": "HDR is simply amazing in games",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1x5bhdm/xg27aqwmg_underwhelming/19rhb60g2nveo/"
+    },
+    {
+     "text": "gray banding is a non issue",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1tu31u6/finally_pulled_the_trigger_on_the_xg27aqwmg/op8bx38/"
+    },
+    {
+     "text": "vary from unit to unit",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1xtvmcv/my_first_oled_asus_xg27aqwmg/"
+    }
+   ]
+  },
+  "asus-rog-strix-oled-xg27ucdmg": {
+   "posts": 31,
+   "threads": 26,
+   "at": "2026-11-08",
+   "headline": "Players love the sharp picture; eye strain and firmware updates are drawbacks",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Sharp, vivid picture",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "No burn-in after long use",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Eye strain for some",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Firmware update trouble",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Coating needs careful cleaning",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most players are delighted with the sharpness, colour and blacks of 4K at 27 inches, and some say they can never go back. Some like the built-in KVM for switching between a work laptop and a gaming desktop, and some pick the 27-inch size over 32 inches for the pixel density.",
+    "On durability, players with long hours report no perceivable burn in, though another player noticed taskbar burn-in after about six months and now hides the taskbar. Complaints are mixed: some get eye strain and even mild migraines, and coil whine bothered some, loud enough to hear from another room for a player who returned it. The proximity sensor is unreliable for some, and firmware updates by USB often fail until a different or reformatted stick is used. Some say the coating picks up micro scratches and is awkward to clean, and a few found the size a letdown next to a 27-inch 1440p screen or a 32-inch model."
+   ],
+   "highlights": [
+    {
+     "text": "can never go back",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1wdqyag/4k_27_is_crazy_from_32_4k/p99tc1m/"
+    },
+    {
+     "text": "no perceivable burn in",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1nub3io/update_first_hour_with_rog_strix_xg27ucdmg/p92hsb8/"
+    },
+    {
+     "text": "eye strain and even mild migraines",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1szbize/xg27ucdmg_is_amazing_but_im_getting_eye_strain/"
+    },
+    {
+     "text": "loud enough to hear from another room",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1q3yirc/buy_an_aorus_fo27q5p_right_now_or_wait_for_4th/nxoei5r/"
+    }
+   ]
+  },
+  "asus-rog-strix-oled-xg32ucwmg": {
+   "posts": 24,
+   "threads": 21,
+   "at": "2026-09-24",
+   "headline": "Players love the glossy true black picture; firmware, banding and ABL dimming are the drawbacks",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Deep blacks, glossy coating",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Firmware updates often fail",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Aggressive ABL dimming",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Grey banding on some units",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Less vivid than QD-OLED",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Players mostly love the picture. They say the blacks and color pop are on another level, and some prefer the glossy true black coating to QD-OLED because it does not turn purple or grey when light hits the screen.",
+    "The complaints are about firmware and consistency. Some players cannot update the firmware at all, and a few sent the monitor back over it. Banding, flicker and an unreliable proximity sensor come up, as do the aggressive ABL dimming in bright HDR scenes and colors that one player finds disappointing next to a QD-OLED. On durability, image retention and dead pixels are reported on some units, while others describe no problems after long use."
+   ],
+   "highlights": [
+    {
+     "text": "blacks and color pop",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1t93nq0/made_the_switch_from_matt_qhd_to_glossy_4k/"
+    },
+    {
+     "text": "cannot update the firmware",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1n97pzg/asus_xg32ucwg_and_xg32ucwmg_fw_update_is_out/nl00hkj/"
+    },
+    {
+     "text": "aggressive ABL dimming",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1ritrdi/asus_rog_strix_xg32ucwmg_50_apl_aggressive/ofy8qx5/"
+    }
+   ]
+  },
+  "asus-rog-swift-oled-pg27aqdp": {
+   "posts": 28,
+   "threads": 17,
+   "at": "2026-10-04",
+   "headline": "Players love the 480 Hz motion, but VRR flicker and refresh rate bugs annoy",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Very clear motion",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "No burn-in after long use",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "VRR flicker",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Drops to 360 Hz",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Firmware 106 raised blacks",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players are happy with the monitor, mainly for motion. The motion clarity is like nothing else, as one puts it, and another calls it godlike for FPS. Some report long use with no burn in what so ever at all, though text gets mixed comments, with some noticing fringing and blur and others not minding it.",
+    "Burn-in reports are mixed: most long-term players see none, but a player with long heavy use saw a blob where the taskbar sits, and another saw burn-in that vanished after a day. Common complaints are VRR with extreme flicker on the monitor, the refresh rate dropping to 360 Hz after startup until VRR or the cable setting is toggled, and random black screens or signal loss. One firmware update is blamed for raised blacks: Blacks look awful with 106, one says, and some went back to MCM105."
+   ],
+   "highlights": [
+    {
+     "text": "The motion clarity is like nothing else",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1fey25t/pg27aqdp_received/lmtpib7/"
+    },
+    {
+     "text": "no burn in what so ever at all",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1tvasbh/no_gaming_on_oled/opkhkgy/"
+    },
+    {
+     "text": "extreme flicker on the monitor",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1fg9dqw/pg27aqdp_when_i_turn_vrr_off_i_cant_get_480hz/mfaof0q/"
+    },
+    {
+     "text": "Blacks look awful with 106",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1syv9nu/asus_pg27aqdp_mcm106/oj13840/"
+    }
+   ]
+  },
+  "asus-rog-swift-oled-pg27aqwp-w": {
+   "posts": 34,
+   "threads": 27,
+   "at": "2026-10-29",
+   "headline": "Players like the fast motion but split on grey banding and early failures",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great for fast games",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Banding fine in games",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Grey banding and grain",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Dead or flickering units",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Firmware hour counter bug",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most players like the fast, smooth motion. Several who have grey banding say it is not noticeable in games, though a few still see it on desktop apps such as Discord and in videos, and some find the grey grain and banding bad enough to send the unit back.",
+    "On durability, units vary a lot. One player reports that the panel gets better and better every pixel cleaning, and another says banding vanished after a few cleans. Other players report a monitor that died after 15 minutes, a unit that was dead on arrival, and flickering or black screens. A few also hit the 65535 hours counter bug after a firmware update, and a later update did not fix it for everyone."
+   ],
+   "highlights": [
+    {
+     "text": "not noticeable in games",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1xiirtk/pg27aqwpw_rate_the_banding/19rtzvk0nx40z/"
+    },
+    {
+     "text": "gets better and better every pixel cleaning",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1tq12pd/pg27aqwpw_300_hours_later/oogw11a/"
+    },
+    {
+     "text": "died after 15 minutes",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1ovc6gk/anyone_received_their_asus_rog_swift_pg27aqwpw/noq3vtt/"
+    },
+    {
+     "text": "65535 hours counter bug",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1rn982l/asus_pg27aqwpw_firmware_update_issues_mcm103/o959b01/"
+    }
+   ]
+  },
+  "asus-rog-swift-oled-pg27ucdm": {
+   "posts": 25,
+   "threads": 23,
+   "at": "2026-10-16",
+   "headline": "Players find it sharp with no burn-in; the coating scratches and smudges easily",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Sharp text and picture",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "No burn-in so far",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Scratches and smudges easily",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Eye strain at first",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Proximity sensor annoys some",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most players like the ASUS ROG Swift OLED PG27UCDM and say it is pretty good. Some say the text looks amazing and has identical text clarity to a 27-inch 4K IPS monitor, and a few report no problem with text fringing. Some say they would like more brightness, and HDR highlights are called lacking.",
+    "On durability, most reports are good: players with long use say they have no burn in whatsoever, while someone else says it burned in within weeks. The coating is the weak point, with micro scratches, scratches from gentle wiping and smudges that the supplied wipes made worse, and someone ended up returning it because of the micro scratches. Some had eye strain or headaches in the first week, and a few still see text fringing. Opinions on the proximity sensor split, from dope to useless."
+   ],
+   "highlights": [
+    {
+     "text": "the text looks amazing",
+     "url": "https://www.reddit.com/r/Monitors/comments/1ofpgt7/is_4k_really_a_game_changer/nlg5i16/"
+    },
+    {
+     "text": "identical text clarity",
+     "url": "https://www.reddit.com/r/Monitors/comments/1ra7p1k/no_dont_buy_oled_im_done_with_this_shit/o6ku3lb/"
+    },
+    {
+     "text": "no burn in whatsoever",
+     "url": "https://www.reddit.com/r/buildapc/comments/1tg9y54/how_bad_is_oled_burn_in_in_2026/omgmd0b/"
+    },
+    {
+     "text": "because of the micro scratches",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1st9aoe/pg32ucdm3_finally/ohvu0h1/"
+    }
+   ]
+  },
+  "asus-rog-swift-oled-pg32ucdm3": {
+   "posts": 37,
+   "threads": 30,
+   "at": "2026-11-11",
+   "headline": "Players love the colours and blacks; cracked panels on arrival are the main complaint",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Colours and uniformity",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Better blacks with new coating",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Cracked or damaged on arrival",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Text fringing bothers some",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Proximity sensor splits opinion",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most players are happy with the ASUS ROG Swift OLED PG32UCDM3, with one saying the colors are crazy good. Grey uniformity and blacks also come up, and some who came from an older QD-OLED say the purple tint is gone, one noting the coating makes a huge difference. One says text is as clear as on a matte IPS monitor, while another finds colour fringing distracting. Some find the stand huge and one finds 32 inches a bit big for competitive shooters.",
+    "Damaged panels on arrival, often blamed on thin packaging, are the main complaint, and one sent theirs back after arriving cracked in two spots. Some also describe monitors that were dead on arrival or developed a defect early. One saw micro scratches within days and another says the screen scratches as easily as other QD-OLEDs. The proximity sensor splits players, from works very well to hate that proximity sensor. Against a glossy WOLED rival views split: some kept this one, one stuck with the other, and one found HDR dim until tweaking."
+   ],
+   "highlights": [
+    {
+     "text": "colors are crazy good",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1vwc0nd/pg32ucdm3_owners_how_yall_like_it_long_term/pgo7jsn/"
+    },
+    {
+     "text": "coating makes a huge difference",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1sunr9g/pg32ucdm3/oi3wf6j/"
+    },
+    {
+     "text": "arriving cracked in two spots",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1s8sobb/asus_rog_swift_qdoled_pg32ucdm3_in_depth_overview/odk0u2j/"
+    },
+    {
+     "text": "hate that proximity sensor",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1tp7u1i/just_ordered_asus_pg32ucdm3_any_advice_for_the/oo6upwe/"
+    }
+   ]
+  },
+  "dell-s3225qc": {
+   "posts": 20,
+   "threads": 14,
+   "at": "2026-10-28",
+   "headline": "Players like the picture and speakers but report black screens at 120 Hz",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great picture quality",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Loud, good speakers",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Black screens and signal loss",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Bezel and bottom edge",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Picture quality is amazing, say most players, and a few add that the speakers are surprisingly loud and the spatial audio works great. Some say text clarity is no way near as bad as people claim, and one sees no banding.",
+    "Signal problems are the main complaint, with some players reporting a screen that keeps black screening at 120 Hz, HDMI signal loss in high frame rate games, or flicker and artefacts away from 60 Hz. A few dislike the bezel or the recessed edge at the bottom, and a player says the screen shows light bleeding."
+   ],
+   "highlights": [
+    {
+     "text": "Picture quality is amazing",
+     "url": "https://www.reddit.com/r/Monitors/comments/1rfc6m2/quick_dell_s3225qc_review/o88t41q/"
+    },
+    {
+     "text": "the speakers are surprisingly loud",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1sa10is/saw_this_monitor_dell_s3225qc_at_my_local_costco/onpw74m/"
+    },
+    {
+     "text": "keeps black screening",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1svlz2s/monitor_keeps_black_screening_dell_s3225qc_hdr_or/"
+    },
+    {
+     "text": "no way near as bad",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1xhx93p/dell_s3225qc_my_first_oled_and_its_awesome/"
+    }
+   ]
+  },
+  "dell-ultrasharp-u2725qe": {
+   "posts": 31,
+   "threads": 23,
+   "at": "2026-10-15",
+   "headline": "Players like it for work, but coil whine and auto brightness annoy some",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Hub and KVM work well",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Coil whine on some units",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Auto brightness problems",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Yellow tint reports",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "USB hub and Ethernet trouble",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most players who like it use it for work, often with a Mac, and like the 120 Hz refresh, a useful hub and a picture richer than a typical IPS screen. A player was so pleased with it that they bought a second one, and another has all devices working with the KVM flawlessly.",
+    "Coil whine is the most common complaint, with several players hearing it in a quiet room and some returning units, though some hear nothing or only up close. Players also report auto brightness that goes fully dim under lamp light, a yellow tint on some units, backlight bleed, and USB hub or Ethernet trouble for some. A player said the coil whine is unbearable, and another found the picture very yellow."
+   ],
+   "highlights": [
+    {
+     "text": "so pleased with it",
+     "url": "https://www.reddit.com/r/Monitors/comments/1r0gdpq/two_new_dell_ultrasharp_u2725qe_4k_monitors/"
+    },
+    {
+     "text": "KVM flawlessly",
+     "url": "https://www.reddit.com/r/Monitors/comments/1kgncc4/dell_u2725qe_review_and_kvm_explored/nc4nisj/"
+    },
+    {
+     "text": "goes fully dim",
+     "url": "https://www.reddit.com/r/Monitors/comments/1l4fqhh/dell_u2725qe_auto_brightness_issue/mwgv3sc/"
+    },
+    {
+     "text": "coil whine is unbearable",
+     "url": "https://www.reddit.com/r/Monitors/comments/1mxryqx/alternatives_to_dell_u2725qe_looking_for_27_4k/"
+    },
+    {
+     "text": "very yellow",
+     "url": "https://www.reddit.com/r/Monitors/comments/1x6mhcu/dell_u2725qe_colors_look_awful/"
+    }
+   ]
+  },
+  "dell-ultrasharp-u3225qe": {
+   "posts": 21,
+   "threads": 17,
+   "at": "2026-11-07",
+   "headline": "Many players report a flawless unit, but coil whine and Thunderbolt trouble come up often",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Many report no problems",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Coil whine",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Thunderbolt and daisy chain trouble",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Tinted white point",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Players with a good unit are happy with it. A few have used it for a while with no issues, one reports no coil whine and no dead pixels, and a daisy chained setup over one Thunderbolt cable works flawlessly for another. Another has no trouble running a 3rd party TB4 cable.",
+    "Complaints are mostly about individual units. Coil whine comes up often, and one player says the coil whine is bad and has gotten worse, while another got a replacement with the same buzz and flicker. Others mention a pink or yellow white point, grey patches near the screen edges and a strong plasticky/chemical smell coming out the top vents. Thunderbolt, KVM and daisy chain setups cause trouble for some, including a network speed drop."
+   ],
+   "highlights": [
+    {
+     "text": "no trouble running a 3rd party TB4 cable",
+     "url": "https://www.reddit.com/r/Monitors/comments/1ne81bn/dell_u3225qe_thunderbolt_issues/ndwjvlt/"
+    },
+    {
+     "text": "the coil whine is bad",
+     "url": "https://www.reddit.com/r/Monitors/comments/1jif8m8/dell_u3225qe_static_noise_and_coil_whine/mro5cbm/"
+    },
+    {
+     "text": "strong plasticky/chemical smell",
+     "url": "https://www.reddit.com/r/Monitors/comments/1vle6zh/dell_u3225qe_strong_plasticky_odour_from_top/"
+    }
+   ]
+  },
+  "dell-ultrasharp-u4025qw": {
+   "posts": 37,
+   "threads": 35,
+   "at": "2026-10-22",
+   "headline": "Players love it for work and text, but call it weak for fast gaming",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great for productivity",
+     "n": 6
+    },
+    {
+     "tone": "pos",
+     "text": "Sharp text",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "KVM works well",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Poor for fast games",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "120 Hz needs a recent Mac",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most players use it for work and are very happy with it. They name the sharp text at 5120x2160, the single Thunderbolt cable and the built-in KVM, and some say they have no regrets. One calls it a productivity godsend and another says the KVM rocks, though one finds the KVM weak with wired Apple accessories.",
+    "Gaming is the common complaint. Some players say it is not a good gaming monitor and describe blur or poor response time, and one finds it only feels smooth over DisplayPort. Others play fast games without trouble. Some struggle to reach 120 Hz on older Macs, a few report uneven white tint or darker edges, and a few get eye strain. Some who returned it call it not worth the cost for their use."
+   ],
+   "highlights": [
+    {
+     "text": "a productivity godsend",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1s0gfq7/joining_the_team_but_did_any_of_you_regret_going/obuzc8r/"
+    },
+    {
+     "text": "the KVM rocks",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1ws48hj/should_i_get_the_dell_u4025qw_now_for_1450_or/pckjozh/"
+    },
+    {
+     "text": "not a good gaming monitor",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1oz31ov/best_5k2k_ultrawide_for_both_gaming_and/np8y2m0/"
+    }
+   ]
+  },
+  "gigabyte-aorus-fo32u2p": {
+   "posts": 34,
+   "threads": 26,
+   "at": "2026-08-15",
+   "headline": "Players are happy overall and like the extras, but black screens and scratches come up",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Happy with it overall",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "KVM and USB-C work for some",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "No burn-in after long use",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Random black screens",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Glossy coating scratches",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players are happy with the FO32U2P. Many say things like \"Zero regrets\", \"love it\" or \"no regrets at all\". Players like the KVM with USB-C for switching between a laptop and a PC, though some report KVM problems. HDR gets mixed comments, from very impactful to well behind a good miniLED screen.",
+    "Durability reports lean good: a few players with very long daily use report no signs of burn-in, and another looks fine after hundreds of cleaning cycles. Some report vertical stripes that needed an RMA or came back after pixel cleaning. Random black screens come up often, and fixes players mention include a new cable and a factory reset. Some report hundreds of scratches or coating damage on the glossy panel, and a few get serious eye strain. Players comparing it with other QD-OLEDs mention its ports and brightness as pluses, while some find rivals better calibrated."
+   ],
+   "highlights": [
+    {
+     "text": "Zero regrets",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1lzt2it/fo32u2p/n34c0k9/"
+    },
+    {
+     "text": "no signs of burn-in",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1r3ao0b/beware_oled_burn_in_is_real_pics_from_20_months/o5labwa/"
+    },
+    {
+     "text": "hundreds of scratches",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1qnf4e6/i_regret_buying_an_asus_qdoled_the_coating_is/o4dpe3l/"
+    },
+    {
+     "text": "serious eye strain",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1jia7c5/gigabyte_qdoled_fo32u2p_significant_eye_strain/"
+    }
+   ]
+  },
+  "gigabyte-mo27q28g": {
+   "posts": 35,
+   "threads": 32,
+   "at": "2026-10-29",
+   "headline": "Players mostly like the picture but panel-lottery banding is the main complaint",
+   "tags": [
+    {
+     "tone": "neg",
+     "text": "Grey and vertical banding",
+     "n": 7
+    },
+    {
+     "tone": "pos",
+     "text": "Lucky units show little banding",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Happy players",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Text fringing",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "VRR flicker",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Players who keep it are mostly happy, and some say it looks great even in a well lit room. Some like the matte coating and a player calls it better than other matte panels, while some found it nowhere near as good as a glossy rival or returned it over low SDR brightness and the coating. A player says they love it to death, and another is Super happy with it so far.",
+    "Banding is the recurring complaint: players describe grey and vertical bands in dark mode apps and dark scenes, and some returned the monitor over it. Pixel cleans helped some units, others saw no change after hundreds of hours, and some said 240 Hz looked better than 280 Hz. A player couldn’t stand the text fringing, and others mention VRR flicker, slow input switching and a few dead pixels. A player said their unit stopped working after about a week."
+   ],
+   "highlights": [
+    {
+     "text": "love it to death",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1wafit8/mo27q28g_user_here_gah_i_messed_up/p8kmimg/"
+    },
+    {
+     "text": "stopped working after about a week",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1pt7owg/lg_oled_c5_42_vs_gigabyte_mo27q28g_woled_4gen/nvf5x5k/"
+    },
+    {
+     "text": "couldn’t stand the text fringing",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1vnduhx/i_bought_a_woled_and_a_qdoled_monitor_my/p3nkqdy/"
+    },
+    {
+     "text": "Super happy",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1x0ywep/return_my_asus_xg27acdng_qdoled_for_the_gigabyte/peppy6v/"
+    }
+   ]
+  },
+  "lg-ultragear-27gx700a-b": {
+   "posts": 29,
+   "threads": 25,
+   "at": "2026-10-20",
+   "headline": "Players love the brightness and motion but many hit gray banding or VRR flicker",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great for gaming",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Bright HDR",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Gray banding on some units",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "VRR flicker",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Grainy matte coating",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players who own the 27GX700A-B are happy with it for games, with several moving up from IPS and one saying they are more than happy with it. They single out the brightness, deep blacks and fast response, and one says it feels like a 600hz LCD equivalent. HDR peaks impress some, while a few find the HDR tone mapping disappointing.",
+    "Gray banding is the most common complaint, and some players returned it over terrible banding, though others say pixel cleaning cycles reduced it within weeks. VRR flicker is another recurring problem that some fix by switching adaptive sync off. The matte coating draws mixed views, with a few finding it grainy and one reporting very obvious grain, and some report weak text clarity next to IPS. Reports on burn-in are limited, and most say they have seen none."
+   ],
+   "highlights": [
+    {
+     "text": "more than happy with it",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1vscgoq/guys_actually_which_is_the_better_monitor_lg/p4kiwjc/"
+    },
+    {
+     "text": "feels like a 600hz LCD equivalent",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1o2aw3a/been_using_this_lg_27gx700ab_for_about_a_day_now/"
+    },
+    {
+     "text": "terrible banding",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1orb9uy/terrible_banding_on_the_gigabyte_mo27q28g/o4ypqf1/"
+    },
+    {
+     "text": "very obvious grain",
+     "url": "https://www.reddit.com/r/Monitors/comments/1ppxi4q/lg_27gx700ab_tandem_woled_review/ny5b2vu/"
+    }
+   ]
+  },
+  "lg-ultragear-27gx790a-b": {
+   "posts": 37,
+   "threads": 30,
+   "at": "2026-10-08",
+   "headline": "Players love the 480 Hz motion but report VRR flicker and grainy text",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Smooth motion and deep blacks",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "VRR flicker",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Grainy matte, soft text",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Black screens and 240 Hz lock",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Fails to wake from sleep",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Players who like it talk about the motion and the deep blacks. One calls it the \"best monitor ive ever owned\", another says 480 Hz is blurless, and one says the colours pop after moving from IPS. Some say it is excellent for fast games.",
+    "Problems are mostly about the unit and the matte coating. Some players returned it because it was too grainy for them or the text was blurry, VRR flicker or whitened blacks show up in dark scenes, and some get black screens, a refresh rate stuck at 240 Hz, or a screen that fails to wake from sleep. A few report vertical grey or black lines on the panel, with one noting a vertical black line that appeared within two weeks, and one saw a burned in logo on an open box display unit. Others report no burn-in, including one display model with long hours."
+   ],
+   "highlights": [
+    {
+     "text": "best monitor ive ever owned",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1ir7lns/should_i_go_with_the_lg_27gx790ab/mncjn3z/"
+    },
+    {
+     "text": "too grainy",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1k6nvwj/is_the_lg_ultragear_27gx790ab_1440p_480hz_oled_a/n74el9a/"
+    },
+    {
+     "text": "vertical black line",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1ma1ndc/brand_new_lg_27gx790ab_480hz_oled_developed_a/"
+    }
+   ]
+  },
+  "lg-ultragear-32gs95ue-b": {
+   "posts": 34,
+   "threads": 26,
+   "at": "2026-10-13",
+   "headline": "Players like the picture and matte finish, but report fan noise, blanking and burn-in",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great for gaming and work",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Audible fan noise",
+     "n": 7
+    },
+    {
+     "tone": "neg",
+     "text": "Random black screens",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "HDR clipping near 600 nits",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Burn-in after long use",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players are happy with it. Some call it the best monitor they have owned or say they have zero complaints, and a few like the 480hz mode. A few say the matte coating is so much easier to clean and avoids the odd reflections of a glossy panel. One reports zero burn-in or dead pixels after a long time.",
+    "Older posts show more complaints. Fan noise is the most common, with many players calling the annoying fan a reason to return it, some saying it started weeks or months after purchase. Some report random black screens or blanking, some find HDR stuck clipping near 600 nits, and some dislike the CPC dimming. Some report burn-in after 1.5 years, one with a panel replaced under warranty, and others report dead pixels or a vertical line. Some also find brightness weak next to other OLEDs."
+   ],
+   "highlights": [
+    {
+     "text": "so much easier to clean",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1x55d2x/just_got_a_scratch_on_my_pg32ucdm_and_looking_to/pgjguf2/"
+    },
+    {
+     "text": "zero burn-in or dead pixels",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1tlnt0p/3400_hours_on_my_lg_32gs95ueb_oled_zero_burnin/"
+    },
+    {
+     "text": "burn-in after 1.5 years",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1vf88d3/32gs95ueb_burnin/"
+    },
+    {
+     "text": "annoying fan",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1md5gw9/lg_display_gaming_oled_review_32gs95ue/n5z4jh1/"
+    }
+   ]
+  },
+  "lg-ultragear-34gs95qe-b": {
+   "posts": 38,
+   "threads": 32,
+   "at": "2026-08-17",
+   "headline": "Players like it for gaming, but text clarity is the main complaint",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great picture for gaming",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Blurry or fringed text",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Matte coating disliked by some",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Lines or banding on arrival",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Immersive 800R curve",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players are happy with it for gaming and like the picture and colour. Players say the difference in color is insane, and some find the 800R curve far more immersive than they expected, though a few found it too aggressive at this size.",
+    "Text is the most common complaint, with players describing blur and fringing, especially next to a QD-OLED. Some say the matte finish really spoils an OLED screen, while another likes it in daylight. A few players report no burn-in after long use, and several saw vertical lines or banding on arrival that went away after the built-in pixel cleaning. Some also report random blackouts, a rattle inside the case, and trouble with HDMI 2.1 or refresh rate."
+   ],
+   "highlights": [
+    {
+     "text": "the difference in color is insane",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1m3ag1x/no_regrets/"
+    },
+    {
+     "text": "the matte finish really spoils an OLED screen",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1m63nyd/matte_vs_glossy_g9_oled/n4p8u6s/"
+    }
+   ]
+  },
+  "lg-ultragear-39gs95qe-b": {
+   "posts": 28,
+   "threads": 18,
+   "at": "2026-04-28",
+   "headline": "Players love it for gaming immersion, but many dislike the soft text and some report faults",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great for gaming immersion",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Text fine for some players",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Soft, fringed text",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Flicker with VRR or dark scenes",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Some units failed",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most players say it is excellent for gaming, with the size, the 800R curve and the motion clarity giving a strong sense of immersion; as a player puts it, they love the 39 for immersion in sim racing. Some are fine with the pixel density at a normal distance, especially if they mainly play games, but those who work on it are far less happy.",
+    "Text is the most common complaint, with players describing fringing and blur, and a player returned it saying the PPI was horrible after a 4K 32-inch screen. A few players report flicker with G-Sync or flickering in dark scenes, and some report units that failed, with a player saying it developed a hardware defect and others sending theirs in for repair or getting a replacement. Others say theirs has run without trouble for months, and some mention HDR that is hard to set up or held back by forced dimming."
+   ],
+   "highlights": [
+    {
+     "text": "love the 39 for immersion",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1gvond3/lg_ultragear_39gs95qe_39/ly4v6gz/"
+    },
+    {
+     "text": "the PPI was horrible",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1d79z0q/lg_ultragear_39_ultrawide_gaming_oled_39gs95qeb/n28y44o/"
+    },
+    {
+     "text": "flickering in dark scenes",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1jlddsr/39gs95qe_39_oled/mk2xp41/"
+    },
+    {
+     "text": "developed a hardware defect",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1ry604u/my_lg_39gs95qe_oled_is_officially_dead_massive/"
+    }
+   ]
+  },
+  "lg-ultragear-39gx950b-b": {
+   "posts": 52,
+   "threads": 38,
+   "at": "2026-11-11",
+   "headline": "Players like the brightness and sharp text, but banding and matte coating split opinion",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Bright, handles lit rooms",
+     "n": 6
+    },
+    {
+     "tone": "pos",
+     "text": "Crisp text",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Banding on some units",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Matte coating divides players",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Fan or coil noise on some units",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players are happy with it, and what they like centres on brightness, inky blacks and text that is clearly sharper than on older ultrawides. Many say the matte coating copes well with a lit room, though others call it grainy or say it hurts the picture in a dark room. Some players compare it with the Alienware AW3926QW, and views are split.",
+    "Complaints are more specific. Some players report banding and some saw flicker or colour shifts in dark scenes, while others found colour dull or HDR looking off next to a QD-OLED. In a comparison thread, a post says it has the worst grey banding of the lot, and another says the matte finish ruins the monitor in a dark room while gaming. Reports of noise differ, with some hearing a fan or coil whine and others hearing nothing, and some units failed or showed faults soon after arriving."
+   ],
+   "highlights": [
+    {
+     "text": "inky blacks",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1wybxe5/lg_39gx950bb_anyone_with_this/pe1jf7x/"
+    },
+    {
+     "text": "the worst grey banding",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1w22e1f/the_great_aw3926qw_39gx950b_45gx950a_comparison/"
+    },
+    {
+     "text": "ruins the monitor in a dark room",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1w1zy07/first_impressions_aw3926qw_vs_39gx950b/"
+    }
+   ]
+  },
+  "lg-ultragear-45gx950a-b": {
+   "posts": 23,
+   "threads": 22,
+   "at": "2026-09-03",
+   "headline": "Players love the size and curve, though flicker and washed-out colour recur",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Immersive size and curve",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Text fine for coding",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Flicker and signal loss",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Washed-out colour, matte coating",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Curve too strong for work",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most players who like it point to the size, the curve and the immersion, with several saying the large size and curve are amazing for gaming and productivity. Some say text is fine for coding, including on a Mac, and a few say the curve does not bother them.",
+    "Complaints are more mixed. Some players report flickering followed by loss of signal, or the monitor turning off, and others describe white flicker with G-Sync. Several find colours washed out next to a glossy OLED and say the matte coating is the LG's biggest downside, while a few call the 800R curve way too aggressive for productivity work. The missing KVM and eye strain during text work come up too."
+   ],
+   "highlights": [
+    {
+     "text": "the large size and curve are amazing",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1w390vd/lg_45gx950a_love_it/"
+    },
+    {
+     "text": "flickering followed by loss of signal",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1vluweq/be_careful_with_the_ultragear_45gx950a/"
+    },
+    {
+     "text": "LG's biggest downside",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1ssb37g/39gx950b_or_5th_gen_qd_oled/ohkw1vm/"
+    },
+    {
+     "text": "way too aggressive",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1rhfnao/unlimited_budget_for_productivity_gaming_what/o7ykc8f/"
+    }
+   ]
+  },
+  "msi-mpg-272urx-qd-oled": {
+   "posts": 25,
+   "threads": 21,
+   "at": "2026-11-07",
+   "headline": "Players like the sharp 4K picture, but glitches, flicker and USB-C trouble come up",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Sharp text at 27 inches",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Best monitor yet",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Lines, bands and flicker",
+     "n": 7
+    },
+    {
+     "tone": "neg",
+     "text": "USB-C and cable signal trouble",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Eye strain in office use",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most players are happy, with several calling it the best monitor I've ever had or one of the best purchases in years, and a few saying text is sharp and clear even for text-based work. Some use it for both gaming and work and say the pixel density makes text easy to read.",
+    "Problems reported include static vertical lines, bands and distorted screens, adaptive sync flicker at low frame rates, and trouble getting a video signal over USB-C or DisplayPort. Some players returned it for eye strain or text fringing and headaches in office use, while another found HDR looked worse than SDR."
+   ],
+   "highlights": [
+    {
+     "text": "best monitor I've ever had",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1jg14l2/27_vs_32_monitors/miyk2af/"
+    },
+    {
+     "text": "text is sharp and clear",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1oj2krz/msi_mpg_272urx_550_vs_gigabyte_mo27q28g_500/nwwhl78/"
+    },
+    {
+     "text": "static vertical lines",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1tb44f3/new_oled_has_strange_vertical_lines/"
+    },
+    {
+     "text": "adaptive sync flicker",
+     "url": "https://www.reddit.com/r/Monitors/comments/1u4l34h/just_bought_a_msi_mpg_272urx_qdoled_adaptive_sync/"
+    }
+   ]
+  },
+  "msi-mpg-321urx-qd-oled": {
+   "posts": 35,
+   "threads": 29,
+   "at": "2026-10-22",
+   "headline": "Players love the picture; random shut-offs and black screens are the drawback",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Picture impresses",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Random shut-offs and black screens",
+     "n": 7
+    },
+    {
+     "tone": "neg",
+     "text": "Panel Protect pop-ups",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Vertical lines on some units",
+     "n": 5
+    }
+   ],
+   "paras": [
+    "Most players who write about the 321URX like it. They call it a big step up from their old monitors, and a player says it is the best QD-OLED monitor they have tried. Someone says they can't fault it at all, another does professional photography as well as gaming, and some say it is still as good after a year or more. A player reports 5000+ hours with no burn in I can find.",
+    "Complaints are about reliability more than image quality. Some units shut off at random or go to a black screen, mostly in games and over HDMI, and a new cable or DisplayPort fixed it for some. A player warns the 321URX still switches off randomly while gaming. Others find the panel protect is insanely annoying when it pops up mid-game or in meetings. Vertical lines show up on some units: a pixel refresh cleared them for a player, and another got a replacement. Some players see taskbar burn-in within about a year. Some find brightness too low, especially for HDR, and a player with a large LG OLED TV says the TV is brighter, though another found the MSI's SDR brighter than theirs. A few report eye strain or headaches, and a player says it turns purple in light."
+   ],
+   "highlights": [
+    {
+     "text": "can't fault it at all",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1xc9asj/msi_is_better_than_asus/19rhsd2vfofup/"
+    },
+    {
+     "text": "no burn in I can find",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1v5v6tf/i_can_get_a_45gx950ab_brand_new_through_my_works/ozphvs5/"
+    },
+    {
+     "text": "switches off randomly while gaming",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1urooqs/saw_the_alienware_aw3225qf_and_msi_321urx/p9c1xgs/"
+    },
+    {
+     "text": "panel protect is insanely annoying",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1nkfbb3/msi_mpg_321urx_32_long_term_review_or_why_i_will/ney1ssq/"
+    }
+   ]
+  },
+  "msi-mpg-341cqr-qd-oled-x36": {
+   "posts": 29,
+   "threads": 19,
+   "at": "2026-10-13",
+   "headline": "Players like the clean text and picture, but VRR flicker and firmware issues recur",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "No more text fringing",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Blacks and picture impress",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "VRR flicker reports",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Firmware ABL and care sensor",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "HDMI black screens",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most players are happy, with several calling it fantastic or incredible and a few noting no more text fringing from the RGB stripe layout. Some like the picture and black levels coming from an older VA screen, and one says the stand and HDR settings beat the ASUS ROG Swift OLED PG34WCDN.",
+    "VRR flicker is the most common complaint, with some players calling it terrible and sending the monitor back, one saying the flicker is just unbearable, while others report none, and turning off G-Sync fixed it for a player. Firmware matters too: some report aggressive ABL after an update or an AI Care sensor that misbehaved, and a few had HDMI black screens, one fixed by switching to DisplayPort."
+   ],
+   "highlights": [
+    {
+     "text": "no more text fringing",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1up1qqo/msi_mpg_341cqr_x36/"
+    },
+    {
+     "text": "the flicker is just unbearable",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1vujsfi/mpg_341cqr_qdoled_x36_firmware_update_v19_20260821/p81upxi/"
+    }
+   ]
+  },
+  "samsung-odyssey-neo-g9-57": {
+   "posts": 35,
+   "threads": 29,
+   "at": "2026-10-20",
+   "headline": "Players love the size for work, but report heat, signal drops and early failures",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Huge workspace, great for productivity",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Sharp text",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "VA blooming, weaker than OLED",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Runs hot",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Hardware failures reported",
+     "n": 5
+    }
+   ],
+   "paras": [
+    "Most players like it for work, saying the extra space is hard to beat after moving from a 49-inch model or several monitors. Text gets good marks, with a note of no issues with text clarity and a post saying the text is razor sharp, a clear step up from the 49-inch. Others find the size distracting or dizzying in shooters, and say gaming is less satisfying than on OLED.",
+    "Durability is the main worry. Players report units that died within weeks, others that failed after a year or more, and some that needed repair out of warranty. Some also describe vertical or diagonal lines on new units, signal loss or crashes over DisplayPort, and heat, with a post saying they need a fan pointed at it. Some players find the VA panel weaker than OLED, and a post says blooming is pretty bad."
+   ],
+   "highlights": [
+    {
+     "text": "no issues with text clarity",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1wms0ms/dual_57_g9s_for_at_home_work_setup/pbcvhks/"
+    },
+    {
+     "text": "the text is razor sharp",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/18gn6z7/going_on_4_months_with_the_samsung_odyssey_neo_g9/kdehnhp/"
+    },
+    {
+     "text": "a fan pointed at it",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1x8affs/new_odyssey_g9_57/phmigs8/"
+    },
+    {
+     "text": "blooming is pretty bad",
+     "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/1whtiyz/who_needs_oled_anyway/pabyema/"
+    }
+   ]
+  },
+  "samsung-odyssey-oled-g8-g81sf": {
+   "posts": 32,
+   "threads": 29,
+   "at": "2026-09-27",
+   "headline": "Sharp 4K OLED picture, but the matte coating splits players and buttons fail",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Sharp, vivid 4K picture",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Matte coating looks grainy",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Matte coating not a problem",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Menu joystick and buttons break",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Burn-in reports",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Players mostly agree the panel itself is excellent, with deep blacks, strong colour and sharp text at 4K. A player points to how much more clarity you get in older titles. The matte coating splits them: some say the coating is rough, with a grainy look on white pages, while others do not notice it, particularly in a bright room.",
+    "Durability is the main worry. A few report burn in, one of them burn in after 4 months of use, and for some the little joystick for the menu broke. Some hit black screens or trouble waking with the PC. Players also disagree on the colour space setting, with one saying Native oversaturates and another finding Auto looks washed out."
+   ],
+   "highlights": [
+    {
+     "text": "coating is rough",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1ohqe54/a_reality_check_for_those_concerned_with_the/nlq07bs/"
+    },
+    {
+     "text": "how much more clarity you get in older titles",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1spdb01/4k_oled_in_older_titles_is_actually_makes_much/"
+    },
+    {
+     "text": "burn in after 4 months",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1wrfeyp/oled_owners_how_many_hours_do_you_have_on_your/pccu6ye/"
+    },
+    {
+     "text": "the little joystick for the menu broke",
+     "url": "https://www.reddit.com/r/OLED_Gaming/comments/1vyqh43/replacement_monitor_for_gaming_and_work/"
+    }
+   ]
+  }
  }
 }

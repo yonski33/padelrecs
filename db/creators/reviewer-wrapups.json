@@ -30436,5 +30436,888 @@
     }
    ]
   }
+ },
+ "monitor": {
+  "alienware-aw2725df": {
+   "paras": [
+    "It suits competitive players who want speed with strong colour: Tally Ho Tech calls it the best gaming monitor on the market for competitive play, and ShortCircuit found tracking in a shooter easier at 360 Hz. Mixed takes come from text and room light, where Cenkthekid names text clarity as the weak point and works around it with dark mode, while Saransh Agarwal finds the fringing reasonable at their sitting distance. BadSeed Tech sees blacks turn greyer as room light grows, and ShortCircuit sees a purple cast in a bright room."
+   ],
+   "highlights": [
+    {
+     "text": "best gaming monitor on the market",
+     "tone": "pos"
+    },
+    {
+     "text": "tracking in a shooter easier",
+     "tone": "pos"
+    },
+    {
+     "text": "text clarity as the weak point",
+     "tone": "neg"
+    },
+    {
+     "text": "blacks turn greyer as room light grows",
+     "tone": "neg"
+    }
+   ]
+  },
+  "alienware-aw2725q": {
+   "paras": [
+    "Reviewers who want sharpness and colour like it, with Viktor's Reality, The Tech Chap and NotebookcheckReviews loving the contrast, and Obli finding near-complete sRGB and P3 coverage. Mixed takes come from HDR and desktop use, where Monitors Unboxed sees blacks grayish near bright light plus burn-in risk, and 小雪人评测 finds HDR dark overall. On comparisons, Monitors Unboxed names ASUS ROG Swift OLED PG27UCDM the better pick overall, while Brandon Taylor finds the 32-inch Alienware AW3225QF far more immersive for single-player games."
+   ],
+   "highlights": [
+    {
+     "text": "loving the contrast",
+     "tone": "pos"
+    },
+    {
+     "text": "near-complete sRGB and P3 coverage",
+     "tone": "pos"
+    },
+    {
+     "text": "blacks grayish near bright light",
+     "tone": "neg"
+    },
+    {
+     "text": "HDR dark overall",
+     "tone": "neg"
+    }
+   ]
+  },
+  "alienware-aw3225qf": {
+   "paras": [
+    "Reviewers who bought it like the deep blacks, accurate colour and sharp 4K at 240 Hz, and two with long daily use report no lasting burn-in once a panel refresh cleared early lines. Mixed takes come from early firmware, where ShandidyTechTips and The Display Guy found Dolby Vision switching itself on, with HDMI problems and an unreliable pixel refresh that later updates eased in part. Robbie Khan compares it with the Alienware AW3423DW and finds the plastics cheaper but 4K at 240 Hz cleaner."
+   ],
+   "highlights": [
+    {
+     "text": "deep blacks",
+     "tone": "pos"
+    },
+    {
+     "text": "no lasting burn-in",
+     "tone": "pos"
+    },
+    {
+     "text": "Dolby Vision switching itself on",
+     "tone": "neg"
+    },
+    {
+     "text": "plastics cheaper",
+     "tone": "neg"
+    }
+   ]
+  },
+  "alienware-aw3423dwf": {
+   "paras": [
+    "It suits gamers who control the room lighting: BitVik and Ron Rants About Stuff find HDR phenomenal, and moreleTV calls it the closest to perfection of anything on the desk. Mixed takes come from text and reflections, where Just!N Tech finds small text smeared up close while christian sees no text fringing and no bother from reflections. HDR is the other split, as Monitors Unboxed finds the Peak 1000 mode still over-bright after a firmware update, though True Black is accurate."
+   ],
+   "highlights": [
+    {
+     "text": "find HDR phenomenal",
+     "tone": "pos"
+    },
+    {
+     "text": "closest to perfection",
+     "tone": "pos"
+    },
+    {
+     "text": "small text smeared up close",
+     "tone": "neg"
+    },
+    {
+     "text": "Peak 1000 mode still over-bright",
+     "tone": "neg"
+    }
+   ]
+  },
+  "alienware-aw3425dw": {
+   "paras": [
+    "It suits gamers moving up from a non OLED screen who want deep blacks, fast response and a roomy 21 to 9 picture. Robeytech calls the HDR stunning, Viktor's Reality calls the picture amazing, and Monitors Unboxed measures very fast response and low input lag at 240 Hz. Opinions split on text: PC Centric sees no obvious fringing, while Monitors Unboxed finds text clarity on the lower end and Full Transparency says it improves little over the Alienware AW3423DW, and several reviewers also miss USB-C video, KVM or speakers."
+   ],
+   "highlights": [
+    {
+     "text": "deep blacks, fast response",
+     "tone": "pos"
+    },
+    {
+     "text": "calls the HDR stunning",
+     "tone": "pos"
+    },
+    {
+     "text": "text clarity on the lower end",
+     "tone": "neg"
+    },
+    {
+     "text": "miss USB-C video, KVM or speakers",
+     "tone": "neg"
+    }
+   ]
+  },
+  "alienware-aw3926qw": {
+   "paras": [
+    "Most reviewers like the sharp text from the glossy RGB stripe panel and the strong HDR highlights, and it suits people who both game and work on it. Mixed takes come from the edge dimming and uniformity: TFTCentral found the left and right edges about 40% darker on its sample and Monitors Unboxed found them worse than at review time, while others barely noticed it in games. Compared with the LG UltraGear 39GX950B-B, Lord Civick and PC Centric found this one dimmer, while Monitors Unboxed preferred it for HDR."
+   ],
+   "highlights": [
+    {
+     "text": "sharp text",
+     "tone": "pos"
+    },
+    {
+     "text": "strong HDR highlights",
+     "tone": "pos"
+    },
+    {
+     "text": "about 40% darker",
+     "tone": "neg"
+    },
+    {
+     "text": "edge dimming and uniformity",
+     "tone": "neg"
+    }
+   ]
+  },
+  "aoc-q27g3xmn": {
+   "paras": [
+    "It suits players who want true HDR on a tight budget and value picture quality over speed. RTINGS Computer calls it the best budget monitor, and Type-C Tech Reviews finds blacks closer to an OLED than an IPS panel. Takes differ on dark scenes: Switch and Click says it beats an OLED in bright scenes but small shadows go greyish, and Leo Does Tech finds dark scenes worse than on an OLED, while IMartz narrowly prefers an IPS mini LED rival."
+   ],
+   "highlights": [
+    {
+     "text": "best budget monitor",
+     "tone": "pos"
+    },
+    {
+     "text": "blacks closer to an OLED than an IPS panel",
+     "tone": "pos"
+    },
+    {
+     "text": "small shadows go greyish",
+     "tone": "neg"
+    },
+    {
+     "text": "narrowly prefers an IPS mini LED rival",
+     "tone": "neg"
+    }
+   ]
+  },
+  "apple-studio-display-xdr": {
+   "paras": [
+    "It suits Mac users who edit photos or video, grade colour or design, and want much brighter HDR than the regular Apple Studio Display. Marques Brownlee finds far less blooming than the older 32-inch display, and ShortCircuit finds the HDR stunning but finds motion only fair and misses an on-screen menu. Takes differ on how much it matters: 壹加壹 finds the picture close to the regular model unless compared side by side, while Pete Matheson finds superb colour management but also bugs, chunky bezels and limited ports."
+   ],
+   "highlights": [
+    {
+     "text": "far less blooming",
+     "tone": "pos"
+    },
+    {
+     "text": "finds the HDR stunning",
+     "tone": "pos"
+    },
+    {
+     "text": "motion only fair",
+     "tone": "neg"
+    },
+    {
+     "text": "bugs, chunky bezels and limited ports",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-proart-pa278qv": {
+   "paras": [
+    "Reviewers suit it to anyone moving from a consumer monitor to colour work, with High Tech Point finding colours more vibrant and whites less yellow than on a calibrated gaming monitor. Mixed takes come from the IPS panel itself: Watts sees visible backlight bleed and off-black blacks, while Ricardo Costa sees no bleed at all and PC Monitors notes some clouding on the unit. Several reviewers call the speakers weak or poor and most agree it is not a gaming monitor, though 75 Hz felt fine to several."
+   ],
+   "highlights": [
+    {
+     "text": "moving from a consumer monitor to colour work",
+     "tone": "pos"
+    },
+    {
+     "text": "colours more vibrant and whites less yellow",
+     "tone": "pos"
+    },
+    {
+     "text": "visible backlight bleed and off-black blacks",
+     "tone": "neg"
+    },
+    {
+     "text": "call the speakers weak or poor",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-proart-pa27jcv": {
+   "paras": [
+    "Reviewers like the sharp 5K text, the very good colour, and the ports and KVM at this class of monitor, with Kyle Erickson, Craig Neidel, Fabio Porta and Tech Steve the most positive. Mixed takes come from the panel: Jerry Schulze and iXBT.com stress backlight bleed and edge glow on black, and Kyle Erickson found corner bleed a touch worse than on the Studio Display. Reviewers also fault the plastic body and weak speakers, and several see the matte coating as a trade of reflections for a slightly grainy look."
+   ],
+   "highlights": [
+    {
+     "text": "sharp 5K text",
+     "tone": "pos"
+    },
+    {
+     "text": "ports and KVM",
+     "tone": "pos"
+    },
+    {
+     "text": "backlight bleed and edge glow on black",
+     "tone": "neg"
+    },
+    {
+     "text": "plastic body and weak speakers",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-proart-pa32ucdm": {
+   "paras": [
+    "Reviewers like it for SDR editing and grading, with colour that matches phones once calibrated, and HDTVTest and Simone Cioè point to the even panel and steady colour at an angle. Mixed takes come from calibration: CineD measured accuracy drifting to a Delta E near 3 after three months, and Danny Gan found colours desaturated on a Mac until sRGB was picked. Jerry Schulze found the two fans hard to ignore, while Danny Gan did not find the fan audible."
+   ],
+   "highlights": [
+    {
+     "text": "SDR editing and grading",
+     "tone": "pos"
+    },
+    {
+     "text": "even panel and steady colour at an angle",
+     "tone": "pos"
+    },
+    {
+     "text": "accuracy drifting to a Delta E near 3",
+     "tone": "neg"
+    },
+    {
+     "text": "hard to ignore",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-rog-strix-oled-xg27acdng": {
+   "paras": [
+    "Reviewers like it as a fast 1440p QD OLED for gaming, with deep blacks, strong colour, very low input lag and a USB-C port with a KVM switch. Opinions split on text: RTINGS Computer, Monitors Unboxed and TechBroll see fringing or softer text than an LCD or older WOLED, while Type-C Tech Reviews calls text clarity a non-issue. Black frame insertion earns little love from most reviewers, and several want a dim room because bright light lifts the blacks."
+   ],
+   "highlights": [
+    {
+     "text": "deep blacks, strong colour",
+     "tone": "pos"
+    },
+    {
+     "text": "very low input lag",
+     "tone": "pos"
+    },
+    {
+     "text": "fringing or softer text than an LCD",
+     "tone": "neg"
+    },
+    {
+     "text": "bright light lifts the blacks",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-rog-strix-oled-xg27aqdmg": {
+   "paras": [
+    "Reviewers like it for gamers who want a glossy OLED and can control room lighting, with deep blacks, very fast motion and HDR that works without much tweaking. Mixed takes come from text and screen quirks: Monitors Unboxed calls text clarity weak and burn-in a risk, so it suits games and video more than desktop work, while Techolay got acceptable text after lowering the vivid pixel setting and using a font smoothing program. TotallydubbedHD saw tone shifts while scrolling video and thin lines when the menu opened on a review sample, and three reviewers miss USB-C, two of them noting HDMI is capped at 144 Hz."
+   ],
+   "highlights": [
+    {
+     "text": "glossy OLED",
+     "tone": "pos"
+    },
+    {
+     "text": "very fast motion",
+     "tone": "pos"
+    },
+    {
+     "text": "calls text clarity weak",
+     "tone": "neg"
+    },
+    {
+     "text": "miss USB-C",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-rog-strix-oled-xg27aqdmgr": {
+   "paras": [
+    "Reviewers like the true black glossy finish, accurate colour and punchy HDR, and some call it a good all-rounder for people moving to OLED. Takes are mixed on text fringing, reflections in bright rooms and banding: DreamX3m found much cleaner grey uniformity than the ASUS ROG Strix OLED XG27AQWMG but more text fringing, IMartz saw banding that improved after pixel cleaning, and DiTech saw almost none."
+   ],
+   "highlights": [
+    {
+     "text": "true black glossy finish",
+     "tone": "pos"
+    },
+    {
+     "text": "accurate colour",
+     "tone": "pos"
+    },
+    {
+     "text": "reflections in bright rooms",
+     "tone": "neg"
+    },
+    {
+     "text": "more text fringing",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-rog-strix-oled-xg27aqwmg": {
+   "paras": [
+    "Reviewers like it for the true black glossy coating, deep blacks and strong brightness, and Wired Hardware is happy using it for games and PenguinTech for work and games. Text gets mixed takes: LiveComputer finds it slightly less crisp than a good IPS and RTINGS Computer sees fringing from the white subpixel, while PenguinTech finds it as clean as an old VA panel. Vertical gray banding is the main disagreement, absent on Hathos's unit and almost absent on PenguinTech's, faint for UlerSakti, and still there after over 100 pixel refreshes for DreamX3m."
+   ],
+   "highlights": [
+    {
+     "text": "true black glossy coating",
+     "tone": "pos"
+    },
+    {
+     "text": "deep blacks",
+     "tone": "pos"
+    },
+    {
+     "text": "fringing from the white subpixel",
+     "tone": "neg"
+    },
+    {
+     "text": "Vertical gray banding",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-rog-strix-oled-xg27ucdmg": {
+   "paras": [
+    "Reviewers like it most for gaming and mixed use where 4K sharpness at 27 inches matters, with deep blacks, bright colours and extras such as the KVM, USB-C charging and proximity sensor. Mixed takes come from the panel: 4k-monitors, Lord Civick and Denki report a purple or reddish tint, and Denki also notes reflections, so colour-critical work needs testing or calibration first. Monitors Unboxed found it keeps most of the ASUS ROG Swift OLED PG27UCDM's features and named it the best value 27-inch 4K OLED, while GG_Sheed found the step up from 1440p smaller than expected."
+   ],
+   "highlights": [
+    {
+     "text": "4K sharpness at 27 inches",
+     "tone": "pos"
+    },
+    {
+     "text": "deep blacks",
+     "tone": "pos"
+    },
+    {
+     "text": "a purple or reddish tint",
+     "tone": "neg"
+    },
+    {
+     "text": "the best value 27-inch 4K OLED",
+     "tone": "pos"
+    }
+   ]
+  },
+  "asus-rog-strix-oled-xg32ucwmg": {
+   "paras": [
+    "Reviewers like it most for dim or controlled rooms where deep blacks and a clear glossy finish matter, and Monitors Unboxed called it the best 32-inch 4K W OLED yet. Mixed takes come from lighting and competitive play: Rob Everhard found small reflections tiring and harder to track in shooters, and Brian Mads warned that glare in a bright room is very distracting. Lord Civick found the QD OLED ASUS ROG Swift OLED PG32UCDM more vibrant in HDR, while The Display Guy found this one handles ambient light far better than QD OLED."
+   ],
+   "highlights": [
+    {
+     "text": "deep blacks",
+     "tone": "pos"
+    },
+    {
+     "text": "the best 32-inch 4K W OLED yet",
+     "tone": "pos"
+    },
+    {
+     "text": "small reflections tiring",
+     "tone": "neg"
+    },
+    {
+     "text": "glare in a bright room is very distracting",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-rog-swift-oled-pg27aqdp": {
+   "paras": [
+    "It suits competitive players with a PC fast enough to use 480 Hz, and reviewers like the sharp 1440p picture and very clean motion. Mixed takes come from the matte coating, which Monitors Unboxed finds divisive and BadSeed Tech calls a pity, and from VRR flicker, which 4k-monitors finds noticeable while Monitors Unboxed sees it only in the occasional menu or loading screen. Biley prefers a TN monitor for competitive play and dislikes the stand, while Monitors Unboxed rates it the best for competitive gaming but pricey."
+   ],
+   "highlights": [
+    {
+     "text": "very clean motion",
+     "tone": "pos"
+    },
+    {
+     "text": "sharp 1440p picture",
+     "tone": "pos"
+    },
+    {
+     "text": "VRR flicker",
+     "tone": "neg"
+    },
+    {
+     "text": "matte coating",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-rog-swift-oled-pg27aqwp-w": {
+   "paras": [
+    "Reviewers who play fast competitive games like it most: DaVeed Lvl finds the motion clarity makes aiming easier, and The Display Guy calls the glossy coating the clearest 1440p OLED they have seen, with the best ambient light handling. Mixed takes come from grey uniformity, where Viktor's Reality still sees faint vertical banding after about 20 pixel cleanings and Johnny McPro sees stepping in near-white greys and a weaker showing in dark scenes. 눈쟁이 and GamingGear find 720 Hz at lower resolution not worth using, The Display Guy would not use it either, and 눈쟁이 points to the ASUS ROG Strix OLED XG27AQDPG for those weighing cost."
+   ],
+   "highlights": [
+    {
+     "text": "motion clarity makes aiming easier",
+     "tone": "pos"
+    },
+    {
+     "text": "best ambient light handling",
+     "tone": "pos"
+    },
+    {
+     "text": "faint vertical banding",
+     "tone": "neg"
+    },
+    {
+     "text": "not worth using",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-rog-swift-oled-pg27ucdm": {
+   "paras": [
+    "Reviewers like it most for gaming, especially fast shooters, where sharp text and detail at 163 pixels per inch, deep blacks and smooth 240 Hz motion stand out. Mixed takes come from the screen and brightness: Monitors Unboxed notes that reflections lift blacks to grey in bright rooms and calls it excellent but not a revolutionary step over the ASUS ROG Swift OLED PG32UCDM, while optimum measured only 236 nits. The proximity sensor also splits opinion, as Monsieur Pixel and WGC find it sometimes turns the screen off, and 123myIT finds it bad for gaming."
+   ],
+   "highlights": [
+    {
+     "text": "sharp text and detail",
+     "tone": "pos"
+    },
+    {
+     "text": "deep blacks",
+     "tone": "pos"
+    },
+    {
+     "text": "reflections lift blacks to grey",
+     "tone": "neg"
+    },
+    {
+     "text": "sometimes turns the screen off",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-rog-swift-oled-pg32ucdm3": {
+   "paras": [
+    "Reviewers like it most for the black shield film, which cuts the purple tint and lifts blacks in bright rooms, along with very low latency, clear motion and accurate colour. Mixed takes come from how big the step is: Monitors Unboxed calls it better than the original but not by much, The Display Guy would wait before upgrading from the ASUS ROG Swift OLED PG32UCDM, and Landon In A PC still calls it the best 4K 240 Hz monitor out. Several also dislike the wide stand and the missing rotation."
+   ],
+   "highlights": [
+    {
+     "text": "very low latency",
+     "tone": "pos"
+    },
+    {
+     "text": "cuts the purple tint",
+     "tone": "pos"
+    },
+    {
+     "text": "better than the original but not by much",
+     "tone": "neg"
+    },
+    {
+     "text": "dislike the wide stand",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dell-s3225qc": {
+   "paras": [
+    "Reviewers like the deep blacks, vivid colour and loud five-speaker bar, and it suits people who use one cable with a laptop for work, films and some gaming. The speakers split opinion, as Jon Rettinger and Full Transparency rate them the best they have heard on a monitor, while 車とガジェット - フロムモリーTV found them thin and harsh until tuning an equaliser. Inputs are the main complaint, with Level1Techs missing a native DisplayPort input and Full Transparency finding too few ports."
+   ],
+   "highlights": [
+    {
+     "text": "deep blacks",
+     "tone": "pos"
+    },
+    {
+     "text": "vivid colour",
+     "tone": "pos"
+    },
+    {
+     "text": "thin and harsh",
+     "tone": "neg"
+    },
+    {
+     "text": "too few ports",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dell-ultrasharp-u2725qe": {
+   "paras": [
+    "Reviewers like it for Mac and hybrid work, where one Thunderbolt cable and 120 Hz match a MacBook Pro screen. Opinions split on picture and build: RTINGS Computer found blacks looking gray and HDR dimming that blooms, 小雪人评测 measured poor brightness uniformity, and both noted a stand that wobbles. Created Tech and エガワ egawachannel found the 8 ms response too slow for fast games."
+   ],
+   "highlights": [
+    {
+     "text": "one Thunderbolt cable",
+     "tone": "pos"
+    },
+    {
+     "text": "120 Hz",
+     "tone": "pos"
+    },
+    {
+     "text": "blacks looking gray",
+     "tone": "neg"
+    },
+    {
+     "text": "stand that wobbles",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dell-ultrasharp-u3225qe": {
+   "paras": [
+    "Reviewers like it most for office and creative work, citing the 3000:1 contrast, colour that matches a calibration, and a hub with 140 W Thunderbolt charging and KVM. Opinions split on the panel: Ready Computer One saw a purple fringe at the edges and warmer whites, Ruslan Tulupov liked the eye comfort and Gaming Minimalist YAIBA the blacks, while RTINGS Computer found grey blacks and Full Transparency and Ruslan Tulupov saw visible IPS glow in the dark. The response time is the shared weak spot, with Full Transparency and Drew Geraci calling it fine for casual gaming only."
+   ],
+   "highlights": [
+    {
+     "text": "140 W Thunderbolt charging",
+     "tone": "pos"
+    },
+    {
+     "text": "colour that matches a calibration",
+     "tone": "pos"
+    },
+    {
+     "text": "visible IPS glow",
+     "tone": "neg"
+    },
+    {
+     "text": "the shared weak spot",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dell-ultrasharp-u4025qw": {
+   "paras": [
+    "Reviewers like it for editing and productivity work on a Mac or PC, naming the sharp 5K text, factory colour, the Thunderbolt hub and the KVM most often. Dave's Garage and TechSite both note that 5K at 120 Hz needs a recent Mac, and Dave's Garage found the display software flaky. Mixed takes come from HDR and games: Drew Geraci and Matt WhoisMatt Johnson find HDR 600 short for HDR work, and KTZ Systems says fast shooters need another screen while TechSite finds it not for esports, while ワタナベカズマサ finds motion fine in games."
+   ],
+   "highlights": [
+    {
+     "text": "the sharp 5K text",
+     "tone": "pos"
+    },
+    {
+     "text": "the Thunderbolt hub and the KVM",
+     "tone": "pos"
+    },
+    {
+     "text": "HDR 600 short for HDR work",
+     "tone": "neg"
+    },
+    {
+     "text": "fast shooters need another screen",
+     "tone": "neg"
+    }
+   ]
+  },
+  "gigabyte-aorus-fo32u2p": {
+   "paras": [
+    "It suits players with a strong graphics card who want a fast 4K OLED with plenty of extras: 1 Up Nerdcore names it the top choice of the OLEDs reviewed that year, and Level1Techs measures input latency of around 2 ms at 240 Hz. Mixed takes come from room light and setup, where Hindustan Times Tech warns of a strong magenta tint and heavy reflections, Monitors Unboxed finds reflections lift blacks to grey in bright rooms, and BadSeed Tech finds HDR tricky until a hidden setting is changed. Monitors Unboxed also finds the default wide gamut mode oversaturated, while Xtian C and Hindustan Times Tech find colour accuracy strong."
+   ],
+   "highlights": [
+    {
+     "text": "top choice of the OLEDs reviewed",
+     "tone": "pos"
+    },
+    {
+     "text": "input latency of around 2 ms",
+     "tone": "pos"
+    },
+    {
+     "text": "reflections lift blacks to grey",
+     "tone": "neg"
+    },
+    {
+     "text": "strong magenta tint",
+     "tone": "neg"
+    }
+   ]
+  },
+  "gigabyte-mo27q28g": {
+   "paras": [
+    "It suits gamers who want OLED blacks with brighter HDR than older panels, and two reviewers call it good value, with Tech_Sama saying it is the best OLED around for the money and Monitors Unboxed finding HDR brighter and more consistent than 280 Hz QD-OLEDs. Mixed takes come from the panel and coating: RTINGS Computer and GLITCHED both report dark banding, The Display Guy and TFTCentral find the matte finish grainy next to glossy, and several reviewers tested updated firmware because launch firmware had HDR problems. Against the ASUS ROG Strix OLED XG27AQWMG, Monitors Unboxed prefers the glossy look but not the extra cost."
+   ],
+   "highlights": [
+    {
+     "text": "brighter and more consistent",
+     "tone": "pos"
+    },
+    {
+     "text": "best OLED around for the money",
+     "tone": "pos"
+    },
+    {
+     "text": "dark banding",
+     "tone": "neg"
+    },
+    {
+     "text": "matte finish grainy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lg-ultragear-27gx700a-b": {
+   "paras": [
+    "Most reviewers like how bright it gets for an OLED, with Vi and ShortCircuit both pointing to strong HDR brightness figures, and several found text cleaner than on earlier OLEDs. Mixed takes come from gray banding and black crush in dark scenes, a matte coating The Display Guy found grainy while Pete Matheson liked it in a bright room, and colour accuracy that needs setup out of the box. Monitors Unboxed finds motion the same as the other 280 Hz tandem options and picks the Gigabyte MO27Q28G among matte models, while techless says it is barely different from 240 Hz models."
+   ],
+   "highlights": [
+    {
+     "text": "bright it gets for an OLED",
+     "tone": "pos"
+    },
+    {
+     "text": "cleaner than on earlier OLEDs",
+     "tone": "pos"
+    },
+    {
+     "text": "gray banding and black crush",
+     "tone": "neg"
+    },
+    {
+     "text": "matte coating The Display Guy found grainy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lg-ultragear-27gx790a-b": {
+   "paras": [
+    "Reviewers like it most for competitive shooters: Tech Jamo saw no ghosting, BigStuwop found the matte screen very clear, and RTINGS Computer measured near instant response. Mixed takes come from text and the matte coating, where RTINGS Computer and SML Tech EN find text softer than on a good IPS or LCD screen, IMartz finds the matte coating a bit blurrier, and SML Tech EN dislikes static work screens on an OLED. 눈쟁이 and 퀘이사존 QUASARZONE both measured SDR brightness near 250 to 265 nits, which the first finds a little dark for gaming and the second low for bright content."
+   ],
+   "highlights": [
+    {
+     "text": "saw no ghosting",
+     "tone": "pos"
+    },
+    {
+     "text": "near instant response",
+     "tone": "pos"
+    },
+    {
+     "text": "find text softer",
+     "tone": "neg"
+    },
+    {
+     "text": "low for bright content",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lg-ultragear-32gs95ue-b": {
+   "paras": [
+    "Reviewers like it most as one monitor for editing, work and competitive games, with the dual mode, the stand and the speakers coming up often. Opinions split on the dual mode itself: optimum and Sara's Tech lean on the 480 Hz mode, while Daniel Owen did not feel any better at competitive games and leaves it off. Several reviewers also find 1080p on 32 inches rough, and EIGA finds text soft and the idle fan audible."
+   ],
+   "highlights": [
+    {
+     "text": "one monitor for editing, work and competitive games",
+     "tone": "pos"
+    },
+    {
+     "text": "leaves it off",
+     "tone": "neg"
+    },
+    {
+     "text": "finds text soft",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lg-ultragear-34gs95qe-b": {
+   "paras": [
+    "Reviewers like it for gaming: motion is very fast, colour is vivid, and the picture holds up from the side. techless measured it as the brightest OLED they had tested, while 1 Up Nerdcore and moreleTV both flag strong text fringing, and FIRE WOLF TECH and SimplyPops saw a slight fuzziness in text. The 800R curve also splits opinion, Tech Jamo and ScorpioTech both dislike the headphone jack position, and moreleTV does not recommend it for a PS5 because the image stretches."
+   ],
+   "highlights": [
+    {
+     "text": "motion is very fast",
+     "tone": "pos"
+    },
+    {
+     "text": "brightest OLED they had tested",
+     "tone": "pos"
+    },
+    {
+     "text": "strong text fringing",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lg-ultragear-39gs95qe-b": {
+   "paras": [
+    "Reviewers like it most for gaming and sim racing, where the 800R curve and very fast response stand out, and most also like the matte coating in bright rooms. Text clarity is the main split, from slight fringing for Geek Street to abysmal for BitVik, and Geek Street points to LG UltraGear 32GS95UE-B while PC Builder Bangladesh points to LG UltraGear 34GS95QE-B as the better pick for daily work. Monitors Unboxed and САМСОН end up mixed, the first over text and an aggressive curve, the second because HDR looks washed out in many games."
+   ],
+   "highlights": [
+    {
+     "text": "very fast response",
+     "tone": "pos"
+    },
+    {
+     "text": "matte coating in bright rooms",
+     "tone": "pos"
+    },
+    {
+     "text": "abysmal for BitVik",
+     "tone": "neg"
+    },
+    {
+     "text": "HDR looks washed out in many games",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lg-ultragear-39gx950b-b": {
+   "paras": [
+    "Reviewers like it for sharp 5K2K text at 143 PPI, deep blacks and an anti-glare coating that copes with bright rooms, and SpawnPoiint and RTINGS Computer both prefer it to a QD-OLED for blacks in a lit room. Johnny McPro is more mixed, preferring the Alienware AW3926QW and finding this one fussier to set up between SDR and HDR. IMartz and RTINGS Computer both measured HDR peaks below the advertised figure and saw VRR flicker in dark scenes."
+   ],
+   "highlights": [
+    {
+     "text": "sharp 5K2K text at 143 PPI",
+     "tone": "pos"
+    },
+    {
+     "text": "deep blacks",
+     "tone": "pos"
+    },
+    {
+     "text": "HDR peaks below the advertised figure",
+     "tone": "neg"
+    },
+    {
+     "text": "VRR flicker in dark scenes",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lg-ultragear-45gx950a-b": {
+   "paras": [
+    "Reviewers mostly like it as an immersive gaming screen, with the 5K 2K panel making text clearer than older 45 inch OLEDs and the dual mode giving 330 Hz at a lower resolution. Criticism centres on the 800R curve, which Monitors Unboxed finds too strong for desktop work and Created Tech says eats desk depth, and on the matte coating, which The Display Guy says hurts clarity and contrast. HDR also splits opinion, since HDTVTest finds accurate tracking and top peak brightness cannot be had together while RTINGS Computer finds HDR makes small highlights pop."
+   ],
+   "highlights": [
+    {
+     "text": "immersive gaming screen",
+     "tone": "pos"
+    },
+    {
+     "text": "clearer than older 45 inch OLEDs",
+     "tone": "pos"
+    },
+    {
+     "text": "too strong for desktop work",
+     "tone": "neg"
+    },
+    {
+     "text": "hurts clarity and contrast",
+     "tone": "neg"
+    }
+   ]
+  },
+  "msi-mpg-272urx-qd-oled": {
+   "paras": [
+    "Reviewers mostly like it as a sharp 27 inch screen for gaming, with Technopat and Robeytech calling text clear thanks to the pixel density and KitGuruTech finding factory colour and gamma near perfect. Criticism centres on HDR, where The Display Guy and IMartz both see accuracy drop as the bright area grows, and on blacks that look grayish in bright rooms. Monitors Unboxed prefers ASUS ROG Swift OLED PG27UCDM for its extra features."
+   ],
+   "highlights": [
+    {
+     "text": "text clear thanks to the pixel density",
+     "tone": "pos"
+    },
+    {
+     "text": "factory colour and gamma near perfect",
+     "tone": "pos"
+    },
+    {
+     "text": "accuracy drop as the bright area grows",
+     "tone": "neg"
+    },
+    {
+     "text": "grayish in bright rooms",
+     "tone": "neg"
+    }
+   ]
+  },
+  "msi-mpg-321urx-qd-oled": {
+   "paras": [
+    "Reviewers suit it to gamers and mixed-use buyers who want a glossy, sharp 4K screen, and most like the deep blacks and sharp text. Mixed takes come from burn-in and brightness: Monitors Unboxed saw a faint centre line and taskbar wear after two years of heavy static use, while The Display Guy saw almost nothing in a year with protections off and Optima Labs saw no burn-in after about 3,000 hours. Макс Шелест puts SDR around 250 nits and I'm CheCo Tech says 250 to 300, and TFTCentral says it tops out a little lower than some rivals."
+   ],
+   "highlights": [
+    {
+     "text": "deep blacks and sharp text",
+     "tone": "pos"
+    },
+    {
+     "text": "faint centre line",
+     "tone": "neg"
+    },
+    {
+     "text": "SDR around 250 nits",
+     "tone": "neg"
+    }
+   ]
+  },
+  "msi-mpg-341cqr-qd-oled-x36": {
+   "paras": [
+    "Reviewers mostly like the cleaner text from the new RGB stripe layout and the reduced purple tint, with KitGuruTech finding text hardly distinguishable from an LCD and Jon Rettinger seeing no rainbow fringing. Monitors Unboxed, KitGuruTech and IMartz say blacks still trail glossy or tandem OLED panels in bright rooms. HDR draws the most mixed takes, since HDTVTest finds the peak and boost modes brighter than reference, while PC Centric and DiTech note variable refresh flicker or firmware roughness."
+   ],
+   "highlights": [
+    {
+     "text": "cleaner text from the new RGB stripe layout",
+     "tone": "pos"
+    },
+    {
+     "text": "reduced purple tint",
+     "tone": "pos"
+    },
+    {
+     "text": "blacks still trail",
+     "tone": "neg"
+    },
+    {
+     "text": "brighter than reference",
+     "tone": "neg"
+    }
+   ]
+  },
+  "samsung-odyssey-neo-g9-57": {
+   "paras": [
+    "Reviewers like it as a huge, immersive screen for multitasking, editing and games, and 大狸子切切裡 Cherry OFFICIAL CHANNEL calls its HDR a highlight. Jesse Chen and The Display Guy both see the matte finish as a drawback, and Boosted Media misses OLED contrast. Tecnonauta and Boosted Media could not get past 120 Hz at full resolution with their setups, which fits the warning from several reviewers that it is hard to run."
+   ],
+   "highlights": [
+    {
+     "text": "huge, immersive screen",
+     "tone": "pos"
+    },
+    {
+     "text": "HDR a highlight",
+     "tone": "pos"
+    },
+    {
+     "text": "matte finish as a drawback",
+     "tone": "neg"
+    }
+   ]
+  },
+  "samsung-odyssey-oled-g8-g81sf": {
+   "paras": [
+    "It suits gamers who also work on it, especially in a bright room where the matte, glare-free coating helps. Geek Street and Spider's Web TV like the clear motion and dark-scene detail, and ShortCircuit measured input lag around half a millisecond. Full Transparency gives the mixed take: it likes the picture but points to DisplayPort 1.4 while rivals offer 2.1, and Geek Street and PC Centric both notice a subtle grain on whites."
+   ],
+   "highlights": [
+    {
+     "text": "input lag around half a millisecond",
+     "tone": "pos"
+    },
+    {
+     "text": "dark-scene detail",
+     "tone": "pos"
+    },
+    {
+     "text": "DisplayPort 1.4 while rivals offer 2.1",
+     "tone": "neg"
+    },
+    {
+     "text": "subtle grain on whites",
+     "tone": "neg"
+    }
+   ]
+  }
  }
 }
