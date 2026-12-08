@@ -38,12 +38,16 @@ const AUDIO_ATTRS = [["bass", "Bass"], ["mids", "Mids"], ["treble", "Treble"], [
  *  the shoe in use. "Energy" is bounce and responsiveness; "Grip" is outsole traction on road or trail. */
 const RUNNING_ATTRS = [["cushion", "Cushion"], ["energy", "Energy"], ["stability", "Stability"], ["fit", "Fit"], ["traction", "Grip"],
   ["weight", "Weight"], ["durability", "Durability"], ["value", "Value"]] as const;
+/** CameraRecs' words (the camera card brief, 2026-12-09): how the reviewer rated the camera in use. "Image" is stills image
+ *  quality and colour; "Low light" is high ISO and noise; "Stabilisation" is IBIS or the gimbal/digital kind on action cameras. */
+const CAMERA_ATTRS = [["image", "Image"], ["autofocus", "Autofocus"], ["video", "Video"], ["lowlight", "Low light"],
+  ["stabilisation", "Stabilisation"], ["handling", "Handling"], ["portability", "Portability"], ["battery", "Battery"], ["value", "Value"]] as const;
 export type AttrKey = (typeof PICKLEBALL_ATTRS)[number][0] | (typeof SKIN_ATTRS)[number][0] | (typeof PADEL_ATTRS)[number][0]
   | (typeof LAPTOP_ATTRS)[number][0] | (typeof DISCGOLF_ATTRS)[number][0] | (typeof COFFEE_ATTRS)[number][0] | (typeof AUDIO_ATTRS)[number][0]
-  | (typeof RUNNING_ATTRS)[number][0];
+  | (typeof RUNNING_ATTRS)[number][0] | (typeof CAMERA_ATTRS)[number][0];
 /** Each site's attribute set (pickleball's paddle words unless a site has its own). */
 const SITE_ATTRS: Record<string, readonly (readonly [AttrKey, string])[]> = { skin: SKIN_ATTRS, padel: PADEL_ATTRS, laptop: LAPTOP_ATTRS,
-  discgolf: DISCGOLF_ATTRS, coffee: COFFEE_ATTRS, audio: AUDIO_ATTRS, running: RUNNING_ATTRS };
+  discgolf: DISCGOLF_ATTRS, coffee: COFFEE_ATTRS, audio: AUDIO_ATTRS, running: RUNNING_ATTRS, camera: CAMERA_ATTRS };
 export const attrsFor = (site: string): readonly (readonly [AttrKey, string])[] => SITE_ATTRS[site] ?? PICKLEBALL_ATTRS;
 /** The site's own set: NICHE is inlined at build (next.config env), so the browser cards get the same list (padel when unset,
  *  the niche default). */
@@ -306,7 +310,9 @@ const LIKE: Record<AttrKey, string> = { power: "Strong power", control: "Strong 
   bass: "Strong bass", mids: "Clear mids", treble: "Smooth treble", soundstage: "Wide soundstage", anc: "Strong noise cancelling",
   mic: "Clear mic",
   cushion: "Well cushioned", energy: "Bouncy and lively", stability: "Stable underfoot", fit: "Comfortable fit", traction: "Grips well",
-  weight: "Light on foot" };
+  weight: "Light on foot",
+  image: "Great image quality", autofocus: "Reliable autofocus", video: "Strong video", lowlight: "Good in low light",
+  stabilisation: "Steady stabilisation", handling: "Handles well" };
 const CONCERN: Record<AttrKey, string> = { power: "Low on power for some", control: "Harder to control for some", spin: "Less spin than some rivals",
   pop: "Muted pop for some", sweet: "Smaller sweet spot for some", comfort: "Firm on the arm for some", durability: "Durability doubts",
   maneuver: "Heavy or slow to move for some",
@@ -321,7 +327,9 @@ const CONCERN: Record<AttrKey, string> = { power: "Low on power for some", contr
   bass: "Bass gripes for some", mids: "Mids gripes for some", treble: "Harsh or dull treble for some", soundstage: "Narrow soundstage for some",
   anc: "Weaker noise cancelling for some", mic: "Weak mic for some",
   cushion: "Too firm or too soft for some", energy: "Flat ride for some", stability: "Unstable for some", fit: "Fit issues for some",
-  traction: "Slippery for some", weight: "Heavy for some" };
+  traction: "Slippery for some", weight: "Heavy for some",
+  image: "Image doubts for some", autofocus: "Autofocus misses for some", video: "Video limits for some", lowlight: "Noisy in low light for some",
+  stabilisation: "Shaky footage for some", handling: "Awkward handling for some" };
 /** Site wording where the shared phrase reads wrong (padel's "Easy on the arm" on a headphone). */
 const SITE_LIKE: Record<string, Partial<Record<AttrKey, string>>> = { audio: { comfort: "Comfortable", durability: "Built to last" } };
 const SITE_CONCERN: Record<string, Partial<Record<AttrKey, string>>> = { audio: { comfort: "Uncomfortable for some" } };
