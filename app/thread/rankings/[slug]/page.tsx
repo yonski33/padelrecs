@@ -1,10 +1,10 @@
 // Thread ranking page (Rankings Thread v2): no sort control; the ranking pills, the list (curated picks first on the site's own
 // lists), how players rate them, questions answered from this list's own data, and "See how you match" beside it.
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Shell } from "../../shell";
 import { threadRows, threadBoards, skinOf, audioOf } from "../../data";
-import { v3Site, v4Site } from "../../../../lib/thread/sites";
+import { v3Site, v4Site, SHORT_LIST_HOME } from "../../../../lib/thread/sites";
 import { V4RankList, type V4RankRow } from "../../live/ranking-v4";
 import { v4Shops } from "../../row-links";
 import { votePill, AUDIO_PILL_LABELS, SIMRACING_PILL_WORDS, SIMRACING_PILL_LABELS, PICKLEBALL_PILL_WORDS, PICKLEBALL_PILL_LABELS, DISCGOLF_PILL_LABELS, SKIN_PILL_WORDS, SKIN_PILL_LABELS } from "../../../../lib/thread/vote-pill";
@@ -123,7 +123,8 @@ export default async function ThreadRanking({ params }: P) {
   const { slug } = await params;
   const [lists, { rows, all, ctx }] = await Promise.all([threadRankings(), threadRows()]);
   const l = lists.find(x => x.slug === slug);
-  if (!l) notFound();
+  // A list too short to show right now goes to its category page (lib/thread/sites.ts SHORT_LIST_HOME), else a 404.
+  if (!l) { const home = SHORT_LIST_HOME[niche.id]?.[slug]; if (home) permanentRedirect(home); notFound(); }
   if (l.kids) return V3 ? <NeedHubV3 l={l} lists={lists}/> : <NeedHub l={l} lists={lists}/>;
   // Every list shows its full top 10 again (owner 2026-12-05: back from 5 to 10, so the level tabs have rows to filter).
   const list = l.ids.map(id => rows.get(id)!).filter(Boolean);

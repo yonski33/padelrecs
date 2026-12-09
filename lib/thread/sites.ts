@@ -19,6 +19,14 @@ export const ELBOW_SLUG = "best-padel-rackets-for-tennis-elbow";
 export const THREAD_MOVED: { from: string; to: string }[] = [
   { from: "/rankings/best-padel-rackets-for-sore-arms", to: `/rankings/${ELBOW_SLUG}` },
 ];
+/** A site's ranking pages that may be too short to show (fewer than 5 qualifying products): while a list doesn't show, its
+ *  address 308s to the category page instead of a 404, so search traffic to the live page keeps landing (owner 2026-12-09,
+ *  SleepRecs: Reddit-only products came off lists in the port). Once the list is long enough again, the ranking shows. */
+export const SHORT_LIST_HOME: Record<string, Record<string, string>> = {
+  sleep: { "best-mattresses": "/mattresses", "best-mattress-toppers": "/mattress-toppers", "best-pillows": "/pillows",
+    "best-sheets-and-bedding": "/sheets-and-bedding", "best-weighted-blankets": "/weighted-blankets",
+    "best-sleep-accessories": "/sleep-accessories", "best-bed-cooling-systems": "/bed-cooling" },
+};
 /** Optional accounts (#516, drizzle/0028): PadelRecs, PickleballRecs and SkinRecs (owner 2026-11-20: the same as padel;
  *  on skin the level and side fields are the review form's Skin type and Main concern; DiscGolfRecs
  *  (owner 2026-11-20): Level and Throw, RHBH and the like). A site here
