@@ -22,8 +22,8 @@ import { forSchema, migrationsTable } from "../db/migrations";
 import { slugify } from "../lib/slug";
 import { blogDomainVerdict } from "../lib/blog-domains";
 
-const SITES = new Set(["pickleball", "skin", "padel", "laptop", "discgolf", "coffee", "audio", "running", "monitor", "camera"]);
-if (!SITES.has(niche.id)) throw new Error(`Creator reviews are on PickleballRecs, SkinRecs, PadelRecs, LaptopRecs, DiscGolfRecs, CoffeeRecs, AudioRecs, RunningRecs, MonitorRecs and CameraRecs only: run with NICHE=pickleball, skin, padel, laptop, discgolf, coffee, audio, running, monitor or camera (got ${niche.id}).`);
+const SITES = new Set(["pickleball", "skin", "padel", "laptop", "discgolf", "coffee", "audio", "running", "monitor", "camera", "sleep"]);
+if (!SITES.has(niche.id)) throw new Error(`Creator reviews are on PickleballRecs, SkinRecs, PadelRecs, LaptopRecs, DiscGolfRecs, CoffeeRecs, AudioRecs, RunningRecs, MonitorRecs, CameraRecs and SleepRecs only: run with NICHE=pickleball, skin, padel, laptop, discgolf, coffee, audio, running, monitor, camera or sleep (got ${niche.id}).`);
 const LAPTOP = niche.id === "laptop";
 const S = niche.schema;
 const args = process.argv.slice(2), cmd = args[0];
@@ -71,7 +71,10 @@ const MONITOR_ATTR: Record<string, string> = Object.fromEntries(["picture", "hdr
  *  2026-12-09), same keys. */
 const CAMERA_ATTR: Record<string, string> = Object.fromEntries(["image", "autofocus", "video", "lowlight", "stabilisation", "handling",
   "portability", "battery", "value"].map(k => [k, k]));
-const ATTR = niche.id === "camera" ? CAMERA_ATTR : niche.id === "monitor" ? MONITOR_ATTR : niche.id === "coffee" ? COFFEE_ATTR : niche.id === "running" ? RUNNING_ATTR : niche.id === "skin" ? SKIN_ATTR : niche.id === "padel" ? PADEL_ATTR : niche.id === "discgolf" ? DISCGOLF_ATTR : niche.id === "audio" ? AUDIO_ATTR
+/** SleepRecs' attribute words (grok-share/jobs/sleep-batch/BRIEF.md, lib/thread/creators.ts SLEEP_ATTRS, 2026-12-09), same keys. */
+const SLEEP_ATTR: Record<string, string> = Object.fromEntries(["pressure", "support", "edge", "cooling", "motion", "comfort", "noise",
+  "durability", "value"].map(k => [k, k]));
+const ATTR = niche.id === "sleep" ? SLEEP_ATTR : niche.id === "camera" ? CAMERA_ATTR : niche.id === "monitor" ? MONITOR_ATTR : niche.id === "coffee" ? COFFEE_ATTR : niche.id === "running" ? RUNNING_ATTR : niche.id === "skin" ? SKIN_ATTR : niche.id === "padel" ? PADEL_ATTR : niche.id === "discgolf" ? DISCGOLF_ATTR : niche.id === "audio" ? AUDIO_ATTR
   : LAPTOP ? LAPTOP_ATTR : PICKLEBALL_ATTR;
 const WORDS = new Set(["Excellent", "Great", "Good", "Okay", "Weak"]);
 const STANCE: Record<string, "pos" | "mix" | "neg"> = { "Loved it": "pos", Mixed: "mix", "Not for me": "neg" };
@@ -100,7 +103,7 @@ async function loadInputs() {
   // Each site's own inputs: PickleballRecs the three paddle sweeps, TikTok and prices; SkinRecs one file per product (--skin).
   // LaptopRecs reads only its staged card files (--laptop); the other inputs belong to the pickleball sweeps.
   // DiscGolfRecs (2026-11-24) reads one file per disc too, in the skin shape (--skin <dir>).
-  const skinSite = niche.id === "skin" || niche.id === "discgolf" || niche.id === "audio" || niche.id === "running" || niche.id === "coffee" || niche.id === "monitor" || niche.id === "camera" || LAPTOP;
+  const skinSite = niche.id === "skin" || niche.id === "discgolf" || niche.id === "audio" || niche.id === "running" || niche.id === "coffee" || niche.id === "monitor" || niche.id === "camera" || niche.id === "sleep" || LAPTOP;
   const need = (n: string) => { const v = flag(n); if (!v) throw new Error(`--${n} is required`); return v; };
   const dir = async (d: string | undefined) => d ? Promise.all((await readdir(d)).filter(f => f.endsWith(".json") && !f.startsWith("tokens"))
     .map(async f => JSON.parse(await readFile(join(d, f), "utf8")))) : [];
@@ -111,7 +114,7 @@ async function loadInputs() {
   const staging = skinSite || cardsOnly ? { paddles: [] } : JSON.parse(await readFile(need("staging"), "utf8"));
   const verified = await dir(skinSite || cardsOnly ? flag("verified") : need("verified"));
   const tiktok = await dir(skinSite || cardsOnly ? flag("tiktok") : need("tiktok"));
-  const skin = niche.id === "skin" || niche.id === "discgolf" || niche.id === "audio" || niche.id === "running" || niche.id === "coffee" || niche.id === "monitor" || niche.id === "camera" ? await dir(need("skin")) : [];
+  const skin = niche.id === "skin" || niche.id === "discgolf" || niche.id === "audio" || niche.id === "running" || niche.id === "coffee" || niche.id === "monitor" || niche.id === "camera" || niche.id === "sleep" ? await dir(need("skin")) : [];
   const videoChannels: Record<string, string> = flag("video-channels") ? JSON.parse(await readFile(flag("video-channels")!, "utf8")) : {};
   const prices = flag("prices") || !(skinSite || cardsOnly) ? JSON.parse(await readFile(need("prices"), "utf8")) : { paddles: [], checked_date: null };
   const fixture: Fixture | null = flag("fixture") ? JSON.parse(await readFile(flag("fixture")!, "utf8")) : null;
@@ -194,7 +197,7 @@ function buildRows(inp: Awaited<ReturnType<typeof loadInputs>>, brandOf: (slug: 
       measured: r.skin_type ? { skin_type: r.skin_type } : r.measured ?? {}, also_url: r.also_url ?? null, version: r.version ?? null, edition: null,
       note: r.type === "long-term" ? "Long-term" : null, brand_tie: null, disclosure: r.disclosure ?? null,
       evidence_note: r.evidence_note ?? null, check_result: "checked", status: "live",
-      source: niche.id === "skin" ? "skin-creator-reviews 2026-11-22" : niche.id === "audio" ? "audio-creator-reviews 2026-11-28 (in-house Sonnet, passage check)" : niche.id === "running" ? "running-creator-reviews 2026-12-04 (API batch, transcripts)" : niche.id === "monitor" ? "monitor-creator-reviews 2026-12-08 (in-house Sonnet from transcripts, second checker)" : niche.id === "camera" ? "camera-creator-reviews 2026-12-09 (in-house Sonnet write, Opus full check, transcripts)" : niche.id === "coffee" ? "coffee-creator-reviews 2026-12-05 (API batch Haiku write+check, transcripts)" : niche.id === "discgolf" ? "discgolf-creator-reviews 2026-11-24 (API batch recheck)" : niche.id === "padel" ? "padel-creator-reviews 2026-11-23 (API batch, transcripts)" : "pb-creator-reviews-51-80 2026-11-23",
+      source: niche.id === "skin" ? "skin-creator-reviews 2026-11-22" : niche.id === "audio" ? "audio-creator-reviews 2026-11-28 (in-house Sonnet, passage check)" : niche.id === "running" ? "running-creator-reviews 2026-12-04 (API batch, transcripts)" : niche.id === "monitor" ? "monitor-creator-reviews 2026-12-08 (in-house Sonnet from transcripts, second checker)" : niche.id === "sleep" ? "sleep-creator-reviews 2026-12-09 (in-house Sonnet write, Opus full check, transcripts)" : niche.id === "camera" ? "camera-creator-reviews 2026-12-09 (in-house Sonnet write, Opus full check, transcripts)" : niche.id === "coffee" ? "coffee-creator-reviews 2026-12-05 (API batch Haiku write+check, transcripts)" : niche.id === "discgolf" ? "discgolf-creator-reviews 2026-11-24 (API batch recheck)" : niche.id === "padel" ? "padel-creator-reviews 2026-11-23 (API batch, transcripts)" : "pb-creator-reviews-51-80 2026-11-23",
       key_point: kp ? (/[.!?]$/.test(kp) ? kp : `${kp}.`) : null, created_at: now, updated_at: now });
   }
   // LaptopRecs (2026-11-24): the staged laptop cards, each with the config the reviewer tested (drizzle/0041). Its key points

@@ -18,7 +18,7 @@ export const PART_TAGS: Record<SleepPart, { pos: string[]; neg: string[] }> = {
 };
 const PARTS = Object.keys(PART_TAGS) as SleepPart[];
 /** The creator card attribute keys (lib/thread/creators.ts SLEEP_ATTRS) behind each part. */
-const ATTR_PART: Partial<Record<string, SleepPart>> = { pressure: "relief", support: "support", cooling: "cool", motion: "motion", durability: "durable", value: "value" };
+const ATTR_PART: Partial<Record<string, SleepPart>> = { pressure: "relief", support: "support", edge: "support", cooling: "cool", motion: "motion", durability: "durable", value: "value" };
 /** A reviewer's word as a 0-100 score (lib/thread/creators.ts WORDS). */
 const WORD_SCORE: Record<string, number> = { Excellent: 100, Great: 85, Good: 65, Okay: 40, Weak: 10 };
 /** Smoothing: every part starts as if one voice said "fine" (50), so one tag never decides it. */
