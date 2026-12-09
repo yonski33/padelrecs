@@ -72,11 +72,11 @@ export const ATTRS: readonly (readonly [AttrKey, string])[] = attrsFor(process.e
 /** The heading over the per-attribute words ("How it plays"), per site. */
 const HOW_TITLE: Record<string, string> = { skin: "How it works", laptop: "How it holds up", discgolf: "How it flies", coffee: "How it works",
   audio: "How it sounds", running: "How it runs",
-  monitor: "How it looks", keyboard: "How it types" };
+  monitor: "How it looks", keyboard: "How it types", sleep: "How it sleeps" };
 export const howTitleFor = (site: string) => HOW_TITLE[site] ?? "How it plays";
 /** The fewest rated traits a page needs before the row shows (owner 2026-11-27: disc golf shows it only with 3 or more, so
  *  thin one- or two-word rows stay off). */
-const HOW_MIN: Record<string, number> = { discgolf: 3, coffee: 3, audio: 3, running: 3, monitor: 3, keyboard: 3 };
+const HOW_MIN: Record<string, number> = { discgolf: 3, coffee: 3, audio: 3, running: 3, monitor: 3, keyboard: 3, sleep: 3 };
 export const howMinFor = (site: string) => HOW_MIN[site] ?? 1;
 export type Stance = "pos" | "mix" | "neg";
 export const STANCE_LABEL: Record<Stance, string> = { pos: "Loved it", mix: "Mixed", neg: "Not for me" };
