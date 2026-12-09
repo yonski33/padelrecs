@@ -30,6 +30,8 @@ import { CoffeeFitCard } from "./live/coffee-match";
 import { KeyboardFitCard } from "./live/keyboard-match";
 import { MonitorFitCard } from "./live/monitor-match";
 import { CameraFitCard } from "./live/camera-match";
+import { SleepFitCard } from "./live/sleep-match";
+import { FragranceFitCard } from "./live/fragrance-match";
 import { ClimbingFitCard } from "./live/climbing-match";
 import { NewerVersion } from "./newer-version";
 import { padelListData } from "./padel-list-data";
@@ -118,6 +120,10 @@ const KB = niche.id === "keyboard";
 const MN = niche.id === "monitor";
 /** CameraRecs (2026-12-04, the redesign port): MonitorRecs' rules, with its own quick match (live/camera-match.tsx). */
 const CA = niche.id === "camera";
+/** SleepRecs (2026-12-09, the redesign port): CoffeeRecs' rules, with its own quick match (live/sleep-match.tsx). */
+const SL = niche.id === "sleep";
+/** FragranceRecs (2026-12-10, the redesign port): SleepRecs' rules, with its own quick match (live/fragrance-match.tsx). */
+const FR = niche.id === "fragrance";
 /** ClimbingRecs (2026-12-09, the redesign port): CameraRecs' rules, with its own quick match (live/climbing-match.tsx). */
 const CL = niche.id === "climbing";
 /** AudioRecs on the creator page (2026-11-28): no fit card yet (its quick match lives on the home), its category as the tag. */
@@ -129,7 +135,9 @@ const RN = niche.id === "running";
  *  votes only, like AudioRecs and RunningRecs; it keeps its own coffee fit card in the fit row. */
 /** KeyboardRecs on this page (2026-12-08): its rows' pos/mix/neg come from the Reddit sweeps too, so it counts real site votes
  *  only; it keeps its own keyboard fit card in the fit row. */
-const SWEPT = AU || RN || CF || KB;
+/** SleepRecs (2026-12-09): its rows' pos/mix/neg come from the Reddit sweeps too, so it counts real site votes only. */
+/** FragranceRecs (2026-12-10): its rows' pos/mix/neg come from the Reddit sweeps too, so it counts real site votes only. */
+const SWEPT = AU || RN || CF || KB || SL || FR;
 const CONFIGS = configSite(niche.id);
 /** PadelRecs (2026-11-24, onto this page from its v7b racket page): the padel shops' own prices in the price box (lib/padel-offers.ts, from
  *  padelrecs.creator_prices since 2026-11-26), the Follow button in the head and the member stories that name the racket. */
@@ -248,6 +256,15 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
   const caAll = CA ? ((await padelListData()).camera ?? []).filter(w => w.category === r.shape && (w.id === r.id || rowMap.get(w.id)?.current !== false)) : [];
   const caWire = caAll.some(w => w.id === r.id) ? caAll : [];
   const caLinks = Object.fromEntries(caWire.flatMap(w => { const t = rowMap.get(w.id); return t ? [[w.id, { name: t.name, href: t.href }]] : []; }));
+  // SleepRecs' fit check: the same, with the products of this one's category.
+  const slAll = SL ? ((await padelListData()).sleep ?? []).filter(w => w.category === r.shape && (w.id === r.id || rowMap.get(w.id)?.current !== false)) : [];
+  const slWire = slAll.some(w => w.id === r.id) ? slAll : [];
+  const slLinks = Object.fromEntries(slWire.flatMap(w => { const t = rowMap.get(w.id); return t ? [[w.id, { name: t.name, href: t.href }]] : []; }));
+  // FragranceRecs' fit check: the same, with the fragrances sold for the same people, unisex ones included (a unisex one
+  // compares with all).
+  const frAll = FR ? ((await padelListData()).fragrance ?? []).filter(w => (w.category === r.shape || w.category === "Unisex" || r.shape === "Unisex") && (w.id === r.id || rowMap.get(w.id)?.current !== false)) : [];
+  const frWire = frAll.some(w => w.id === r.id) ? frAll : [];
+  const frLinks = Object.fromEntries(frWire.flatMap(w => { const t = rowMap.get(w.id); return t ? [[w.id, { name: t.name, href: t.href }]] : []; }));
   // ClimbingRecs' fit check: the same, with the products of this one's category.
   const clAll = CL ? ((await padelListData()).climbing ?? []).filter(w => w.category === r.shape && (w.id === r.id || rowMap.get(w.id)?.current !== false)) : [];
   const clWire = clAll.some(w => w.id === r.id) ? clAll : [];
@@ -334,7 +351,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
     voteLean(traitGroup(await traitCounts(), r.id, "plays_like"))) : style;
   const level = PB ? levelTag(row?.best) : row?.best?.split(",")[0]?.replace(/\s*(→|->)\s*/g, " to ").trim() ?? null;
   const tags = (SKIN ? [r.shape, skinAttrs?.facts.fragrance_free === "free" ? "Fragrance free" : null, skinTex ? `${skinTex} texture` : null]
-    : PLAIN || LT || CF || KB || MN || CA || CL || AU ? [r.shape]
+    : PLAIN || LT || CF || KB || MN || CA || SL || FR || CL || AU ? [r.shape]
     : [shownStyle ? STYLE_WORD[shownStyle] : null, row?.feel ? `${row.feel} feel` : null, level ? `${level[0]!.toUpperCase()}${level.slice(1)}` : null]).filter((x): x is string => !!x);
   // The catalogue's specs as a plain grey line under the tags (owner 2026-11-24, padel and pickleball).
   const specs = specPills(niche.id, r);
@@ -418,7 +435,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
     return { ...x, quote: x.quote && norm(x.quote) === kp ? null : x.quote, stood: x.stood && norm(x.stood) === kp ? null : x.stood,
       trade: x.trade && norm(x.trade) === kp ? null : x.trade, summary: rest.length && norm(first ?? "") === kp ? rest.join(" ") : x.summary }; }) : shownFeed;
   const voteBox = <section id="vote" className="thc-box1 thc-vote">
-    <PollCard id={r.id} reviews={real ? { positive: real.pos, mixed: real.mix, negative: real.neg } : { positive: row?.pos ?? 0, mixed: row?.mix ?? 0, negative: row?.neg ?? 0 }} question={SKIN ? "Tried it? Vote and rate it." : LT || CF || KB || MN || CA || CL || AU ? `${W.usedIt} Vote and rate it.` : "Played it? Vote and rate it."} countLine/>
+    <PollCard id={r.id} reviews={real ? { positive: real.pos, mixed: real.mix, negative: real.neg } : { positive: row?.pos ?? 0, mixed: row?.mix ?? 0, negative: row?.neg ?? 0 }} question={SKIN ? "Tried it? Vote and rate it." : LT || CF || KB || MN || CA || SL || FR || CL || AU ? `${W.usedIt} Vote and rate it.` : "Played it? Vote and rate it."} countLine/>
     {voteGroups.length > 0 && <TraitVotes id={r.id} seed={traitSeed(niche.id, r.id)} groups={voteGroups} title={W.traitsTitle} tieNone {...(SKIN ? { of: d.judged } : {})}/>}
     {VOTE_SOURCE_NOTE[niche.id] && <p className="thc-vote-note">{VOTE_SOURCE_NOTE[niche.id]}</p>}
   </section>;
@@ -440,6 +457,8 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
     : KB ? (kbWire.length > 0 ? <KeyboardFitCard id={r.id} wire={kbWire} links={kbLinks} compact/> : null)
     : MN ? (mnWire.length > 0 ? <MonitorFitCard id={r.id} wire={mnWire} links={mnLinks} compact/> : null)
     : CA ? (caWire.length > 0 ? <CameraFitCard id={r.id} wire={caWire} links={caLinks} compact/> : null)
+    : SL ? (slWire.length > 0 ? <SleepFitCard id={r.id} wire={slWire} links={slLinks} compact/> : null)
+    : FR ? (frWire.length > 0 ? <FragranceFitCard id={r.id} wire={frWire} links={frLinks} compact/> : null)
     : CL ? (clWire.length > 0 ? <ClimbingFitCard id={r.id} wire={clWire} links={clLinks} compact/> : null) : undefined;
   // The racket sports' words on the v4 vote card ("How players say it plays"); other sites ask how it works for people.
   // SimRacingRecs is gear, not a racket sport: "How racers rate it", "Tried it?".

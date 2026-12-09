@@ -69,6 +69,10 @@ export const LIST_ORDER: Record<string, Record<string, ListOrder>> = {
   // CameraRecs (2026-12-04, the redesign port, as MonitorRecs): each category and sensor list by most loved. Low light and budget keep their tag-based order.
   camera: Object.fromEntries(["best-mirrorless-cameras", "best-full-frame-cameras", "best-aps-c-cameras", "best-compact-cameras", "best-vlogging-cameras",
     "best-action-cameras"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),
+  sleep: Object.fromEntries(["best-mattresses", "best-mattress-toppers", "best-pillows", "best-sheets-and-bedding", "best-weighted-blankets",
+    "best-sleep-accessories", "best-bed-cooling-systems"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),
+  // FragranceRecs (2026-12-10, the redesign port, as SleepRecs): each For list by most loved. The trait lists keep their tag-based order.
+  fragrance: Object.fromEntries(["best-mens-fragrances", "best-womens-fragrances", "best-unisex-fragrances"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),
   // ClimbingRecs (2026-12-09, the redesign port, as CameraRecs): each category list by most loved. Comfortable shoes and budget keep their tag-based order.
   climbing: Object.fromEntries(["best-climbing-gear", "best-climbing-shoes", "best-climbing-harnesses", "best-belay-devices", "best-assisted-braking-belay-devices",
     "best-climbing-ropes", "best-chalk-bags", "best-crash-pads"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),

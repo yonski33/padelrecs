@@ -12111,19 +12111,19 @@
   },
   "dell-xps-13-dx13260": {
    "paras": [
-    "Reviewers recommend it to students and everyday users who stay in browsers and documents, praising 14 to nearly 20 hours of battery and the light aluminum build. Tom's Hardware slightly prefers it over the MacBook Neo for lighter weight and a backlit keyboard (Tom's Hardware), and Reviewed likes its touchscreen over the MacBook Neo too (Reviewed). Memory matters: Tom's Hardware found the 8GB model lags in multitasking, while Notebookcheck's 8GB unit showed graphics too weak for gaming and a chassis more fragile than older XPS 13s (Notebookcheck)."
+    "Reviewers like it for students and browser-and-Office users who value the weight, the loud speakers and battery life, with Notebookcheck measuring 18h 26min of web browsing on the 8GB unit. Memory is the main split: Marty's Magical Music Mancave finds 8GB enough for everyday use, while Tom's Hardware saw the 8GB model blink white among 15 Chrome tabs and Notebookcheck and Carl Yates recommend 16GB. The keyboard is called shallow by Tom's Hardware and Notebookcheck, and Notebookcheck finds the chassis more fragile than older XPS 13 designs, while Reviewed calls the build premium."
    ],
    "highlights": [
     {
-     "text": "14 to nearly 20 hours of battery",
+     "text": "battery life",
      "tone": "pos"
     },
     {
-     "text": "8GB model lags in multitasking",
-     "tone": "neg"
+     "text": "loud speakers",
+     "tone": "pos"
     },
     {
-     "text": "graphics too weak for gaming",
+     "text": "keyboard is called shallow",
      "tone": "neg"
     }
    ]
@@ -12149,34 +12149,38 @@
   },
   "gigabyte-aorus-master-16-am6h": {
    "paras": [
-    "Reviewers recommend it to gamers who want RTX 5080 or 5090 power and a lovely 240Hz OLED, and who accept loud fans and a high price. Against the Razer Blade 16 (2025), The Verge found the Blade's RTX 5090 led by an average of just 3.5 fps without frame generation (The Verge), and Tom's Hardware credits its 55 W CPU for stronger 1080p results than the 28W chip there (Tom's Hardware). Notebookcheck's RTX 5090 unit ran about 20 percentage points faster than the Razer Blade 16 and Zephyrus G16 (Notebookcheck), while Geeknetic found battery life weak on the RTX 5080 model, at a little over two hours at maximum brightness (Geeknetic)."
+    "Reviewers like it for raw gaming speed and the 240Hz OLED, and it suits gamers who accept noise and a high price. Mixed takes come from build and noise: The Verge calls the fans audible even in the next room and the build plasticky, and Geeknetic and Notebookcheck also find loud fans in gaming mode. Andrew Marc David found 8 hours 11 minutes in an office test on the RTX 5090 unit, while Geeknetic got a little over two hours at maximum brightness on the RTX 5080 model."
    ],
    "highlights": [
     {
-     "text": "a lovely 240Hz OLED",
+     "text": "raw gaming speed",
      "tone": "pos"
     },
     {
-     "text": "loud fans",
+     "text": "240Hz OLED",
+     "tone": "pos"
+    },
+    {
+     "text": "loud fans in gaming mode",
      "tone": "neg"
     },
     {
-     "text": "battery life weak",
+     "text": "the build plasticky",
      "tone": "neg"
     }
    ]
   },
   "hp-elitebook-ultra-g1i": {
    "paras": [
-    "Reviewers recommend it to business users who want all-day battery and full x86 app support, with 18h 13min on the Core Ultra 7 258V in PCMark 10 (TechRadar) and over 18 hours on the Core Ultra 7 268V in Techaeris's use (Techaeris), against 12 hours of web surfing on the 258V (Notebookcheck). PCMag calls the design nearly identical to the Snapdragon EliteBook Ultra G1q (PCMag), and Notebookcheck finds the Intel version better, about 150 grams lighter with a much better screen (Notebookcheck). PCMag points to the ThinkPad X1 Carbon Gen 13 Aura Edition as the work laptop to beat (PCMag), and complaints include soldered memory and, for Notebookcheck, a shallow keyboard."
+    "Reviewers like it for business users and travellers who want a gorgeous OLED display, a haptic touchpad and all-day battery. Battery numbers vary by test, from 18h 13min in PCMark 10 at TechRadar to about 5 hours in a heavy PCMark run at Dove Computer Solutions, and several reviewers call the keyboard shallow or the half-height arrow keys awkward. Criticism also covers soldered memory, weaker multi-core speed than newer AMD and Qualcomm chips, and missing ports such as HDMI, with Notebookcheck and TechRadar both noting the lack of upgradable RAM."
    ],
    "highlights": [
     {
-     "text": "all-day battery",
+     "text": "gorgeous OLED display",
      "tone": "pos"
     },
     {
-     "text": "much better screen",
+     "text": "all-day battery",
      "tone": "pos"
     },
     {
@@ -12225,38 +12229,46 @@
   },
   "hp-omnibook-5-14-14-he0000": {
    "paras": [
-    "Reviewers recommend it to students and everyday users who want OLED and endurance for light work. Video loops lasted over 25 hours (PCWorld) and 34 hours 48 minutes (PCMag), with Notebookcheck at 16h 56min of web surfing, though PCMag advises checking Arm app support first. The Verge would pick a Microsoft Surface Laptop or M4 MacBook Air at the regular price (The Verge), and PCWorld notes discounted Snapdragon X Elite, Ryzen AI 7 or Core Ultra 7 laptops tend to beat it (PCWorld), while weak 3D performance and glare on the glossy panel are the main complaints."
+    "Reviewers like it for students and everyday work because of the vivid OLED, the very long battery life and the light body, and TechWiser, Sillycorns, PCMag, Notebookcheck and PCWorld all rate it highly. The Verge found it sluggish with many apps open and would buy it only for light work on sale, and Get There Faster hit game compatibility bugs and a poor trackpad click. Reviewers disagree on the speakers, which Sillycorns finds clean but The Verge calls muddy."
    ],
    "highlights": [
     {
-     "text": "OLED and endurance",
+     "text": "very long battery life",
      "tone": "pos"
     },
     {
-     "text": "weak 3D performance",
+     "text": "vivid OLED",
+     "tone": "pos"
+    },
+    {
+     "text": "sluggish with many apps open",
      "tone": "neg"
     },
     {
-     "text": "glare on the glossy panel",
+     "text": "poor trackpad click",
      "tone": "neg"
     }
    ]
   },
   "hp-omnibook-7-14-14-fr0000": {
    "paras": [
-    "Reviewers recommend the Core Ultra 7 255H model for buyers who want strong value and speed, with YouTube loops of 12 hours 54 minutes to 17 hours 23 minutes across the two models tested by thehikaku and 16 hours 11 minutes on the 255H (これがおすすめノートパソコン). Config matters: thehikaku found the Core Ultra 7 255U model slower, with a 1920x1200 screen covering 61 percent of sRGB, one fan and no Performance mode, while the Core Ultra 5 225U unit with 512GB was called modest, with up to 8 hours of video (android.com.pl). Two reviewers measured it heavier than HP states, and the keyboard travel is shallow."
+    "Reviewers like the metal build, the long battery life and the speed of the Core Ultra 7 255H model, which both Japanese blogs call strong for the class. Configurations differ: thehikaku found the Core Ultra 7 255U model slower, with a lower-resolution screen and no spare M.2 slot, and WhatGear points video editors to the OLED option over the 300 nit IPS panel. Both Japanese blogs measured a weight above the stated 1.41 kg, and The Tech Shed and android.com.pl found 512GB of storage small."
    ],
    "highlights": [
     {
-     "text": "strong value and speed",
+     "text": "long battery life",
      "tone": "pos"
     },
     {
-     "text": "heavier than HP states",
+     "text": "strong for the class",
+     "tone": "pos"
+    },
+    {
+     "text": "weight above the stated 1.41 kg",
      "tone": "neg"
     },
     {
-     "text": "keyboard travel is shallow",
+     "text": "512GB of storage small",
      "tone": "neg"
     }
    ]
@@ -12301,19 +12313,23 @@
   },
   "lenovo-yoga-slim-7x-gen-11": {
    "paras": [
-    "Reviewers say it suits students and buyers who want speed and endurance with Arm-native apps, with battery results including 19 hours 42 minutes in a PCMark 10 video loop (Trusted Reviews) and 28 hours 48 minutes of local video (PCMag), against about 14 hours of real use in Performance mode (Windows Central). PCWorld compared it with the ThinkPad T14s Gen 6 and the MSI Prestige Flip 14 AI+ and found Snapdragon gives no clear battery edge (PCWorld), and also reported YouTube hitching and several keyboard lockups. Price draws criticism, since both PCMag and Trusted Reviews point to the Asus Zenbook A14 with the same or almost identical specs for less money (PCMag, Trusted Reviews)."
+    "Reviewers like it as a thin, quiet everyday laptop, and Windows Central says its battery life is the best of any laptop they have tested, while Tech Guy Beau calls the keyboard the best on any laptop. Battery figures vary by test, from a bit over 21 hours of offline video in PCWorld's loop to a projected 8 to 10 hours of office work. The disagreements are about graphics and compatibility, as Just Josh and PCWorld find the integrated GPU weak and some apps failing on Arm, and several reviewers dislike the glossy screen."
    ],
    "highlights": [
     {
-     "text": "speed and endurance",
+     "text": "thin, quiet everyday laptop",
      "tone": "pos"
     },
     {
-     "text": "several keyboard lockups",
+     "text": "keyboard the best on any laptop",
+     "tone": "pos"
+    },
+    {
+     "text": "integrated GPU weak",
      "tone": "neg"
     },
     {
-     "text": "Price draws criticism",
+     "text": "glossy screen",
      "tone": "neg"
     }
    ]
@@ -12339,30 +12355,42 @@
   },
   "microsoft-surface-laptop-8-13-8": {
    "paras": [
-    "Reviewers praise an excellent keyboard and haptic touchpad, and on the Snapdragon X2 Plus version they measured 18h 53min of web surfing (Notebookcheck) and 13 hours 51 minutes of intensive web use (CHIP). Windows Central's Intel Core Ultra X7 368H business unit lasted about 8 hours, which it calls only okay and well short of the Qualcomm-powered Surface Laptop 7 (Windows Central). Notebookcheck argues private buyers would benefit from the Intel model's Arc B390 graphics but notes Microsoft sells them only the Snapdragon version (Notebookcheck), while Windows Central says standard consumers should wait for the Snapdragon models."
+    "Reviewers like the build, the display and the typing experience, with Notebookcheck, RichMe, Windows Central and CHIP all liking the keyboard or haptic trackpad. Battery life depends on the chip, as Notebookcheck measured almost 19 hours of Wi-Fi surfing on the Snapdragon X2 Plus and Windows Central got about 8 hours on the Intel Core Ultra X7 368H model. Notebookcheck flagged the soldered RAM, CHIP and Notebookcheck the missing card reader, and HardReset.Info called it a poor choice over a cheaper Apple laptop."
    ],
    "highlights": [
     {
-     "text": "excellent keyboard and haptic touchpad",
+     "text": "haptic trackpad",
      "tone": "pos"
     },
     {
-     "text": "only okay",
+     "text": "almost 19 hours of Wi-Fi surfing",
+     "tone": "pos"
+    },
+    {
+     "text": "missing card reader",
+     "tone": "neg"
+    },
+    {
+     "text": "soldered RAM",
      "tone": "neg"
     }
    ]
   },
   "microsoft-surface-laptop-ultra": {
    "paras": [
-    "Reviewers say it suits developers and power users running local AI models, with The Verge calling it hard to recommend for everyone else. Against Apple, Tom's Hardware found multi-core Geekbench short of the MacBook Pro M5 Max (Tom's Hardware) and The Verge found a 4K Premiere export about a minute behind the top MacBook Pro (The Verge), while StorageReview found Cinebench 2026 multi-core ahead of the Razer Blade 16 though the RTX 5090 Blade made tokens 2.3x faster on models fitting 24GB (StorageReview). Results vary by unit: The Verge found local AI felt like a beta on its 128GB unit, Tom's Hardware measured 10 hours 43 minutes of battery on the 32GB unit, and StorageReview said one unit lost power three times under one heavy all-core load."
+    "Reviewers like the build, the bright mini LED screen and the large haptic trackpad, and Tom's Hardware, Kevin Stratvert, The Verge and StorageReview all used it for local AI models. StorageReview found the multi-core CPU ahead of x64 rivals and reported its unit lost power three times under one heavy load, while The Verge called local AI a beta and the CPU underwhelming next to Apple's M5 chips. Tom's Hardware and Gyasi Linje both ran into creative apps that need emulation or preview playback that stays rough."
    ],
    "highlights": [
     {
-     "text": "developers and power users",
+     "text": "bright mini LED screen",
      "tone": "pos"
     },
     {
-     "text": "hard to recommend for everyone else",
+     "text": "large haptic trackpad",
+     "tone": "pos"
+    },
+    {
+     "text": "local AI a beta",
      "tone": "neg"
     },
     {
@@ -12392,19 +12420,23 @@
   },
   "razer-blade-16-2026": {
    "paras": [
-    "Reviewers praise the battery, with 12 hours 46 minutes of web use in two tests (Tom's Hardware, Tom's Guide) and 11 hours 41 minutes (Notebookcheck) on the Core Ultra 9 and RTX 5090 versions, along with the vivid OLED. Tom's Hardware found multi-threaded work slower than the MSI Raider 16 Max HX and Red Dead Redemption 2 at 94fps against 121fps for last year's model (Tom's Hardware), while Notebookcheck found games 5 to 20 percent faster than the AMD model but the CPU 10 to 15 percent slower than the Ryzen AI 9 HX 370 (Notebookcheck). Tom's Guide says the Asus ROG Zephyrus Duo has the same specs but performs worse (Tom's Guide), and Notebookcheck calls the price rise hard to justify."
+    "Reviewers like the build, the keyboard and the much longer battery life than the 2025 Blade 16, and Josh Craves Tech, Tom's Hardware and Mash IT rate it highly, mostly on RTX 5090 or 5080 units. Jarrod'sTech and Just Josh both report real battery life far below the lab figures, and Notebookcheck and Hardware Canucks found the CPU slower than last year's AMD model. Hardware Canucks advises skipping it for the previous model, and several reviewers complain about the mirror-like screen."
    ],
    "highlights": [
     {
-     "text": "vivid OLED",
+     "text": "much longer battery life",
      "tone": "pos"
     },
     {
-     "text": "multi-threaded work slower",
+     "text": "the build, the keyboard",
+     "tone": "pos"
+    },
+    {
+     "text": "slower than last year's AMD model",
      "tone": "neg"
     },
     {
-     "text": "price rise hard to justify",
+     "text": "mirror-like screen",
      "tone": "neg"
     }
    ]
@@ -12458,6 +12490,365 @@
     },
     {
      "text": "7 to over 10 hours",
+     "tone": "neg"
+    }
+   ]
+  },
+  "samsung-galaxy-book6-pro": {
+   "paras": [
+    "Reviewers like the sturdy, thin aluminum build, the AMOLED screen and the haptic trackpad, and most measured long battery life, though Tech Spurt got only about 4 hours under heavy use on the 14-inch. The graphics split by config: Tom's Guide and Booredatwork.com played modern games on the Core Ultra X7 358H model, while Just Josh and Notebookcheck found the standard graphics too weak for gaming. Several reviewers found the keyboard shallow, and Notebookcheck and Just Josh both noted PWM flicker."
+   ],
+   "highlights": [
+    {
+     "text": "sturdy, thin aluminum build",
+     "tone": "pos"
+    },
+    {
+     "text": "haptic trackpad",
+     "tone": "pos"
+    },
+    {
+     "text": "standard graphics too weak for gaming",
+     "tone": "neg"
+    },
+    {
+     "text": "PWM flicker",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-zenbook-duo-2026": {
+   "paras": [
+    "Reviewers like the 2026 Duo as a dual-screen thin and light, with well matched OLED panels and battery life that holds up, and Crimson Tech and Matthew Moniz both found performance the same on battery as plugged in. Gaming results vary: Matthew Moniz saw only 30 to 40 fps in Cyberpunk on the Arc graphics, while Terren Rule needed upscaling and frame generation for demanding games. ShortCircuit saw the chip overheat and throttle a couple of times, and KitGuruTech and The Tech Chap both find it chunky, with no SD card reader."
+   ],
+   "highlights": [
+    {
+     "text": "well matched OLED panels",
+     "tone": "pos"
+    },
+    {
+     "text": "performance the same on battery as plugged in",
+     "tone": "pos"
+    },
+    {
+     "text": "overheat and throttle a couple of times",
+     "tone": "neg"
+    },
+    {
+     "text": "no SD card reader",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-zenbook-a16-ux3607": {
+   "paras": [
+    "Reviewers like it as a light productivity laptop, and every card here is positive, with most liking the OLED screen and the generous ports. Austin Evans found multi-core speed well ahead of an Apple MacBook Pro 14 (M5), and The Tech Chap saw performance on battery match plugged in. Mixed takes come from compatibility and graphics: Battlefield 6 and F1 25 would not launch for The Tech Chap, and SPACE DESIGN WAREHOUSE called the GPU weak."
+   ],
+   "highlights": [
+    {
+     "text": "light productivity laptop",
+     "tone": "pos"
+    },
+    {
+     "text": "performance on battery match plugged in",
+     "tone": "pos"
+    },
+    {
+     "text": "called the GPU weak",
+     "tone": "neg"
+    }
+   ]
+  },
+  "apple-macbook-pro-14-proled-xdr-m5-pro-max": {
+   "paras": [
+    "Reviewers mostly like it for the OLED display, the speakers and fast video editing on the M5 Pro and M5 Max configurations. Mixed takes center on the touchscreen, which Jon Adams, Luke Miani and Notebookcheck describe as unused, shoehorned or a gimmick, and on cost, since Luke Miani points out that the chips and battery life match the older 14-inch model. PCMag and Notebookcheck both flag fan noise under load, and PCMag adds that the glossy screen smudges easily."
+   ],
+   "highlights": [
+    {
+     "text": "the OLED display",
+     "tone": "pos"
+    },
+    {
+     "text": "fast video editing",
+     "tone": "pos"
+    },
+    {
+     "text": "fan noise under load",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lenovo-thinkpad-x1-carbon-gen-14": {
+   "paras": [
+    "Reviewers like the weight, the keyboard, the larger haptic touchpad and the speakers, and Tom's Guide, Decoding Labs and Andrew Marc David all point to the serviceable Space Frame. Battery life depends on the screen, as Notebookcheck measured a little over 23 hours on the IPS panel at 150 nits and NotebookcheckReviews found the OLED costs almost 10 hours of that. Just Josh saw video stutter when background syncs piled up, while Decoding Labs measured multi-core up about 43 percent on last year's model and Mash IT called the Arc B390 version crazily priced."
+   ],
+   "highlights": [
+    {
+     "text": "the keyboard",
+     "tone": "pos"
+    },
+    {
+     "text": "serviceable Space Frame",
+     "tone": "pos"
+    },
+    {
+     "text": "OLED costs almost 10 hours",
+     "tone": "neg"
+    },
+    {
+     "text": "crazily priced",
+     "tone": "neg"
+    }
+   ]
+  },
+  "alienware-16x-aurora-ac16251": {
+   "paras": [
+    "Reviewers who like it point to the bright 240 Hz screen, the solid build and the upgrade options, and SoulOfTech and Tech Guy Beau, both on an RTX 5070 Ti, were the most positive. Tom's Honest Tips, Jarrod'sTech, Just Josh and Mash IT each flag the 8GB of VRAM on the lower RTX models, and Just Josh and Mash IT also found the keyboard mushy or cramped. Jarrod'sTech found the RTX 5060 unit limited to lower power and louder in the top fan modes, though BIOS updates fixed early power limit bugs."
+   ],
+   "highlights": [
+    {
+     "text": "bright 240 Hz screen",
+     "tone": "pos"
+    },
+    {
+     "text": "the solid build",
+     "tone": "pos"
+    },
+    {
+     "text": "8GB of VRAM",
+     "tone": "neg"
+    },
+    {
+     "text": "keyboard mushy or cramped",
+     "tone": "neg"
+    }
+   ]
+  },
+  "msi-stealth-16-ai-b3w": {
+   "paras": [
+    "Reviewers like it as a thin gaming laptop that allows memory upgrades, and Jarrod'sTech calls it the first thin MSI gaming laptop worth recommending, though they think the ASUS ROG Zephyrus G16 (2026) is better in most cases. Takes turn mixed on cooling, build and noise: Just Josh found it very cool to the touch while Crimson Tech found it runs hot in the top performance mode, Just Josh and Crimson Tech report creaks and flex, Jarrod'sTech reports screen wobble, and Techtesters measured 53 dB in the extreme profile. The 125 W RTX 5080 trails 175 W laptops, and two reviewers miss an SD card slot."
+   ],
+   "highlights": [
+    {
+     "text": "allows memory upgrades",
+     "tone": "pos"
+    },
+    {
+     "text": "creaks and flex",
+     "tone": "neg"
+    },
+    {
+     "text": "53 dB in the extreme profile",
+     "tone": "neg"
+    }
+   ]
+  },
+  "hp-omnibook-7-aero-13-13-bg1000": {
+   "paras": [
+    "Reviewers like it as a light daily laptop for travel, browsing and office work, with Notebookcheck, techknowlux, Just Josh and PCWorld all liking the keyboard or the quiet, cool-feeling body. Takes split on the build and the heat, since PCWorld calls the body premium and cool while Just Josh finds it plasticky and warm, up to 46 degrees on the keyboard deck under load. Battery results also vary by test, from about 10 hours of browsing at Notebookcheck to 8.3 hours of video at ガジェだるま, short of the claimed 15.5 hours, and reviewers tested both Ryzen AI 7 350 and Ryzen AI 5 340 units."
+   ],
+   "highlights": [
+    {
+     "text": "a light daily laptop",
+     "tone": "pos"
+    },
+    {
+     "text": "Battery results also vary by test",
+     "tone": "neg"
+    },
+    {
+     "text": "plasticky and warm",
+     "tone": "neg"
+    }
+   ]
+  },
+  "gigabyte-aero-x16-eg61h": {
+   "paras": [
+    "Reviewers like how much gaming and editing power fits in about 1.9 kg, and several found it cool and fairly quiet under load. Results come from RTX 5060 and RTX 5070 units: MaxieTech edited 4K footage smoothly on the RTX 5060, while ETA PRIME and Jarrod'sTech felt the CPU and the roughly 75 W power limit hold the RTX 5070 back. Just Josh and Jarrod'sTech noticed keyboard flex, and Just Josh found the screen colors off for creative work."
+   ],
+   "highlights": [
+    {
+     "text": "cool and fairly quiet",
+     "tone": "pos"
+    },
+    {
+     "text": "edited 4K footage smoothly",
+     "tone": "pos"
+    },
+    {
+     "text": "keyboard flex",
+     "tone": "neg"
+    },
+    {
+     "text": "colors off for creative work",
+     "tone": "neg"
+    }
+   ]
+  },
+  "framework-laptop-16-amd-ryzen-ai-300-series": {
+   "paras": [
+    "Reviewers like the upgrade path most: Lawrence Systems and PCWorld both found the graphics module slides out easily, and Tom's Hardware calls it the most repairable laptop with a realistic GPU upgrade path. BoeRossTech and Just Josh dislike the 8GB of VRAM, and Just Josh found performance behind thick 16-inch rivals because the CPU and GPU are held to low power. ShortCircuit found the fans loud enough to make talking hard, and PCWorld hit system freezes after module swaps on the first unit that went away on a replacement machine."
+   ],
+   "highlights": [
+    {
+     "text": "graphics module slides out easily",
+     "tone": "pos"
+    },
+    {
+     "text": "most repairable laptop",
+     "tone": "pos"
+    },
+    {
+     "text": "8GB of VRAM",
+     "tone": "neg"
+    },
+    {
+     "text": "fans loud enough to make talking hard",
+     "tone": "neg"
+    }
+   ]
+  },
+  "framework-laptop-13-amd-ryzen-ai-300-series": {
+   "paras": [
+    "Reviewers like it for repairability and a faster CPU, and The Verge and Notebookcheck suit it to buyers who value repair and speed over graphics or battery. Battery results range from six hours in ShortCircuit's test to a full eight-hour work day for The Verge, and Just Josh advises saving money on an older AMD model. LinuxBTW was the one reviewer to rate it not for me, after repeated graphics driver crashes on Arch and Ubuntu."
+   ],
+   "highlights": [
+    {
+     "text": "repairability and a faster CPU",
+     "tone": "pos"
+    },
+    {
+     "text": "repeated graphics driver crashes",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dell-14-plus": {
+   "paras": [
+    "Reviewers like it as a practical workhorse for students and office users, with good performance on the Core Ultra 7 Lunar Lake chips and strong battery results in tests. The keyboard splits reviewers: Tom's Guide and Tech Guy Beau like the travel, SoulOfTech calls it miserable with a lot of flex, and BsianTech finds no flex at all. Laptop Mag is the least happy, calling the display mediocre and the speakers hollow, and Laptop Mag steers buyers toward the 32GB Ultra 7 258V model while Tech Guy Beau advises against the 16GB configuration."
+   ],
+   "highlights": [
+    {
+     "text": "practical workhorse",
+     "tone": "pos"
+    },
+    {
+     "text": "strong battery results",
+     "tone": "pos"
+    },
+    {
+     "text": "calling the display mediocre",
+     "tone": "neg"
+    }
+   ]
+  },
+  "alienware-16-aurora": {
+   "paras": [
+    "It suits students and budget gamers aiming for 1080p, and reviewers like the rigid build, the hinge and how cool it stays. Marty Explains Tech, ThinkView, Notebookcheck and Jarrod'sTech all noted the slow screen, and several found the USB-C ports run through the integrated graphics with no Thunderbolt. Notebookcheck found multi-thread CPU performance almost 55 percent below the Alienware 16X Aurora (AC16251), and SoulOfTech and Jarrod'sTech disliked the shallow or tiny keys."
+   ],
+   "highlights": [
+    {
+     "text": "rigid build",
+     "tone": "pos"
+    },
+    {
+     "text": "how cool it stays",
+     "tone": "pos"
+    },
+    {
+     "text": "slow screen",
+     "tone": "neg"
+    },
+    {
+     "text": "no Thunderbolt",
+     "tone": "neg"
+    }
+   ]
+  },
+  "acer-predator-triton-14-ai-pt14-52t": {
+   "paras": [
+    "Reviewers like the sturdy all metal build, the keyboard and the haptic touchpad, and Jagat Review, Matthew Moniz and Andrew Marc David all note it works with a stylus. Kudet Tech and Jarrod'sTech found battery life good, while Andrew Marc David called it middling for Lunar Lake. Matthew Moniz and Crimson Tech both found multi-core power weak against rivals with the RTX 5070 held back by the small charger, and Jarrod'sTech and Matthew Moniz found turbo mode loud."
+   ],
+   "highlights": [
+    {
+     "text": "sturdy all metal build",
+     "tone": "pos"
+    },
+    {
+     "text": "haptic touchpad",
+     "tone": "pos"
+    },
+    {
+     "text": "multi-core power weak",
+     "tone": "neg"
+    },
+    {
+     "text": "turbo mode loud",
+     "tone": "neg"
+    }
+   ]
+  },
+  "hp-omen-transcend-14-14-fb1000": {
+   "paras": [
+    "Reviewers like the OLED screen and the aluminum build, and most call it a good fit for photo and video editors and for travel rather than a main gaming rig. Just Josh and MobileTechReview find it cooler and quieter than rivals, while techknowlux saw thermal throttling in Cinebench, and Tech Shack and Crimson Tech say the 75 W GPU limit makes the RTX 5070 behave closer to an RTX 4060 laptop. Battery results disagree widely, from about 3 hours for Just Josh, who suspects a bug, to around 9 hours for Tech Shack."
+   ],
+   "highlights": [
+    {
+     "text": "good fit for photo and video editors",
+     "tone": "pos"
+    },
+    {
+     "text": "cooler and quieter than rivals",
+     "tone": "pos"
+    },
+    {
+     "text": "75 W GPU limit",
+     "tone": "neg"
+    },
+    {
+     "text": "thermal throttling in Cinebench",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dell-pro-14-plus": {
+   "paras": [
+    "Reviewers like it for the keyboard, with LongRhino calling it one of its best parts and Notebookcheck finding it precise, and for the extra ports that LongRhino notes and the replaceable Thunderbolt module that BsianTech points out. Mixed takes come from the screen and the touchpad: Notebookcheck measured the panel as the dimmest in its group and found the touchpad slow to wake, while Product Demos & Reviews and LongRhino like the trackpad. Configurations differ, from the Ryzen AI 7 PRO 350 at Notebookcheck to the Core Ultra 7 268V at LongRhino."
+   ],
+   "highlights": [
+    {
+     "text": "one of its best parts",
+     "tone": "pos"
+    },
+    {
+     "text": "replaceable Thunderbolt module",
+     "tone": "pos"
+    },
+    {
+     "text": "the dimmest in its group",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-proart-p16-h7607": {
+   "paras": [
+    "Reviewers like the display above all, with Dan's Tech House, Level1Techs and NotebookcheckReviews calling the tandem OLED one of the best and Micro Center calling it gorgeous, along with the haptic trackpad and the build. Just Josh and NotebookcheckReviews found emulated games lose speed, and Level1Techs called it a first-generation product with memory that is not upgradeable. Battery life varies from over 15 hours of light use for Dan's Tech House to about 9.5 hours in NotebookcheckReviews' Wi-Fi test, and Dan's Tech House and Just Josh both found it gets very hot underneath."
+   ],
+   "highlights": [
+    {
+     "text": "tandem OLED",
+     "tone": "pos"
+    },
+    {
+     "text": "haptic trackpad",
+     "tone": "pos"
+    },
+    {
+     "text": "emulated games lose speed",
+     "tone": "neg"
+    },
+    {
+     "text": "gets very hot underneath",
      "tone": "neg"
     }
    ]
@@ -32582,6 +32973,2750 @@
     },
     {
      "text": "two thumb keys per side",
+     "tone": "neg"
+    }
+   ]
+  }
+ },
+ "camera": {
+  "canon-eos-r10": {
+   "paras": [
+    "Reviewers suit it to people who want a light camera for video and short-form content, with fast autofocus the main draw. Christian Pitcher finds photos on par with the Canon EOS R and would probably sell the Canon EOS R first, while Irene Rudnyk finds that crop sensor files lose detail when zoomed in and recommends the Canon EOS RP to photo first buyers. Roman Fraser likes the 10-bit HDR PQ footage but wants log, and Irene Rudnyk misses in-body stabilisation."
+   ],
+   "highlights": [
+    {
+     "text": "fast autofocus the main draw",
+     "tone": "pos"
+    },
+    {
+     "text": "photos on par with the Canon EOS R",
+     "tone": "pos"
+    },
+    {
+     "text": "crop sensor files lose detail",
+     "tone": "neg"
+    }
+   ]
+  },
+  "canon-eos-r5-mark-ii": {
+   "paras": [
+    "KrisLuckPhoto recommends it to professionals and hybrid shooters who want its autofocus and video features, and with Jay Lublang Photography says photo quality is close to the Canon EOS R5, so stills shooters may not need to upgrade. Heat is disputed: Tony & Chelsea Northrup and James Reader report overheating in 4K 60 or on long takes, while TKNORTH never saw it, even in Bangkok heat. Jay Lublang Photography gets about four batteries through a wedding day and calls the files huge, even in C RAW."
+   ],
+   "highlights": [
+    {
+     "text": "autofocus and video features",
+     "tone": "pos"
+    },
+    {
+     "text": "report overheating in 4K 60",
+     "tone": "neg"
+    },
+    {
+     "text": "calls the files huge",
+     "tone": "neg"
+    }
+   ]
+  },
+  "canon-eos-r50": {
+   "paras": [
+    "Reviewers recommend it to beginners and budget buyers, with Kay Dubz calling it a great first camera and a big step up from a smartphone. FoxTailWhipz lists five issues, including ports on the grip side, a proprietary hot shoe and 4K 24 stopping after about 40 minutes, yet still calls it a favourite budget beginner camera. Tech Through The Lens finds low light weak and says serious video shooters should choose the Canon EOS R50 V instead."
+   ],
+   "highlights": [
+    {
+     "text": "a big step up from a smartphone",
+     "tone": "pos"
+    },
+    {
+     "text": "ports on the grip side",
+     "tone": "neg"
+    },
+    {
+     "text": "finds low light weak",
+     "tone": "neg"
+    }
+   ]
+  },
+  "canon-eos-r6-mark-ii": {
+   "paras": [
+    "Reviewers suit it to hybrid shooters who want a sturdy, comfortable body, and James Reader calls it the best place to start in Canon RF. Video is where takes split: James Reader and Soundstripe dislike the wobbly IBIS, Soundstripe finds C-Log 3 noisy, and Robert Cash likes the 10-bit C-Log 3 footage. Daniel Lee chose it over the Canon EOS R8 for the R5 style layout and bigger battery, while Robert Cash says newer Canon bodies make it hard to recommend as a new purchase."
+   ],
+   "highlights": [
+    {
+     "text": "best place to start in Canon RF",
+     "tone": "pos"
+    },
+    {
+     "text": "dislike the wobbly IBIS",
+     "tone": "neg"
+    },
+    {
+     "text": "finds C-Log 3 noisy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "canon-eos-r6-mark-iii": {
+   "paras": [
+    "Reviewers suit it to wedding, travel and hybrid shooters who want one body for stills and video, and James Reader calls it the perfect hybrid for them. Jason Pischke and Anna & Andy report no real overheating, and Photo Feaver thinks battery life is significantly better than other Canons, though Anna & Andy find it needs a spare. Open Gate splits opinion: Jason Pischke shoots nearly everything in 7K open gate, while Anna & Andy call it nice to have but not essential."
+   ],
+   "highlights": [
+    {
+     "text": "perfect hybrid for them",
+     "tone": "pos"
+    },
+    {
+     "text": "no real overheating",
+     "tone": "pos"
+    },
+    {
+     "text": "nice to have but not essential",
+     "tone": "neg"
+    }
+   ]
+  },
+  "canon-eos-r7": {
+   "paras": [
+    "Reviewers suit it to wildlife shooters and people upgrading from a DSLR, with Brent Hall calling it probably the best all round APS-C camera Canon has made. Takes are mixed on reliability: Imbaelk Photography finds only about 5 to 10% of photos acceptably sharp and hard to recommend in 2025, while WILD ALASKA calls it a great wildlife camera and blames slow sensor readout for focus drift and rolling shutter at 30 frames per second. Matt Ramsey values it mainly for dependable 10-bit 4K 60 video."
+   ],
+   "highlights": [
+    {
+     "text": "best all round APS-C camera",
+     "tone": "pos"
+    },
+    {
+     "text": "great wildlife camera",
+     "tone": "pos"
+    },
+    {
+     "text": "hard to recommend in 2025",
+     "tone": "neg"
+    }
+   ]
+  },
+  "canon-eos-r8": {
+   "paras": [
+    "Reviewers suit it to beginners entering full frame and to professionals wanting a backup or travel body, and Roy Riley changed their mind about its toy like feel after getting sharp, low noise files at roughly ISO 20,000. Creative Nords says professionals should look at the Canon EOS R6 Mark II instead because the R8 has one card slot and is not much smaller, and Mark Lindstrom says newcomers may prefer an original Canon EOS R6 for the bigger battery and dual cards. Three reviewers name battery life as a drawback."
+   ],
+   "highlights": [
+    {
+     "text": "sharp, low noise files",
+     "tone": "pos"
+    },
+    {
+     "text": "one card slot",
+     "tone": "neg"
+    },
+    {
+     "text": "battery life as a drawback",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dji-osmo-action-5-pro": {
+   "paras": [
+    "Reviewers suit it to travellers, vloggers and outdoor filmmakers who want something easy to carry, with TechToko using it for about 90 percent of shooting instead of a Sony ZV-E10 II. Low light is where takes differ: John Anderson finds the larger sensor solid in low light, while Geoff Fagien reaches for a mirrorless body and Charles Studio Tech sees micro jitters in very low light. Charles Studio Tech says it works fine next to the DJI Osmo Action 6 for people who upload from a phone or want to save money, and John Anderson advises skipping it for photography."
+   ],
+   "highlights": [
+    {
+     "text": "easy to carry",
+     "tone": "pos"
+    },
+    {
+     "text": "solid in low light",
+     "tone": "pos"
+    },
+    {
+     "text": "micro jitters in very low light",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dji-osmo-pocket-3": {
+   "paras": [
+    "Reviewers suit it to vlogging, travel and solo shooting rather than action work, and The Drone Creative and Philip Bloom both rate the image quality highly. Active track divides them: 7ftLife finds it works over 90 percent of the time, while Philip Bloom finds it unnatural and The Drone Creative says it makes micro adjustments close to the face that made some viewers feel nauseous. Battery is about two hours of recording for several reviewers, who recommend the extended battery handle and a wireless mic."
+   ],
+   "highlights": [
+    {
+     "text": "rate the image quality highly",
+     "tone": "pos"
+    },
+    {
+     "text": "finds it unnatural",
+     "tone": "neg"
+    },
+    {
+     "text": "about two hours of recording",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-e5": {
+   "paras": [
+    "Reviewers suit it to street and travel photographers and as a compact second body, and Mitch Lally says it suits people eyeing the Fujifilm X100VI who want interchangeable lenses. The film simulation dial divides them: Tyler Palmer uses it as a viewfinder preview, Mitch Lally finds the dial gimmicky and Jason Berkman dislikes that it moves easily in a bag. Video is excellent on paper to Benji Bott, but they find the controls hidden and do not recommend it for hybrid use, while Jason Berkman calls 4K HQ video clean and crisp."
+   ],
+   "highlights": [
+    {
+     "text": "compact second body",
+     "tone": "pos"
+    },
+    {
+     "text": "controls hidden",
+     "tone": "neg"
+    },
+    {
+     "text": "moves easily in a bag",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-h2": {
+   "paras": [
+    "Reviewers who shoot Fujifilm like the colours, the film simulations, a large grip and a strong viewfinder. Kevin Deal Photography misses about one shot in ten on autofocus and still shoots Canon when clients cannot afford a miss, while Manny Ortiz finds it stickier than the Fujifilm X-T4 but still short of Sony and Canon, and the channel during the meanwhilst names the Fujifilm freeze as the main negative and suggests the Fujifilm X-H2S or Fujifilm X-S20 for video."
+   ],
+   "highlights": [
+    {
+     "text": "colours, the film simulations",
+     "tone": "pos"
+    },
+    {
+     "text": "about one shot in ten",
+     "tone": "neg"
+    },
+    {
+     "text": "still short of Sony and Canon",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-h2s": {
+   "paras": [
+    "Reviewers who shoot video for work like it most, citing F-Log2 and ProRes files, good stabilisation and no record limit. Adnan Velic and P22media both rate autofocus behind Sony and Canon, though Adnan Velic calls it totally usable on the latest firmware. Adnan Velic and Tales by Vlad hit overheating on hard shoots, and P22media suggests the Nikon Z6III for anyone who does not need film simulations."
+   ],
+   "highlights": [
+    {
+     "text": "F-Log2 and ProRes files",
+     "tone": "pos"
+    },
+    {
+     "text": "totally usable on the latest firmware",
+     "tone": "pos"
+    },
+    {
+     "text": "behind Sony and Canon",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-half": {
+   "paras": [
+    "Reviewers like it as a small, fun camera for people who care less about specifications, with film mode, light leaks and the two-in-one feature as the highlights. PetaPixel, The Verge and Gordon Laing give mixed takes, citing basic focusing, JPEG only output and a wish for a lower price. Gordon Laing suggests the Fujifilm X-M5 as a cheaper way into the system, and Kai W, PetaPixel and The Verge all play down video."
+   ],
+   "highlights": [
+    {
+     "text": "small, fun camera",
+     "tone": "pos"
+    },
+    {
+     "text": "basic focusing, JPEG only output",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-m5": {
+   "paras": [
+    "Reviewers like it as a travel, everyday or second camera, with open gate video and film simulations in a body that is easy to carry. Reggie Ballesteros is the mixed voice, finding the side flip screen without a viewfinder clunky for stills and suggesting the Fujifilm X-S20 for stabilised video. Josh Kobayashi and Eddy Umoren both call the battery the weak point, while Eddy Umoren and Focused Lines both stay with this camera over the Fujifilm X-E5."
+   ],
+   "highlights": [
+    {
+     "text": "open gate video and film simulations",
+     "tone": "pos"
+    },
+    {
+     "text": "clunky for stills",
+     "tone": "neg"
+    },
+    {
+     "text": "the weak point",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-s20": {
+   "paras": [
+    "Reviewers like the deep grip, the larger battery and video tools such as F-Log2, open gate and stabilisation, and several treat it as a travel or backup body. Iamtongue is the mixed voice, calling autofocus unreliable with a bad hit rate, while Andy Mumford finds it very sticky and Pascal Basel advises turning eye tracking off. John Branch IV Photography points photo-focused buyers to the Fujifilm X-T50 or Fujifilm X-T5, and Andy Mumford sees stills gaining little over the Fujifilm X-S10."
+   ],
+   "highlights": [
+    {
+     "text": "the deep grip",
+     "tone": "pos"
+    },
+    {
+     "text": "the larger battery",
+     "tone": "pos"
+    },
+    {
+     "text": "unreliable with a bad hit rate",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-t5": {
+   "paras": [
+    "Reviewers who shoot weddings, events and street like the image quality and IBIS in a small, light body, and Dylan Goldby finds the battery covers a full day. Pit Haupert is the mixed voice, calling autofocus mid and build quality unacceptable, while Pete Coco Photography reports freezes while tethering and Dylan Goldby still sees random misfocus. Dylan Goldby also dislikes changed shortcuts and larger files, and Gareth Danks assumes the Fujifilm X-H2 has a better buffer."
+   ],
+   "highlights": [
+    {
+     "text": "image quality and IBIS",
+     "tone": "pos"
+    },
+    {
+     "text": "build quality unacceptable",
+     "tone": "neg"
+    },
+    {
+     "text": "random misfocus",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-t50": {
+   "paras": [
+    "Reviewers like it as a compact way to get the 40 megapixel sensor and IBIS, paired with small lenses and JPEGs from the film simulation dial. Dylan Goldby is the outlier, rating it not for me after two bodies failed and a refund was refused, and also finds it runs hot. PetaPixel suggests the Fujifilm X-S20 for hybrid shooters since every 4K mode has a drawback."
+   ],
+   "highlights": [
+    {
+     "text": "40 megapixel sensor and IBIS",
+     "tone": "pos"
+    },
+    {
+     "text": "two bodies failed",
+     "tone": "neg"
+    },
+    {
+     "text": "runs hot",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x100vi": {
+   "paras": [
+    "Reviewers like it as a small everyday camera, with IBIS, film recipes and the built-in ND filter as the usual reasons. Roman Fox and Gajan Balan give mixed takes, Roman Fox over average autofocus and a limited edition body that felt less well built, and Gajan Balan over poor battery life, menus and little upgrade from the Fujifilm X100V. Chris Hagan finds the Sony a7 IV more reliable on autofocus and full frame better for depth and detail, while Rick Bebbington calls autofocus still not great."
+   ],
+   "highlights": [
+    {
+     "text": "built-in ND filter",
+     "tone": "pos"
+    },
+    {
+     "text": "average autofocus",
+     "tone": "neg"
+    },
+    {
+     "text": "poor battery life",
+     "tone": "neg"
+    }
+   ]
+  },
+  "gopro-hero13-black": {
+   "paras": [
+    "Reviewers like the magnetic mounting plate, with David Manning adding the built-in GPS and longer battery life than the GoPro HERO12 Black, and Scott Bauer Below finding horizon leveling and HyperSmooth very stable underwater. RobHK gives a mixed take, finding battery life the one real problem on a day out. David Manning sees it as nearly the same camera as the GoPro HERO12 Black, and Scott Bauer Below finds the widest HyperView mode too wide for diving."
+   ],
+   "highlights": [
+    {
+     "text": "magnetic mounting plate",
+     "tone": "pos"
+    },
+    {
+     "text": "very stable underwater",
+     "tone": "pos"
+    },
+    {
+     "text": "battery life the one real problem",
+     "tone": "neg"
+    }
+   ]
+  },
+  "insta360-go-ultra": {
+   "paras": [
+    "Reviewers like it for vlogging and spontaneous moments, citing its small size, magnetic mounts and built-in microphone. Gary Wong is the mixed voice, finding image quality noisy and 8-bit and suited to vlogs rather than cinematic films, while Leonita finds low light weak and RobHK finds Pure Video low light a big improvement. RobHK says anyone who mostly keeps it in the pod should buy the Insta360 Ace Pro 2, and Alvin Ojoy notes blur on close subjects unless a close-focus lens is added."
+   ],
+   "highlights": [
+    {
+     "text": "magnetic mounts and built-in microphone",
+     "tone": "pos"
+    },
+    {
+     "text": "noisy and 8-bit",
+     "tone": "neg"
+    },
+    {
+     "text": "low light weak",
+     "tone": "neg"
+    }
+   ]
+  },
+  "insta360-luna-ultra": {
+   "paras": [
+    "Reviewers suit it to photographers and solo filmmakers who want the detachable screen and a camera small enough to take anywhere, and Dice Sales likes that it films a whole job without a second person. Opinions split on dim light: Luke Cameron found forced low light processing left gym footage waxy and switched to the DJI Pocket 4P, while Family Pop TV and Josh Sattin found pure video mode handled dark interiors and caves. Devon Zacharias finds the 12x digital zoom lossy, and Josh Sattin avoids it as soft."
+   ],
+   "highlights": [
+    {
+     "text": "the detachable screen",
+     "tone": "pos"
+    },
+    {
+     "text": "small enough to take anywhere",
+     "tone": "pos"
+    },
+    {
+     "text": "forced low light processing",
+     "tone": "neg"
+    },
+    {
+     "text": "12x digital zoom lossy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "insta360-x5": {
+   "paras": [
+    "Reviewers suit it to travel, outdoor and solo filming where framing freedom in post matters more than a regular action camera look. The Tech Chap, RobHK and Gemini Connect all find low light clearly better than on the Insta360 X4, and RobHK says X4 users who mostly shoot in daylight will find the upgrade hard to justify. Chad Lubinski finds the lenses scratch easily and has already replaced one, while RobHK accepts image quality below a regular action camera, softer at the edges."
+   ],
+   "highlights": [
+    {
+     "text": "low light clearly better",
+     "tone": "pos"
+    },
+    {
+     "text": "framing freedom in post",
+     "tone": "pos"
+    },
+    {
+     "text": "lenses scratch easily",
+     "tone": "neg"
+    },
+    {
+     "text": "softer at the edges",
+     "tone": "neg"
+    }
+   ]
+  },
+  "leica-d-lux-8": {
+   "paras": [
+    "Reviewers like it as a small always-with-you camera for travel, street and casual shooting, with a clean interface and attractive colour. smashpop wants faster autofocus and found the interface laggy on first firmware, and Matt Lee Morgan says its contrast detect autofocus makes it not for sports. Jenn Buxton likes the files and menus but calls it a point and shoot for prints, not professional work, and probably will not buy it."
+   ],
+   "highlights": [
+    {
+     "text": "small always-with-you camera",
+     "tone": "pos"
+    },
+    {
+     "text": "attractive colour",
+     "tone": "pos"
+    },
+    {
+     "text": "wants faster autofocus",
+     "tone": "neg"
+    },
+    {
+     "text": "not for sports",
+     "tone": "neg"
+    }
+   ]
+  },
+  "leica-m11": {
+   "paras": [
+    "Reviewers like it for the hardware, the files and the film-like way of shooting, and some say the battery lasts a full day with internal memory as a safety net. Opinion splits on reliability: The Big Negative returned it after repeated freezes and says they would never buy a digital Leica again, while Gajan Balan has had no lock ups in two years of use. Magic of Light by photographer Thorsten Overgaard and Goughie both find the colour needs correcting, and Goughie calls the M10 better value despite loving using the M11."
+   ],
+   "highlights": [
+    {
+     "text": "battery lasts a full day",
+     "tone": "pos"
+    },
+    {
+     "text": "internal memory as a safety net",
+     "tone": "pos"
+    },
+    {
+     "text": "repeated freezes",
+     "tone": "neg"
+    },
+    {
+     "text": "colour needs correcting",
+     "tone": "neg"
+    }
+   ]
+  },
+  "leica-q3": {
+   "paras": [
+    "Reviewers suit it to photographers who value simplicity and an enjoyable everyday camera, and Seth Potter calls it the nicest camera they have owned while Andrew Ethan Zeng finds it ridiculously fun to shoot. Gajan Balan finds eye, face and head detection hesitant and never picked it over their M camera, and Seth Potter advises avoiding eye, face and body detect. Video draws less enthusiasm, with Andrew Ethan Zeng finding it not good enough for professional work and DasignArts finding 50 or 60 frames soft on the edges."
+   ],
+   "highlights": [
+    {
+     "text": "ridiculously fun to shoot",
+     "tone": "pos"
+    },
+    {
+     "text": "nicest camera they have owned",
+     "tone": "pos"
+    },
+    {
+     "text": "detection hesitant",
+     "tone": "neg"
+    },
+    {
+     "text": "not good enough for professional work",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nikon-z50ii": {
+   "paras": [
+    "Reviewers like it as an affordable, small body to grow into, with fast, smooth autofocus and 10-bit N-Log video. Batteries come up repeatedly: Adrian Alford Photography carries three, Hamer Reviews finds the gauge misreports, and GD Smith lists useless batteries among its limits and hit a lock-up fault. PetaPixel is happy with the image quality despite a sensor about eight years old, while Photography Info counts the old sensor among its dislikes."
+   ],
+   "highlights": [
+    {
+     "text": "fast, smooth autofocus",
+     "tone": "pos"
+    },
+    {
+     "text": "10-bit N-Log video",
+     "tone": "pos"
+    },
+    {
+     "text": "useless batteries",
+     "tone": "neg"
+    },
+    {
+     "text": "lock-up fault",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nikon-z5ii": {
+   "paras": [
+    "Reviewers suit it to people moving up to full frame, from travel and wedding shooting to concerts and birds, with strong autofocus and dual card slots. Run N Gun Photo says the autofocus nearly doubles their keeper rate at concerts, and PetaPixel says the Nikon Z6III keeps the edge for video and fast bursts. Taylor Jackson and PetaPixel both warn of rolling shutter and the 4K 60 crop, and birdstax finds only two dials and a card door that does not lock."
+   ],
+   "highlights": [
+    {
+     "text": "strong autofocus",
+     "tone": "pos"
+    },
+    {
+     "text": "dual card slots",
+     "tone": "pos"
+    },
+    {
+     "text": "rolling shutter",
+     "tone": "neg"
+    },
+    {
+     "text": "card door that does not lock",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nikon-z6iii": {
+   "paras": [
+    "Reviewers like it for ergonomics, the flip out screen, build quality and internal raw video, and suit it to people who mix photo and video, from weddings to birding and travel. Taylor Jackson dislikes that video records to only one card slot, and Bright-Eyed Birding finds autofocus works really well but struggles with small birds, brush and mountain backgrounds. Sidney Baker-Green finds 6K 60 internal raw indistinguishable from Nikon Z8 footage, while Stefano Lombardo notes high burst rates and internal raw need a fast CFexpress card."
+   ],
+   "highlights": [
+    {
+     "text": "flip out screen",
+     "tone": "pos"
+    },
+    {
+     "text": "internal raw video",
+     "tone": "pos"
+    },
+    {
+     "text": "only one card slot",
+     "tone": "neg"
+    },
+    {
+     "text": "struggles with small birds",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nikon-z8": {
+   "paras": [
+    "Reviewers suit it to landscape, wildlife and street shooters who want one body for stills and video, with a bright, fast viewfinder that Nigel Danson says feels like an optical one. Nigel Danson says it is heavy, while Manny Ortiz finds it larger than their Sony and Canon bodies and says Auto area AF lags behind moving subjects. Bokeh Therapy with Jack Wang moved from the Nikon Z6III for the autofocus and responsiveness, while Mark Denney misses only the extreme cropping of a medium format camera."
+   ],
+   "highlights": [
+    {
+     "text": "bright, fast viewfinder",
+     "tone": "pos"
+    },
+    {
+     "text": "autofocus and responsiveness",
+     "tone": "pos"
+    },
+    {
+     "text": "says it is heavy",
+     "tone": "neg"
+    },
+    {
+     "text": "Auto area AF lags",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nikon-z9": {
+   "paras": [
+    "Reviewers suit it to sports, wildlife, portrait and video work, with Matt Granger calling it the best performing mirrorless camera, though Canon or Sony shooters have little reason to switch. Jared Polin sees face detect jump to dumbbells and wants a one press switch to turn it off, and DPReview TV solved a similar wish with a custom button. DPReview TV also finds the body big and heavy and the viewfinder resolution low, and Matt Granger dislikes the two port covers."
+   ],
+   "highlights": [
+    {
+     "text": "best performing mirrorless camera",
+     "tone": "pos"
+    },
+    {
+     "text": "big and heavy",
+     "tone": "neg"
+    },
+    {
+     "text": "face detect jump",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nikon-zf": {
+   "paras": [
+    "Most reviewers love it as a camera they keep reaching for, especially manual lens shooters and film fans, with The F/Stops Here calling it the one camera never to be sold. Weight and grip are the common complaint, and Paul Takes Photos finds it heavy at roughly 700 g, though battery life is amazing. The mixed take comes from Tony & Chelsea Northrup, who find autofocus works in bright light but falls apart as light drops, while John Pattison finds autofocus a big step up from older Nikons."
+   ],
+   "highlights": [
+    {
+     "text": "never to be sold",
+     "tone": "pos"
+    },
+    {
+     "text": "battery life is amazing",
+     "tone": "pos"
+    },
+    {
+     "text": "heavy at roughly 700 g",
+     "tone": "neg"
+    },
+    {
+     "text": "falls apart as light drops",
+     "tone": "neg"
+    }
+   ]
+  },
+  "panasonic-lumix-s5ii": {
+   "paras": [
+    "It suits video and hybrid shooters who want strong stabilisation, open gate and a flexible log image, and several reviewers use it as a main camera, with Geeky Nerdy Techy calling it a killer hybrid camera and Rune De Ruyck finding battery life amazing. Autofocus is where the takes split: Geeky Nerdy Techy finds it super reliable with human detection, while Tyler Stalman finds it fails every few days and ranks it third behind Sony and Canon, and Anthony Rodriguez finds it sometimes locks onto hands. A crop at 4K 60 and an L mount with no cinema camera to move up to are the other limits."
+   ],
+   "highlights": [
+    {
+     "text": "killer hybrid camera",
+     "tone": "pos"
+    },
+    {
+     "text": "battery life amazing",
+     "tone": "pos"
+    },
+    {
+     "text": "fails every few days",
+     "tone": "neg"
+    },
+    {
+     "text": "sometimes locks onto hands",
+     "tone": "neg"
+    }
+   ]
+  },
+  "ricoh-gr-iiix": {
+   "paras": [
+    "It suits street and everyday photographers who value size over speed, and Aki finds the sharpness kind of wild even wide open at f2.8. Autofocus is where takes split: Eren Sarigul finds it pretty good for street work, while Aki finds it not fast or reliable in low light, and Alex Kim leans on snap focus, saying it is faster than any autofocus camera. Matej Sefcik and Alex Kim give the mixed takes, with Alex Kim calling video close to unusable and rain a bigger risk than dust, and Matej Sefcik reaching for a more reliable camera on trips that matter."
+   ],
+   "highlights": [
+    {
+     "text": "sharpness kind of wild",
+     "tone": "pos"
+    },
+    {
+     "text": "faster than any autofocus camera",
+     "tone": "pos"
+    },
+    {
+     "text": "video close to unusable",
+     "tone": "neg"
+    },
+    {
+     "text": "not fast or reliable",
+     "tone": "neg"
+    }
+   ]
+  },
+  "ricoh-gr-iv": {
+   "paras": [
+    "Most reviewers love it as a small daily camera, with PetaPixel naming it the favourite GR so far and Hamer Reviews saying it became one of their most used cameras in years. Mark Hanna gives the mixed take, calling it incredible but incredibly frustrating after freezes and a six week repair, though still grabbing it first. Several reviewers like the command dial and plus minus rocker, but Mark Hanna dislikes the vertical rocker, and PetaPixel finds autofocus tracking unreliable, video lousy and the body not weather sealed."
+   ],
+   "highlights": [
+    {
+     "text": "favourite GR so far",
+     "tone": "pos"
+    },
+    {
+     "text": "incredible but incredibly frustrating",
+     "tone": "neg"
+    },
+    {
+     "text": "autofocus tracking unreliable",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-a6700": {
+   "paras": [
+    "It suits hybrid shooters and vloggers who want a small body, with TheFuturisticVintage calling it their number one recommendation and Teppo Haapoja recommending it to people starting a YouTube channel. The single card slot is the common objection, and Gerard Needham rules it out for paid weddings because of it and a flimsy small HDMI port. Kai W gives a mixed take, finding tracking as good as any top APS-C camera but too close to the Sony FX30, while Lennon Bright Photography finds the electronic shutter risky for action."
+   ],
+   "highlights": [
+    {
+     "text": "number one recommendation",
+     "tone": "pos"
+    },
+    {
+     "text": "tracking as good as any top APS-C camera",
+     "tone": "pos"
+    },
+    {
+     "text": "single card slot",
+     "tone": "neg"
+    },
+    {
+     "text": "electronic shutter risky for action",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-a7-iv": {
+   "paras": [
+    "It suits wedding, hybrid and B camera work, with Chris Turner Photographer reporting an autofocus hit rate of about 99 percent across wedding days and Davey Gravy putting over 100,000 photos and videos through it without a single repair. The most repeated complaint is cropped 4K 60, and Jayfvisuals adds that 10 fps bursts and rolling shutter limit sports and real estate work. Jem Lang lost about two months to a warranty repair after the shutter speed kept changing by itself, and has found it reliable since."
+   ],
+   "highlights": [
+    {
+     "text": "autofocus hit rate of about 99 percent",
+     "tone": "pos"
+    },
+    {
+     "text": "without a single repair",
+     "tone": "pos"
+    },
+    {
+     "text": "cropped 4K 60",
+     "tone": "neg"
+    },
+    {
+     "text": "rolling shutter limit sports",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-a7-v": {
+   "paras": [
+    "It suits hybrid shooters, and RJBTS reports no overheating warning even at 4K 60 and 120 fps with constant external power, and Tyler Palmer never saw an overheat warning on 12 hour shoot days. Several reviewers accept the missing open gate, and Robbie Sumantri calls it possibly the most boring Sony ever, and perhaps perfect, though dislikes CFexpress A cards and a software cap on third party lenses. RJBTS calls it overkill for most beginners, and Jacek Sopotnicki says Panasonic still wins for natural colours out of the box."
+   ],
+   "highlights": [
+    {
+     "text": "no overheating warning",
+     "tone": "pos"
+    },
+    {
+     "text": "perhaps perfect",
+     "tone": "pos"
+    },
+    {
+     "text": "software cap on third party lenses",
+     "tone": "neg"
+    },
+    {
+     "text": "overkill for most beginners",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-a7c-ii": {
+   "paras": [
+    "It suits photographers and YouTubers who want full frame in a small, light body, with Adrien Sanguinetti preferring it for its size and weight and Hannah Young finding autofocus snappier than the original a7C. The viewfinder is the most repeated complaint, and the missing joystick comes up for Adrien Sanguinetti and YCImaging. Zac Watson gives the mixed take: they love it, but would buy one in 2026 only used and only for photography, because the video specs are dated and a successor may be near."
+   ],
+   "highlights": [
+    {
+     "text": "snappier than the original a7C",
+     "tone": "pos"
+    },
+    {
+     "text": "full frame in a small, light body",
+     "tone": "pos"
+    },
+    {
+     "text": "viewfinder is the most repeated complaint",
+     "tone": "neg"
+    },
+    {
+     "text": "video specs are dated",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-a7r-v": {
+   "paras": [
+    "It suits photo first shooters who also want some video. Danny Bligh calls it by far the best camera they have owned, with autofocus on the money 99.9 percent of the time, and Roman Fox says it fits like a glove and kept working after being dropped, sandy and soaked, while Mads Peter Iversen finds the 61 megapixels both the biggest feature and the biggest issue, with AI denoise taking 40 minutes on one file. Danny Bligh admits other brands perform almost as well for a fraction of the cost, and Roman Fox notes the Sony a7CR, Sony a7C II or Sony a7 IV can give much of the same for less."
+   ],
+   "highlights": [
+    {
+     "text": "by far the best camera",
+     "tone": "pos"
+    },
+    {
+     "text": "on the money 99.9 percent of the time",
+     "tone": "pos"
+    },
+    {
+     "text": "AI denoise taking 40 minutes",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-zv-e10-ii": {
+   "paras": [
+    "It suits vloggers, YouTubers and studio users who want a light video body, with Squid Head Joe calling it a great workhorse for video centred work that runs all day on a dummy battery. The Cocktail Coach loves it, with only two cons: it overheats on long outdoor shoots and has no in-body stabilisation. Heat limits vary by mode: Geeky Nerdy Techy records 4K 25 for two hours 45 minutes in the studio without overheating, while The Film Alliance gets a shutdown at 23 minutes of 4K 60 in the top quality codec, and Squid Head Joe prefers the Sony a6700 for travel because it has a viewfinder."
+   ],
+   "highlights": [
+    {
+     "text": "great workhorse for video centred work",
+     "tone": "pos"
+    },
+    {
+     "text": "overheats on long outdoor shoots",
+     "tone": "neg"
+    },
+    {
+     "text": "no in-body stabilisation",
+     "tone": "neg"
+    }
+   ]
+  }
+ },
+ "sleep": {
+  "avocado-green": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews describe a cool, breathable build with good support and strong edges, plus a bouncy latex feel that suits back sleepers."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviews find it too firm or short on pressure relief for side sleepers, and motion transfer is not the best, especially for light sleeping couples."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It fits back and stomach sleepers who want a firm, cool latex bed. Side sleepers and anyone wanting a memory foam feel may prefer something softer."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Avocado Green for its cool, breathable latex and cotton build, solid support and edges, and a firm feel that works well for back sleepers. Opinions split on side sleeping: Mattress Nerd finds the pillow top version gives strong pressure relief and alignment, while Sleep Examiner and Mattress Clarity find the firm version short on pressure relief at the shoulders. Motion transfer is a recurring weak spot for light sleeping couples."
+   ],
+   "highlights": [
+    {
+     "text": "cool, breathable latex and cotton build",
+     "tone": "pos"
+    },
+    {
+     "text": "solid support and edges",
+     "tone": "pos"
+    },
+    {
+     "text": "short on pressure relief at the shoulders",
+     "tone": "neg"
+    },
+    {
+     "text": "recurring weak spot",
+     "tone": "neg"
+    }
+   ]
+  },
+  "bear-elite-hybrid": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the cool-feeling cover and the supportive feel for back and stomach sleeping. Several call it comfortable and easy to move on, and like the choice of firmness levels."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Side sleepers who want a soft bed may feel too much pressure at the shoulders. Some reviewers also say it is not the deep memory foam hug some buyers expect."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Back, stomach and combination sleepers who want support without sinking in, and heavier side sleepers. Lighter side sleepers are better off trying the soft version or another bed."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Bear Elite Hybrid for back and combination sleepers who want a supportive bed with a cover that feels cool. Side sleepers get mixed results: Moriah Robinson and NapLab found pressure relief at the shoulders and hips excellent, while Sleep Advisor saw a lot of shoulder pressure for lighter and average weight people. Firmness options matter, since the soft version suits lighter side sleepers and the firm one suits heavier people."
+   ],
+   "highlights": [
+    {
+     "text": "cover that feels cool",
+     "tone": "pos"
+    },
+    {
+     "text": "supportive bed",
+     "tone": "pos"
+    },
+    {
+     "text": "a lot of shoulder pressure",
+     "tone": "neg"
+    }
+   ]
+  },
+  "bedjet-3": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers say moving air carries sweat away and keeps the bed from building heat, and that the heat setting works well. The remote and app are easy to use, and a low fan speed is quiet."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It has no cooling unit, so it only brings air down to room temperature. Two reviewers found it loud or the lifted covers uncomfortable, and two had cold feet with the air at the foot of the bed."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits hot sleepers in cooler rooms, and couples who disagree on temperature if they accept a one-sided setup. It suits people in a hot, humid bedroom less."
+    }
+   ],
+   "paras": [
+    "Reviewers who sleep hot in a cool or average room tend to like it, and Casey Roman says it ended their hot sleeping once the settings were right. Mixed takes come from the lack of a cooling unit and the airflow: Floch Fitness found the cooling modest in a warm room and disliked the floating covers, and BT found it loud, with cold feet. Several reviewers add the cloud sheet and a low fan speed to get the best result."
+   ],
+   "highlights": [
+    {
+     "text": "ended their hot sleeping",
+     "tone": "pos"
+    },
+    {
+     "text": "no cooling unit",
+     "tone": "neg"
+    }
+   ]
+  },
+  "chilipad-dock-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers say it cools fast and powerfully, lets each side of the bed be set separately, can also warm the bed, and caused few problems over months of use."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers mention regular water refills, monthly or six monthly cleaning and drains, and a pad that bunches or feels slightly rough. Reviewers differ on whether the steady fan noise is a problem."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits hot sleepers and couples who want separate temperatures and will keep up with distilled water and cleaning. People who dislike feeling a textured pad under the sheet may find it a poor fit."
+    }
+   ],
+   "paras": [
+    "Reviewers who ran the Dock Pro for months to a year, including No Sleepless Nights and Tate's Take on Tech, report strong cooling, easy control of each side and no leaks. Disagreements come mostly from maintenance and feel: No Sleepless Nights calls maintenance a key criticism along with steady fan noise, while AM2PM hears only quiet white noise. Today I Work On finds the app buggy at times, and AM2PM and Today I Work On both say the pad bunches unless tucked tight."
+   ],
+   "highlights": [
+    {
+     "text": "cools fast and powerfully",
+     "tone": "pos"
+    },
+    {
+     "text": "regular water refills",
+     "tone": "neg"
+    },
+    {
+     "text": "bunches or feels slightly rough",
+     "tone": "neg"
+    }
+   ]
+  },
+  "coop-eden-adjustable-pillow": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the adjustable fill, the bouncy medium feel that is supportive but soft enough to sink into, and the machine washable cover. Several say it is softer than the Coop Original Adjustable Pillow."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers notice a chemical or foam smell out of the box, which can take a while to fade. Cooling is mixed, with some reviewers finding it warm."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Side and back sleepers who want to set the height by removing fill. Stomach sleepers and hot sleepers may do better elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Coop Eden Adjustable Pillow because the fill can be removed until the height is right, which suits side and back sleepers best. Stomach sleepers have to remove much of the fill, and Sleepopolis suggests a lower loft pillow for them. Cooling is where reviewers split: Sleepopolis finds it really good for cooling, Tuck Sleep calls it a little bit warm, and Mattress Nerd says hot sleepers should look elsewhere. Several compare it to the Coop Original Adjustable Pillow and find the Eden softer."
+   ],
+   "highlights": [
+    {
+     "text": "fill can be removed until the height is right",
+     "tone": "pos"
+    },
+    {
+     "text": "softer than the Coop Original Adjustable Pillow",
+     "tone": "pos"
+    },
+    {
+     "text": "a chemical or foam smell out of the box",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dreamcloud-premier-hybrid": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the pillow top comfort with coil bounce, the strong edges, and pressure relief at the shoulders and hips. Several report little motion transfer and say the airflow suits hot sleepers."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers call it too soft for stomach sleepers, and two say heavier sleepers may sink too far. Two reviewers add that it needs time to off-gas after unboxing."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits back sleepers and light to average weight side sleepers who want a cushioned hybrid with bounce. It suits stomach sleepers, heavier people and anyone wanting a true memory foam feel less."
+    }
+   ],
+   "paras": [
+    "Reviewers like it most for back sleepers and for side sleepers of light to average weight, and several like the strong edges and the little motion transfer. Mixed takes come from firmness: most put it around 6 out of 10, but sleepare found the middle softer than the medium firm on the maker's website, and 2ndLife@HalfPrice calls it closer to a 5. Mattress Nerd warns that sleepers over 250 pounds may press far in, and Sleepopolis compares it with the DreamCloud Luxe Hybrid, which they call softer."
+   ],
+   "highlights": [
+    {
+     "text": "strong edges",
+     "tone": "pos"
+    },
+    {
+     "text": "too soft for stomach sleepers",
+     "tone": "neg"
+    }
+   ]
+  },
+  "eight-sleep-pod-5": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers say it cools and warms each side separately, adds physical buttons that vibrate to confirm a change, and wakes people with a gentle vibration alarm."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers dislike the paid membership that many features need, and the system is expensive. Reviewers also find the speaker in the base muffled."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits hot sleepers, cold sleepers and couples with different temperature needs who have the budget. People already happy with an earlier pod, or comfortable with air conditioning, may not need it."
+    }
+   ],
+   "paras": [
+    "Reviewers who moved up from the Eight Sleep Pod 3 or Eight Sleep Pod 4 like the buttons that vibrate to confirm a change, the softer cover and the fast, even cooling. The Quantified Scientist rates the sleep stage tracking among the best they have tested, but No Sleepless Nights could not confirm stages and heart rate against other devices. Kevin Jubbal, M.D. and The Quantified Scientist both tell people already happy with an earlier pod not to upgrade."
+   ],
+   "highlights": [
+    {
+     "text": "fast, even cooling",
+     "tone": "pos"
+    },
+    {
+     "text": "buttons that vibrate to confirm a change",
+     "tone": "pos"
+    },
+    {
+     "text": "paid membership",
+     "tone": "neg"
+    }
+   ]
+  },
+  "helix-midnight-luxe": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the soft top over a supportive base, with no feeling of sinking through. Several also like the strong edges, and the sleep quiz that helps narrow the choice."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Two reviewers felt a little uncomfortable or achy for the first night or first few days before the bed settled and they slept well."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Side and back sleepers who want a plush top with firm support underneath, including couples who want little motion transfer."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Helix Midnight Luxe as a plush-topped hybrid that cushions the shoulders and hips while the coils underneath keep the body supported, and every review is positive. Ty Tries and AM2PM both point to good motion isolation and strong edges. Eric Hernandez and Full Transparency both felt a little uncomfortable in the first nights before it settled, and Ty Tries says it is a poor fit for stomach sleepers, firm back sleepers and people under 130 or over 230 pounds."
+   ],
+   "highlights": [
+    {
+     "text": "cushions the shoulders and hips",
+     "tone": "pos"
+    },
+    {
+     "text": "good motion isolation",
+     "tone": "pos"
+    },
+    {
+     "text": "uncomfortable in the first nights",
+     "tone": "neg"
+    }
+   ]
+  },
+  "helix-midnight": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the bouncy, supportive hybrid feel, the reinforced edges and the low motion transfer, which they say suits couples. Several call it a balanced, safe choice for back and side sleepers."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Two reviewers report a strong smell lasting days after unboxing. Several say heavier sleepers, over about 230 pounds, will want more support, and that strict stomach sleepers may find it too soft."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits light to average weight back, side and combination sleepers who want a medium-firm hybrid without slow memory foam sinkage. Heavier sleepers may want other models, and hot sleepers the optional cooling cover."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a well-rounded hybrid for back, side and combination sleepers, and several point to the strong edges and low motion transfer for couples. Opinions split on pressure relief and cooling: NapLab calls pressure relief good but far from amazing and cooling excellent for a base model, while Sleepline finds its denser foam traps a little heat. Several reviewers add that the optional cooling cover is worth considering for hot sleepers, and heavier sleepers and strict stomach sleepers are pointed elsewhere, while two reviewers report a strong new-mattress smell lasting days."
+   ],
+   "highlights": [
+    {
+     "text": "strong edges",
+     "tone": "pos"
+    },
+    {
+     "text": "strong new-mattress smell",
+     "tone": "neg"
+    }
+   ]
+  },
+  "loftie-clock": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the clean design, the dimmable light, the range of sleep sounds and stories, and the idea of keeping the phone out of the bedroom."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Setup needs Wi-Fi and the app, the clock can lose the time or stop without power, and two reviewers find the menu clumsy to use."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a calm bedside clock for home and are happy to use the app. Anyone who travels, wants a hand set clock or already sleeps fine with a phone alarm may not see the point."
+    }
+   ],
+   "paras": [
+    "Reviewers who like the Loftie, such as WellStar Reviews and Jim O Brien Tech techbuzzireland, value the dimmable light, the app's sounds and stories, and having the phone out of the bedroom. Tate's Take on Tech and Reviews by Mayra are more mixed: the first dislikes the Wi-Fi setup and the time being forgotten after power cuts, the second does not want a clock that stops without power and notes a phone gives the same sounds. Eats Health Dogma for Breakfast found the nature sounds worse than an old Brookstone sound machine."
+   ],
+   "highlights": [
+    {
+     "text": "dimmable light",
+     "tone": "pos"
+    },
+    {
+     "text": "keeping the phone out of the bedroom",
+     "tone": "pos"
+    },
+    {
+     "text": "lose the time or stop without power",
+     "tone": "neg"
+    }
+   ]
+  },
+  "manta-pro-sleep-mask": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the removable eye cups that sit away from the eyes, the soft gel-like padding and the way it blocks light at home and in hotels. Several say it is comfortable for side sleepers."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Price is the main complaint. Others report the Velcro is noisy or lets it slip, and the cups take some effort to position."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Side sleepers and travelers who want darkness without pressure on the eyes. Anyone who wants a simple slip-on mask or is price sensitive may prefer something else."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Manta PRO Sleep Mask for the cups made for side sleepers, which leave space around the eyes instead of pressing on the lids and keep eye makeup and lashes untouched. Most say it blocks nearly all light, though The Review Rewind estimates closer to 85 percent. The Tech Authority and Curtis Alexander name price as the downside, and MISC•aLAIR•é•Omm… found it a downgrade from the original Manta Sleep Mask because it falls off and still lets light in."
+   ],
+   "highlights": [
+    {
+     "text": "leave space around the eyes",
+     "tone": "pos"
+    },
+    {
+     "text": "blocks nearly all light",
+     "tone": "pos"
+    },
+    {
+     "text": "price as the downside",
+     "tone": "neg"
+    }
+   ]
+  },
+  "plank-firm-luxe": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the firm, responsive support for back and stomach sleeping, the strong edges and the flippable design with two firmness levels. Several also say it handles motion well for a firm bed."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Most reviewers say it is too firm for side sleepers, with pressure at the shoulders and hips, and the extra firm side is firmer still. A few say it is heavy to flip and unbox."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits back and stomach sleepers, and some combination sleepers, who want a very firm bed with little sinkage. It suits strict side sleepers and anyone wanting a memory foam sink far less."
+    }
+   ],
+   "paras": [
+    "Reviewers like it most for back and stomach sleeping, and several rate the edge support highly. Mixed takes come from side sleeping: most say both sides are too firm for strict side sleepers, while Sleepopolis says the firm side can work for side sleepers and Sleep Advisor says average and heavier side sleepers can manage it. Comparisons with the foam Plank Firm vary: Sleepopolis finds a very similar feel, while Sleepline finds both sides of this one real mattresses and the other's extra firm side gimmicky."
+   ],
+   "highlights": [
+    {
+     "text": "edge support highly",
+     "tone": "pos"
+    },
+    {
+     "text": "too firm for strict side sleepers",
+     "tone": "neg"
+    }
+   ]
+  },
+  "purple-harmony-pillow": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers say it stays cool, bounces back instead of sinking like memory foam, and gives good pressure relief, with support that works well for side sleepers in particular."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Loft matters: two reviewers found their pillow too high. Two say it suits stomach sleepers poorly, and two note that it is heavy."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It fits side sleepers, and some back sleepers, who like a springy latex pillow that stays cool. Stomach sleepers, and anyone wanting a soft memory foam feel, may prefer something else."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Purple Harmony Pillow for its cool, springy feel and pressure relief, with Andru Edwards calling it a favorite pillow ever. Loft is where opinions split: Tuck Sleep found the tall version too high on a softer mattress, J&LReviewz found the medium too high and was happier with the low, and The Pillow Snob rates neck support only 5 out of 10 for back and stomach sleeping. Side sleepers are the group most reviewers recommend it to."
+   ],
+   "highlights": [
+    {
+     "text": "cool, springy feel",
+     "tone": "pos"
+    },
+    {
+     "text": "two reviewers found their pillow too high",
+     "tone": "neg"
+    }
+   ]
+  },
+  "purple-mattress": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the airflow of the gel grid, which keeps the bed from trapping heat, along with its bouncy feel and good motion isolation. Several say it is comfortable in most sleeping positions."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find the edges soft or weak, and lighter side sleepers may find it too firm. The mattress is also heavy and floppy to move, so setup takes help."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Back sleepers, combination sleepers, hot sleepers and heavier side sleepers who want a bouncy bed. Fans of slow memory foam and lighter side sleepers are likely to prefer another bed."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Purple Mattress for its gel grid, which stays cool, snaps back quickly and works for back sleepers, combination sleepers and average to heavier side sleepers. Mattress Clarity and Mattress Nerd both say lighter side sleepers will feel too much pressure at the shoulders and hips. Ty Tries, New York Post and Mattress Nerd all find the edges soft or weak, and several warn it is heavy and floppy to move. CNET Home calls the feel divisive, so the trial period matters."
+   ],
+   "highlights": [
+    {
+     "text": "gel grid, which stays cool",
+     "tone": "pos"
+    },
+    {
+     "text": "lighter side sleepers will feel too much pressure",
+     "tone": "neg"
+    },
+    {
+     "text": "edges soft or weak",
+     "tone": "neg"
+    }
+   ]
+  },
+  "purple-restoreplus": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the responsive, bouncy grid feel, the pressure relief for side and back sleepers, and the cool, breathable surface. Two say it keeps good support even on the Soft version."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Edge support is weaker on the Soft version, and some reviewers measured noticeable motion transfer. Stomach sleepers may sink too much at the hips, especially on the Soft, and the mattress is very heavy to move."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits back and side sleepers who want a responsive, cool hybrid, with the Firm for back and stomach sleepers. It suits people wanting a memory foam hug or strong edges on the Soft less."
+    }
+   ],
+   "paras": [
+    "Reviewers like the unusual grid feel, which is responsive and cool rather than a slow memory foam hug, and rate it well for back and side sleeping. Firmness depends on the version: Mattress Nerd and Sleepopolis tested the Soft and found it soft and bouncy, with weaker edge support, while eachnight and NapLab tested the Firm and found minimal sinkage and strong edges. Mattress Clarity adds that the feel depends on body weight, with heavier sleepers finding it softer and lighter ones firmer."
+   ],
+   "highlights": [
+    {
+     "text": "responsive and cool",
+     "tone": "pos"
+    },
+    {
+     "text": "weaker edge support",
+     "tone": "neg"
+    }
+   ]
+  },
+  "purple-restorepremier": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the pressure relief and cradling feel of the gel grid, the temperature neutral sleep that does not trap heat, and strong edge support that keeps sleepers from rolling off."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The grid feel is too different for some reviewers, and the firm and soft versions feel quite different. Motion isolation is only solid, and one reviewer measured high transfer."
+    },
+    {
+     "label": "Who it suits",
+     "text": "The soft version suits side sleepers who want plush pressure relief. Anyone wanting a very firm bed, or a regular mattress feel instead of the grid, may prefer something else."
+    }
+   ],
+   "paras": [
+    "The Slumber Yard and CNET Home like the soft version for its pressure relief, cradling grid and strong edges, and both call it temperature neutral rather than actively cooling. Opinions on firmness differ by version: NapLab rates the firm medium firm and the soft around 4 out of 10, while Dr Wiggo found a version between soft and firm too firm for deep sinking as a side sleeper and too easy to roll over on. NapLab also measured high motion transfer and a strong smell that took 26 days to fade, and sees no reason to choose it over the Purple RestorePlus."
+   ],
+   "highlights": [
+    {
+     "text": "pressure relief and cradling feel",
+     "tone": "pos"
+    },
+    {
+     "text": "too different for some reviewers",
+     "tone": "neg"
+    }
+   ]
+  },
+  "saatva-classic": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the supportive pillow top feel, the strong edges that hold up when sitting, and the way it supports the back. Several also say it sleeps cool and breathes well."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find the bouncy double coil build transfers a partner's movement. Side sleepers may feel pressure at the shoulders on the Luxury Firm and are pointed to the Plush Soft."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Back, stomach and combination sleepers of average weight who want a traditional innerspring feel. Strict side sleepers should look at the Plush Soft, and couples sensitive to movement may want another bed."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Saatva Classic Luxury Firm for its pillow top, supportive feel and edges that hold up when sitting, and most tests rank it highly for back and combination sleepers. Motion transfer is the common complaint: National Council on Aging and Mattress Clarity both find the two coil layers bouncy, so a partner's movement is likely to be felt. Side sleepers are pointed to the Plush Soft by Mattress Clarity and Sleep Advisor, while CNET Home had one tester find the Luxury Firm too firm and the bed is not staying."
+   ],
+   "highlights": [
+    {
+     "text": "edges that hold up when sitting",
+     "tone": "pos"
+    },
+    {
+     "text": "supportive feel",
+     "tone": "pos"
+    },
+    {
+     "text": "find the two coil layers bouncy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "saatva-loom-leaf": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the supportive, balanced foam feel, the quilted cover and the easy delivery setup. Two say it moves easily for memory foam and handles partners well, and a couple say it sleeps cool enough."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Pressure relief at the hips and shoulders is only decent, so side sleepers who want a plush feel may look elsewhere, and motion isolation scores vary between reviewers."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits back, stomach and combination sleepers, and side sleepers on the Relaxed Firm who do not need plush. It suits side sleepers wanting maximum pressure relief or a plush feel less."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a comfortable, balanced all-foam bed, with a quilted cover that makes the surface less flat than most memory foam. Mixed takes come from pressure relief and motion: CNET Home calls the Relaxed Firm not plush and The Mattress Advisor found red spots at the hips and shoulders and scored motion transfer only 5 out of 10, while two other reviewers found little motion transfer. Type 5 Reviews loved theirs for about seven years, though the top bunched around year six and one side sagged a little."
+   ],
+   "highlights": [
+    {
+     "text": "balanced all-foam bed",
+     "tone": "pos"
+    },
+    {
+     "text": "not plush",
+     "tone": "neg"
+    }
+   ]
+  },
+  "soundcore-sleep-a30": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers find them very comfortable for side sleeping, with a flush fit and many tip sizes, and like the snore masking and the white noise or sleep sounds stored on the buds for use without a phone."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find the case awkward to put the buds back into, and the touch controls fiddly. Noise cancelling blocks some noise but not all, and battery can fall short of a full night with it on."
+    },
+    {
+     "label": "Who it suits",
+     "text": "They suit side sleepers who want noise masking for snoring or city noise and can live with a busy app, but not anyone expecting full silence."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Soundcore Sleep A30 above all for comfort, sitting flush enough for side sleepers, with snore masking and the app's sound mixer as extras. Noise cancelling is where views differ: SoundGuys and Picky Audio find it clearly useful against low frequency noise, CalebRated says it lacks the empty silence of AirPods Pro, and My Tech Gear says it blocks only some sound. Battery is another split, with SoundGuys getting about seven and a half hours with noise cancelling on and Picky Audio having about 20 percent left in the morning."
+   ],
+   "highlights": [
+    {
+     "text": "very comfortable for side sleeping",
+     "tone": "pos"
+    },
+    {
+     "text": "snore masking",
+     "tone": "pos"
+    },
+    {
+     "text": "touch controls fiddly",
+     "tone": "neg"
+    }
+   ]
+  },
+  "tempur-probreeze": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the pressure relief, the low motion transfer and the cooling, with a cover that feels cool to the touch. Several say it sleeps cooler than older memory foam beds."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find the dense memory foam slow to respond, which can make changing position harder. Only a medium firmness is offered, so soft or firm shoppers need another model."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Side sleepers and couples who want a body hugging contour without much partner movement. People who want a bouncy, quick-response feel or a soft or firm option may prefer another bed."
+    }
+   ],
+   "paras": [
+    "Reviewers like the TEMPUR-ProBreeze for its pressure relief, low motion transfer and a cover that feels cool to the touch, and the medium suits side sleepers, back sleepers and couples. The slow, classic memory foam response is the trade-off: The Slumber Yard, CNET Home and NapLab all note it is slow to respond, so it can feel stuck for some sleepers. It only comes as a medium, so CNET Home points people wanting soft or firm to the TEMPUR-LuxeBreeze or a TEMPUR-ProAdapt model, and the medium hybrid adds a little more bounce."
+   ],
+   "highlights": [
+    {
+     "text": "pressure relief",
+     "tone": "pos"
+    },
+    {
+     "text": "low motion transfer",
+     "tone": "pos"
+    },
+    {
+     "text": "slow to respond",
+     "tone": "neg"
+    }
+   ]
+  },
+  "winkbed": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the supportive hybrid feel, strong stable edges and bounce that makes it easy to move around. Two say it sleeps cooler than old foam beds and that the pillow top adds cushion."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Side sleepers may feel pressure at the shoulders and hips on the Luxury Firm, and motion isolation is not as dead as dense memory foam. Some reviewers add that it is heavy to move."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits back, stomach and combination sleepers who want a supportive, bouncy feel. People who want a slow, deep memory foam sink, and side sleepers prone to shoulder pressure, may want something else."
+    }
+   ],
+   "paras": [
+    "Reviewers who tested the Luxury Firm like it for back, stomach and combination sleeping, and several single out the edge support. Opinions split on side sleeping: Mattress Millionaires names shoulder compression as the main worry, Mattress Clarity suggests the Softer version for people who mostly sleep on their side, and Sleep Is The Foundation reports a restless side sleeper with no more numb arms. CNET Home rates temperature as only neutral, while three other reviewers say it sleeps cool or cooler than old foam beds."
+   ],
+   "highlights": [
+    {
+     "text": "edge support",
+     "tone": "pos"
+    },
+    {
+     "text": "shoulder compression",
+     "tone": "neg"
+    }
+   ]
+  }
+ },
+ "fragrance": {
+  "afnan-9pm": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews agree it smells very close to Jean Paul Gaultier Ultra Male, with a juicy apple opening and sweet vanilla and cinnamon, and that it lasts at least eight hours and projects well."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It is very sweet and loud, and several reviewers say it is too boyish, too strong or cloying for some people, especially in high summer heat. One reviewer rates its performance as only average."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a loud, sweet evening or club scent for fall and winter, or an affordable way into the Ultra Male style. It is not for anyone who dislikes sweet fragrances or wants something formal."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a loud, sweet evening scent that smells close to Jean Paul Gaultier Ultra Male, with long wear and a heavy glass bottle. Chad Secrets and CurlyFragrance both put it at about 90 percent the same as the original, while TLTG Reviews finds it smoother and better blended. Mixed takes come mostly from heat and sweetness: AROMATIX and Fragrance Hunter find it held back or cloying in hot weather, and Nose Knows Fragrances rates performance only as average."
+   ],
+   "highlights": [
+    {
+     "text": "loud, sweet evening scent",
+     "tone": "pos"
+    },
+    {
+     "text": "long wear",
+     "tone": "pos"
+    },
+    {
+     "text": "cloying in hot weather",
+     "tone": "neg"
+    }
+   ]
+  },
+  "afnan-turathi-blue": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviewers like the bright, juicy grapefruit opening and find it easy to wear, and several say it does not smell cheap. Several call it close to Bvlgari Tygar."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers get about five to eight hours on skin, and the dry down is described as flatter than the top. One reviewer says it is very sweet on their skin."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want an easy daytime or office fragrance in a Bvlgari Tygar style, mostly in spring and summer. It is not a strong match for anyone expecting a Bleu de Chanel clone."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a juicy, sweet grapefruit scent that is easy to wear, especially in warm weather, and several place it in the same space as Bvlgari Tygar. Takes on Bleu de Chanel differ: Chaos Fragrances and Fragrance Hunter say it is not a Bleu de Chanel clone, while TLTG Reviews rates it above Bleu de Chanel Eau de Parfum. Longevity runs from five or six hours to a full work day, and Fragrance Hunter and Peter Krück find it loses something in the dry down."
+   ],
+   "highlights": [
+    {
+     "text": "juicy, sweet grapefruit scent",
+     "tone": "pos"
+    },
+    {
+     "text": "loses something in the dry down",
+     "tone": "neg"
+    }
+   ]
+  },
+  "ariana-grande-mod-vanilla-eau-de-parfum": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews enjoy a creamy, musky vanilla with a fruity plum opening and praline sweetness, and several call it clean and easy to wear rather than syrupy."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Projection is soft and longevity is short in several reviews, around four hours for some. The bottle and sprayer are called awkward by most reviewers."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who like Cloud style sweet vanilla at a quiet volume, for bedtime, the office or everyday wear. It is less suited to anyone who wants strong projection."
+    }
+   ],
+   "paras": [
+    "Reviewers who like cozy, soft vanillas mostly love it, and several call it a lighter, more musky cousin of Ariana Grande Cloud. Opinion splits on how close it is to Cloud: Soki London finds it unnecessary next to Cloud, while dearmakeupdiary says Cloud goes in another direction. Several reviewers report low projection and about four hours of clear wear, and the sprayer and bottle shape get complaints from most of them."
+   ],
+   "highlights": [
+    {
+     "text": "creamy, musky vanilla",
+     "tone": "pos"
+    },
+    {
+     "text": "Projection is soft",
+     "tone": "neg"
+    },
+    {
+     "text": "bottle and sprayer are called awkward",
+     "tone": "neg"
+    }
+   ]
+  },
+  "armaf-club-de-nuit-iconic": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews say it smells close to Bleu de Chanel, with a citrus start and a smooth woody dry down, and that it lasts several hours on skin."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The opening can smell sharp or less natural, and it is not an exact copy. Two reviews call it mass appeal rather than unique, and one finds it too casual for formal events."
+    },
+    {
+     "label": "Who it suits",
+     "text": "People who want an everyday, year round blue fragrance in the Bleu de Chanel direction. It fits less well if you want something niche or formal."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a Bleu de Chanel style scent that lasts, with a bright citrus and mint opening and a warm woody dry down. Most put it close to Bleu de Chanel Eau de Parfum, though Cubaknow found the opening gritty and synthetic and Joy Amin found it less natural than Bleu de Chanel. Reported wear time runs from about seven hours ten or more hours on skin, and two reviewers call it crowd pleasing rather than unique."
+   ],
+   "highlights": [
+    {
+     "text": "Bleu de Chanel style scent that lasts",
+     "tone": "pos"
+    },
+    {
+     "text": "gritty and synthetic",
+     "tone": "neg"
+    },
+    {
+     "text": "crowd pleasing rather than unique",
+     "tone": "neg"
+    }
+   ]
+  },
+  "armaf-club-de-nuit-milestone": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree it smells close to Creed Millesime Imperial, with salty watermelon, sea notes and soft woods, and that it lasts roughly seven to ten hours on skin, often longer than the Creed."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The salty, metallic watermelon note is unusual, and some reviewers did not like the opening at first. Projection is moderate rather than loud, and one reviewer says it fades into their skin and nose."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want an ocean breeze scent for spring and summer, or a Creed Millesime Imperial alternative with better lasting power. Anyone who dislikes salty or metallic notes should sample it first."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a budget stand-in for Creed Millesime Imperial that often lasts longer than the original, with salty watermelon, sea notes and soft woods. AGentlemansJourney and Christopher Lee Fragrances both put it at about 95 percent close, though AGentlemansJourney finds it less smooth than the Creed, and Raffi Diran Bassclef / Fragrant Philosophy dislikes the salt-first order and the ambroxan. The opening can put people off, so reviewers suggest flushing the atomizer, giving it a second try or starting with a decant."
+   ],
+   "highlights": [
+    {
+     "text": "budget stand-in for Creed Millesime Imperial",
+     "tone": "pos"
+    },
+    {
+     "text": "opening can put people off",
+     "tone": "neg"
+    }
+   ]
+  },
+  "armaf-club-de-nuit-sillage": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviewers find a fresh, clean, slightly metallic citrus that smells very close to Creed Silver Mountain Water. Several report long wear on skin, from around six hours to over ten."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Some reviewers call the citrus sharp or synthetic, and one gets a headache from it. A couple say the original is higher in quality and smoother."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who like the Creed Silver Mountain Water style for spring, summer or the office and want a long lasting alternative. It is a poor fit for anyone sensitive to sharp synthetic citrus."
+    }
+   ],
+   "paras": [
+    "Most reviewers like it as a fresh, clean citrus scent that smells much like Creed Silver Mountain Water and runs from about six to more than ten hours. The split is over quality: Christopher Lee Fragrances says Creed's version feels higher in quality, TLTG Reviews calls it synthetically sharp but still rates it highly, and Melissa Nacional finds the citrus harsh and gets a headache from it. Latin Spice suggests it for spring and summer, and Fragrance Jam for office wear."
+   ],
+   "highlights": [
+    {
+     "text": "fresh, clean citrus scent",
+     "tone": "pos"
+    },
+    {
+     "text": "finds the citrus harsh",
+     "tone": "neg"
+    }
+   ]
+  },
+  "armaf-odyssey-mega": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews find the opening very close to YSL Y Eau de Parfum, with fresh apple, citrus and ginger, and call it versatile, mass appealing and easy to wear across seasons."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Projection is modest and often fades within an hour or two, and several reviewers get only about four to five hours on skin, while others report six to eight."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a clean, fruity daily scent in the style of YSL Y Eau de Parfum for work or casual days. It is less suited to anyone wanting strong projection."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a cheaper, easygoing stand-in for YSL Y Eau de Parfum that suits the office, school and any season. The disagreement is about performance: Fragrance Fundamentals reports about eight hours on skin, while Reviews_and_more gets four hours and The Nice Smelling Gentleman about half the original's. Gents Scents also rates it as noticeably weaker than Lattafa Fakhar Black, though it smells better to them."
+   ],
+   "highlights": [
+    {
+     "text": "cheaper, easygoing stand-in for YSL Y Eau de Parfum",
+     "tone": "pos"
+    },
+    {
+     "text": "suits the office, school and any season",
+     "tone": "pos"
+    },
+    {
+     "text": "performance",
+     "tone": "neg"
+    }
+   ]
+  },
+  "armani-acqua-di-gio-profondo-eau-de-parfum": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews describe a fresh, clean citrus and marine blue with a woody musky base that is easy to wear and safe at work, and several find it cleaner and brighter than the original Profondo."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Longevity is modest, with reported times from about four to eight hours, and several reviews say it is close to or redundant next to the original Profondo."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Fans of the Profondo style who want a clean, easy aquatic for the office and warm weather. It fits less well if you already own the original or want strong projection."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a clean, bright citrus aquatic that is easy to wear in spring and summer. Most compare it to the original Profondo, and views split: Gents Scents prefers the new one, while AROMATIX calls it redundant next to the original. Reported longevity runs from four to five hours up to seven or eight, and Hamza Saab found it needed reapplying by lunchtime."
+   ],
+   "highlights": [
+    {
+     "text": "clean, bright citrus aquatic",
+     "tone": "pos"
+    },
+    {
+     "text": "redundant next to the original",
+     "tone": "neg"
+    },
+    {
+     "text": "needed reapplying by lunchtime",
+     "tone": "neg"
+    }
+   ]
+  },
+  "armani-code-parfum": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree it is a clean, powdery, inoffensive scent with iris and tonka, versatile enough for the office, dates and most of the year, and that it lasts around eight hours on skin."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The powder and tonka sweetness can feel heavy in summer heat, and projection is moderate. One reviewer finds it too close to the original and thin for a parfum."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who like soft iris and powdery scents for work or dates, especially in cooler weather. It is not for anyone who dislikes powder or iris, or who wants a loud projector."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as an elegant, easy-to-wear Armani Code flanker that mixes bergamot, iris and tonka, and several call it good for the office or a date. Hamza Saab gets eight to nine hours but modest projection, and The Perfume Guy, the one clearly negative review, finds it too close to the original and weak for a parfum. Comparisons with the Armani Code Eau de Toilette and Eau de Parfum are mixed, with some calling it fresher and more powdery and others calling it close to the eau de parfum."
+   ],
+   "highlights": [
+    {
+     "text": "elegant, easy-to-wear Armani Code flanker",
+     "tone": "pos"
+    },
+    {
+     "text": "weak for a parfum",
+     "tone": "neg"
+    }
+   ]
+  },
+  "armani-stronger-with-you-intensely": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviewers like the warm, sweet mix of vanilla, toffee, cinnamon and amber. Several report good compliments and eight hours or more of wear on skin."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Some reviewers find it too sweet or syrupy, and it is not recommended for hot weather. A few reviewers say newer bottles are weaker or smell slightly different from older ones, which are their own claims."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who love sweet gourmands for dates, evenings and cold weather. It is a weaker match for anyone who dislikes sweet, spicy vanilla scents or wants something for summer."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a cozy, sweet vanilla, cinnamon and amber scent for fall, winter and evenings, and several report good compliments. Opinions split on sweetness: Rotten Rebel and Hamza Saab enjoy it, while KING OF SCENTS finds it cloying and gets a headache. On batches, Sir Fragrance says it was reformulated and is weaker, Ben's Fragrances says it has gotten worse over time, and Gents Scents finds the 2024 edition warmer with less spice."
+   ],
+   "highlights": [
+    {
+     "text": "cozy, sweet vanilla, cinnamon and amber scent",
+     "tone": "pos"
+    },
+    {
+     "text": "finds it cloying",
+     "tone": "neg"
+    },
+    {
+     "text": "has gotten worse over time",
+     "tone": "neg"
+    }
+   ]
+  },
+  "azzaro-the-most-wanted-parfum": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the boozy bourbon vanilla over woods, finding it better balanced and less sugary than the original The Most Wanted, with a ginger opening that changes as it dries."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Projection stays close to the skin for several reviewers, though wear time is good where it is reported. It remains a sweet vanilla fragrance, which not everyone will want."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who like sweet, boozy gourmand scents for cool evenings, dates and fall or winter. It is less suited to hot weather or anyone who dislikes sweetness."
+    }
+   ],
+   "paras": [
+    "Reviewers lean positive, calling it a more refined, woodier take on the sweet The Most Wanted line that suits fall, winter and evenings out. Hamza Saab is the main dissenter, finding it too sweet and feminine for their taste and preferring the Azzaro The Most Wanted Eau de Parfum Intense, while Chad Secrets reports strong projection and long wear. Several reviewers say it sits fairly close to the skin."
+   ],
+   "highlights": [
+    {
+     "text": "more refined, woodier take",
+     "tone": "pos"
+    },
+    {
+     "text": "too sweet and feminine for their taste",
+     "tone": "neg"
+    },
+    {
+     "text": "suits fall, winter and evenings out",
+     "tone": "pos"
+    }
+   ]
+  },
+  "billie-eilish-eilish-eau-de-parfum": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the warm, sweet vanilla dry down with cocoa, tonka bean and amber, and some say it smells unusual or niche for a celebrity fragrance."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The opening is sharp, spicy or minty for several reviewers, and one finds the sweetness overwhelming. Projection is soft, and wear time on skin ranges from three or four hours to about six and a half."
+    },
+    {
+     "label": "Who it suits",
+     "text": "People who like spicy, gourmand vanilla and a soft trail. Less suited to anyone expecting a plain baking vanilla or who dislikes strong sweetness."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like the warm, sweet vanilla dry down, with cocoa, tonka bean and amber, and two call it delicious or niche smelling. Mixed takes come from the opening, which Jasmine Bullard found sharp and minty and Amy Glam found spicy, and from the sweetness, which The Perfume Guy called a sugar overdose. Reported wear time on skin runs from three to four hours up to about six and a half."
+   ],
+   "highlights": [
+    {
+     "text": "warm, sweet vanilla dry down",
+     "tone": "pos"
+    },
+    {
+     "text": "sharp and minty",
+     "tone": "neg"
+    },
+    {
+     "text": "sugar overdose",
+     "tone": "neg"
+    }
+   ]
+  },
+  "burberry-goddess-eau-de-parfum": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree it is a creamy, warm vanilla with lavender and a spicy ginger lift that feels grown up rather than dessert-like, and several report compliments."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Longevity is only moderate for many, often six to eight hours before it turns into a skin scent, and the ginger and lavender edge can bother people who dislike either."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a wearable vanilla for fall, winter and evenings out. Anyone who dislikes vanilla or lavender, or wants a very strong projector, should test it on skin first."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as an easy, wearable vanilla that stays perfumey rather than turning into a cupcake, with lavender and ginger keeping it from feeling heavy. Several compare it with Mon Guerlain, though The Santa Maria and Amy Glam both say it is not a dupe. Lasting power is the main disagreement: Delicious Delights and Ksenja report it lasting a long time, while Lauren Mae Fragrance and Amy Glam find it moderate and close to the skin."
+   ],
+   "highlights": [
+    {
+     "text": "easy, wearable vanilla",
+     "tone": "pos"
+    },
+    {
+     "text": "moderate and close to the skin",
+     "tone": "neg"
+    }
+   ]
+  },
+  "chanel-bleu-de-chanel-eau-de-parfum": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviewers like how versatile it is, with a fresh citrus opening and a smooth woody incense dry down that suits any season or occasion. Several say it brings compliments."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers say it is not unique because so many people wear it, and that projection is moderate rather than strong. Some say the Bleu de Chanel Parfum is richer."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want one dependable, clean everyday fragrance for work, dates and every season. It is a weaker fit for anyone after something niche, unusual or very loud."
+    }
+   ],
+   "paras": [
+    "Reviewers agree it is a fresh citrus, incense and woody scent that works across seasons, from the office to dates. The disagreements are about excitement and concentration: Chad Secrets calls it safe and slightly dated, while Hamza Saab and Redolessence like the Eau de Parfum but prefer Bleu de Chanel Parfum for its woodier, richer dry down. Longevity runs from about six to eight hours, with moderate projection, and Scent Nick says it is not a good signature scent because so many people wear it."
+   ],
+   "highlights": [
+    {
+     "text": "fresh citrus, incense and woody scent",
+     "tone": "pos"
+    },
+    {
+     "text": "safe and slightly dated",
+     "tone": "neg"
+    }
+   ]
+  },
+  "creed-aventus": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews love the bright pineapple opening over woods, musk and a touch of smoke, and say it gets compliments and suits any season, occasion and dress code."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers report weaker or changed newer batches, performance that ranges from about four to eight hours, and a scent now so common and copied that it feels less special."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a safe, masculine, compliment friendly fresh scent and the real thing rather than a clone. It is less suited to anyone after something unique or a bargain at full price."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly love it as the classic fresh, fruity and smoky niche scent, and several call it versatile enough for the office, dates and formal wear. Batch differences are the main point of dispute: Redolessence says recent bottles dial down the birch smoke and add vanilla, Eau D' Erica says newer bottles feel weaker, and Sid Chawla finds a 2018 bottle and a newer one the same. Hamza Saab and Baldassarre Fragrance note that it is no longer unique, and two reviewers say it is best bought from a discounter."
+   ],
+   "highlights": [
+    {
+     "text": "classic fresh, fruity and smoky niche scent",
+     "tone": "pos"
+    },
+    {
+     "text": "no longer unique",
+     "tone": "neg"
+    },
+    {
+     "text": "newer bottles feel weaker",
+     "tone": "neg"
+    }
+   ]
+  },
+  "creed-green-irish-tweed": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews describe a fresh, realistic green scent with lemon verbena, violet leaf and a smooth woody base, and call it timeless, classic and versatile."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Longevity is the common complaint, with reports from about five to seven hours and a close to skin trail after a few. Two reviewers find that hard to accept for the price."
+    },
+    {
+     "label": "Who it suits",
+     "text": "People after a classic, gentlemanly fresh scent for spring, summer or dressed up wear. It fits less well if you want strong projection or a lot of staying power."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a timeless, fresh green scent, with lemon verbena and violet leaf over a soft sandalwood and ambergris base, and call it versatile across seasons. Several compare it to Davidoff Cool Water, which Gerard George says lacks its depth. Mixed takes come from performance: Aaron Terence Hughes found longevity and projection lacking, Cg Scents got about five hours, and Hamza Saab got a solid seven."
+   ],
+   "highlights": [
+    {
+     "text": "timeless, fresh green scent",
+     "tone": "pos"
+    },
+    {
+     "text": "found longevity and projection lacking",
+     "tone": "neg"
+    },
+    {
+     "text": "versatile across seasons",
+     "tone": "pos"
+    }
+   ]
+  },
+  "creed-millesime-imperial": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree the scent is clean, fresh and classic, with bergamot, melon-like fruit and a salty aquatic feel, and that it is versatile enough for summer days, the office and dressier occasions."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Lasting power and projection are modest, often around four to six hours on skin, and most reviewers find that hard to justify for the price. Reviewers also say older batches were stronger and airier."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a soft, clean marine scent for warm days or the office and accept skin-scent performance. Anyone who wants a loud projector or strong longevity should sample it first."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a classic, clean and versatile fresh scent, with bergamot, melon-like fruit and a salty aquatic feel that works for summer and the office. Performance is the main complaint: Aaron Terence Hughes, Melissa Nacional and Hamza Saab all find it hard to justify for the price, though Cg Scents accepts the softness as part of the style. Batch matters too, since Seth Fragrance and The Fragrance Apprentice say older batches were airier and stronger. Seth Fragrance prefers Armaf Club de Nuit Milestone as a better echo of the older style, and The Fragrance Apprentice says it beats many newer versions of the Creed."
+   ],
+   "highlights": [
+    {
+     "text": "classic, clean and versatile",
+     "tone": "pos"
+    },
+    {
+     "text": "hard to justify for the price",
+     "tone": "neg"
+    }
+   ]
+  },
+  "creed-silver-mountain-water": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviewers like the clean, crisp citrus opening that turns to green tea and musk, and call it elegant and versatile across seasons and for the office."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Performance varies by skin: some reviewers get about eight hours while others lose it within three. Several call projection restrained, and one finds the scent boring and dated."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a quiet, clean, unisex office or all-year scent and have sampled it first. It is not for anyone after warmth, sweetness or strong projection."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a crisp, elegant, unisex scent with citrus, tea and musk that works in any season and for the office. Performance is where opinions split: Hamza Saab and Melissa Nacional get about eight hours, while Cg Scents loses it after about three hours and My Two (S)cents calls projection restrained. Eau D' Erica is the clearest dissent, finding it boring and dated for the money."
+   ],
+   "highlights": [
+    {
+     "text": "crisp, elegant, unisex scent",
+     "tone": "pos"
+    },
+    {
+     "text": "finding it boring and dated",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dior-homme-intense": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the clean, powdery iris with cedar and lavender, calling it classy and well suited to evenings, dates, formal events and cooler weather."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Iris is polarizing, and a few reviewers warn it can read as feminine or too powdery. Reviewers say performance is modest and newer bottles are thinner and less cocoa rich than older ones."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits iris fans who want a dressy fall or winter scent for evenings and formal settings. It is less suited to people who dislike powdery iris, or to casual or gym wear."
+    }
+   ],
+   "paras": [
+    "Reviewers who like iris love it as a polished, formal scent for dates, evenings and the office, with a clean, powdery character. Several reviews note changes between versions: Gents Scents finds the 2025 bottle zingier with less cocoa and dark wood, and Max Forti, who is mixed, says it lacks the creamy iris of older bottles. Performance is called moderate, with some reviewers suggesting extra sprays, while Visionary Fragrances reports long wear on skin."
+   ],
+   "highlights": [
+    {
+     "text": "polished, formal scent for dates, evenings and the office",
+     "tone": "pos"
+    },
+    {
+     "text": "lacks the creamy iris of older bottles",
+     "tone": "neg"
+    },
+    {
+     "text": "some reviewers suggesting extra sprays",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dior-miss-dior-eau-de-parfum": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews of the 2026 version describe a creamy, comforting rose with vanilla, tonka bean and sandalwood that is elegant and wearable for different occasions."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Reviewers say the formula changed in 2021 and again in 2026, so older bottles smell different. Two reviewers call it pleasant but not special, and one finds it stays close to the skin."
+    },
+    {
+     "label": "Who it suits",
+     "text": "People who want a feminine rose with a creamy vanilla base for everyday or evening wear. One reviewer says fans of the older patchouli versions will find the 2021 version different."
+    }
+   ],
+   "paras": [
+    "Reviewers who tried the 2026 version mostly like it as a creamy rose with vanilla, tonka bean and sandalwood that feels elegant and comforting. Mixed takes come from the version: Delicious Delights found the 2026 version pleasant but not wowing and close to the skin, while V Scents found the 2021 reformulation youthful but short on the patchouli heritage of older bottles. Several reviewers also compare it to Miss Dior Blooming Bouquet, which they describe as lighter."
+   ],
+   "highlights": [
+    {
+     "text": "creamy rose with vanilla, tonka bean and sandalwood",
+     "tone": "pos"
+    },
+    {
+     "text": "pleasant but not wowing",
+     "tone": "neg"
+    },
+    {
+     "text": "short on the patchouli heritage",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dior-sauvage-eau-de-toilette": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree it is a bright bergamot, pepper and ambroxan scent that is clean, strong and widely liked, lasting roughly seven to eight hours with strong projection early on."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It is heavily overplayed, so it will not stand out, and reviewers say reformulated batches wear shorter than older ones. One reviewer finds the synthetic edge piercing."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a loud, safe, mass-appeal scent for dates, clubs, the office or any season. It is not for anyone who wants something under the radar or dislikes a sharp, peppery blue scent."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a loud, clean, versatile crowd-pleaser that works for the office, dates and clubs in any season. Hamza Saab and Aaron Terence Hughes are the most enthusiastic, while AROMATIX finds the synthetic edge piercing and Chad Secrets rates it 8 out of 10 for 2023 because other blue fragrances now do the job better. Several reviewers say they would pick Dior Sauvage Eau de Parfum or Dior Sauvage Elixir over it, and Hamza Saab and Chad Secrets report that reformulations have shortened its wear."
+   ],
+   "highlights": [
+    {
+     "text": "loud, clean, versatile crowd-pleaser",
+     "tone": "pos"
+    },
+    {
+     "text": "synthetic edge piercing",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dior-sauvage-elixir": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviewers like the warm spicy opening, the licorice and woody amber dry down, and the very long lasting, far reaching performance. Several call it mature and well made."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers say it is too strong and easy to overspray, and that it is a poor fit for summer heat. One finds the scent harsh and gets a headache."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a bold, mature spicy scent for cold weather, nights and special occasions, with only a few sprays. It does not suit anyone wanting a fresh, light Sauvage."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly agree it is a dense, spicy, mature take on Sauvage with very long wear and big projection, suited to cool weather and evenings. Gents Scents loves it and Melissa Nacional calls it their favourite Sauvage, while Eau D' Erica finds it harsh, soapy and headache inducing. Reviewers advise only two or three sprays at most, Seldomly Often has heard that older batches were stronger, and Chad Secrets expects a reformulation."
+   ],
+   "highlights": [
+    {
+     "text": "dense, spicy, mature take on Sauvage",
+     "tone": "pos"
+    },
+    {
+     "text": "harsh, soapy and headache inducing",
+     "tone": "neg"
+    }
+   ]
+  },
+  "french-avenue-liquid-brun": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the warm spicy vanilla with praline and orange blossom, find it close to Parfums de Marly Althair, and report good projection and several hours of wear."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It is sweet and heavy, and several reviewers keep it to fall and winter. Closeness to Parfums de Marly Althair varies by reviewer, and two find the opening fresher and less rich than the original."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who like sweet, spicy vanilla scents in cool weather or on dates and want an Althair style scent. It is less suited to anyone who dislikes sweetness."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly love it as an affordable stand-in for Parfums de Marly Althair, and suggest it for fall, winter and date nights. Closeness is the disagreement: School of Scent puts it at 95 plus percent, Fragrance Hunter at about 90 percent and Verity Scents at about 80 percent, while Cubaknow finds it less musky and punchy than the original. Performance is generally called good, with Chad Secrets reporting six to eight hours and Fragrance Fan finding it stronger than expected."
+   ],
+   "highlights": [
+    {
+     "text": "affordable stand-in for Parfums de Marly Althair",
+     "tone": "pos"
+    },
+    {
+     "text": "fall, winter and date nights",
+     "tone": "pos"
+    },
+    {
+     "text": "less musky and punchy than the original",
+     "tone": "neg"
+    }
+   ]
+  },
+  "jean-paul-gaultier-le-male-elixir": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews describe a rich, warm honey, vanilla, tonka and tobacco gourmand with strong longevity and a noticeable trail."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It is very sweet, and reviews call it too heavy for summer heat. Several note it overlaps with Jean Paul Gaultier Le Male Le Parfum, and some find it youthful or try hard."
+    },
+    {
+     "label": "Who it suits",
+     "text": "People who like sweet gourmand fragrances for fall, winter, evenings and date nights. It does not suit anyone who dislikes vanilla or sweetness, or who wants a summer scent."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a sweet honey, vanilla and tobacco fragrance with strong longevity, with reported wear times from six to twelve hours on skin. Most compare it to Jean Paul Gaultier Le Male Le Parfum, and views split on whether it improves on it: The Perfume Guy likes it more, while Gents Scents, Chad Secrets and TLTG Reviews find some redundancy. Rotten Rebel warns that anyone who dislikes vanilla or sweet scents should stay away."
+   ],
+   "highlights": [
+    {
+     "text": "sweet honey, vanilla and tobacco fragrance",
+     "tone": "pos"
+    },
+    {
+     "text": "find some redundancy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "jo-malone-london-wood-sage-sea-salt": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree it smells clean, fresh and natural, with sea salt, sage and soft woods, and that it is subtle enough to wear in most seasons, at the office or on the beach."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Longevity and projection are weak for most reviewers, with reports ranging from a few minutes to three hours, and several call it poor value for the price. One reviewer gets six to seven hours."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a quiet, clean, salty scent for warm days or the office and do not mind topping up. It is not for anyone who wants strong projection or lasting power."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a clean, uplifting sea breeze scent with sage and soft woods that stays subtle and easy to wear. Longevity is the dividing line: Hamza Saab gets six to seven hours of soft wear, while Roxanne Latulippe, Bizzie Brittany, AGentlemansJourney and Everyday Carry and Tech (ECT) report it fading within minutes to a few hours. Bizzie Brittany and Everyday Carry and Tech (ECT) both call it overpriced for that performance, and Bizzie Brittany prefers Dossier Woody Sage as a close alternative."
+   ],
+   "highlights": [
+    {
+     "text": "clean, uplifting sea breeze scent",
+     "tone": "pos"
+    },
+    {
+     "text": "fading within minutes to a few hours",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lancome-la-vie-est-belle-eau-de-parfum": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviewers like the sweet pear, iris and praline scent and its strong projection and long wear. Several call it feminine, elegant and a classic."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find it syrupy or overly sweet, and some call it generic because it is so widely worn. It is strong enough that overspraying is a risk."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who like sweet gourmand florals for evenings, dates and cooler seasons. It is a weaker match for anyone who dislikes sweetness or wants an office scent for summer."
+    }
+   ],
+   "paras": [
+    "Reviewers who like it call it elegant, feminine and long lasting, with a sweet pear and iris opening that settles into praline, vanilla and patchouli. Aliceinparis and V Scents find it too sweet or generic, Fragrance Hunter calls it timeless, and My Pastel Love notes it is so famous that wearers will not smell unique. Several reviewers report about six to eight hours or more on skin, and My Pastel Love advises only one or two sprays."
+   ],
+   "highlights": [
+    {
+     "text": "sweet pear, iris and praline scent",
+     "tone": "pos"
+    },
+    {
+     "text": "too sweet or generic",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lattafa-asad": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the spicy, vanilla and amber profile as close to Dior Sauvage Elixir, report compliments, and get six to ten hours of wear with good projection."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The opening can read harsh, peppery or slightly synthetic, it is too heavy for warm weather, and several say it does not last as long as Dior Sauvage Elixir."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a warm, masculine Elixir style scent for cooler months, dates and evenings on a budget. It is less suited to summer heat or anyone expecting a fruity scent."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a budget alternative to Dior Sauvage Elixir for fall, winter and evenings, with good projection and long wear on skin for several of them. Closeness varies from about 75 percent for Joy Amin to 90 percent for Christopher Lee Fragrances, and Nose Knows Fragrances finds it more wearable and less aggressive than the Elixir. Joy Amin and Fragrance Hunter point to a harsh opening or a slightly synthetic note, while Melissa Nacional reports about six hours of wear."
+   ],
+   "highlights": [
+    {
+     "text": "budget alternative to Dior Sauvage Elixir",
+     "tone": "pos"
+    },
+    {
+     "text": "harsh opening or a slightly synthetic note",
+     "tone": "neg"
+    },
+    {
+     "text": "fall, winter and evenings",
+     "tone": "pos"
+    }
+   ]
+  },
+  "lattafa-khamrah": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews describe a rich, sweet gourmand of cinnamon, praline, dates and vanilla with strong projection and long lasting power, and several call it good value."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It is very sweet and heavy, and one reviewer says it could turn cloying in heat. Several say it is not a close copy of By Kilian Angels' Share, with less booze."
+    },
+    {
+     "label": "Who it suits",
+     "text": "People who like sweet, spicy gourmands for fall and winter, day or night. Not a safe blind buy for anyone who prefers fresh or aquatic scents or dislikes sweetness."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a rich gourmand of cinnamon, praline, dates and vanilla, with reported wear times of seven to twelve hours and strong projection. Mixed takes come from how close it is to By Kilian Angels' Share: Gents Scents says the dry down is close, while FBFragrances thinks it is at most half as close and Cubaknow puts it under 80 percent. Fragrance Hunter and Chaos Fragrances both note it is less boozy, and Fragrance Hunter would wear it only in fall and winter."
+   ],
+   "highlights": [
+    {
+     "text": "rich gourmand of cinnamon, praline, dates and vanilla",
+     "tone": "pos"
+    },
+    {
+     "text": "not a close copy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lattafa-yara": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree it is a soft, creamy vanilla with sweet fruit and a little powder, easy to wear every day, with good value and a use as a layering base."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find it basic or linear, wear time is often only four to six hours on skin, and the bulky bottle bothers some. One reviewer dislikes a dusty musk in the dry down."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who like sweet, creamy gourmands for daytime, bedtime or layering at a low cost. Anyone who wants something complex or unusual, or a strong projector, may find it too plain."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a pretty, easy-to-wear gourmand that smells like creamy vanilla with strawberry or tropical fruit, and several call it a safe blind buy or a good layering base. Not everyone gets strawberry: Lindseyraebeauty, Duchess of Beauty and Miri's find it closer to a tropical vanilla milkshake or smoothie. The criticisms are that it is basic or linear, the bottle is bulky, and My Scent Bouquet dislikes the dusty musk in the dry down."
+   ],
+   "highlights": [
+    {
+     "text": "easy-to-wear gourmand",
+     "tone": "pos"
+    },
+    {
+     "text": "basic or linear",
+     "tone": "neg"
+    }
+   ]
+  },
+  "le-labo-another-13": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviewers like the clean, musky, slightly fruity skin scent, call it versatile and classy, and say it blends with the wearer's own skin."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Lasting power varies widely, from two or three hours to a full day. Several reviewers find it faint, and a few find it boring, synthetic or sterile."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a quiet, clean everyday scent for the office or close encounters. It is a poor match for anyone wanting strong projection or a head turner, so sample first."
+    }
+   ],
+   "paras": [
+    "Reviewers who like it describe a clean, transparent musk that feels like an enhancement of the skin and suits any season, mostly by day. Rotten Rebel and Noble Nose both report inconsistent or fading performance, and Cg Scents can barely smell it at all. Aaron Terence Hughes, who reviews as a perfumer, finds it mostly ambroxan and a little boring, and Is.Ekaterina finds it faint and synthetic on their skin."
+   ],
+   "highlights": [
+    {
+     "text": "clean, transparent musk",
+     "tone": "pos"
+    },
+    {
+     "text": "inconsistent or fading performance",
+     "tone": "neg"
+    }
+   ]
+  },
+  "le-labo-santal-33": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the dry sandalwood, cedar and iris blend, call it unisex and easy to wear, and report long wear of eight to twelve hours with noticeable projection."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers smell pickles or cucumber in the opening, and some call it a love it or hate it scent. It is also very popular, with many dupes around."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a dry, woody, unisex scent for cooler weather and work. It is less suited to anyone who dislikes a pickle note."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a clean, unisex woody scent with long wear and good projection, and Aaron Terence Hughes rates it a 10. The main split is the pickle note: Fragrance Hunter, Monika Cioch and Melissa Nacional all smell it at the start, and Melissa Nacional says the real payoff comes in the late dry down. Monika Cioch says the many dupes make it a bit overdone, and Fragrance Hunter notes it is very common in New York."
+   ],
+   "highlights": [
+    {
+     "text": "clean, unisex woody scent",
+     "tone": "pos"
+    },
+    {
+     "text": "the pickle note",
+     "tone": "neg"
+    },
+    {
+     "text": "late dry down",
+     "tone": "pos"
+    }
+   ]
+  },
+  "parfums-de-marly-herod": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews describe a rich tobacco and vanilla scent with cinnamon, spice and incense that is warm, rich and a compliment getter in cool weather."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Performance is the main criticism: most reports are four to six hours with soft, close projection, and some find it overwhelming up close or in heat."
+    },
+    {
+     "label": "Who it suits",
+     "text": "People who want a rich tobacco vanilla fragrance for fall and winter, date nights and dressed up evenings, and do not mind reapplying. It is not ideal if you need long, strong performance."
+    }
+   ],
+   "paras": [
+    "Reviewers love the warm tobacco and vanilla, with cinnamon, incense and a creamy base, and call it a cozy fall and winter scent. The main disagreement is performance: Cg Scents called it horrible at four to five hours, Chad Secrets got about six, and Douglas Moon Fragrance found it radiant and strong all day. Passion for Scents & Arts found a 2024 bottle disappointing on longevity, while Cg Scents could not tell 2020 and 2022 batches apart."
+   ],
+   "highlights": [
+    {
+     "text": "warm tobacco and vanilla",
+     "tone": "pos"
+    },
+    {
+     "text": "The main disagreement is performance",
+     "tone": "neg"
+    }
+   ]
+  },
+  "parfums-de-marly-layton": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree it is a warm, clean apple and vanilla scent with spice and woods, easy to wear and mass appealing, projecting strongly in the first hours and working best in cooler weather."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It can turn heavy or cloying in warm weather or with heavy sprays, and one reviewer finds a medicinal opening. Reviewers disagree on batches: some find newer bottles weaker, while another sees no change."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a versatile, crowd-pleasing signature scent for fall and winter with a niche feel. It is not for anyone who dislikes sweet vanilla or wants something subtle in the heat."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as an easy, mass-appealing signature scent with crisp apple, vanilla and warm spice, and several keep it for fall and winter. Eau D' Erica and Baldassarre Fragrance call it wearable and well liked, while Hamza Saab warns of a medicinal, Vicks-like opening and Chad Secrets finds the current batch weaker than older ones. Eau D' Erica sees no sign that newer bottles are weak, so reports on batches conflict."
+   ],
+   "highlights": [
+    {
+     "text": "mass-appealing signature scent",
+     "tone": "pos"
+    },
+    {
+     "text": "Vicks-like opening",
+     "tone": "neg"
+    }
+   ]
+  },
+  "prada-lhomme-eau-de-toilette": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviewers like the clean, soapy, powdery iris with pepper and cardamom, and call it versatile, office friendly and easy to wear in any season."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Projection is reserved and wear time varies, from about five hours to ten. Some reviewers warn that iris and powder are not for everyone and that it should not be a blind buy."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a quiet, clean everyday or office scent and enjoy soft powdery iris. It is a weaker fit for anyone wanting strong projection or a club scent."
+    }
+   ],
+   "paras": [
+    "Reviewers agree it smells clean, soapy and powdery, with iris, neroli and pepper over a creamy wood base, and nearly all call it an easy office and all-year choice. Longevity differs: AROMATIX and Chris Sillage report eight hours or more, while Hamza Saab gets five to six hours with a quiet projection. Chad Secrets warns that iris is not a blind buy and some men may find it too feminine, and Scent Nick notes the style is dated but still relevant."
+   ],
+   "highlights": [
+    {
+     "text": "clean, soapy and powdery",
+     "tone": "pos"
+    },
+    {
+     "text": "iris is not a blind buy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "prada-paradoxe-eau-de-parfum": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the fruity, floral orange blossom and jasmine opening over a soft amber vanilla musk, and call it versatile, inoffensive and an easy blind buy or gift."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers say it resembles other designer perfumes and has no wow factor. Lasting power runs from about five to six hours to long wear, depending on the reviewer."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a clean, sweet floral for everyday wear in any season. It is less suited to anyone after something distinctive."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a safe, pretty everyday scent for work, school or dates, and Monika Cioch and Soki London both rank it first among the Paradoxe fragrances. Opinion splits on how distinctive it is: The Gossip Closet, Delicious Delights and The Santa Maria find it similar to other perfumes, and The Santa Maria ranks it last of three in the line. Performance reports are mostly good, from five to six hours for The Santa Maria to long wear and strong projection for Monika Cioch."
+   ],
+   "highlights": [
+    {
+     "text": "safe, pretty everyday scent",
+     "tone": "pos"
+    },
+    {
+     "text": "similar to other perfumes",
+     "tone": "neg"
+    },
+    {
+     "text": "easy blind buy or gift",
+     "tone": "pos"
+    }
+   ]
+  },
+  "rasasi-hawas": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews describe a fresh, sweet aquatic with apple, citrus, plum and amber musk, with very strong projection and long lasting wear, and some report compliments."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Two reviews call it synthetic smelling, and some say it suits warm weather better than cold. The sweetness and youthful feel may not suit everyone."
+    },
+    {
+     "label": "Who it suits",
+     "text": "People who want a strong, fresh and sweet aquatic for casual, work or night out wear in spring, summer and fall. Less suited to those who dislike sweet, synthetic fragrances."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a fresh, fruity aquatic with an apple and bergamot opening and an amber and musk base, and report strong projection with eight to twelve hours of wear. Most compare it to Paco Rabanne Invictus Aqua: Paragon Fragrances finds it richer and spicier, Chad Secrets finds them quite different, and Fragrance Therapy calls it a take on Paco Rabanne Invictus. Fragrance Hunter calls it very synthetic and youthful, and Fragrance Therapy says Rasasi Hawas Ice does the same thing with more strength."
+   ],
+   "highlights": [
+    {
+     "text": "fresh, fruity aquatic",
+     "tone": "pos"
+    },
+    {
+     "text": "very synthetic and youthful",
+     "tone": "neg"
+    }
+   ]
+  },
+  "valentino-uomo-born-in-roma-intense-eau-de-parfum": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree it is a sweet, warm vanilla and lavender scent, sweeter and stronger than the original Valentino Uomo Born in Roma, that suits fall, winter and spring and tends to be liked by others."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find it generic, derivative or very sweet, with a synthetic vanilla and bubblegum feel, and it is a poor fit for high heat or the gym."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who like sweet vanilla scents for dates, nights out or casual cold-weather wear. It is not for anyone who dislikes sweetness or wants something original."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a warm vanilla and lavender scent that is sweeter and stronger than the original Valentino Uomo Born in Roma, and most place it in fall, winter and spring. Several call it familiar, comparing it with Paco Rabanne 1 Million Eau de Toilette, Azzaro The Most Wanted or Emporio Armani Stronger With You, while Rotten Rebel says it stands on its own. Wear time is usually about six to ten hours, though Fragrance Hunter and Paragon Fragrances find it very sweet, generic or synthetic."
+   ],
+   "highlights": [
+    {
+     "text": "warm vanilla and lavender scent",
+     "tone": "pos"
+    },
+    {
+     "text": "very sweet, generic or synthetic",
+     "tone": "neg"
+    }
+   ]
+  },
+  "versace-dylan-blue-pour-homme-eau-de-toilette": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviewers like how versatile and easy to wear it is, with a fresh citrus and incense blend that suits any season. Several report frequent compliments and eight hours or more of wear."
+    },
+    {
+     "label": "Watch out for",
+     "text": "A few reviewers call it safe or uninspiring and say it does not excel in any one area. One finds the citrus opening intense and suggests waiting for it to settle."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want an easy daily blue fragrance for work, dates and any season, including beginners. It is a weaker fit for anyone looking for something original or niche."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly like it as a versatile, crowd-pleasing citrus and ambroxan blue that works year round, from the office to dates, and several report frequent compliments. Chad Secrets and Rotten Rebel say it does not excel in any one area or blow them away, while Chaos Fragrances rates it a consistent long performer for what it is. Fragrance Hunter ranks it above Dior Sauvage and Bleu de Chanel on value, though Bleu de Chanel still smells more natural and luxurious to them."
+   ],
+   "highlights": [
+    {
+     "text": "versatile, crowd-pleasing citrus and ambroxan blue",
+     "tone": "pos"
+    },
+    {
+     "text": "does not excel in any one area",
+     "tone": "neg"
+    }
+   ]
+  },
+  "versace-eros-eau-de-toilette": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews like the mint and green apple opening over vanilla and tonka, report plenty of compliments, and find performance solid enough to last through a night out."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers say it turns cloying or overwhelming if oversprayed or worn in summer heat, and some find it too party like for work. Reported performance runs from about six hours to eight or more."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a sweet, minty scent for dates, going out and cooler weather, applied lightly. It is less suited to hot days, quiet office settings or anyone who dislikes sweetness."
+    }
+   ],
+   "paras": [
+    "Reviewers mostly love it as a bold, crowd pleasing scent that gets compliments, mainly from women, and several say it is more versatile than its clubbing reputation. Triple B finds it no longer unique after ten years, Tony Falcon calls it a party fragrance that did not age well for them, and AC Smells Good finds it too party like for work. Performance varies: 6SCENTSOFFICIAL gets eight plus hours on clothing from current batches, while Hamza Saab says the reformulated version does not last as long as an older batch."
+   ],
+   "highlights": [
+    {
+     "text": "bold, crowd pleasing scent that gets compliments",
+     "tone": "pos"
+    },
+    {
+     "text": "no longer unique after ten years",
+     "tone": "neg"
+    },
+    {
+     "text": "too party like for work",
+     "tone": "neg"
+    }
+   ]
+  },
+  "xerjoff-naxos": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviews describe a honey, lavender, tobacco and vanilla scent that is luxurious, refined and unisex, and several report compliments and strong performance."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The honey can feel heavy or sickly in heat, and one reviewer says it turns cloying if oversprayed. Performance reports range from six to eight hours to over ten, and one reviewer has heard newer batches fade faster."
+    },
+    {
+     "label": "Who it suits",
+     "text": "People who want a sophisticated honey and lavender scent for fall and winter, dressed up nights and special occasions. It is not for anyone who dislikes sweet scents, and one reviewer advises sampling before a blind buy."
+    }
+   ],
+   "paras": [
+    "Reviewers love the honey and lavender with tobacco and vanilla, and call it refined, compliment worthy and unisex. Mixed takes come from tobacco and performance: Chad Secrets found little tobacco in the modern formulation and got six to eight hours, Trusted Nose heard that newer batches may fade after about three hours, and Fragrance Hunter got over ten hours. Redolessence and Trusted Nose both compare it to Mugler Pure Havane, with Redolessence finding only about 25 percent similarity."
+   ],
+   "highlights": [
+    {
+     "text": "honey, lavender, tobacco and vanilla scent",
+     "tone": "pos"
+    },
+    {
+     "text": "honey can feel heavy or sickly in heat",
+     "tone": "neg"
+    }
+   ]
+  },
+  "yves-saint-laurent-y-eau-de-parfum": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers agree it is a fresh apple, sage and amberwood scent that is sweeter and louder than Yves Saint Laurent Y Eau de Toilette, versatile for day or night, and a frequent compliment getter."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The sweetness can turn cloying in heat and humidity and may feel youthful or casual, and several reviewers note how many people already wear it. Wear time reports run from about seven hours to twelve plus."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a safe, popular, sweet and fresh scent for fall, winter and spring, the office or nights out. It is not for anyone who wants to stand out or dislikes apple sweetness."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as the best-known, most mass-appealing Y flanker, with fresh apple and sage over amberwood and tonka, and most report compliments. Longevity ranges from about seven or eight hours for Hamza Saab and Chad Secrets to 12 plus hours for Chaos Fragrances, and Chad Secrets suspects a reformulation. K&A Fragrances finds it too strong and cloying for hot days and got only seven compliments in a school week, while Gents Scents and Chaos Fragrances point to Yves Saint Laurent Y Eau de Parfum Intense as a less sweet, more grown up option."
+   ],
+   "highlights": [
+    {
+     "text": "most mass-appealing Y flanker",
+     "tone": "pos"
+    },
+    {
+     "text": "cloying for hot days",
      "tone": "neg"
     }
    ]

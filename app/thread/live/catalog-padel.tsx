@@ -28,6 +28,10 @@ import { useCameraListMatch } from "./camera-match";
 import { useClimbingListMatch } from "./climbing-match";
 import type { ClimbingWire } from "../../../lib/climbing-match";
 import type { CameraWire } from "../../../lib/camera-match";
+import { useSleepListMatch } from "./sleep-match";
+import type { SleepWire } from "../../../lib/sleep-match";
+import { useFragranceListMatch } from "./fragrance-match";
+import type { FragranceWire } from "../../../lib/fragrance-match";
 import { useRunningListMatch } from "./running-match";
 import type { RunningWire } from "../../../lib/running-match";
 import type { LaptopWire } from "../../../lib/laptop-match";
@@ -35,7 +39,7 @@ import type { LaptopWire } from "../../../lib/laptop-match";
 export type SideReview = { id: string; who: string; at: string; racket: string; href: string; text: string };
 const STEP = 24, NEW_N = 3;
 
-export function PadelCatalog({ rows, brands, pills, added, curated, rankings, latest, wire, skin, laptop, coffee, running, keyboard, monitor, camera, climbing, title = "All padel rackets", crumb = "Rackets" }: {
+export function PadelCatalog({ rows, brands, pills, added, curated, rankings, latest, wire, skin, laptop, coffee, running, keyboard, monitor, camera, sleep, fragrance, climbing, title = "All padel rackets", crumb = "Rackets" }: {
   rows: ThreadRow[]; brands: string[];
   /** A row's vote pill ("Most picked for power · 22 players"), when it has one. */ pills: Record<string, string>;
   /** When each racket joined the catalogue (Newest, New rackets). */ added: Record<string, string>;
@@ -49,10 +53,12 @@ export function PadelCatalog({ rows, brands, pills, added, curated, rankings, la
   /** KeyboardRecs: its quick match inputs (live/keyboard-match.tsx). */ keyboard?: KeyboardWire[];
   /** MonitorRecs: its quick match inputs (live/monitor-match.tsx). */ monitor?: MonitorWire[];
   /** CameraRecs: its quick match inputs (live/camera-match.tsx). */ camera?: CameraWire[];
+  /** SleepRecs: its quick match inputs (live/sleep-match.tsx). */ sleep?: SleepWire[];
+  /** FragranceRecs: its quick match inputs (live/fragrance-match.tsx). */ fragrance?: FragranceWire[];
   /** ClimbingRecs: its quick match inputs (live/climbing-match.tsx). */ climbing?: ClimbingWire[];
 }) {
-  const audio = useAudioListMatch(wire), skinMatch = useSkinListMatch(skin), laptopMatch = useLaptopListMatch(laptop), coffeeMatch = useCoffeeListMatch(coffee), runningMatch = useRunningListMatch(running), keyboardMatch = useKeyboardListMatch(keyboard), monitorMatch = useMonitorListMatch(monitor), cameraMatch = useCameraListMatch(camera), climbingMatch = useClimbingListMatch(climbing);
-  const l = useRacketList({ rows, curated, added, search: true, match: audio ?? skinMatch ?? laptopMatch ?? coffeeMatch ?? runningMatch ?? keyboardMatch ?? monitorMatch ?? cameraMatch ?? climbingMatch }), { q, setQ, list, pcts, older, setOlder, olderN, words, clearAll } = l;
+  const audio = useAudioListMatch(wire), skinMatch = useSkinListMatch(skin), laptopMatch = useLaptopListMatch(laptop), coffeeMatch = useCoffeeListMatch(coffee), runningMatch = useRunningListMatch(running), keyboardMatch = useKeyboardListMatch(keyboard), monitorMatch = useMonitorListMatch(monitor), cameraMatch = useCameraListMatch(camera), sleepMatch = useSleepListMatch(sleep), fragranceMatch = useFragranceListMatch(fragrance), climbingMatch = useClimbingListMatch(climbing);
+  const l = useRacketList({ rows, curated, added, search: true, match: audio ?? skinMatch ?? laptopMatch ?? coffeeMatch ?? runningMatch ?? keyboardMatch ?? monitorMatch ?? cameraMatch ?? sleepMatch ?? fragranceMatch ?? climbingMatch }), { q, setQ, list, pcts, older, setOlder, olderN, words, clearAll } = l;
   const [ft, setFt] = useState(false), [n, setN] = useState(STEP);
   const newest = useMemo(() => rows.filter(r => r.current !== false).sort((a, b) => b.year - a.year || (added[b.id] ?? "").localeCompare(added[a.id] ?? "")).slice(0, NEW_N), [rows, added]);
   const isNew = useMemo(() => new Set(newest.map(r => r.id)), [newest]);

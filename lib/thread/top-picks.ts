@@ -152,6 +152,24 @@ const CAMERA_CATS: PickCat[] = [
   { key: "handling", title: "Best handling", trait: "handling", choice: "great", href: "/rankings/best-mirrorless-cameras" },
   { key: "value", title: "Best value", trait: "value", choice: "worth_it", href: "/rankings/best-budget-cameras" },
 ];
+/** SleepRecs' lists ("How sleepers vote them"), linking to its rankings. */
+const SLEEP_CATS: PickCat[] = [
+  { key: "comfort", title: "Most comfortable", trait: "comfort", choice: "great", href: "/rankings/best-mattresses" },
+  { key: "side", title: "Best for side sleepers", trait: "best_for", choice: "side", href: "/rankings/best-mattresses" },
+  { key: "back", title: "Best for back sleepers", trait: "best_for", choice: "back", href: "/rankings/best-mattresses" },
+  { key: "cool", title: "Sleeps coolest", trait: "temperature", choice: "cool", href: "/rankings/best-bed-cooling-systems" },
+  { key: "lasts", title: "Holds up best", trait: "durability", choice: "lasts", href: "/rankings/best-mattresses" },
+  { key: "value", title: "Best value", trait: "value", choice: "worth_it", href: "/rankings/best-sleep-gear" },
+];
+/** FragranceRecs' lists ("How wearers vote them"), linking to its rankings. */
+const FRAGRANCE_CATS: PickCat[] = [
+  { key: "lasting", title: "Longest lasting", trait: "longevity", choice: "long", href: "/rankings/longest-lasting-fragrances" },
+  { key: "projection", title: "Strongest projection", trait: "projection", choice: "strong", href: "/rankings/best-fragrances" },
+  { key: "daily", title: "Best for every day", trait: "best_for", choice: "daily", href: "/rankings/best-office-fragrances" },
+  { key: "date", title: "Best for date night", trait: "best_for", choice: "date", href: "/rankings/best-compliment-getter-fragrances" },
+  { key: "compliments", title: "Most compliments", trait: "compliments", choice: "lots", href: "/rankings/best-compliment-getter-fragrances" },
+  { key: "value", title: "Best value", trait: "value", choice: "worth_it", href: "/rankings/best-value-fragrances" },
+];
 /** KeyboardRecs' lists ("How owners vote them"), linking to its rankings. */
 const KEYBOARD_CATS: PickCat[] = [
   { key: "feel", title: "Best typing feel", trait: "feel", choice: "great", href: "/rankings/best-keyboards" },
@@ -170,7 +188,7 @@ const RUNNING_CATS: PickCat[] = [
   { key: "lasts", title: "Longest lasting", trait: "durability", choice: "lasts", href: "/rankings/best-daily-trainers" },
   { key: "value", title: "Best value", trait: "value", choice: "worth_it", href: "/rankings/best-running-shoes" },
 ];
-export const pickCatsFor = (nicheId: string) => nicheId === "running" ? RUNNING_CATS : nicheId === "keyboard" ? KEYBOARD_CATS : nicheId === "monitor" ? MONITOR_CATS : nicheId === "camera" ? CAMERA_CATS : nicheId === "climbing" ? CLIMBING_CATS : nicheId === "coffee" ? COFFEE_CATS : nicheId === "laptop" ? LAPTOP_CATS : nicheId === "pickleball" ? PICKLEBALL_CATS : nicheId === "skin" ? SKIN_CATS
+export const pickCatsFor = (nicheId: string) => nicheId === "running" ? RUNNING_CATS : nicheId === "keyboard" ? KEYBOARD_CATS : nicheId === "monitor" ? MONITOR_CATS : nicheId === "camera" ? CAMERA_CATS : nicheId === "sleep" ? SLEEP_CATS : nicheId === "fragrance" ? FRAGRANCE_CATS : nicheId === "climbing" ? CLIMBING_CATS : nicheId === "coffee" ? COFFEE_CATS : nicheId === "laptop" ? LAPTOP_CATS : nicheId === "pickleball" ? PICKLEBALL_CATS : nicheId === "skin" ? SKIN_CATS
   : nicheId === "discgolf" ? DISCGOLF_CATS : nicheId === "audio" ? AUDIO_CATS : nicheId === "simracing" ? SIMRACING_CATS : nicheId === "tennis" ? TENNIS_CATS : PADEL_CATS;
 /** The running site's lists. */
 export const PICK_CATS = pickCatsFor(niche.id);

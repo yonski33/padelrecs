@@ -39,11 +39,15 @@ const RN = niche.id === "running";
 const MN = niche.id === "monitor";
 /** CameraRecs (2026-12-04, the redesign port): MonitorRecs' rules, with its own quick match (live/camera-match.tsx). */
 const CA = niche.id === "camera";
+/** SleepRecs (2026-12-09, the redesign port): CameraRecs' rules. */
+const SL = niche.id === "sleep";
+/** FragranceRecs (2026-12-10, the redesign port): SleepRecs' rules. */
+const FR = niche.id === "fragrance";
 /** ClimbingRecs (2026-12-09, the redesign port): CameraRecs' rules, with its own quick match (live/climbing-match.tsx). */
 const CL = niche.id === "climbing";
-const KB = niche.id === "keyboard", GEAR = CF || KB || MN || CA || CL;
+const KB = niche.id === "keyboard", GEAR = CF || KB || MN || CA || SL || FR || CL;
 /** The hub's blurbs (Rankings Hub Thread copy), by list. */
-const BLURB: Record<string, string> = CL ? { "best-climbing-gear": "The most loved climbing gear right now." } : CA ? { "best-cameras": "The most loved cameras right now." } : MN ? { "best-monitors": "The most loved monitors right now." } : KB ? { "best-keyboards": "The most loved keyboards right now." } : GEAR ? { "best-coffee-gear": "The most loved coffee gear right now." } : LT ? {
+const BLURB: Record<string, string> = FR ? { "best-fragrances": "The most loved fragrances right now." } : SL ? { "best-sleep-gear": "The most loved sleep gear right now." } : CL ? { "best-climbing-gear": "The most loved climbing gear right now." } : CA ? { "best-cameras": "The most loved cameras right now." } : MN ? { "best-monitors": "The most loved monitors right now." } : KB ? { "best-keyboards": "The most loved keyboards right now." } : GEAR ? { "best-coffee-gear": "The most loved coffee gear right now." } : LT ? {
   "best-laptops": "The most loved laptops right now.", "best-ultrabooks": "Thin, light and easy to live with.",
   "best-gaming-laptops": "Frame rates without the jet engine.", "best-business-laptops": "Keyboards, ports and support for work.",
   "best-creator-laptops": "Colour-accurate screens and power for big files.", "best-2-in-1-laptops": "Touch and pen without giving up the keyboard.",
@@ -138,7 +142,7 @@ export const threadRankings = cache(async (): Promise<ThreadRanking[]> => {
   // The site's own lists keep their live rule (5+); a Thread-only list is a new page, so it needs a full 10 (owner 2026-11-19).
   const skin = SKIN ? await skinLists(ctx, new Set(all.filter(r => r.current).map(r => r.id)), new Map(all.map(r => [r.id, r.pos]))) : [];
   // DiscGolfRecs' "Best overall" (its hub mock): the highest thrower scores, current discs with 10+ reviews.
-  const [oSlug, oTitle] = SR ? ["best-sim-racing-gear", "Best sim racing gear"] : LT ? ["best-laptops", "Best laptops"] : KB ? ["best-keyboards", "Best keyboards"] : MN ? ["best-monitors", "Best monitors"] : CA ? ["best-cameras", "Best cameras"] : CL ? ["best-climbing-gear", "Best climbing gear"] : GEAR ? ["best-coffee-gear", "Best coffee gear"] : ["best-disc-golf-discs", "Best disc golf discs"];
+  const [oSlug, oTitle] = SR ? ["best-sim-racing-gear", "Best sim racing gear"] : LT ? ["best-laptops", "Best laptops"] : KB ? ["best-keyboards", "Best keyboards"] : MN ? ["best-monitors", "Best monitors"] : CA ? ["best-cameras", "Best cameras"] : SL ? ["best-sleep-gear", "Best sleep gear"] : FR ? ["best-fragrances", "Best fragrances"] : CL ? ["best-climbing-gear", "Best climbing gear"] : GEAR ? ["best-coffee-gear", "Best coffee gear"] : ["best-disc-golf-discs", "Best disc golf discs"];
   const overall = DG || SR || LT || GEAR ? [{ slug: oSlug, href: `/rankings/${oSlug}`, label: "Best overall", title: `${oTitle} ${YEAR()}`,
     blurb: BLURB[oSlug], own: false, group: "Most popular",
     // DiscGolfRecs on v3 (no score): by how many players loved each disc, as padel's Best overall (#600).

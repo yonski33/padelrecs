@@ -77,6 +77,16 @@ const SITES: Record<string, Words> = {
     reviews: "photographer reviews", Reviews: "Photographer reviews", traitsTitle: "How does it shoot for you?", fitTitle: "Is it right for me?", opinions: "photographer opinions",
     lovers: "Photographers", triedIt: "Shot with it?", played: "shot with", item: "camera", items: "cameras", usedIt: "Own one?", community: "The camera community",
     tagline: "Real opinions, votes, and comments on popular cameras." },
+  // SleepRecs on the v3 pages (2026-12-09): "sleepers" (lib/niche/sleep.ts people), products as the items.
+  sleep: { person: "sleeper", people: "sleepers", People: "Sleepers", Person: "Sleeper", score: "sleeper score", Score: "Sleeper score",
+    reviews: "sleeper reviews", Reviews: "Sleeper reviews", traitsTitle: "How does it sleep for you?", fitTitle: "Is it right for me?", opinions: "sleeper opinions",
+    lovers: "Sleepers", triedIt: "Slept on it?", played: "slept on", item: "product", items: "products", usedIt: "Own one?", community: "The sleep community",
+    tagline: "Real opinions, votes, and comments on popular mattresses, pillows and sleep gear." },
+  // FragranceRecs on the v3 pages (2026-12-10): "wearers" (lib/niche/fragrance.ts people), fragrances as the items, "Worn it?".
+  fragrance: { person: "wearer", people: "wearers", People: "Wearers", Person: "Wearer", score: "wearer score", Score: "Wearer score",
+    reviews: "wearer reviews", Reviews: "Wearer reviews", traitsTitle: "How does it wear for you?", fitTitle: "Is it right for me?", opinions: "wearer opinions",
+    lovers: "Wearers", triedIt: "Worn it?", played: "wore", item: "fragrance", items: "fragrances", usedIt: "Worn it?", community: "The fragrance community",
+    tagline: "Real opinions, votes, and comments on popular perfumes and colognes." },
   // ClimbingRecs on the v3 pages (2026-12-09): "climbers" (lib/niche/climbing.ts people), products as the items (shoes, harnesses, belay devices ...).
   climbing: { person: "climber", people: "climbers", People: "Climbers", Person: "Climber", score: "climber score", Score: "Climber score",
     reviews: "climber reviews", Reviews: "Climber reviews", traitsTitle: "How does it climb for you?", fitTitle: "Is it right for me?", opinions: "climber opinions",
