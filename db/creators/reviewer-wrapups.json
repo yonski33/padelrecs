@@ -12111,19 +12111,19 @@
   },
   "dell-xps-13-dx13260": {
    "paras": [
-    "Reviewers recommend it to students and everyday users who stay in browsers and documents, praising 14 to nearly 20 hours of battery and the light aluminum build. Tom's Hardware slightly prefers it over the MacBook Neo for lighter weight and a backlit keyboard (Tom's Hardware), and Reviewed likes its touchscreen over the MacBook Neo too (Reviewed). Memory matters: Tom's Hardware found the 8GB model lags in multitasking, while Notebookcheck's 8GB unit showed graphics too weak for gaming and a chassis more fragile than older XPS 13s (Notebookcheck)."
+    "Reviewers like it for students and browser-and-Office users who value the weight, the loud speakers and battery life, with Notebookcheck measuring 18h 26min of web browsing on the 8GB unit. Memory is the main split: Marty's Magical Music Mancave finds 8GB enough for everyday use, while Tom's Hardware saw the 8GB model blink white among 15 Chrome tabs and Notebookcheck and Carl Yates recommend 16GB. The keyboard is called shallow by Tom's Hardware and Notebookcheck, and Notebookcheck finds the chassis more fragile than older XPS 13 designs, while Reviewed calls the build premium."
    ],
    "highlights": [
     {
-     "text": "14 to nearly 20 hours of battery",
+     "text": "battery life",
      "tone": "pos"
     },
     {
-     "text": "8GB model lags in multitasking",
-     "tone": "neg"
+     "text": "loud speakers",
+     "tone": "pos"
     },
     {
-     "text": "graphics too weak for gaming",
+     "text": "keyboard is called shallow",
      "tone": "neg"
     }
    ]
@@ -12149,34 +12149,38 @@
   },
   "gigabyte-aorus-master-16-am6h": {
    "paras": [
-    "Reviewers recommend it to gamers who want RTX 5080 or 5090 power and a lovely 240Hz OLED, and who accept loud fans and a high price. Against the Razer Blade 16 (2025), The Verge found the Blade's RTX 5090 led by an average of just 3.5 fps without frame generation (The Verge), and Tom's Hardware credits its 55 W CPU for stronger 1080p results than the 28W chip there (Tom's Hardware). Notebookcheck's RTX 5090 unit ran about 20 percentage points faster than the Razer Blade 16 and Zephyrus G16 (Notebookcheck), while Geeknetic found battery life weak on the RTX 5080 model, at a little over two hours at maximum brightness (Geeknetic)."
+    "Reviewers like it for raw gaming speed and the 240Hz OLED, and it suits gamers who accept noise and a high price. Mixed takes come from build and noise: The Verge calls the fans audible even in the next room and the build plasticky, and Geeknetic and Notebookcheck also find loud fans in gaming mode. Andrew Marc David found 8 hours 11 minutes in an office test on the RTX 5090 unit, while Geeknetic got a little over two hours at maximum brightness on the RTX 5080 model."
    ],
    "highlights": [
     {
-     "text": "a lovely 240Hz OLED",
+     "text": "raw gaming speed",
      "tone": "pos"
     },
     {
-     "text": "loud fans",
+     "text": "240Hz OLED",
+     "tone": "pos"
+    },
+    {
+     "text": "loud fans in gaming mode",
      "tone": "neg"
     },
     {
-     "text": "battery life weak",
+     "text": "the build plasticky",
      "tone": "neg"
     }
    ]
   },
   "hp-elitebook-ultra-g1i": {
    "paras": [
-    "Reviewers recommend it to business users who want all-day battery and full x86 app support, with 18h 13min on the Core Ultra 7 258V in PCMark 10 (TechRadar) and over 18 hours on the Core Ultra 7 268V in Techaeris's use (Techaeris), against 12 hours of web surfing on the 258V (Notebookcheck). PCMag calls the design nearly identical to the Snapdragon EliteBook Ultra G1q (PCMag), and Notebookcheck finds the Intel version better, about 150 grams lighter with a much better screen (Notebookcheck). PCMag points to the ThinkPad X1 Carbon Gen 13 Aura Edition as the work laptop to beat (PCMag), and complaints include soldered memory and, for Notebookcheck, a shallow keyboard."
+    "Reviewers like it for business users and travellers who want a gorgeous OLED display, a haptic touchpad and all-day battery. Battery numbers vary by test, from 18h 13min in PCMark 10 at TechRadar to about 5 hours in a heavy PCMark run at Dove Computer Solutions, and several reviewers call the keyboard shallow or the half-height arrow keys awkward. Criticism also covers soldered memory, weaker multi-core speed than newer AMD and Qualcomm chips, and missing ports such as HDMI, with Notebookcheck and TechRadar both noting the lack of upgradable RAM."
    ],
    "highlights": [
     {
-     "text": "all-day battery",
+     "text": "gorgeous OLED display",
      "tone": "pos"
     },
     {
-     "text": "much better screen",
+     "text": "all-day battery",
      "tone": "pos"
     },
     {
@@ -12225,38 +12229,46 @@
   },
   "hp-omnibook-5-14-14-he0000": {
    "paras": [
-    "Reviewers recommend it to students and everyday users who want OLED and endurance for light work. Video loops lasted over 25 hours (PCWorld) and 34 hours 48 minutes (PCMag), with Notebookcheck at 16h 56min of web surfing, though PCMag advises checking Arm app support first. The Verge would pick a Microsoft Surface Laptop or M4 MacBook Air at the regular price (The Verge), and PCWorld notes discounted Snapdragon X Elite, Ryzen AI 7 or Core Ultra 7 laptops tend to beat it (PCWorld), while weak 3D performance and glare on the glossy panel are the main complaints."
+    "Reviewers like it for students and everyday work because of the vivid OLED, the very long battery life and the light body, and TechWiser, Sillycorns, PCMag, Notebookcheck and PCWorld all rate it highly. The Verge found it sluggish with many apps open and would buy it only for light work on sale, and Get There Faster hit game compatibility bugs and a poor trackpad click. Reviewers disagree on the speakers, which Sillycorns finds clean but The Verge calls muddy."
    ],
    "highlights": [
     {
-     "text": "OLED and endurance",
+     "text": "very long battery life",
      "tone": "pos"
     },
     {
-     "text": "weak 3D performance",
+     "text": "vivid OLED",
+     "tone": "pos"
+    },
+    {
+     "text": "sluggish with many apps open",
      "tone": "neg"
     },
     {
-     "text": "glare on the glossy panel",
+     "text": "poor trackpad click",
      "tone": "neg"
     }
    ]
   },
   "hp-omnibook-7-14-14-fr0000": {
    "paras": [
-    "Reviewers recommend the Core Ultra 7 255H model for buyers who want strong value and speed, with YouTube loops of 12 hours 54 minutes to 17 hours 23 minutes across the two models tested by thehikaku and 16 hours 11 minutes on the 255H (これがおすすめノートパソコン). Config matters: thehikaku found the Core Ultra 7 255U model slower, with a 1920x1200 screen covering 61 percent of sRGB, one fan and no Performance mode, while the Core Ultra 5 225U unit with 512GB was called modest, with up to 8 hours of video (android.com.pl). Two reviewers measured it heavier than HP states, and the keyboard travel is shallow."
+    "Reviewers like the metal build, the long battery life and the speed of the Core Ultra 7 255H model, which both Japanese blogs call strong for the class. Configurations differ: thehikaku found the Core Ultra 7 255U model slower, with a lower-resolution screen and no spare M.2 slot, and WhatGear points video editors to the OLED option over the 300 nit IPS panel. Both Japanese blogs measured a weight above the stated 1.41 kg, and The Tech Shed and android.com.pl found 512GB of storage small."
    ],
    "highlights": [
     {
-     "text": "strong value and speed",
+     "text": "long battery life",
      "tone": "pos"
     },
     {
-     "text": "heavier than HP states",
+     "text": "strong for the class",
+     "tone": "pos"
+    },
+    {
+     "text": "weight above the stated 1.41 kg",
      "tone": "neg"
     },
     {
-     "text": "keyboard travel is shallow",
+     "text": "512GB of storage small",
      "tone": "neg"
     }
    ]
@@ -12301,19 +12313,23 @@
   },
   "lenovo-yoga-slim-7x-gen-11": {
    "paras": [
-    "Reviewers say it suits students and buyers who want speed and endurance with Arm-native apps, with battery results including 19 hours 42 minutes in a PCMark 10 video loop (Trusted Reviews) and 28 hours 48 minutes of local video (PCMag), against about 14 hours of real use in Performance mode (Windows Central). PCWorld compared it with the ThinkPad T14s Gen 6 and the MSI Prestige Flip 14 AI+ and found Snapdragon gives no clear battery edge (PCWorld), and also reported YouTube hitching and several keyboard lockups. Price draws criticism, since both PCMag and Trusted Reviews point to the Asus Zenbook A14 with the same or almost identical specs for less money (PCMag, Trusted Reviews)."
+    "Reviewers like it as a thin, quiet everyday laptop, and Windows Central says its battery life is the best of any laptop they have tested, while Tech Guy Beau calls the keyboard the best on any laptop. Battery figures vary by test, from a bit over 21 hours of offline video in PCWorld's loop to a projected 8 to 10 hours of office work. The disagreements are about graphics and compatibility, as Just Josh and PCWorld find the integrated GPU weak and some apps failing on Arm, and several reviewers dislike the glossy screen."
    ],
    "highlights": [
     {
-     "text": "speed and endurance",
+     "text": "thin, quiet everyday laptop",
      "tone": "pos"
     },
     {
-     "text": "several keyboard lockups",
+     "text": "keyboard the best on any laptop",
+     "tone": "pos"
+    },
+    {
+     "text": "integrated GPU weak",
      "tone": "neg"
     },
     {
-     "text": "Price draws criticism",
+     "text": "glossy screen",
      "tone": "neg"
     }
    ]
@@ -12339,30 +12355,42 @@
   },
   "microsoft-surface-laptop-8-13-8": {
    "paras": [
-    "Reviewers praise an excellent keyboard and haptic touchpad, and on the Snapdragon X2 Plus version they measured 18h 53min of web surfing (Notebookcheck) and 13 hours 51 minutes of intensive web use (CHIP). Windows Central's Intel Core Ultra X7 368H business unit lasted about 8 hours, which it calls only okay and well short of the Qualcomm-powered Surface Laptop 7 (Windows Central). Notebookcheck argues private buyers would benefit from the Intel model's Arc B390 graphics but notes Microsoft sells them only the Snapdragon version (Notebookcheck), while Windows Central says standard consumers should wait for the Snapdragon models."
+    "Reviewers like the build, the display and the typing experience, with Notebookcheck, RichMe, Windows Central and CHIP all liking the keyboard or haptic trackpad. Battery life depends on the chip, as Notebookcheck measured almost 19 hours of Wi-Fi surfing on the Snapdragon X2 Plus and Windows Central got about 8 hours on the Intel Core Ultra X7 368H model. Notebookcheck flagged the soldered RAM, CHIP and Notebookcheck the missing card reader, and HardReset.Info called it a poor choice over a cheaper Apple laptop."
    ],
    "highlights": [
     {
-     "text": "excellent keyboard and haptic touchpad",
+     "text": "haptic trackpad",
      "tone": "pos"
     },
     {
-     "text": "only okay",
+     "text": "almost 19 hours of Wi-Fi surfing",
+     "tone": "pos"
+    },
+    {
+     "text": "missing card reader",
+     "tone": "neg"
+    },
+    {
+     "text": "soldered RAM",
      "tone": "neg"
     }
    ]
   },
   "microsoft-surface-laptop-ultra": {
    "paras": [
-    "Reviewers say it suits developers and power users running local AI models, with The Verge calling it hard to recommend for everyone else. Against Apple, Tom's Hardware found multi-core Geekbench short of the MacBook Pro M5 Max (Tom's Hardware) and The Verge found a 4K Premiere export about a minute behind the top MacBook Pro (The Verge), while StorageReview found Cinebench 2026 multi-core ahead of the Razer Blade 16 though the RTX 5090 Blade made tokens 2.3x faster on models fitting 24GB (StorageReview). Results vary by unit: The Verge found local AI felt like a beta on its 128GB unit, Tom's Hardware measured 10 hours 43 minutes of battery on the 32GB unit, and StorageReview said one unit lost power three times under one heavy all-core load."
+    "Reviewers like the build, the bright mini LED screen and the large haptic trackpad, and Tom's Hardware, Kevin Stratvert, The Verge and StorageReview all used it for local AI models. StorageReview found the multi-core CPU ahead of x64 rivals and reported its unit lost power three times under one heavy load, while The Verge called local AI a beta and the CPU underwhelming next to Apple's M5 chips. Tom's Hardware and Gyasi Linje both ran into creative apps that need emulation or preview playback that stays rough."
    ],
    "highlights": [
     {
-     "text": "developers and power users",
+     "text": "bright mini LED screen",
      "tone": "pos"
     },
     {
-     "text": "hard to recommend for everyone else",
+     "text": "large haptic trackpad",
+     "tone": "pos"
+    },
+    {
+     "text": "local AI a beta",
      "tone": "neg"
     },
     {
@@ -12392,19 +12420,23 @@
   },
   "razer-blade-16-2026": {
    "paras": [
-    "Reviewers praise the battery, with 12 hours 46 minutes of web use in two tests (Tom's Hardware, Tom's Guide) and 11 hours 41 minutes (Notebookcheck) on the Core Ultra 9 and RTX 5090 versions, along with the vivid OLED. Tom's Hardware found multi-threaded work slower than the MSI Raider 16 Max HX and Red Dead Redemption 2 at 94fps against 121fps for last year's model (Tom's Hardware), while Notebookcheck found games 5 to 20 percent faster than the AMD model but the CPU 10 to 15 percent slower than the Ryzen AI 9 HX 370 (Notebookcheck). Tom's Guide says the Asus ROG Zephyrus Duo has the same specs but performs worse (Tom's Guide), and Notebookcheck calls the price rise hard to justify."
+    "Reviewers like the build, the keyboard and the much longer battery life than the 2025 Blade 16, and Josh Craves Tech, Tom's Hardware and Mash IT rate it highly, mostly on RTX 5090 or 5080 units. Jarrod'sTech and Just Josh both report real battery life far below the lab figures, and Notebookcheck and Hardware Canucks found the CPU slower than last year's AMD model. Hardware Canucks advises skipping it for the previous model, and several reviewers complain about the mirror-like screen."
    ],
    "highlights": [
     {
-     "text": "vivid OLED",
+     "text": "much longer battery life",
      "tone": "pos"
     },
     {
-     "text": "multi-threaded work slower",
+     "text": "the build, the keyboard",
+     "tone": "pos"
+    },
+    {
+     "text": "slower than last year's AMD model",
      "tone": "neg"
     },
     {
-     "text": "price rise hard to justify",
+     "text": "mirror-like screen",
      "tone": "neg"
     }
    ]
@@ -12458,6 +12490,365 @@
     },
     {
      "text": "7 to over 10 hours",
+     "tone": "neg"
+    }
+   ]
+  },
+  "samsung-galaxy-book6-pro": {
+   "paras": [
+    "Reviewers like the sturdy, thin aluminum build, the AMOLED screen and the haptic trackpad, and most measured long battery life, though Tech Spurt got only about 4 hours under heavy use on the 14-inch. The graphics split by config: Tom's Guide and Booredatwork.com played modern games on the Core Ultra X7 358H model, while Just Josh and Notebookcheck found the standard graphics too weak for gaming. Several reviewers found the keyboard shallow, and Notebookcheck and Just Josh both noted PWM flicker."
+   ],
+   "highlights": [
+    {
+     "text": "sturdy, thin aluminum build",
+     "tone": "pos"
+    },
+    {
+     "text": "haptic trackpad",
+     "tone": "pos"
+    },
+    {
+     "text": "standard graphics too weak for gaming",
+     "tone": "neg"
+    },
+    {
+     "text": "PWM flicker",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-zenbook-duo-2026": {
+   "paras": [
+    "Reviewers like the 2026 Duo as a dual-screen thin and light, with well matched OLED panels and battery life that holds up, and Crimson Tech and Matthew Moniz both found performance the same on battery as plugged in. Gaming results vary: Matthew Moniz saw only 30 to 40 fps in Cyberpunk on the Arc graphics, while Terren Rule needed upscaling and frame generation for demanding games. ShortCircuit saw the chip overheat and throttle a couple of times, and KitGuruTech and The Tech Chap both find it chunky, with no SD card reader."
+   ],
+   "highlights": [
+    {
+     "text": "well matched OLED panels",
+     "tone": "pos"
+    },
+    {
+     "text": "performance the same on battery as plugged in",
+     "tone": "pos"
+    },
+    {
+     "text": "overheat and throttle a couple of times",
+     "tone": "neg"
+    },
+    {
+     "text": "no SD card reader",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-zenbook-a16-ux3607": {
+   "paras": [
+    "Reviewers like it as a light productivity laptop, and every card here is positive, with most liking the OLED screen and the generous ports. Austin Evans found multi-core speed well ahead of an Apple MacBook Pro 14 (M5), and The Tech Chap saw performance on battery match plugged in. Mixed takes come from compatibility and graphics: Battlefield 6 and F1 25 would not launch for The Tech Chap, and SPACE DESIGN WAREHOUSE called the GPU weak."
+   ],
+   "highlights": [
+    {
+     "text": "light productivity laptop",
+     "tone": "pos"
+    },
+    {
+     "text": "performance on battery match plugged in",
+     "tone": "pos"
+    },
+    {
+     "text": "called the GPU weak",
+     "tone": "neg"
+    }
+   ]
+  },
+  "apple-macbook-pro-14-proled-xdr-m5-pro-max": {
+   "paras": [
+    "Reviewers mostly like it for the OLED display, the speakers and fast video editing on the M5 Pro and M5 Max configurations. Mixed takes center on the touchscreen, which Jon Adams, Luke Miani and Notebookcheck describe as unused, shoehorned or a gimmick, and on cost, since Luke Miani points out that the chips and battery life match the older 14-inch model. PCMag and Notebookcheck both flag fan noise under load, and PCMag adds that the glossy screen smudges easily."
+   ],
+   "highlights": [
+    {
+     "text": "the OLED display",
+     "tone": "pos"
+    },
+    {
+     "text": "fast video editing",
+     "tone": "pos"
+    },
+    {
+     "text": "fan noise under load",
+     "tone": "neg"
+    }
+   ]
+  },
+  "lenovo-thinkpad-x1-carbon-gen-14": {
+   "paras": [
+    "Reviewers like the weight, the keyboard, the larger haptic touchpad and the speakers, and Tom's Guide, Decoding Labs and Andrew Marc David all point to the serviceable Space Frame. Battery life depends on the screen, as Notebookcheck measured a little over 23 hours on the IPS panel at 150 nits and NotebookcheckReviews found the OLED costs almost 10 hours of that. Just Josh saw video stutter when background syncs piled up, while Decoding Labs measured multi-core up about 43 percent on last year's model and Mash IT called the Arc B390 version crazily priced."
+   ],
+   "highlights": [
+    {
+     "text": "the keyboard",
+     "tone": "pos"
+    },
+    {
+     "text": "serviceable Space Frame",
+     "tone": "pos"
+    },
+    {
+     "text": "OLED costs almost 10 hours",
+     "tone": "neg"
+    },
+    {
+     "text": "crazily priced",
+     "tone": "neg"
+    }
+   ]
+  },
+  "alienware-16x-aurora-ac16251": {
+   "paras": [
+    "Reviewers who like it point to the bright 240 Hz screen, the solid build and the upgrade options, and SoulOfTech and Tech Guy Beau, both on an RTX 5070 Ti, were the most positive. Tom's Honest Tips, Jarrod'sTech, Just Josh and Mash IT each flag the 8GB of VRAM on the lower RTX models, and Just Josh and Mash IT also found the keyboard mushy or cramped. Jarrod'sTech found the RTX 5060 unit limited to lower power and louder in the top fan modes, though BIOS updates fixed early power limit bugs."
+   ],
+   "highlights": [
+    {
+     "text": "bright 240 Hz screen",
+     "tone": "pos"
+    },
+    {
+     "text": "the solid build",
+     "tone": "pos"
+    },
+    {
+     "text": "8GB of VRAM",
+     "tone": "neg"
+    },
+    {
+     "text": "keyboard mushy or cramped",
+     "tone": "neg"
+    }
+   ]
+  },
+  "msi-stealth-16-ai-b3w": {
+   "paras": [
+    "Reviewers like it as a thin gaming laptop that allows memory upgrades, and Jarrod'sTech calls it the first thin MSI gaming laptop worth recommending, though they think the ASUS ROG Zephyrus G16 (2026) is better in most cases. Takes turn mixed on cooling, build and noise: Just Josh found it very cool to the touch while Crimson Tech found it runs hot in the top performance mode, Just Josh and Crimson Tech report creaks and flex, Jarrod'sTech reports screen wobble, and Techtesters measured 53 dB in the extreme profile. The 125 W RTX 5080 trails 175 W laptops, and two reviewers miss an SD card slot."
+   ],
+   "highlights": [
+    {
+     "text": "allows memory upgrades",
+     "tone": "pos"
+    },
+    {
+     "text": "creaks and flex",
+     "tone": "neg"
+    },
+    {
+     "text": "53 dB in the extreme profile",
+     "tone": "neg"
+    }
+   ]
+  },
+  "hp-omnibook-7-aero-13-13-bg1000": {
+   "paras": [
+    "Reviewers like it as a light daily laptop for travel, browsing and office work, with Notebookcheck, techknowlux, Just Josh and PCWorld all liking the keyboard or the quiet, cool-feeling body. Takes split on the build and the heat, since PCWorld calls the body premium and cool while Just Josh finds it plasticky and warm, up to 46 degrees on the keyboard deck under load. Battery results also vary by test, from about 10 hours of browsing at Notebookcheck to 8.3 hours of video at ガジェだるま, short of the claimed 15.5 hours, and reviewers tested both Ryzen AI 7 350 and Ryzen AI 5 340 units."
+   ],
+   "highlights": [
+    {
+     "text": "a light daily laptop",
+     "tone": "pos"
+    },
+    {
+     "text": "Battery results also vary by test",
+     "tone": "neg"
+    },
+    {
+     "text": "plasticky and warm",
+     "tone": "neg"
+    }
+   ]
+  },
+  "gigabyte-aero-x16-eg61h": {
+   "paras": [
+    "Reviewers like how much gaming and editing power fits in about 1.9 kg, and several found it cool and fairly quiet under load. Results come from RTX 5060 and RTX 5070 units: MaxieTech edited 4K footage smoothly on the RTX 5060, while ETA PRIME and Jarrod'sTech felt the CPU and the roughly 75 W power limit hold the RTX 5070 back. Just Josh and Jarrod'sTech noticed keyboard flex, and Just Josh found the screen colors off for creative work."
+   ],
+   "highlights": [
+    {
+     "text": "cool and fairly quiet",
+     "tone": "pos"
+    },
+    {
+     "text": "edited 4K footage smoothly",
+     "tone": "pos"
+    },
+    {
+     "text": "keyboard flex",
+     "tone": "neg"
+    },
+    {
+     "text": "colors off for creative work",
+     "tone": "neg"
+    }
+   ]
+  },
+  "framework-laptop-16-amd-ryzen-ai-300-series": {
+   "paras": [
+    "Reviewers like the upgrade path most: Lawrence Systems and PCWorld both found the graphics module slides out easily, and Tom's Hardware calls it the most repairable laptop with a realistic GPU upgrade path. BoeRossTech and Just Josh dislike the 8GB of VRAM, and Just Josh found performance behind thick 16-inch rivals because the CPU and GPU are held to low power. ShortCircuit found the fans loud enough to make talking hard, and PCWorld hit system freezes after module swaps on the first unit that went away on a replacement machine."
+   ],
+   "highlights": [
+    {
+     "text": "graphics module slides out easily",
+     "tone": "pos"
+    },
+    {
+     "text": "most repairable laptop",
+     "tone": "pos"
+    },
+    {
+     "text": "8GB of VRAM",
+     "tone": "neg"
+    },
+    {
+     "text": "fans loud enough to make talking hard",
+     "tone": "neg"
+    }
+   ]
+  },
+  "framework-laptop-13-amd-ryzen-ai-300-series": {
+   "paras": [
+    "Reviewers like it for repairability and a faster CPU, and The Verge and Notebookcheck suit it to buyers who value repair and speed over graphics or battery. Battery results range from six hours in ShortCircuit's test to a full eight-hour work day for The Verge, and Just Josh advises saving money on an older AMD model. LinuxBTW was the one reviewer to rate it not for me, after repeated graphics driver crashes on Arch and Ubuntu."
+   ],
+   "highlights": [
+    {
+     "text": "repairability and a faster CPU",
+     "tone": "pos"
+    },
+    {
+     "text": "repeated graphics driver crashes",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dell-14-plus": {
+   "paras": [
+    "Reviewers like it as a practical workhorse for students and office users, with good performance on the Core Ultra 7 Lunar Lake chips and strong battery results in tests. The keyboard splits reviewers: Tom's Guide and Tech Guy Beau like the travel, SoulOfTech calls it miserable with a lot of flex, and BsianTech finds no flex at all. Laptop Mag is the least happy, calling the display mediocre and the speakers hollow, and Laptop Mag steers buyers toward the 32GB Ultra 7 258V model while Tech Guy Beau advises against the 16GB configuration."
+   ],
+   "highlights": [
+    {
+     "text": "practical workhorse",
+     "tone": "pos"
+    },
+    {
+     "text": "strong battery results",
+     "tone": "pos"
+    },
+    {
+     "text": "calling the display mediocre",
+     "tone": "neg"
+    }
+   ]
+  },
+  "alienware-16-aurora": {
+   "paras": [
+    "It suits students and budget gamers aiming for 1080p, and reviewers like the rigid build, the hinge and how cool it stays. Marty Explains Tech, ThinkView, Notebookcheck and Jarrod'sTech all noted the slow screen, and several found the USB-C ports run through the integrated graphics with no Thunderbolt. Notebookcheck found multi-thread CPU performance almost 55 percent below the Alienware 16X Aurora (AC16251), and SoulOfTech and Jarrod'sTech disliked the shallow or tiny keys."
+   ],
+   "highlights": [
+    {
+     "text": "rigid build",
+     "tone": "pos"
+    },
+    {
+     "text": "how cool it stays",
+     "tone": "pos"
+    },
+    {
+     "text": "slow screen",
+     "tone": "neg"
+    },
+    {
+     "text": "no Thunderbolt",
+     "tone": "neg"
+    }
+   ]
+  },
+  "acer-predator-triton-14-ai-pt14-52t": {
+   "paras": [
+    "Reviewers like the sturdy all metal build, the keyboard and the haptic touchpad, and Jagat Review, Matthew Moniz and Andrew Marc David all note it works with a stylus. Kudet Tech and Jarrod'sTech found battery life good, while Andrew Marc David called it middling for Lunar Lake. Matthew Moniz and Crimson Tech both found multi-core power weak against rivals with the RTX 5070 held back by the small charger, and Jarrod'sTech and Matthew Moniz found turbo mode loud."
+   ],
+   "highlights": [
+    {
+     "text": "sturdy all metal build",
+     "tone": "pos"
+    },
+    {
+     "text": "haptic touchpad",
+     "tone": "pos"
+    },
+    {
+     "text": "multi-core power weak",
+     "tone": "neg"
+    },
+    {
+     "text": "turbo mode loud",
+     "tone": "neg"
+    }
+   ]
+  },
+  "hp-omen-transcend-14-14-fb1000": {
+   "paras": [
+    "Reviewers like the OLED screen and the aluminum build, and most call it a good fit for photo and video editors and for travel rather than a main gaming rig. Just Josh and MobileTechReview find it cooler and quieter than rivals, while techknowlux saw thermal throttling in Cinebench, and Tech Shack and Crimson Tech say the 75 W GPU limit makes the RTX 5070 behave closer to an RTX 4060 laptop. Battery results disagree widely, from about 3 hours for Just Josh, who suspects a bug, to around 9 hours for Tech Shack."
+   ],
+   "highlights": [
+    {
+     "text": "good fit for photo and video editors",
+     "tone": "pos"
+    },
+    {
+     "text": "cooler and quieter than rivals",
+     "tone": "pos"
+    },
+    {
+     "text": "75 W GPU limit",
+     "tone": "neg"
+    },
+    {
+     "text": "thermal throttling in Cinebench",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dell-pro-14-plus": {
+   "paras": [
+    "Reviewers like it for the keyboard, with LongRhino calling it one of its best parts and Notebookcheck finding it precise, and for the extra ports that LongRhino notes and the replaceable Thunderbolt module that BsianTech points out. Mixed takes come from the screen and the touchpad: Notebookcheck measured the panel as the dimmest in its group and found the touchpad slow to wake, while Product Demos & Reviews and LongRhino like the trackpad. Configurations differ, from the Ryzen AI 7 PRO 350 at Notebookcheck to the Core Ultra 7 268V at LongRhino."
+   ],
+   "highlights": [
+    {
+     "text": "one of its best parts",
+     "tone": "pos"
+    },
+    {
+     "text": "replaceable Thunderbolt module",
+     "tone": "pos"
+    },
+    {
+     "text": "the dimmest in its group",
+     "tone": "neg"
+    }
+   ]
+  },
+  "asus-proart-p16-h7607": {
+   "paras": [
+    "Reviewers like the display above all, with Dan's Tech House, Level1Techs and NotebookcheckReviews calling the tandem OLED one of the best and Micro Center calling it gorgeous, along with the haptic trackpad and the build. Just Josh and NotebookcheckReviews found emulated games lose speed, and Level1Techs called it a first-generation product with memory that is not upgradeable. Battery life varies from over 15 hours of light use for Dan's Tech House to about 9.5 hours in NotebookcheckReviews' Wi-Fi test, and Dan's Tech House and Just Josh both found it gets very hot underneath."
+   ],
+   "highlights": [
+    {
+     "text": "tandem OLED",
+     "tone": "pos"
+    },
+    {
+     "text": "haptic trackpad",
+     "tone": "pos"
+    },
+    {
+     "text": "emulated games lose speed",
+     "tone": "neg"
+    },
+    {
+     "text": "gets very hot underneath",
      "tone": "neg"
     }
    ]
