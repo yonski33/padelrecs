@@ -32977,5 +32977,827 @@
     }
    ]
   }
+ },
+ "camera": {
+  "canon-eos-r10": {
+   "paras": [
+    "Reviewers suit it to people who want a light camera for video and short-form content, with fast autofocus the main draw. Christian Pitcher finds photos on par with the Canon EOS R and would probably sell the Canon EOS R first, while Irene Rudnyk finds that crop sensor files lose detail when zoomed in and recommends the Canon EOS RP to photo first buyers. Roman Fraser likes the 10-bit HDR PQ footage but wants log, and Irene Rudnyk misses in-body stabilisation."
+   ],
+   "highlights": [
+    {
+     "text": "fast autofocus the main draw",
+     "tone": "pos"
+    },
+    {
+     "text": "photos on par with the Canon EOS R",
+     "tone": "pos"
+    },
+    {
+     "text": "crop sensor files lose detail",
+     "tone": "neg"
+    }
+   ]
+  },
+  "canon-eos-r5-mark-ii": {
+   "paras": [
+    "KrisLuckPhoto recommends it to professionals and hybrid shooters who want its autofocus and video features, and with Jay Lublang Photography says photo quality is close to the Canon EOS R5, so stills shooters may not need to upgrade. Heat is disputed: Tony & Chelsea Northrup and James Reader report overheating in 4K 60 or on long takes, while TKNORTH never saw it, even in Bangkok heat. Jay Lublang Photography gets about four batteries through a wedding day and calls the files huge, even in C RAW."
+   ],
+   "highlights": [
+    {
+     "text": "autofocus and video features",
+     "tone": "pos"
+    },
+    {
+     "text": "report overheating in 4K 60",
+     "tone": "neg"
+    },
+    {
+     "text": "calls the files huge",
+     "tone": "neg"
+    }
+   ]
+  },
+  "canon-eos-r50": {
+   "paras": [
+    "Reviewers recommend it to beginners and budget buyers, with Kay Dubz calling it a great first camera and a big step up from a smartphone. FoxTailWhipz lists five issues, including ports on the grip side, a proprietary hot shoe and 4K 24 stopping after about 40 minutes, yet still calls it a favourite budget beginner camera. Tech Through The Lens finds low light weak and says serious video shooters should choose the Canon EOS R50 V instead."
+   ],
+   "highlights": [
+    {
+     "text": "a big step up from a smartphone",
+     "tone": "pos"
+    },
+    {
+     "text": "ports on the grip side",
+     "tone": "neg"
+    },
+    {
+     "text": "finds low light weak",
+     "tone": "neg"
+    }
+   ]
+  },
+  "canon-eos-r6-mark-ii": {
+   "paras": [
+    "Reviewers suit it to hybrid shooters who want a sturdy, comfortable body, and James Reader calls it the best place to start in Canon RF. Video is where takes split: James Reader and Soundstripe dislike the wobbly IBIS, Soundstripe finds C-Log 3 noisy, and Robert Cash likes the 10-bit C-Log 3 footage. Daniel Lee chose it over the Canon EOS R8 for the R5 style layout and bigger battery, while Robert Cash says newer Canon bodies make it hard to recommend as a new purchase."
+   ],
+   "highlights": [
+    {
+     "text": "best place to start in Canon RF",
+     "tone": "pos"
+    },
+    {
+     "text": "dislike the wobbly IBIS",
+     "tone": "neg"
+    },
+    {
+     "text": "finds C-Log 3 noisy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "canon-eos-r6-mark-iii": {
+   "paras": [
+    "Reviewers suit it to wedding, travel and hybrid shooters who want one body for stills and video, and James Reader calls it the perfect hybrid for them. Jason Pischke and Anna & Andy report no real overheating, and Photo Feaver thinks battery life is significantly better than other Canons, though Anna & Andy find it needs a spare. Open Gate splits opinion: Jason Pischke shoots nearly everything in 7K open gate, while Anna & Andy call it nice to have but not essential."
+   ],
+   "highlights": [
+    {
+     "text": "perfect hybrid for them",
+     "tone": "pos"
+    },
+    {
+     "text": "no real overheating",
+     "tone": "pos"
+    },
+    {
+     "text": "nice to have but not essential",
+     "tone": "neg"
+    }
+   ]
+  },
+  "canon-eos-r7": {
+   "paras": [
+    "Reviewers suit it to wildlife shooters and people upgrading from a DSLR, with Brent Hall calling it probably the best all round APS-C camera Canon has made. Takes are mixed on reliability: Imbaelk Photography finds only about 5 to 10% of photos acceptably sharp and hard to recommend in 2025, while WILD ALASKA calls it a great wildlife camera and blames slow sensor readout for focus drift and rolling shutter at 30 frames per second. Matt Ramsey values it mainly for dependable 10-bit 4K 60 video."
+   ],
+   "highlights": [
+    {
+     "text": "best all round APS-C camera",
+     "tone": "pos"
+    },
+    {
+     "text": "great wildlife camera",
+     "tone": "pos"
+    },
+    {
+     "text": "hard to recommend in 2025",
+     "tone": "neg"
+    }
+   ]
+  },
+  "canon-eos-r8": {
+   "paras": [
+    "Reviewers suit it to beginners entering full frame and to professionals wanting a backup or travel body, and Roy Riley changed their mind about its toy like feel after getting sharp, low noise files at roughly ISO 20,000. Creative Nords says professionals should look at the Canon EOS R6 Mark II instead because the R8 has one card slot and is not much smaller, and Mark Lindstrom says newcomers may prefer an original Canon EOS R6 for the bigger battery and dual cards. Three reviewers name battery life as a drawback."
+   ],
+   "highlights": [
+    {
+     "text": "sharp, low noise files",
+     "tone": "pos"
+    },
+    {
+     "text": "one card slot",
+     "tone": "neg"
+    },
+    {
+     "text": "battery life as a drawback",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dji-osmo-action-5-pro": {
+   "paras": [
+    "Reviewers suit it to travellers, vloggers and outdoor filmmakers who want something easy to carry, with TechToko using it for about 90 percent of shooting instead of a Sony ZV-E10 II. Low light is where takes differ: John Anderson finds the larger sensor solid in low light, while Geoff Fagien reaches for a mirrorless body and Charles Studio Tech sees micro jitters in very low light. Charles Studio Tech says it works fine next to the DJI Osmo Action 6 for people who upload from a phone or want to save money, and John Anderson advises skipping it for photography."
+   ],
+   "highlights": [
+    {
+     "text": "easy to carry",
+     "tone": "pos"
+    },
+    {
+     "text": "solid in low light",
+     "tone": "pos"
+    },
+    {
+     "text": "micro jitters in very low light",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dji-osmo-pocket-3": {
+   "paras": [
+    "Reviewers suit it to vlogging, travel and solo shooting rather than action work, and The Drone Creative and Philip Bloom both rate the image quality highly. Active track divides them: 7ftLife finds it works over 90 percent of the time, while Philip Bloom finds it unnatural and The Drone Creative says it makes micro adjustments close to the face that made some viewers feel nauseous. Battery is about two hours of recording for several reviewers, who recommend the extended battery handle and a wireless mic."
+   ],
+   "highlights": [
+    {
+     "text": "rate the image quality highly",
+     "tone": "pos"
+    },
+    {
+     "text": "finds it unnatural",
+     "tone": "neg"
+    },
+    {
+     "text": "about two hours of recording",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-e5": {
+   "paras": [
+    "Reviewers suit it to street and travel photographers and as a compact second body, and Mitch Lally says it suits people eyeing the Fujifilm X100VI who want interchangeable lenses. The film simulation dial divides them: Tyler Palmer uses it as a viewfinder preview, Mitch Lally finds the dial gimmicky and Jason Berkman dislikes that it moves easily in a bag. Video is excellent on paper to Benji Bott, but they find the controls hidden and do not recommend it for hybrid use, while Jason Berkman calls 4K HQ video clean and crisp."
+   ],
+   "highlights": [
+    {
+     "text": "compact second body",
+     "tone": "pos"
+    },
+    {
+     "text": "controls hidden",
+     "tone": "neg"
+    },
+    {
+     "text": "moves easily in a bag",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-h2": {
+   "paras": [
+    "Reviewers who shoot Fujifilm like the colours, the film simulations, a large grip and a strong viewfinder. Kevin Deal Photography misses about one shot in ten on autofocus and still shoots Canon when clients cannot afford a miss, while Manny Ortiz finds it stickier than the Fujifilm X-T4 but still short of Sony and Canon, and the channel during the meanwhilst names the Fujifilm freeze as the main negative and suggests the Fujifilm X-H2S or Fujifilm X-S20 for video."
+   ],
+   "highlights": [
+    {
+     "text": "colours, the film simulations",
+     "tone": "pos"
+    },
+    {
+     "text": "about one shot in ten",
+     "tone": "neg"
+    },
+    {
+     "text": "still short of Sony and Canon",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-h2s": {
+   "paras": [
+    "Reviewers who shoot video for work like it most, citing F-Log2 and ProRes files, good stabilisation and no record limit. Adnan Velic and P22media both rate autofocus behind Sony and Canon, though Adnan Velic calls it totally usable on the latest firmware. Adnan Velic and Tales by Vlad hit overheating on hard shoots, and P22media suggests the Nikon Z6III for anyone who does not need film simulations."
+   ],
+   "highlights": [
+    {
+     "text": "F-Log2 and ProRes files",
+     "tone": "pos"
+    },
+    {
+     "text": "totally usable on the latest firmware",
+     "tone": "pos"
+    },
+    {
+     "text": "behind Sony and Canon",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-half": {
+   "paras": [
+    "Reviewers like it as a small, fun camera for people who care less about specifications, with film mode, light leaks and the two-in-one feature as the highlights. PetaPixel, The Verge and Gordon Laing give mixed takes, citing basic focusing, JPEG only output and a wish for a lower price. Gordon Laing suggests the Fujifilm X-M5 as a cheaper way into the system, and Kai W, PetaPixel and The Verge all play down video."
+   ],
+   "highlights": [
+    {
+     "text": "small, fun camera",
+     "tone": "pos"
+    },
+    {
+     "text": "basic focusing, JPEG only output",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-m5": {
+   "paras": [
+    "Reviewers like it as a travel, everyday or second camera, with open gate video and film simulations in a body that is easy to carry. Reggie Ballesteros is the mixed voice, finding the side flip screen without a viewfinder clunky for stills and suggesting the Fujifilm X-S20 for stabilised video. Josh Kobayashi and Eddy Umoren both call the battery the weak point, while Eddy Umoren and Focused Lines both stay with this camera over the Fujifilm X-E5."
+   ],
+   "highlights": [
+    {
+     "text": "open gate video and film simulations",
+     "tone": "pos"
+    },
+    {
+     "text": "clunky for stills",
+     "tone": "neg"
+    },
+    {
+     "text": "the weak point",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-s20": {
+   "paras": [
+    "Reviewers like the deep grip, the larger battery and video tools such as F-Log2, open gate and stabilisation, and several treat it as a travel or backup body. Iamtongue is the mixed voice, calling autofocus unreliable with a bad hit rate, while Andy Mumford finds it very sticky and Pascal Basel advises turning eye tracking off. John Branch IV Photography points photo-focused buyers to the Fujifilm X-T50 or Fujifilm X-T5, and Andy Mumford sees stills gaining little over the Fujifilm X-S10."
+   ],
+   "highlights": [
+    {
+     "text": "the deep grip",
+     "tone": "pos"
+    },
+    {
+     "text": "the larger battery",
+     "tone": "pos"
+    },
+    {
+     "text": "unreliable with a bad hit rate",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-t5": {
+   "paras": [
+    "Reviewers who shoot weddings, events and street like the image quality and IBIS in a small, light body, and Dylan Goldby finds the battery covers a full day. Pit Haupert is the mixed voice, calling autofocus mid and build quality unacceptable, while Pete Coco Photography reports freezes while tethering and Dylan Goldby still sees random misfocus. Dylan Goldby also dislikes changed shortcuts and larger files, and Gareth Danks assumes the Fujifilm X-H2 has a better buffer."
+   ],
+   "highlights": [
+    {
+     "text": "image quality and IBIS",
+     "tone": "pos"
+    },
+    {
+     "text": "build quality unacceptable",
+     "tone": "neg"
+    },
+    {
+     "text": "random misfocus",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x-t50": {
+   "paras": [
+    "Reviewers like it as a compact way to get the 40 megapixel sensor and IBIS, paired with small lenses and JPEGs from the film simulation dial. Dylan Goldby is the outlier, rating it not for me after two bodies failed and a refund was refused, and also finds it runs hot. PetaPixel suggests the Fujifilm X-S20 for hybrid shooters since every 4K mode has a drawback."
+   ],
+   "highlights": [
+    {
+     "text": "40 megapixel sensor and IBIS",
+     "tone": "pos"
+    },
+    {
+     "text": "two bodies failed",
+     "tone": "neg"
+    },
+    {
+     "text": "runs hot",
+     "tone": "neg"
+    }
+   ]
+  },
+  "fujifilm-x100vi": {
+   "paras": [
+    "Reviewers like it as a small everyday camera, with IBIS, film recipes and the built-in ND filter as the usual reasons. Roman Fox and Gajan Balan give mixed takes, Roman Fox over average autofocus and a limited edition body that felt less well built, and Gajan Balan over poor battery life, menus and little upgrade from the Fujifilm X100V. Chris Hagan finds the Sony a7 IV more reliable on autofocus and full frame better for depth and detail, while Rick Bebbington calls autofocus still not great."
+   ],
+   "highlights": [
+    {
+     "text": "built-in ND filter",
+     "tone": "pos"
+    },
+    {
+     "text": "average autofocus",
+     "tone": "neg"
+    },
+    {
+     "text": "poor battery life",
+     "tone": "neg"
+    }
+   ]
+  },
+  "gopro-hero13-black": {
+   "paras": [
+    "Reviewers like the magnetic mounting plate, with David Manning adding the built-in GPS and longer battery life than the GoPro HERO12 Black, and Scott Bauer Below finding horizon leveling and HyperSmooth very stable underwater. RobHK gives a mixed take, finding battery life the one real problem on a day out. David Manning sees it as nearly the same camera as the GoPro HERO12 Black, and Scott Bauer Below finds the widest HyperView mode too wide for diving."
+   ],
+   "highlights": [
+    {
+     "text": "magnetic mounting plate",
+     "tone": "pos"
+    },
+    {
+     "text": "very stable underwater",
+     "tone": "pos"
+    },
+    {
+     "text": "battery life the one real problem",
+     "tone": "neg"
+    }
+   ]
+  },
+  "insta360-go-ultra": {
+   "paras": [
+    "Reviewers like it for vlogging and spontaneous moments, citing its small size, magnetic mounts and built-in microphone. Gary Wong is the mixed voice, finding image quality noisy and 8-bit and suited to vlogs rather than cinematic films, while Leonita finds low light weak and RobHK finds Pure Video low light a big improvement. RobHK says anyone who mostly keeps it in the pod should buy the Insta360 Ace Pro 2, and Alvin Ojoy notes blur on close subjects unless a close-focus lens is added."
+   ],
+   "highlights": [
+    {
+     "text": "magnetic mounts and built-in microphone",
+     "tone": "pos"
+    },
+    {
+     "text": "noisy and 8-bit",
+     "tone": "neg"
+    },
+    {
+     "text": "low light weak",
+     "tone": "neg"
+    }
+   ]
+  },
+  "insta360-luna-ultra": {
+   "paras": [
+    "Reviewers suit it to photographers and solo filmmakers who want the detachable screen and a camera small enough to take anywhere, and Dice Sales likes that it films a whole job without a second person. Opinions split on dim light: Luke Cameron found forced low light processing left gym footage waxy and switched to the DJI Pocket 4P, while Family Pop TV and Josh Sattin found pure video mode handled dark interiors and caves. Devon Zacharias finds the 12x digital zoom lossy, and Josh Sattin avoids it as soft."
+   ],
+   "highlights": [
+    {
+     "text": "the detachable screen",
+     "tone": "pos"
+    },
+    {
+     "text": "small enough to take anywhere",
+     "tone": "pos"
+    },
+    {
+     "text": "forced low light processing",
+     "tone": "neg"
+    },
+    {
+     "text": "12x digital zoom lossy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "insta360-x5": {
+   "paras": [
+    "Reviewers suit it to travel, outdoor and solo filming where framing freedom in post matters more than a regular action camera look. The Tech Chap, RobHK and Gemini Connect all find low light clearly better than on the Insta360 X4, and RobHK says X4 users who mostly shoot in daylight will find the upgrade hard to justify. Chad Lubinski finds the lenses scratch easily and has already replaced one, while RobHK accepts image quality below a regular action camera, softer at the edges."
+   ],
+   "highlights": [
+    {
+     "text": "low light clearly better",
+     "tone": "pos"
+    },
+    {
+     "text": "framing freedom in post",
+     "tone": "pos"
+    },
+    {
+     "text": "lenses scratch easily",
+     "tone": "neg"
+    },
+    {
+     "text": "softer at the edges",
+     "tone": "neg"
+    }
+   ]
+  },
+  "leica-d-lux-8": {
+   "paras": [
+    "Reviewers like it as a small always-with-you camera for travel, street and casual shooting, with a clean interface and attractive colour. smashpop wants faster autofocus and found the interface laggy on first firmware, and Matt Lee Morgan says its contrast detect autofocus makes it not for sports. Jenn Buxton likes the files and menus but calls it a point and shoot for prints, not professional work, and probably will not buy it."
+   ],
+   "highlights": [
+    {
+     "text": "small always-with-you camera",
+     "tone": "pos"
+    },
+    {
+     "text": "attractive colour",
+     "tone": "pos"
+    },
+    {
+     "text": "wants faster autofocus",
+     "tone": "neg"
+    },
+    {
+     "text": "not for sports",
+     "tone": "neg"
+    }
+   ]
+  },
+  "leica-m11": {
+   "paras": [
+    "Reviewers like it for the hardware, the files and the film-like way of shooting, and some say the battery lasts a full day with internal memory as a safety net. Opinion splits on reliability: The Big Negative returned it after repeated freezes and says they would never buy a digital Leica again, while Gajan Balan has had no lock ups in two years of use. Magic of Light by photographer Thorsten Overgaard and Goughie both find the colour needs correcting, and Goughie calls the M10 better value despite loving using the M11."
+   ],
+   "highlights": [
+    {
+     "text": "battery lasts a full day",
+     "tone": "pos"
+    },
+    {
+     "text": "internal memory as a safety net",
+     "tone": "pos"
+    },
+    {
+     "text": "repeated freezes",
+     "tone": "neg"
+    },
+    {
+     "text": "colour needs correcting",
+     "tone": "neg"
+    }
+   ]
+  },
+  "leica-q3": {
+   "paras": [
+    "Reviewers suit it to photographers who value simplicity and an enjoyable everyday camera, and Seth Potter calls it the nicest camera they have owned while Andrew Ethan Zeng finds it ridiculously fun to shoot. Gajan Balan finds eye, face and head detection hesitant and never picked it over their M camera, and Seth Potter advises avoiding eye, face and body detect. Video draws less enthusiasm, with Andrew Ethan Zeng finding it not good enough for professional work and DasignArts finding 50 or 60 frames soft on the edges."
+   ],
+   "highlights": [
+    {
+     "text": "ridiculously fun to shoot",
+     "tone": "pos"
+    },
+    {
+     "text": "nicest camera they have owned",
+     "tone": "pos"
+    },
+    {
+     "text": "detection hesitant",
+     "tone": "neg"
+    },
+    {
+     "text": "not good enough for professional work",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nikon-z50ii": {
+   "paras": [
+    "Reviewers like it as an affordable, small body to grow into, with fast, smooth autofocus and 10-bit N-Log video. Batteries come up repeatedly: Adrian Alford Photography carries three, Hamer Reviews finds the gauge misreports, and GD Smith lists useless batteries among its limits and hit a lock-up fault. PetaPixel is happy with the image quality despite a sensor about eight years old, while Photography Info counts the old sensor among its dislikes."
+   ],
+   "highlights": [
+    {
+     "text": "fast, smooth autofocus",
+     "tone": "pos"
+    },
+    {
+     "text": "10-bit N-Log video",
+     "tone": "pos"
+    },
+    {
+     "text": "useless batteries",
+     "tone": "neg"
+    },
+    {
+     "text": "lock-up fault",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nikon-z5ii": {
+   "paras": [
+    "Reviewers suit it to people moving up to full frame, from travel and wedding shooting to concerts and birds, with strong autofocus and dual card slots. Run N Gun Photo says the autofocus nearly doubles their keeper rate at concerts, and PetaPixel says the Nikon Z6III keeps the edge for video and fast bursts. Taylor Jackson and PetaPixel both warn of rolling shutter and the 4K 60 crop, and birdstax finds only two dials and a card door that does not lock."
+   ],
+   "highlights": [
+    {
+     "text": "strong autofocus",
+     "tone": "pos"
+    },
+    {
+     "text": "dual card slots",
+     "tone": "pos"
+    },
+    {
+     "text": "rolling shutter",
+     "tone": "neg"
+    },
+    {
+     "text": "card door that does not lock",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nikon-z6iii": {
+   "paras": [
+    "Reviewers like it for ergonomics, the flip out screen, build quality and internal raw video, and suit it to people who mix photo and video, from weddings to birding and travel. Taylor Jackson dislikes that video records to only one card slot, and Bright-Eyed Birding finds autofocus works really well but struggles with small birds, brush and mountain backgrounds. Sidney Baker-Green finds 6K 60 internal raw indistinguishable from Nikon Z8 footage, while Stefano Lombardo notes high burst rates and internal raw need a fast CFexpress card."
+   ],
+   "highlights": [
+    {
+     "text": "flip out screen",
+     "tone": "pos"
+    },
+    {
+     "text": "internal raw video",
+     "tone": "pos"
+    },
+    {
+     "text": "only one card slot",
+     "tone": "neg"
+    },
+    {
+     "text": "struggles with small birds",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nikon-z8": {
+   "paras": [
+    "Reviewers suit it to landscape, wildlife and street shooters who want one body for stills and video, with a bright, fast viewfinder that Nigel Danson says feels like an optical one. Nigel Danson says it is heavy, while Manny Ortiz finds it larger than their Sony and Canon bodies and says Auto area AF lags behind moving subjects. Bokeh Therapy with Jack Wang moved from the Nikon Z6III for the autofocus and responsiveness, while Mark Denney misses only the extreme cropping of a medium format camera."
+   ],
+   "highlights": [
+    {
+     "text": "bright, fast viewfinder",
+     "tone": "pos"
+    },
+    {
+     "text": "autofocus and responsiveness",
+     "tone": "pos"
+    },
+    {
+     "text": "says it is heavy",
+     "tone": "neg"
+    },
+    {
+     "text": "Auto area AF lags",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nikon-z9": {
+   "paras": [
+    "Reviewers suit it to sports, wildlife, portrait and video work, with Matt Granger calling it the best performing mirrorless camera, though Canon or Sony shooters have little reason to switch. Jared Polin sees face detect jump to dumbbells and wants a one press switch to turn it off, and DPReview TV solved a similar wish with a custom button. DPReview TV also finds the body big and heavy and the viewfinder resolution low, and Matt Granger dislikes the two port covers."
+   ],
+   "highlights": [
+    {
+     "text": "best performing mirrorless camera",
+     "tone": "pos"
+    },
+    {
+     "text": "big and heavy",
+     "tone": "neg"
+    },
+    {
+     "text": "face detect jump",
+     "tone": "neg"
+    }
+   ]
+  },
+  "nikon-zf": {
+   "paras": [
+    "Most reviewers love it as a camera they keep reaching for, especially manual lens shooters and film fans, with The F/Stops Here calling it the one camera never to be sold. Weight and grip are the common complaint, and Paul Takes Photos finds it heavy at roughly 700 g, though battery life is amazing. The mixed take comes from Tony & Chelsea Northrup, who find autofocus works in bright light but falls apart as light drops, while John Pattison finds autofocus a big step up from older Nikons."
+   ],
+   "highlights": [
+    {
+     "text": "never to be sold",
+     "tone": "pos"
+    },
+    {
+     "text": "battery life is amazing",
+     "tone": "pos"
+    },
+    {
+     "text": "heavy at roughly 700 g",
+     "tone": "neg"
+    },
+    {
+     "text": "falls apart as light drops",
+     "tone": "neg"
+    }
+   ]
+  },
+  "panasonic-lumix-s5ii": {
+   "paras": [
+    "It suits video and hybrid shooters who want strong stabilisation, open gate and a flexible log image, and several reviewers use it as a main camera, with Geeky Nerdy Techy calling it a killer hybrid camera and Rune De Ruyck finding battery life amazing. Autofocus is where the takes split: Geeky Nerdy Techy finds it super reliable with human detection, while Tyler Stalman finds it fails every few days and ranks it third behind Sony and Canon, and Anthony Rodriguez finds it sometimes locks onto hands. A crop at 4K 60 and an L mount with no cinema camera to move up to are the other limits."
+   ],
+   "highlights": [
+    {
+     "text": "killer hybrid camera",
+     "tone": "pos"
+    },
+    {
+     "text": "battery life amazing",
+     "tone": "pos"
+    },
+    {
+     "text": "fails every few days",
+     "tone": "neg"
+    },
+    {
+     "text": "sometimes locks onto hands",
+     "tone": "neg"
+    }
+   ]
+  },
+  "ricoh-gr-iiix": {
+   "paras": [
+    "It suits street and everyday photographers who value size over speed, and Aki finds the sharpness kind of wild even wide open at f2.8. Autofocus is where takes split: Eren Sarigul finds it pretty good for street work, while Aki finds it not fast or reliable in low light, and Alex Kim leans on snap focus, saying it is faster than any autofocus camera. Matej Sefcik and Alex Kim give the mixed takes, with Alex Kim calling video close to unusable and rain a bigger risk than dust, and Matej Sefcik reaching for a more reliable camera on trips that matter."
+   ],
+   "highlights": [
+    {
+     "text": "sharpness kind of wild",
+     "tone": "pos"
+    },
+    {
+     "text": "faster than any autofocus camera",
+     "tone": "pos"
+    },
+    {
+     "text": "video close to unusable",
+     "tone": "neg"
+    },
+    {
+     "text": "not fast or reliable",
+     "tone": "neg"
+    }
+   ]
+  },
+  "ricoh-gr-iv": {
+   "paras": [
+    "Most reviewers love it as a small daily camera, with PetaPixel naming it the favourite GR so far and Hamer Reviews saying it became one of their most used cameras in years. Mark Hanna gives the mixed take, calling it incredible but incredibly frustrating after freezes and a six week repair, though still grabbing it first. Several reviewers like the command dial and plus minus rocker, but Mark Hanna dislikes the vertical rocker, and PetaPixel finds autofocus tracking unreliable, video lousy and the body not weather sealed."
+   ],
+   "highlights": [
+    {
+     "text": "favourite GR so far",
+     "tone": "pos"
+    },
+    {
+     "text": "incredible but incredibly frustrating",
+     "tone": "neg"
+    },
+    {
+     "text": "autofocus tracking unreliable",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-a6700": {
+   "paras": [
+    "It suits hybrid shooters and vloggers who want a small body, with TheFuturisticVintage calling it their number one recommendation and Teppo Haapoja recommending it to people starting a YouTube channel. The single card slot is the common objection, and Gerard Needham rules it out for paid weddings because of it and a flimsy small HDMI port. Kai W gives a mixed take, finding tracking as good as any top APS-C camera but too close to the Sony FX30, while Lennon Bright Photography finds the electronic shutter risky for action."
+   ],
+   "highlights": [
+    {
+     "text": "number one recommendation",
+     "tone": "pos"
+    },
+    {
+     "text": "tracking as good as any top APS-C camera",
+     "tone": "pos"
+    },
+    {
+     "text": "single card slot",
+     "tone": "neg"
+    },
+    {
+     "text": "electronic shutter risky for action",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-a7-iv": {
+   "paras": [
+    "It suits wedding, hybrid and B camera work, with Chris Turner Photographer reporting an autofocus hit rate of about 99 percent across wedding days and Davey Gravy putting over 100,000 photos and videos through it without a single repair. The most repeated complaint is cropped 4K 60, and Jayfvisuals adds that 10 fps bursts and rolling shutter limit sports and real estate work. Jem Lang lost about two months to a warranty repair after the shutter speed kept changing by itself, and has found it reliable since."
+   ],
+   "highlights": [
+    {
+     "text": "autofocus hit rate of about 99 percent",
+     "tone": "pos"
+    },
+    {
+     "text": "without a single repair",
+     "tone": "pos"
+    },
+    {
+     "text": "cropped 4K 60",
+     "tone": "neg"
+    },
+    {
+     "text": "rolling shutter limit sports",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-a7-v": {
+   "paras": [
+    "It suits hybrid shooters, and RJBTS reports no overheating warning even at 4K 60 and 120 fps with constant external power, and Tyler Palmer never saw an overheat warning on 12 hour shoot days. Several reviewers accept the missing open gate, and Robbie Sumantri calls it possibly the most boring Sony ever, and perhaps perfect, though dislikes CFexpress A cards and a software cap on third party lenses. RJBTS calls it overkill for most beginners, and Jacek Sopotnicki says Panasonic still wins for natural colours out of the box."
+   ],
+   "highlights": [
+    {
+     "text": "no overheating warning",
+     "tone": "pos"
+    },
+    {
+     "text": "perhaps perfect",
+     "tone": "pos"
+    },
+    {
+     "text": "software cap on third party lenses",
+     "tone": "neg"
+    },
+    {
+     "text": "overkill for most beginners",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-a7c-ii": {
+   "paras": [
+    "It suits photographers and YouTubers who want full frame in a small, light body, with Adrien Sanguinetti preferring it for its size and weight and Hannah Young finding autofocus snappier than the original a7C. The viewfinder is the most repeated complaint, and the missing joystick comes up for Adrien Sanguinetti and YCImaging. Zac Watson gives the mixed take: they love it, but would buy one in 2026 only used and only for photography, because the video specs are dated and a successor may be near."
+   ],
+   "highlights": [
+    {
+     "text": "snappier than the original a7C",
+     "tone": "pos"
+    },
+    {
+     "text": "full frame in a small, light body",
+     "tone": "pos"
+    },
+    {
+     "text": "viewfinder is the most repeated complaint",
+     "tone": "neg"
+    },
+    {
+     "text": "video specs are dated",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-a7r-v": {
+   "paras": [
+    "It suits photo first shooters who also want some video. Danny Bligh calls it by far the best camera they have owned, with autofocus on the money 99.9 percent of the time, and Roman Fox says it fits like a glove and kept working after being dropped, sandy and soaked, while Mads Peter Iversen finds the 61 megapixels both the biggest feature and the biggest issue, with AI denoise taking 40 minutes on one file. Danny Bligh admits other brands perform almost as well for a fraction of the cost, and Roman Fox notes the Sony a7CR, Sony a7C II or Sony a7 IV can give much of the same for less."
+   ],
+   "highlights": [
+    {
+     "text": "by far the best camera",
+     "tone": "pos"
+    },
+    {
+     "text": "on the money 99.9 percent of the time",
+     "tone": "pos"
+    },
+    {
+     "text": "AI denoise taking 40 minutes",
+     "tone": "neg"
+    }
+   ]
+  },
+  "sony-zv-e10-ii": {
+   "paras": [
+    "It suits vloggers, YouTubers and studio users who want a light video body, with Squid Head Joe calling it a great workhorse for video centred work that runs all day on a dummy battery. The Cocktail Coach loves it, with only two cons: it overheats on long outdoor shoots and has no in-body stabilisation. Heat limits vary by mode: Geeky Nerdy Techy records 4K 25 for two hours 45 minutes in the studio without overheating, while The Film Alliance gets a shutdown at 23 minutes of 4K 60 in the top quality codec, and Squid Head Joe prefers the Sony a6700 for travel because it has a viewfinder."
+   ],
+   "highlights": [
+    {
+     "text": "great workhorse for video centred work",
+     "tone": "pos"
+    },
+    {
+     "text": "overheats on long outdoor shoots",
+     "tone": "neg"
+    },
+    {
+     "text": "no in-body stabilisation",
+     "tone": "neg"
+    }
+   ]
+  }
  }
 }
