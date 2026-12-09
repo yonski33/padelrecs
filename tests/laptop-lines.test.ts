@@ -12,8 +12,10 @@ const T: LineTable = {
 const it = (slug: string, ready = true) => ({ id: slug, slug, ready });
 
 test("ready: creator reviews or a TL;DR, plus owner votes (the config threshold)", () => {
-  assert.deepEqual(LAPTOP_READY, { creatorReviews: 3, votes: 3 });
-  assert.equal(laptopReady({ creator: 9, tldr: true, votes: 0 }), false); // content but no votes
+  assert.deepEqual(LAPTOP_READY, { creatorReviews: 3, votes: 3, creatorAlone: 5 });
+  assert.equal(laptopReady({ creator: 9, tldr: true, votes: 0 }), true); // 5+ creator reviews are enough on their own (owner 2026-12-09)
+  assert.equal(laptopReady({ creator: 5, tldr: false, votes: 0 }), true);
+  assert.equal(laptopReady({ creator: 4, tldr: true, votes: 0 }), false); // content but no votes and under 5 reviews
   assert.equal(laptopReady({ creator: 3, tldr: false, votes: 3 }), true);
   assert.equal(laptopReady({ creator: 0, tldr: true, votes: 5 }), true);
   assert.equal(laptopReady({ creator: 2, tldr: false, votes: 40 }), false); // votes but no written content

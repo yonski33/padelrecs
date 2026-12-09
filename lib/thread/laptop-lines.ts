@@ -15,11 +15,12 @@ export const LAPTOP_LINES = table as unknown as LineTable;
 export const CURRENT_YEAR = 2026;
 
 /** When a laptop page has enough real content to list and link: 3+ creator reviews or a written TL;DR, plus 3+ owner votes
- *  (the loved / mixed / not for me opinions the page shows). Not-ready models keep their page but are never listed, linked or
+ *  (the loved / mixed / not for me opinions the page shows); or 5+ creator reviews on their own (owner 2026-12-09: new
+ *  current models have reviewer cards long before they have votes). Not-ready models keep their page but are never listed, linked or
  *  put in the sitemap (no noindex, owner rule). */
-export const LAPTOP_READY = { creatorReviews: 3, votes: 3 };
+export const LAPTOP_READY = { creatorReviews: 3, votes: 3, creatorAlone: 5 };
 export type Readiness = { creator: number; tldr: boolean; votes: number };
-export const laptopReady = (x: Readiness, cfg = LAPTOP_READY) => (x.creator >= cfg.creatorReviews || x.tldr) && x.votes >= cfg.votes;
+export const laptopReady = (x: Readiness, cfg = LAPTOP_READY) => x.creator >= cfg.creatorAlone || ((x.creator >= cfg.creatorReviews || x.tldr) && x.votes >= cfg.votes);
 
 export type LineItem = { id: string; slug: string; ready: boolean };
 /** `current`: the ready id that stands for each line in every list; `newer`: an older model's slug (ready or not) -> its line's
