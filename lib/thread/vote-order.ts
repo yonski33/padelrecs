@@ -70,7 +70,7 @@ export const LIST_ORDER: Record<string, Record<string, ListOrder>> = {
   camera: Object.fromEntries(["best-mirrorless-cameras", "best-full-frame-cameras", "best-aps-c-cameras", "best-compact-cameras", "best-vlogging-cameras",
     "best-action-cameras"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),
   // ClimbingRecs (2026-12-09, the redesign port, as CameraRecs): each category list by most loved. Comfortable shoes and budget keep their tag-based order.
-  climbing: Object.fromEntries(["best-climbing-shoes", "best-climbing-harnesses", "best-belay-devices", "best-assisted-braking-belay-devices",
+  climbing: Object.fromEntries(["best-climbing-gear", "best-climbing-shoes", "best-climbing-harnesses", "best-belay-devices", "best-assisted-braking-belay-devices",
     "best-climbing-ropes", "best-chalk-bags", "best-crash-pads"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),
   // RunningRecs (2026-12-03, the v3 port, as CoffeeRecs): each category list by most loved, current shoes (not an older
   // numbered version, lib/running-lines.ts), each row tagged "Loved by N runners". For long runs keeps its tag-based order.

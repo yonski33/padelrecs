@@ -416,7 +416,7 @@ async function RankingV4({ l, lists, list, faqs, ld }: { l: Lists[number]; lists
       `Current models with 10+ reviews. The % shows the share of opinions that loved it.`]
     : [`${niche.site.name} picks the ${W.items} ${W.people} call easiest to learn with.`, `Each row shows how many ${W.people} voted it good for ${word ?? "this"}.`, `The order is checked against what ${W.people} report, not brand claims.`];
   // The main most-loved list (no list word to mark) reads as the owner mock (2026-12-05): "The paddles players love most in 2026".
-  const m = l.title.match(MARK), title = !m && vo?.order === "loved" ? <>{`The ${CL ? l.title.replace(/^Best /, "").toLowerCase() : W.items} ${W.people} `}<span className="mk">love most</span>{` in ${new Date().getUTCFullYear()}`}</>
+  const m = l.title.match(MARK), title = !m && vo?.order === "loved" ? <>{`The ${CL ? l.title.replace(/^Best /, "").replace(/\s*\d{4}$/, "").toLowerCase() : W.items} ${W.people} `}<span className="mk">love most</span>{` in ${new Date().getUTCFullYear()}`}</>
     : m && m.index != null ? <>{l.title.slice(0, m.index)}<span className="mk">{m[0]}</span>{l.title.slice(m.index + m[0].length)}</> : l.title;
   const others = lists.filter(x => x.slug !== l.slug && !x.kids);
   return <Shell active="rankings">
