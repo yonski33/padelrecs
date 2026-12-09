@@ -132,7 +132,7 @@ export async function CreatorsHomeBody() {
   // in place of the vote boards. SkinRecs: the six core steps, in the order they go on (the mock's six; other types live in the
   // menu and the catalogue). CoffeeRecs and AudioRecs: their menu types in menu order.
   // SleepRecs (2026-12-09, the redesign port): the same tiles, its categories in menu order.
-  const TILES4 = V4 && (SKIN4 || niche.id === "coffee" || niche.id === "audio" || niche.id === "sleep");
+  const TILES4 = V4 && (SKIN4 || niche.id === "coffee" || niche.id === "audio" || niche.id === "keyboard" || niche.id === "laptop" || niche.id === "sleep");
   const ORDER = SKIN4 ? ["Cleanser", "Toner", "Serum", "Treatment", "Moisturizer", "Sunscreen"] : (niche.typePages ?? []).map(t => t.shape);
   const steps = TILES4 ? ORDER.flatMap(shape => { const tp = (niche.typePages ?? []).find(t => t.shape === shape);
     const rs = all.filter(r => r.shape === shape && r.current !== false); if (!tp || rs.length === 0) return [];
