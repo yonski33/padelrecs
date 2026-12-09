@@ -761,3 +761,8 @@ body:has(.cv > .page.d4), body:has(.cv > .page.d4) .th { background: #f3f1ea; }
 /* A link styled as a pill: the site's link reset (body:has(.th) .th a, outside this file's layer) clears backgrounds. */
 .cv a.ed-btn:not(#_) { background: #ecebe5 !important; color: var(--ink); } .cv a.ed-btn:not(#_):hover { background: #e2e0d8 !important; }
 .cv a.ed-btn.pri:not(#_) { background: #1f3d2f !important; color: #fff; }
+/* The feed's open composer on v4 (community-hub.tsx Composer): the /discussions/new form in one card. */
+.cv .d4c { gap: 12px; padding: 18px; }
+.cv .d4c .ed.full textarea { min-height: 110px; }
+.cv :is(.d4n-who, .ed-who) input { box-shadow: none !important; outline: none !important; border-top: 0 !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0 !important; background: none !important; }
+.cv .d4c, .cv .d4c .ed, .cv .d4c .d4n-title { background: #fff; }
