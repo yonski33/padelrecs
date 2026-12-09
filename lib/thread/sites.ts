@@ -222,5 +222,6 @@ export const creatorPlainSite = (nicheId: string) => CREATOR_PLAIN_SITES.include
 // DiscGolfRecs (owner 2026-12-05, "lets keep going"): the creators home with the sport v4 home, its own words and colours.
 // SimRacingRecs (owner 2026-12-05, "Start SimRacing"): creator pages (0039-0041 on simracingrecs), the creators home and v4.
 // TennisRecs (owner 2026-12-05, "lets do tennis"): creator pages (0039-0041 on tennisrecs), the creators home and v4, clay accent.
-export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio", "discgolf", "simracing", "tennis"];
+// KeyboardRecs (PM 2026-12-09, owner: every converted site on the PickleballRecs v4 look): the non-sport home with type tiles.
+export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio", "discgolf", "simracing", "tennis", "keyboard"];
 export const v4Site = (id: string) => V4_SITES.includes(id);
