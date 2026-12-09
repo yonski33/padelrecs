@@ -21,6 +21,8 @@
 # merge builds again. Its Vercel project may need Git reconnected first, as AudioRecs' did.
 # FragranceRecs (2026-12-10, onto the community template; needs migrations 0021-0046 on fragrancerecs first): previews and
 # merge builds again. Its Vercel project may need Git reconnected first, as AudioRecs' did.
+# CameraRecs (2026-12-10): its Vercel project has Git again (owner); a [site camera] commit gives it its first build from
+# main since the reconnect (#876 port, #939 v4).
 # ClimbingRecs (2026-12-09, onto the community template, #940; migrations 0021-0046 applied with the owner's OK): previews
 # and merge builds again. Its Vercel project needs Git reconnected first, as AudioRecs' did.
 # Previews (owner 2026-11-16, Vercel cost): only on request, padel included: a branch named preview/… or a commit message
