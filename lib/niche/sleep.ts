@@ -70,7 +70,7 @@ export const sleep: Niche = {
     scoreOn: ogBed("#ffffff", "#b7a8e3"),
     scoreOff: ogBed("#4a5682", "#2e3a63"),
   },
-  ratingWords: { "5": "5 — love it", "4": "4 — really like it", "3": "3 — it’s fine", "2": "2 — not for me", "1": "1 — regret buying it" },
+  ratingWords: { "5": "5: love it", "4": "4: really like it", "3": "3: it’s fine", "2": "2: not for me", "1": "1: regret buying it" },
   // Fixed rating columns, relabelled for sleep: power = comfort, comfort = support, control = temperature,
   // maneuverability = durability, forgiveness = value. Approved by the owner 2026-11-01.
   categories: [
@@ -231,7 +231,7 @@ export const sleep: Niche = {
     layoutDescription: "Real sleeper experiences with mattresses, toppers, pillows, sheets, weighted blankets and sleep gear, plus opinions from YouTube and forums with the source linked.",
     titleTemplate: "%s | SleepRecs",
     catalog: { title: "All Sleep Products – Reviews and Ratings", description: "Every mattress, topper, pillow, sheet set, weighted blanket and sleep accessory on SleepRecs with sleeper ratings. Filter by category and brand, then read what sleepers say." },
-    brands: { title: "Mattress and Bedding Brands", description: "Browse sleep products by brand — Saatva, Helix, Purple, Tempur-Pedic, Casper, Brooklyn Bedding, Coop, Brooklinen and more — and read real reviews of each product." },
+    brands: { title: "Mattress and Bedding Brands", description: "Browse sleep products by brand (Saatva, Helix, Purple, Tempur-Pedic, Casper, Brooklyn Bedding, Coop, Brooklinen and more) and read real reviews of each product." },
     brand: brand => ({ title: `${brand} – Reviews`, description: `Real sleeper reviews of ${brand} products: ratings, strengths and weaknesses for every ${brand} product on SleepRecs.` }),
     product: name => ({ title: `${name} Reviews | SleepRecs`, description: `Read real sleeper experiences with the ${name}. Ratings for comfort, support, temperature, durability and value, plus opinions from around the web.` }),
     productNotFound: "Product not found | SleepRecs",

@@ -33,6 +33,8 @@ import { useMonitorListMatch } from "./monitor-match";
 import type { MonitorWire } from "../../../lib/monitor-match";
 import { useCameraListMatch } from "./camera-match";
 import type { CameraWire } from "../../../lib/camera-match";
+import { useSleepListMatch } from "./sleep-match";
+import type { SleepWire } from "../../../lib/sleep-match";
 import { useRunningListMatch } from "./running-match";
 import type { RunningWire } from "../../../lib/running-match";
 import type { SkinWire } from "../../skin/rank";
@@ -155,7 +157,15 @@ const CAMERA_HOME: HomeSite = { community: true, title: "Find your camera", line
     <path d="M8 18a4 4 0 0 1 4-4h10l5-7h22l5 7h12a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z" fill="#fff"/><circle cx="38" cy="33" r="11"/><circle cx="38" cy="33" r="5"/>
     <path d="M58 22h4M76 6 l3 -4 M80 14 l4 -2"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 10a2 2 0 0 1 2-2h4l2-3h8l2 3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="15" cy="16" r="4.5"/></svg> };
-const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, audio: AUDIO_HOME, discgolf: DISCGOLF_HOME, simracing: SIMRACING_HOME, tennis: TENNIS_HOME, running: RUNNING_HOME, keyboard: KEYBOARD_HOME, monitor: MONITOR_HOME, camera: CAMERA_HOME };
+/** SleepRecs (2026-12-09, the redesign port, a community site like CoffeeRecs): a bed in the same line style (the site's
+ *  bed mark, lib/niche/sleep.ts); Category only, as CoffeeRecs. */
+const SLEEP_HOME: HomeSite = { community: true, title: "Find your sleep gear", line: "Real opinions, votes, and comments on popular mattresses, pillows, toppers, sheets and sleep gadgets.", one: "product", many: "sleep products",
+  groups: [["shape", "Category", ["Mattress", "Mattress topper", "Pillow", "Sheets & bedding", "Weighted blanket", "Sleep accessory", "Bed cooling"]]],
+  art: <svg className="tch-art" width="86" height="60" viewBox="0 0 86 60" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M8 12v40M8 36h66v16M74 36v-6a4 4 0 0 0-4-4H34v10" fill="#fff"/><rect x="14" y="26" width="16" height="10" rx="4" fill="#fff"/>
+    <path d="M78 6 l3 -4 M82 14 l4 -2"/></svg>,
+  rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7v17M3 18h24v6M27 18v-3a2 2 0 0 0-2-2H13v5"/><rect x="6" y="13" width="6" height="5" rx="2"/></svg> };
+const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, audio: AUDIO_HOME, discgolf: DISCGOLF_HOME, simracing: SIMRACING_HOME, tennis: TENNIS_HOME, running: RUNNING_HOME, keyboard: KEYBOARD_HOME, monitor: MONITOR_HOME, camera: CAMERA_HOME, sleep: SLEEP_HOME };
 const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 
 /** One row's extra data from the server: its praise pill, where it links, its lowest price (lib/thread/creator-home.ts). The
@@ -163,7 +173,7 @@ const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 import type { RowExtra as HomeExtra } from "../../../lib/thread/creator-home";
 export type { HomeExtra };
 
-export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, after, side, before, said = 0, laptop, skin, coffee, audio, running, keyboard, monitor, camera }: {
+export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, after, side, before, said = 0, laptop, skin, coffee, audio, running, keyboard, monitor, camera, sleep }: {
   rows: ThreadRow[]; extra: Record<string, HomeExtra>; curated: string[]; added: Record<string, string>;
   /** "247 reviews summarised". */ total: string; brands: string[]; after: ReactNode; side: ReactNode;
   /** v4 (owner mock "PickleballRecs Home v4", 2026-12-05): Top picks between the quick match and the list. */ before?: ReactNode;
@@ -176,8 +186,9 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
   /** KeyboardRecs: its quick match inputs (live/keyboard-match.tsx, I use it for · Size · Wireless). */ keyboard?: KeyboardWire[];
   /** MonitorRecs: its quick match inputs (live/monitor-match.tsx, I use it for · Size · High refresh). */ monitor?: MonitorWire[];
   /** CameraRecs: its quick match inputs (live/camera-match.tsx, I shoot · Sensor · Swap lenses). */ camera?: CameraWire[];
+  /** SleepRecs: its quick match inputs (live/sleep-match.tsx, I sleep on my · I want · Shared bed). */ sleep?: SleepWire[];
 }) {
-  const laptopMatch = useLaptopListMatch(laptop), skinMatch = useSkinListMatch(skin), coffeeMatch = useCoffeeListMatch(coffee), audioMatch = useAudioListMatch(audio), runningMatch = useRunningListMatch(running), keyboardMatch = useKeyboardListMatch(keyboard), monitorMatch = useMonitorListMatch(monitor), cameraMatch = useCameraListMatch(camera), match = laptopMatch ?? skinMatch ?? coffeeMatch ?? audioMatch ?? runningMatch ?? keyboardMatch ?? monitorMatch ?? cameraMatch;
+  const laptopMatch = useLaptopListMatch(laptop), skinMatch = useSkinListMatch(skin), coffeeMatch = useCoffeeListMatch(coffee), audioMatch = useAudioListMatch(audio), runningMatch = useRunningListMatch(running), keyboardMatch = useKeyboardListMatch(keyboard), monitorMatch = useMonitorListMatch(monitor), cameraMatch = useCameraListMatch(camera), sleepMatch = useSleepListMatch(sleep), match = laptopMatch ?? skinMatch ?? coffeeMatch ?? audioMatch ?? runningMatch ?? keyboardMatch ?? monitorMatch ?? cameraMatch ?? sleepMatch;
   const l = useRacketList({ rows, curated, added, home: true, match }), { list, pcts, mine, picks, setPicks, f, toggle, chips, clearAll, pool, pass, test } = l;
   // A site's own match has no arm box (the padel-style picks are not shown there).
   const arm = !match && picks.arm;
@@ -201,8 +212,8 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
         <div className="v4h-hd">
           {/* SkinRecs (owner mock "SkinRecs Home", 2026-12-05): its own words, skin first. */}
           {/* CoffeeRecs (owner 2026-12-05): the same non-sport hero, in coffee words. */}
-          {skin ? <h1>{"Find what works for "}<span className="mk">skin like yours</span></h1> : coffee ? <h1>{"Find coffee gear for "}<span className="mk">the way you brew</span></h1> : audio ? <h1>{"Find headphones for "}<span className="mk">the way you listen</span></h1> : <h1>{niche.id === "simracing" ? `Find sim racing gear that ${W.people} ` : `Find a ${HS.one} that ${W.people} `}<span className="mk">actually love</span></h1>}
-          <span className="v4h-line">{skin ? "Real experiences from people with your skin type, summed up per product. No brand pays for a spot." : coffee ? "Real experiences from home baristas, summed up per machine, grinder and brewer. No brand pays for a spot." : audio ? "Real experiences from listeners, summed up per pair of headphones, IEMs and earbuds. No brand pays for a spot." : `Real opinions and votes from ${W.people}, summed up per ${HS.one}. No brand pays for a spot.`}</span>
+          {skin ? <h1>{"Find what works for "}<span className="mk">skin like yours</span></h1> : coffee ? <h1>{"Find coffee gear for "}<span className="mk">the way you brew</span></h1> : sleep ? <h1>{"Find sleep gear for "}<span className="mk">the way you sleep</span></h1> : audio ? <h1>{"Find headphones for "}<span className="mk">the way you listen</span></h1> : <h1>{niche.id === "simracing" ? `Find sim racing gear that ${W.people} ` : `Find a ${HS.one} that ${W.people} `}<span className="mk">actually love</span></h1>}
+          <span className="v4h-line">{skin ? "Real experiences from people with your skin type, summed up per product. No brand pays for a spot." : coffee ? "Real experiences from home baristas, summed up per machine, grinder and brewer. No brand pays for a spot." : sleep ? "Real experiences from sleepers, summed up per mattress, pillow and sleep gadget. No brand pays for a spot." : audio ? "Real experiences from listeners, summed up per pair of headphones, IEMs and earbuds. No brand pays for a spot." : `Real opinions and votes from ${W.people}, summed up per ${HS.one}. No brand pays for a spot.`}</span>
           <div className="v4h-stats">{said > 0 && <span><strong>{said.toLocaleString("en-US")}</strong>{` ${W.person} opinions and votes`}</span>}
             {total && <span><strong>{total.split(" ")[0]}</strong>{` ${total.split(" ").slice(1).join(" ")}`}</span>}</div>
         </div>
