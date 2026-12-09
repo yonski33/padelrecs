@@ -44,6 +44,8 @@ const CF_RANK_LINKS = ["best-coffee-gear", "best-espresso-machines", "best-coffe
 /** MonitorRecs: overall, then one list per category and OLED. */
 const MN_RANK_LINKS = ["best-monitors", "best-gaming-monitors", "best-oled-monitors", "best-ultrawide-monitors", "best-productivity-monitors", "best-monitors-for-mac"];
 /** CameraRecs: overall, then one list per category and full-frame. */
+/** ClimbingRecs: overall, then one list per main category and comfortable shoes. */
+const CL_RANK_LINKS = ["best-climbing-gear", "best-climbing-shoes", "best-comfortable-climbing-shoes", "best-climbing-harnesses", "best-belay-devices", "best-crash-pads"];
 const CA_RANK_LINKS = ["best-cameras", "best-mirrorless-cameras", "best-full-frame-cameras", "best-compact-cameras", "best-vlogging-cameras", "best-action-cameras"];
 /** KeyboardRecs: one list per keyboard category, then switches. */
 const KB_RANK_LINKS = ["best-keyboards", "best-rapid-trigger-keyboards", "best-mechanical-keyboards", "best-low-profile-keyboards", "best-keyboard-kits", "best-keyboard-switches"];
@@ -67,8 +69,8 @@ export default async function ThreadCatalog() {
     const d = await padelListData(), shops = await v4Shops(d.rows);
     return <Shell active="rackets" search={false}>{ld}<V4Catalog rows={d.rows} pills={d.pills} added={d.added} curated={d.curated} shops={shops}/></Shell>;
   }
-  const { brands, pills, added, curated, wire, skin, laptop, coffee, running, keyboard, monitor, camera, rows: listRows } = await padelListData();
-  const lists = await threadRankings(), rankings = (niche.id === "audio" ? lists.map(l => l.slug).slice(0, 6) : niche.id === "simracing" ? SR_RANK_LINKS : niche.id === "tennis" ? TN_RANK_LINKS : niche.id === "pickleball" ? PB_RANK_LINKS : niche.id === "discgolf" ? DG_RANK_LINKS : niche.id === "skin" ? skinRankLinks(lists) : niche.id === "laptop" ? LT_RANK_LINKS : niche.id === "running" ? RN_RANK_LINKS : niche.id === "monitor" ? MN_RANK_LINKS : niche.id === "camera" ? CA_RANK_LINKS : RANK_LINKS).flatMap(s => { const l = lists.find(x => x.slug === s); return l ? [{ label: l.label, href: l.href }] : []; });
+  const { brands, pills, added, curated, wire, skin, laptop, coffee, running, keyboard, monitor, camera, climbing, rows: listRows } = await padelListData();
+  const lists = await threadRankings(), rankings = (niche.id === "audio" ? lists.map(l => l.slug).slice(0, 6) : niche.id === "simracing" ? SR_RANK_LINKS : niche.id === "tennis" ? TN_RANK_LINKS : niche.id === "pickleball" ? PB_RANK_LINKS : niche.id === "discgolf" ? DG_RANK_LINKS : niche.id === "skin" ? skinRankLinks(lists) : niche.id === "laptop" ? LT_RANK_LINKS : niche.id === "running" ? RN_RANK_LINKS : niche.id === "monitor" ? MN_RANK_LINKS : niche.id === "camera" ? CA_RANK_LINKS : niche.id === "climbing" ? CL_RANK_LINKS : RANK_LINKS).flatMap(s => { const l = lists.find(x => x.slug === s); return l ? [{ label: l.label, href: l.href }] : []; });
   // Latest reviews: the 3 newest approved player reviews with a typed name and a line to show.
   const byId = new Map(rows.map(r => [r.id, r]));
   const latest: SideReview[] = (ctx?.data.reviews ?? []).filter(x => typedName(x.alias) && x.reviewText?.trim().length >= 30 && byId.has(x.racketId))
@@ -93,6 +95,8 @@ export default async function ThreadCatalog() {
     // MonitorRecs: Category and Resolution filters and its own quick match (live/monitor-match.tsx).
     : niche.id === "monitor" ? { rows: listRows, ...(monitor ? { monitor } : {}), title: "All monitors", crumb: "Monitors" }
     // CameraRecs: Category and Sensor filters and its own quick match (live/camera-match.tsx).
-    : niche.id === "camera" ? { rows: listRows, ...(camera ? { camera } : {}), title: "All cameras", crumb: "Cameras" } : { rows };
+    : niche.id === "camera" ? { rows: listRows, ...(camera ? { camera } : {}), title: "All cameras", crumb: "Cameras" }
+    // ClimbingRecs: Category and Type filters and its own quick match (live/climbing-match.tsx).
+    : niche.id === "climbing" ? { rows: listRows, ...(climbing ? { climbing } : {}), title: "All climbing gear", crumb: "Gear" } : { rows };
   return <Shell active="rackets">{ld}<PadelCatalog brands={brands} pills={pills} added={added} curated={curated} rankings={rankings} latest={latest} {...audio}/></Shell>;
 }

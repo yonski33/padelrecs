@@ -2687,3 +2687,15 @@ body:has(.th) .th.th-tn .lvp { --ink: #1d1714; --navy: #1d1714; --yel: oklch(0.8
   .cm2-reps { margin-left: 8px; padding-left: 14px; }
   .th .cm2-x { font-size: 15px; }
 }
+/* ClimbingRecs on v4 (2026-12-09, the redesign port): the shared look with the site's own petrol ink (#0f4c5c family, its
+   classic pages' primary) and the rope-orange accent (#fb8c3c, its logo and rating holds). Scoped to .th-cl (app/thread/shell.tsx). */
+.th.th-pk.th-cl { --ink: #14262c; --ink2: #34484f; --body: #1f3238; --muted: #647980; --site-ink: #0f4c5c;
+  --lime: oklch(0.74 0.16 52); --lime-box: oklch(0.97 0.025 52); --lime-bar: oklch(0.8 0.12 52); --lime-chip: oklch(0.92 0.06 52);
+  --blog: oklch(0.93 0.04 52); --sticker: oklch(0.74 0.16 52); --hover: #0a3743; }
+.th.th-cl .tch { --ink: #14262c; --acc: oklch(0.74 0.16 52); }
+.th.th-cl .cv { --ink: #14262c; --navy: #0f4c5c; --navy2: #1f3238; --hlb: oklch(0.74 0.16 52); --hlb2: oklch(0.68 0.17 50); --hvb: oklch(0.96 0.03 52); }
+.th.th-cl .cv.cv .hero h1 { color: #14262c; } .th.th-cl .cv .hero { border-color: #14262c; }
+body:has(.th) .th.th-cl .lvp { --ink: #14262c; --navy: #0f4c5c; --yel: oklch(0.74 0.16 52); }
+.th.th-cl .rk5-explore .strip.lime { background: oklch(0.92 0.06 52); }
+.th.th-cl { --brand-acc: oklch(0.8 0.13 55); --brand-soft: oklch(0.96 0.035 55); --brand-mark: oklch(0.86 0.1 55); }
+body:has(.thc) .th-cl .thc a.v13-cta, body:has(.thc) .th-cl .thc a.v13-cta.shop { background: var(--brand-acc); }

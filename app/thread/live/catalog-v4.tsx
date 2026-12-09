@@ -9,11 +9,14 @@ import { type ThreadRow } from "../ui";
 import { th } from "../../../lib/thread/look";
 import { oneShape } from "../../../lib/thread/shape";
 import { W } from "../../../lib/thread/words";
+import { niche } from "../../../lib/niche";
 import { useRacketList, named, opinions, plural } from "./padel-list";
 
 import type { V4Shop } from "../row-links";
 type Mode = "loved" | "opinions" | "price" | "match";
 const STEP = 24, TOP_BRANDS = 6;
+/** The shape group's title: ClimbingRecs' "shape" is the product category (shoe, harness ...). */
+const SHAPE_TITLE = niche.id === "climbing" ? "Category" : "Shape";
 const PRICES: [string, (n: number) => boolean][] = [["Under $120", n => n < 120], ["$120–$160", n => n >= 120 && n <= 160], ["Over $160", n => n > 160]];
 const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 /** The pill's short word for the "Players pick it for" filter: "Lots of spin · 12 players" → "Spin", "Most picked for
@@ -93,7 +96,7 @@ export function V4Catalog({ rows, pills, added, curated, shops }: { rows: Thread
         {pickOpts.length > 0 && <div className="v4c-fg"><span className="v4c-fgh">{`${W.People} pick it for`}</span>
           {(allPicks ? pickOpts : pickOpts.filter(([p], i) => i < TOP_BRANDS || picks.includes(p))).map(([p, c]) => <Check key={p} on={picks.includes(p)} label={p} n={c} onClick={() => { setPicks(x => x.includes(p) ? x.filter(y => y !== p) : [...x, p]); reset(); }}/>)}
           {pickOpts.length > TOP_BRANDS && <button type="button" className="v4c-more" onClick={() => setAllPicks(x => !x)}>{allPicks ? "Show fewer" : `+ ${pickOpts.length - TOP_BRANDS} more`}</button>}</div>}
-        {shapeOpts.length > 0 && <div className="v4c-fg"><span className="v4c-fgh">Shape</span>
+        {shapeOpts.length > 0 && <div className="v4c-fg"><span className="v4c-fgh">{SHAPE_TITLE}</span>
           {shapeOpts.map(([s, c]) => <Check key={s} on={!!f.shape?.includes(s)} label={s} n={c} onClick={() => { toggle("shape", s); reset(); }}/>)}</div>}
         {anyPrice && <div className="v4c-fg"><span className="v4c-fgh">Price</span>
           <div className="v4c-pr">{PRICES.map(([t]) => <button key={t} type="button" aria-pressed={price === t} onClick={() => { setPrice(p => p === t ? null : t); reset(); }}>{t}</button>)}</div></div>}

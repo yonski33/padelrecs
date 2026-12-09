@@ -41,6 +41,8 @@ SITE_FONTS.keyboard = SITE_FONTS.padel;
 SITE_FONTS.monitor = SITE_FONTS.padel;
 /** CameraRecs on the same look (2026-12-04, the redesign port). */
 SITE_FONTS.camera = SITE_FONTS.padel;
+/** ClimbingRecs on the same look (2026-12-09, the redesign port). */
+SITE_FONTS.climbing = SITE_FONTS.padel;
 /** LaptopRecs on PickleballRecs' look (owner 2026-11-24: pickleball is the default copy for every site). */
 SITE_FONTS.laptop = SITE_FONTS.padel;
 /** The v4 look (lib/thread/sites.ts V4_SITES): Schibsted Grotesk everywhere. */

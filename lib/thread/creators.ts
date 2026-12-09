@@ -47,6 +47,11 @@ const MONITOR_ATTRS = [["picture", "Picture"], ["hdr", "HDR"], ["motion", "Motio
  *  quality and colour; "Low light" is high ISO and noise; "Stabilisation" is IBIS or the gimbal/digital kind on action cameras. */
 const CAMERA_ATTRS = [["image", "Image"], ["autofocus", "Autofocus"], ["video", "Video"], ["lowlight", "Low light"],
   ["stabilisation", "Stabilisation"], ["handling", "Handling"], ["portability", "Portability"], ["battery", "Battery"], ["value", "Value"]] as const;
+/** ClimbingRecs' words (the climbing card brief, 2026-12-09): how the reviewer rated the gear in use. One set for every
+ *  category: a shoe gets edging, sensitivity and hooking; a belay device handling; a crash pad landing; most get comfort,
+ *  fit, durability and value. */
+const CLIMBING_ATTRS = [["comfort", "Comfort"], ["fit", "Fit and sizing"], ["edging", "Edging"], ["sensitivity", "Sensitivity"],
+  ["hooking", "Hooking"], ["handling", "Handling"], ["landing", "Landing"], ["durability", "Durability"], ["weight", "Weight"], ["value", "Value"]] as const;
 /** KeyboardRecs' words (the keyboard card brief, grok-share/jobs/keyboard-cards-write, 2026-12-04): how the reviewer rated the
  *  board in use. "Wireless" takes in connection and battery; "Rapid trigger" applies to magnetic (Hall effect) boards only. */
 const KEYBOARD_ATTRS = [["feel", "Typing feel"], ["sound", "Sound"], ["build", "Build"], ["software", "Software"],
@@ -55,11 +60,11 @@ const KEYBOARD_ATTRS = [["feel", "Typing feel"], ["sound", "Sound"], ["build", "
 export type AttrKey = (typeof PICKLEBALL_ATTRS)[number][0] | (typeof SKIN_ATTRS)[number][0] | (typeof PADEL_ATTRS)[number][0]
   | (typeof LAPTOP_ATTRS)[number][0] | (typeof DISCGOLF_ATTRS)[number][0] | (typeof COFFEE_ATTRS)[number][0] | (typeof AUDIO_ATTRS)[number][0]
   | (typeof RUNNING_ATTRS)[number][0] | (typeof MONITOR_ATTRS)[number][0]
-  | (typeof CAMERA_ATTRS)[number][0] | (typeof KEYBOARD_ATTRS)[number][0];
+  | (typeof CAMERA_ATTRS)[number][0] | (typeof KEYBOARD_ATTRS)[number][0] | (typeof CLIMBING_ATTRS)[number][0];
 /** Each site's attribute set (pickleball's paddle words unless a site has its own). */
 const SITE_ATTRS: Record<string, readonly (readonly [AttrKey, string])[]> = { skin: SKIN_ATTRS, padel: PADEL_ATTRS, laptop: LAPTOP_ATTRS,
   discgolf: DISCGOLF_ATTRS, coffee: COFFEE_ATTRS, audio: AUDIO_ATTRS, running: RUNNING_ATTRS,
-  monitor: MONITOR_ATTRS, camera: CAMERA_ATTRS, keyboard: KEYBOARD_ATTRS };
+  monitor: MONITOR_ATTRS, camera: CAMERA_ATTRS, keyboard: KEYBOARD_ATTRS, climbing: CLIMBING_ATTRS };
 export const attrsFor = (site: string): readonly (readonly [AttrKey, string])[] => SITE_ATTRS[site] ?? PICKLEBALL_ATTRS;
 /** The site's own set: NICHE is inlined at build (next.config env), so the browser cards get the same list (padel when unset,
  *  the niche default). */
@@ -329,7 +334,8 @@ const LIKE: Record<AttrKey, string> = { power: "Strong power", control: "Strong 
   image: "Great image quality", autofocus: "Reliable autofocus", video: "Strong video", lowlight: "Good in low light",
   stabilisation: "Steady stabilisation", handling: "Handles well",
   feel: "Great typing feel", sound: "Sounds good", software: "Good software", rapid_trigger: "Strong rapid trigger",
-  stabilizers: "Smooth stabilizers", wireless: "Reliable wireless", keycaps: "Good keycaps" };
+  stabilizers: "Smooth stabilizers", wireless: "Reliable wireless", keycaps: "Good keycaps",
+  edging: "Precise edging", sensitivity: "Sensitive feel", hooking: "Strong hooking", landing: "Soft, steady landings" };
 const CONCERN: Record<AttrKey, string> = { power: "Low on power for some", control: "Harder to control for some", spin: "Less spin than some rivals",
   pop: "Muted pop for some", sweet: "Smaller sweet spot for some", comfort: "Firm on the arm for some", durability: "Durability doubts",
   maneuver: "Heavy or slow to move for some",
@@ -350,12 +356,13 @@ const CONCERN: Record<AttrKey, string> = { power: "Low on power for some", contr
   image: "Image doubts for some", autofocus: "Autofocus misses for some", video: "Video limits for some", lowlight: "Noisy in low light for some",
   stabilisation: "Shaky footage for some", handling: "Awkward handling for some",
   feel: "Feel not for everyone", sound: "Sound gripes for some", software: "Software gripes", rapid_trigger: "Rapid trigger doubts",
-  stabilizers: "Rattly stabilizers for some", wireless: "Wireless or battery gripes", keycaps: "Keycap gripes" };
+  stabilizers: "Rattly stabilizers for some", wireless: "Wireless or battery gripes", keycaps: "Keycap gripes",
+  edging: "Edging doubts for some", sensitivity: "Less sensitive than some", hooking: "Hooking doubts for some", landing: "Landing gripes for some" };
 /** Site wording where the shared phrase reads wrong (padel's "Easy on the arm" on a headphone). */
 const SITE_LIKE: Record<string, Partial<Record<AttrKey, string>>> = { audio: { comfort: "Comfortable", durability: "Built to last" },
-  keyboard: { comfort: "Comfortable to type on" } };
+  keyboard: { comfort: "Comfortable to type on" }, climbing: { comfort: "Comfortable", weight: "Light", fit: "Fits true to size" } };
 const SITE_CONCERN: Record<string, Partial<Record<AttrKey, string>>> = { audio: { comfort: "Uncomfortable for some" },
-  keyboard: { comfort: "Uncomfortable for some" } };
+  keyboard: { comfort: "Uncomfortable for some" }, climbing: { comfort: "Painful for some", fit: "Sizing gripes for some" } };
 const likeFor = (k: AttrKey) => SITE_LIKE[process.env.NICHE || "padel"]?.[k] ?? LIKE[k];
 const concernFor = (k: AttrKey) => SITE_CONCERN[process.env.NICHE || "padel"]?.[k] ?? CONCERN[k];
 export function agreeChips(rs: Pick<CreatorReview, "attrs">[], max = 3) {

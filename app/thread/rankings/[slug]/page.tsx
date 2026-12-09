@@ -54,7 +54,9 @@ const PICKLEBALL = niche.id === "pickleball", TALK = PICKLEBALL || niche.id === 
 const MN = niche.id === "monitor";
 /** CameraRecs (2026-12-04, the redesign port): MonitorRecs' rules, with its own quick match (live/camera-match.tsx). */
 const CA = niche.id === "camera";
-const KB = niche.id === "keyboard", GEAR = CF || KB || MN || CA;
+/** ClimbingRecs (2026-12-09, the redesign port): CameraRecs' rules. */
+const CL = niche.id === "climbing";
+const KB = niche.id === "keyboard", GEAR = CF || KB || MN || CA || CL;
 /** Sites whose ranking rows carry the home rows' See reviews and price links (owner 2026-11-27). */
 const ROW_LINKS = new Set(["pickleball", "padel", "skin", "discgolf", "laptop", "running"]);
 /** The sidebar's "See how you match": the site's own quick match, the one its home shows, or no card (lib/thread/sites.ts). */
@@ -66,7 +68,7 @@ const V7B_DISCUSSION = niche.id === "padel";
 const ARM_TIP = PICKLEBALL ? "A soft core, a lighter paddle and a relaxed grip help most." : niche.id === "tennis" ? "A flexible frame, a bit more weight and soft strings help most." : "A soft core, a lower balance and a lighter racket help most.";
 // SkinRecs has no shape question (it showed padel's until 2026-11-21).
 // RunningRecs and CameraRecs: none yet (a drop or category answer is guide writing, not made up here).
-const SHAPE_FAQ = SKIN || niche.id === "running" || CA ? null : niche.id === "laptop"
+const SHAPE_FAQ = SKIN || niche.id === "running" || CA || CL ? null : niche.id === "laptop"
   ? { q: "Ultrabook or gaming laptop?", a: "An ultrabook is light, quiet and lasts a work day on battery. A gaming laptop is faster with a stronger graphics chip, but heavier, louder and shorter on battery. Not sure? Ultrabook." }
   : SR
   ? { q: "Direct drive, belt or gear?", a: "Direct drive gives the most detail and the smoothest feel. Belt drive is a solid budget step. Gear driven wheels are fine to start but feel notchy." }
@@ -315,7 +317,7 @@ async function RankingV5({ l, lists, list, rated, label, faqs, ld, picOf }: { l:
   const pics = (ids: string[], n: number) => ids.map(picOf).filter((x): x is string => !!x).slice(0, n);
   const mine = rows.map(r => r.id);
   // RunningRecs has no guide page yet (lib/thread/look.ts guidesOn), so its cards are all rankings.
-  const explore = [...(RN || KB || MN || CA ? [] : [CF ? { tag: "Guide", title: GUIDE_LINK_LABELS.racket, desc: "Boilers, burrs, brewers and scales, in plain words.", cta: "Read guide", href: GUIDE_PATHS.racket, imgs: pics(mine, 1), tone: "dark" }
+  const explore = [...(RN || KB || MN || CA || CL ? [] : [CF ? { tag: "Guide", title: GUIDE_LINK_LABELS.racket, desc: "Boilers, burrs, brewers and scales, in plain words.", cta: "Read guide", href: GUIDE_PATHS.racket, imgs: pics(mine, 1), tone: "dark" }
       : SKIN ? { tag: "Guide", title: GUIDE_LINK_LABELS.racket, desc: "Skin type, texture and what to look for, in plain words.", cta: "Read guide", href: GUIDE_PATHS.racket, imgs: pics(mine, 1), tone: "dark" }
       : AUDIO ? { tag: "Guide", title: GUIDE_LINK_LABELS.racket, desc: "Where you listen, fit and sound, in plain words.", cta: "Read guide", href: GUIDE_PATHS.racket, imgs: pics(mine, 1), tone: "dark" }
       : LT ? { tag: "Guide", title: GUIDE_LINK_LABELS.racket, desc: "Chip, screen, battery and weight, in plain words.", cta: "Read guide", href: GUIDE_PATHS.racket, imgs: pics(mine, 1), tone: "dark" }
@@ -333,7 +335,7 @@ async function RankingV5({ l, lists, list, rated, label, faqs, ld, picOf }: { l:
       : SR ? { tag: "Guide", title: GUIDE_LINK_LABELS.shape, desc: "What each drive feels like, and who each suits.", cta: "Read guide", href: GUIDE_PATHS.shape, imgs: pics(mine.slice(1), 3), tone: "sand" }
       : niche.id === "tennis" ? { tag: "Guide", title: GUIDE_LINK_LABELS.shape, desc: "97, 100 or oversize, and who each suits.", cta: "Read guide", href: GUIDE_PATHS.shape, imgs: pics(mine.slice(1), 3), tone: "sand" }
       : { tag: "Guide", title: "Padel racket shapes explained", desc: "Round, teardrop or diamond, and who each suits.", cta: "Read guide", href: GUIDE_PATHS.shape, imgs: pics(mine.slice(1), 3), tone: "sand" }]),
-    ...others.filter(x => x.slug !== (SR ? "best-sim-racing-gear" : niche.id === "tennis" ? "best-tennis-rackets" : PICKLEBALL ? "best-pickleball-paddles" : LT ? "best-laptops" : KB ? "best-keyboards" : MN ? "best-monitors" : CA ? "best-cameras" : CF ? "best-coffee-gear" : RN ? "best-running-shoes" : DG ? "best-disc-golf-discs" : "best-padel-rackets")).slice(0, RN || KB || MN || CA ? 4 : CF ? 3 : 2).map((x, i) => ({ tag: "Ranking", title: x.label, desc: x.blurb, cta: "View ranking", href: x.href,
+    ...others.filter(x => x.slug !== (SR ? "best-sim-racing-gear" : niche.id === "tennis" ? "best-tennis-rackets" : PICKLEBALL ? "best-pickleball-paddles" : LT ? "best-laptops" : KB ? "best-keyboards" : MN ? "best-monitors" : CA ? "best-cameras" : CL ? "best-climbing-gear" : CF ? "best-coffee-gear" : RN ? "best-running-shoes" : DG ? "best-disc-golf-discs" : "best-padel-rackets")).slice(0, RN || KB || MN || CA || CL ? 4 : CF ? 3 : 2).map((x, i) => ({ tag: "Ranking", title: x.label, desc: x.blurb, cta: "View ranking", href: x.href,
       imgs: pics(x.ids, 2), tone: i ? "lime" : "sand" }))];
   return <Shell active="rankings">
     <JsonLd data={ld}/>
@@ -414,7 +416,7 @@ async function RankingV4({ l, lists, list, faqs, ld }: { l: Lists[number]; lists
       `Current models with 10+ reviews. The % shows the share of opinions that loved it.`]
     : [`${niche.site.name} picks the ${W.items} ${W.people} call easiest to learn with.`, `Each row shows how many ${W.people} voted it good for ${word ?? "this"}.`, `The order is checked against what ${W.people} report, not brand claims.`];
   // The main most-loved list (no list word to mark) reads as the owner mock (2026-12-05): "The paddles players love most in 2026".
-  const m = l.title.match(MARK), title = !m && vo?.order === "loved" ? <>{`The ${W.items} ${W.people} `}<span className="mk">love most</span>{` in ${new Date().getUTCFullYear()}`}</>
+  const m = l.title.match(MARK), title = !m && vo?.order === "loved" ? <>{`The ${CL ? l.title.replace(/^Best /, "").toLowerCase() : W.items} ${W.people} `}<span className="mk">love most</span>{` in ${new Date().getUTCFullYear()}`}</>
     : m && m.index != null ? <>{l.title.slice(0, m.index)}<span className="mk">{m[0]}</span>{l.title.slice(m.index + m[0].length)}</> : l.title;
   const others = lists.filter(x => x.slug !== l.slug && !x.kids);
   return <Shell active="rankings">

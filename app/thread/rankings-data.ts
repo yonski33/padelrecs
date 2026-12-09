@@ -39,9 +39,11 @@ const RN = niche.id === "running";
 const MN = niche.id === "monitor";
 /** CameraRecs (2026-12-04, the redesign port): MonitorRecs' rules, with its own quick match (live/camera-match.tsx). */
 const CA = niche.id === "camera";
-const KB = niche.id === "keyboard", GEAR = CF || KB || MN || CA;
+/** ClimbingRecs (2026-12-09, the redesign port): CameraRecs' rules, with its own quick match (live/climbing-match.tsx). */
+const CL = niche.id === "climbing";
+const KB = niche.id === "keyboard", GEAR = CF || KB || MN || CA || CL;
 /** The hub's blurbs (Rankings Hub Thread copy), by list. */
-const BLURB: Record<string, string> = CA ? { "best-cameras": "The most loved cameras right now." } : MN ? { "best-monitors": "The most loved monitors right now." } : KB ? { "best-keyboards": "The most loved keyboards right now." } : GEAR ? { "best-coffee-gear": "The most loved coffee gear right now." } : LT ? {
+const BLURB: Record<string, string> = CL ? { "best-climbing-gear": "The most loved climbing gear right now." } : CA ? { "best-cameras": "The most loved cameras right now." } : MN ? { "best-monitors": "The most loved monitors right now." } : KB ? { "best-keyboards": "The most loved keyboards right now." } : GEAR ? { "best-coffee-gear": "The most loved coffee gear right now." } : LT ? {
   "best-laptops": "The most loved laptops right now.", "best-ultrabooks": "Thin, light and easy to live with.",
   "best-gaming-laptops": "Frame rates without the jet engine.", "best-business-laptops": "Keyboards, ports and support for work.",
   "best-creator-laptops": "Colour-accurate screens and power for big files.", "best-2-in-1-laptops": "Touch and pen without giving up the keyboard.",
@@ -125,7 +127,7 @@ export const threadRankings = cache(async (): Promise<ThreadRanking[]> => {
   // LaptopRecs' lists that keep the live order (battery life, budget): current models only (lib/thread/laptop-lines.ts).
   const isCur = new Set(all.filter(r => r.current).map(r => r.id));
   const own = lists.map(l => ({ slug: l.slug, href: l.href, label: AUDIO ? AUDIO_LABEL[l.slug] ?? l.label : l.label, title: l.title, blurb: BLURB[l.slug] ?? l.description ?? "", own: true, ids: byVotes.get(l.slug) ?? (LT ? l.ids.filter(id => isCur.has(id)) : l.ids.filter(keep)).slice(0, SIZE),
-    group: RN ? (l.slug === "best-running-shoes" ? "Most popular" : /long-runs/.test(l.slug) ? "By what matters" : "By type") : GEAR ? (/budget|low-light/.test(l.slug) ? "By what matters" : "By type") : LT ? (/battery|budget/.test(l.slug) ? "By what matters" : "By type") : AUDIO ? (/noise-cancelling/.test(l.slug) ? "Most popular" : "By type") : SKIN ? (SKIN_NEEDS.some(n => n.hub === l.slug) ? HUBS : "By product type") : DG ? "By how you throw" : SR ? (/force-feedback/.test(l.slug) ? "Most popular" : "By gear") : /power|control|spin/.test(l.slug) ? "By how you play" : "Most popular" }));
+    group: RN ? (l.slug === "best-running-shoes" ? "Most popular" : /long-runs/.test(l.slug) ? "By what matters" : "By type") : GEAR ? (/budget|low-light|comfortable/.test(l.slug) ? "By what matters" : "By type") : LT ? (/battery|budget/.test(l.slug) ? "By what matters" : "By type") : AUDIO ? (/noise-cancelling/.test(l.slug) ? "Most popular" : "By type") : SKIN ? (SKIN_NEEDS.some(n => n.hub === l.slug) ? HUBS : "By product type") : DG ? "By how you throw" : SR ? (/force-feedback/.test(l.slug) ? "Most popular" : "By gear") : /power|control|spin/.test(l.slug) ? "By how you play" : "Most popular" }));
   const picks = PICKS.map(p => ({ slug: p.slug, href: `/rankings/${p.slug}`, label: p.label, title: `${p.title} ${YEAR()}`, blurb: BLURB[p.key], own: false, group: p.group ?? "Most popular",
     ids: rankHome(payload!.items, RANK_SETUP, NEGATIVE_TAGS, p.choice, false, SIZE).rows.map(r => r.id) }));
   const shapes = SHAPES.map(([k]) => ({ slug: `best-${k}-${LIST}`, href: `/rankings/best-${k}-${LIST}`, label: `Best ${k} ${niche.words.many}`, title: `Best ${k} ${niche.id} ${niche.words.many} ${YEAR()}`,
@@ -136,7 +138,7 @@ export const threadRankings = cache(async (): Promise<ThreadRanking[]> => {
   // The site's own lists keep their live rule (5+); a Thread-only list is a new page, so it needs a full 10 (owner 2026-11-19).
   const skin = SKIN ? await skinLists(ctx, new Set(all.filter(r => r.current).map(r => r.id)), new Map(all.map(r => [r.id, r.pos]))) : [];
   // DiscGolfRecs' "Best overall" (its hub mock): the highest thrower scores, current discs with 10+ reviews.
-  const [oSlug, oTitle] = SR ? ["best-sim-racing-gear", "Best sim racing gear"] : LT ? ["best-laptops", "Best laptops"] : KB ? ["best-keyboards", "Best keyboards"] : MN ? ["best-monitors", "Best monitors"] : CA ? ["best-cameras", "Best cameras"] : GEAR ? ["best-coffee-gear", "Best coffee gear"] : ["best-disc-golf-discs", "Best disc golf discs"];
+  const [oSlug, oTitle] = SR ? ["best-sim-racing-gear", "Best sim racing gear"] : LT ? ["best-laptops", "Best laptops"] : KB ? ["best-keyboards", "Best keyboards"] : MN ? ["best-monitors", "Best monitors"] : CA ? ["best-cameras", "Best cameras"] : CL ? ["best-climbing-gear", "Best climbing gear"] : GEAR ? ["best-coffee-gear", "Best coffee gear"] : ["best-disc-golf-discs", "Best disc golf discs"];
   const overall = DG || SR || LT || GEAR ? [{ slug: oSlug, href: `/rankings/${oSlug}`, label: "Best overall", title: `${oTitle} ${YEAR()}`,
     blurb: BLURB[oSlug], own: false, group: "Most popular",
     // DiscGolfRecs on v3 (no score): by how many players loved each disc, as padel's Best overall (#600).
