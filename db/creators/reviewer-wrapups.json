@@ -32586,5 +32586,408 @@
     }
    ]
   }
+ },
+ "climbing": {
+  "black-diamond-atc-pilot": {
+   "paras": [
+    "Reviewers like how close the ATC-Pilot feels to a normal tube device, with smooth lowering and a catch that engages on falls, which suits gyms, top-roping and single-pitch cragging. Opinions split on feeding slack: JB Mountain Skills finds it smooth, close to a GRIGRI, while OutdoorGearLab calls it the weak spot and tiring on the thumb. Several reviewers also say it stays a single-strand device, and some would still choose a GRIGRI for surer locking."
+   ],
+   "highlights": [
+    {
+     "text": "normal tube device",
+     "tone": "pos"
+    },
+    {
+     "text": "smooth lowering",
+     "tone": "pos"
+    },
+    {
+     "text": "tiring on the thumb",
+     "tone": "neg"
+    },
+    {
+     "text": "single-strand device",
+     "tone": "neg"
+    }
+   ]
+  },
+  "black-diamond-momentum": {
+   "paras": [
+    "Reviewers see the Momentum as a comfortable velcro shoe for beginners, gym circuits and long easy routes. Mixed takes come from fit and build: Ultimate Survival Gear found the toe box very tight and the heel rubber unbrushed, while La Fabrique Verticale found a wide, welcoming volume. GearUP with Aaron calls edging awesome on the firm flat sole but says sensitivity is not great."
+   ],
+   "highlights": [
+    {
+     "text": "comfortable velcro shoe for beginners",
+     "tone": "pos"
+    },
+    {
+     "text": "calls edging awesome",
+     "tone": "pos"
+    },
+    {
+     "text": "found the toe box very tight",
+     "tone": "neg"
+    }
+   ]
+  },
+  "edelrid-giga-jul": {
+   "paras": [
+    "Reviewers like it as one device that covers assisted braking, tube belaying and rappelling, and JB Mountain Skills calls it the best all-round belay device after a year of use. Several reviewers find the slider and modes confusing at first, and OutdoorGearLab finds it about double the weight of other auto-block tubes, and Black Sheep Adventure Sports finds it draggy on thicker single ropes. Charlie Centa and JB Mountain Skills both warn that the guide loop looks like the guide hole and can be clipped by mistake."
+   ],
+   "highlights": [
+    {
+     "text": "one device that covers assisted braking, tube belaying and rappelling",
+     "tone": "pos"
+    },
+    {
+     "text": "draggy on thicker single ropes",
+     "tone": "neg"
+    },
+    {
+     "text": "can be clipped by mistake",
+     "tone": "neg"
+    }
+   ]
+  },
+  "edelrid-mega-jul": {
+   "paras": [
+    "Reviewers like the Mega Jul for lead belaying, where The Climbing Zine says it now replaces a GriGri at the crag, and arminbemin loves the security of guide mode. The mixed takes come from everything else: OutdoorGearLab finds lowering tricky and carabiner dependent, Next Adventure PDX found it very hard to release when rappelling at first, and Martin Crossley says it locks less solidly than a GriGri 2. Alpinist reports that partners and guides split about 50-50 on it."
+   ],
+   "highlights": [
+    {
+     "text": "lead belaying",
+     "tone": "pos"
+    },
+    {
+     "text": "loves the security of guide mode",
+     "tone": "pos"
+    },
+    {
+     "text": "lowering tricky and carabiner dependent",
+     "tone": "neg"
+    },
+    {
+     "text": "locks less solidly than a GriGri 2",
+     "tone": "neg"
+    }
+   ]
+  },
+  "edelrid-ohmega": {
+   "paras": [
+    "Reviewers like the Ohmega for belaying a much heavier partner: Jonathan Ness and Desnivel credit the pulley with avoiding short roping, and Lacrux found lowering controlled and clipping easier. Mixed points come from set-up, as Ape Climbing found the setting hard to change after use and David Tramp warned that too high a setting makes catches static with a small weight gap. Several reviewers compare it with the Edelrid Ohm and find the Ohmega lighter and easier to handle."
+   ],
+   "highlights": [
+    {
+     "text": "belaying a much heavier partner",
+     "tone": "pos"
+    },
+    {
+     "text": "found lowering controlled and clipping easier",
+     "tone": "pos"
+    },
+    {
+     "text": "too high a setting makes catches static",
+     "tone": "neg"
+    }
+   ]
+  },
+  "edelrid-pinch": {
+   "paras": [
+    "Reviewers like the direct belay-loop clip, and UKClimbing and REAL CLIMBING LIFE by David Tramp both find slack feeding smooth, while three reviewers say accidental opening of the release button is very unlikely. Hard Is Easy finds it harder to pull rope through than a GRIGRI on 9.5 mm and 10 mm ropes and front heavy, and UKClimbing says thicker ropes feel grabbier. WeighMyRack points out it can be opened while on the harness, so reading the manual matters."
+   ],
+   "highlights": [
+    {
+     "text": "like the direct belay-loop clip",
+     "tone": "pos"
+    },
+    {
+     "text": "slack feeding smooth",
+     "tone": "pos"
+    },
+    {
+     "text": "harder to pull rope through than a GRIGRI",
+     "tone": "neg"
+    }
+   ]
+  },
+  "la-sportiva-finale": {
+   "paras": [
+    "Reviewers suit the Finale to beginners and to anyone who wants to wear shoes through long sessions, liking the comfort, edging and rubber that lasts. Treeline Review and OutdoorGearLab both find the heel loose and steep terrain a struggle, and Aidan Uy says the flat profile makes hooking harder. Aidan Uy sees it as stiffer and more precise than the La Sportiva Tarantulace and fell in love with it, while OutdoorGearLab calls the soft sole tiring on small holds."
+   ],
+   "highlights": [
+    {
+     "text": "comfort, edging and rubber that lasts",
+     "tone": "pos"
+    },
+    {
+     "text": "fell in love with it",
+     "tone": "pos"
+    },
+    {
+     "text": "the heel loose",
+     "tone": "neg"
+    },
+    {
+     "text": "flat profile makes hooking harder",
+     "tone": "neg"
+    }
+   ]
+  },
+  "la-sportiva-katana-lace": {
+   "paras": [
+    "Reviewers like the Katana Lace as a stiff, supportive all-rounder for trad, multi-pitch and hard edging. Mixed takes come from steep and sensitive climbing: OutdoorGearLab found it weak on steep terrain and limited for toe hooking, and Gripped found the stiffness limits sensitivity. Kellen Erickson liked the narrower heel, while saying the men's version is much stiffer than the women's."
+   ],
+   "highlights": [
+    {
+     "text": "stiff, supportive all-rounder",
+     "tone": "pos"
+    },
+    {
+     "text": "liked the narrower heel",
+     "tone": "pos"
+    },
+    {
+     "text": "weak on steep terrain",
+     "tone": "neg"
+    }
+   ]
+  },
+  "la-sportiva-mandala": {
+   "paras": [
+    "Reviewers like the secure heel and the stiff support, and Kellen Erickson finds it precise on tiny footholds outdoors and Davey Baby finds it comfortable and well supported on steep ground. Reviews are mixed on versatility: OutdoorGearLab calls it a specialty shoe that rolls off small edges, and Egor Kryachkov finds little feel underfoot and a hard shoe to put on. Kellen Erickson disliked it indoors at first but loved it outdoors, and La Fabrique Verticale says it takes some time to adapt to."
+   ],
+   "highlights": [
+    {
+     "text": "secure heel and the stiff support",
+     "tone": "pos"
+    },
+    {
+     "text": "rolls off small edges",
+     "tone": "neg"
+    },
+    {
+     "text": "little feel underfoot",
+     "tone": "neg"
+    }
+   ]
+  },
+  "la-sportiva-ondra-comp": {
+   "paras": [
+    "Reviewers who love the Ondra Comp, including La Fabrique Verticale, CLIMBING ZONE and Snadker, point to the soft feel, sticky rubber and a narrow heel that locks on well for heel hooks. The mixed takes are about use and value: Snadker finds it too soft on a long limestone route, OutdoorGearLab calls it expensive for a gym shoe, and Rock+Run blog questions the value because similar performance is available elsewhere. La Fabrique Verticale adds that it demands a strong foot and some wearing in."
+   ],
+   "highlights": [
+    {
+     "text": "soft feel, sticky rubber",
+     "tone": "pos"
+    },
+    {
+     "text": "narrow heel that locks on well",
+     "tone": "pos"
+    },
+    {
+     "text": "too soft on a long limestone route",
+     "tone": "neg"
+    },
+    {
+     "text": "expensive for a gym shoe",
+     "tone": "neg"
+    }
+   ]
+  },
+  "la-sportiva-otaki": {
+   "paras": [
+    "Reviewers like the Otaki for overhanging rock and as an all-rounder, and OutdoorGearLab rates its edging power highly. Takes differ on feel: OutdoorGearLab says the stiffness undermines smearing and toe tension and that there is no toe patch, while Bogong Equipment calls it a decent all-rounder that is only a little stiffer than other options. Justin Simoni likes the wider, higher volume fit compared with other high performance La Sportiva shoes."
+   ],
+   "highlights": [
+    {
+     "text": "overhanging rock",
+     "tone": "pos"
+    },
+    {
+     "text": "wider, higher volume fit",
+     "tone": "pos"
+    },
+    {
+     "text": "stiffness undermines smearing",
+     "tone": "neg"
+    }
+   ]
+  },
+  "la-sportiva-skwama": {
+   "paras": [
+    "Reviewers like the soft, comfortable fit, the wide toe box and the smearing and toe hooking, and EpicTV calls it one of the best shoes the brand has made. Opinions split over the heel and edging: yourfavdogsname hates the baggy heel after a year and a half, OutdoorGearLab's lead tester found an air pocket at any size, and Switchback Travel and OutdoorGearLab both find it too soft on small edges."
+   ],
+   "highlights": [
+    {
+     "text": "wide toe box",
+     "tone": "pos"
+    },
+    {
+     "text": "smearing and toe hooking",
+     "tone": "pos"
+    },
+    {
+     "text": "baggy heel",
+     "tone": "neg"
+    },
+    {
+     "text": "too soft on small edges",
+     "tone": "neg"
+    }
+   ]
+  },
+  "la-sportiva-tarantulace": {
+   "paras": [
+    "Reviewers suit the Tarantulace to beginners and call it very comfortable: Peter J finds it extremely comfortable even sized down, Sawback Gear wore theirs for almost two years, and Ant n Eman likes the feel. OutdoorGearLab finds it insensitive and below average on edging and pulling, and says the heel has dead space for heel hooks. Sawback Gear adds that the rubber loses grip over time and that it is built for comfort rather than aggression."
+   ],
+   "highlights": [
+    {
+     "text": "extremely comfortable even sized down",
+     "tone": "pos"
+    },
+    {
+     "text": "almost two years",
+     "tone": "pos"
+    },
+    {
+     "text": "insensitive and below average on edging and pulling",
+     "tone": "neg"
+    },
+    {
+     "text": "built for comfort rather than aggression",
+     "tone": "neg"
+    }
+   ]
+  },
+  "la-sportiva-tc-pro": {
+   "paras": [
+    "Reviewers like the TC Pro for cracks, trad and long multipitch days, with UKClimbing calling them the most durable climbing shoes they have used. Mixed takes come from fit and feel: OutdoorGearLab found the tongue folds, the lace protectors can press and some climbers get Achilles irritation, and Ascentionism warned of a long break-in. Reviewers agree sensitivity is low and steep bouldering is the weak spot."
+   ],
+   "highlights": [
+    {
+     "text": "most durable climbing shoes",
+     "tone": "pos"
+    },
+    {
+     "text": "cracks, trad and long multipitch days",
+     "tone": "pos"
+    },
+    {
+     "text": "long break-in",
+     "tone": "neg"
+    },
+    {
+     "text": "steep bouldering is the weak spot",
+     "tone": "neg"
+    }
+   ]
+  },
+  "petzl-grigri-plus": {
+   "paras": [
+    "Reviewers like the smooth slack feeding and the anti-panic handle, and Sawback Gear and Richard Reinke both point to beginner belayers as the people it suits. OutdoorGearLab and Alpinist find lowering jerky or slow and the mode switch hard to use, and Alpinist says lowering and rappelling need practice. Yann Camus, comparing the 2026 version 2 with the older version 1, found version 2 locks on traverses in top rope mode and its handle cannot be overridden."
+   ],
+   "highlights": [
+    {
+     "text": "smooth slack feeding",
+     "tone": "pos"
+    },
+    {
+     "text": "anti-panic handle",
+     "tone": "pos"
+    },
+    {
+     "text": "lowering jerky or slow",
+     "tone": "neg"
+    }
+   ]
+  },
+  "petzl-neox": {
+   "paras": [
+    "Reviewers love the NEOX for lead belaying and single-pitch climbing, and Evening Sends, Hard Is Easy, JB Mountain Skills and OutdoorGearLab all single out the smooth slack feeding. The mixed takes are about safety margin and range: Hard Is Easy sees it fall faster than a Petzl GRIGRI when no hand holds the brake strand and hears a ratcheting click, while David Tramp stresses holding the brake rope at all times. JB Mountain Skills and OutdoorGearLab both say it is less ideal for belaying a second from above."
+   ],
+   "highlights": [
+    {
+     "text": "smooth slack feeding",
+     "tone": "pos"
+    },
+    {
+     "text": "lead belaying and single-pitch climbing",
+     "tone": "pos"
+    },
+    {
+     "text": "hears a ratcheting click",
+     "tone": "neg"
+    },
+    {
+     "text": "less ideal for belaying a second from above",
+     "tone": "neg"
+    }
+   ]
+  },
+  "scarpa-drago": {
+   "paras": [
+    "Reviewers like the Drago as a soft, sensitive shoe for steep bouldering and overhanging sport routes, with a heel that holds technical hooks. Takes differ on comfort and support: Gripped found it surprisingly comfortable, while OutdoorGearLab found it fatiguing on long routes and weak for edging and cracks. Aidan Uy needed a resole after about three months, and Gripped says the soft rubber wears relatively quickly."
+   ],
+   "highlights": [
+    {
+     "text": "soft, sensitive shoe",
+     "tone": "pos"
+    },
+    {
+     "text": "fatiguing on long routes",
+     "tone": "neg"
+    },
+    {
+     "text": "weak for edging and cracks",
+     "tone": "neg"
+    }
+   ]
+  },
+  "scarpa-instinct-vs": {
+   "paras": [
+    "Reviewers like the edging and the comfort, and OutdoorGearLab calls it a chameleon on steep ground while The Hangboard rates its edging the best of any shoe they have owned. The heel divides opinion: thebujster finds it roomy, The Hangboard calls it bulbous and deep, and teaves finds it locked in. Gripped and OutdoorGearLab both rate it weak on cracks, and Gripped suggests the Scarpa Instinct VSR for better slab performance."
+   ],
+   "highlights": [
+    {
+     "text": "the edging and the comfort",
+     "tone": "pos"
+    },
+    {
+     "text": "locked in",
+     "tone": "pos"
+    },
+    {
+     "text": "bulbous and deep",
+     "tone": "neg"
+    },
+    {
+     "text": "weak on cracks",
+     "tone": "neg"
+    }
+   ]
+  },
+  "tenaya-indalo": {
+   "paras": [
+    "Reviewers love the Indalo as a comfortable all-rounder: JB Mountain Skills finds it precise and comfy out of the box, Vertical Lab likes the springy feel on small edges, and LOWBALLBROS rates the heel and edging highest. EpicTV España calls it the stiffest shoe in its line. The caveats are fit and longevity, as JB Mountain Skills says the heel may not fit others and expects fewer resoles, and Vertical Lab advises trying it on first."
+   ],
+   "highlights": [
+    {
+     "text": "comfortable all-rounder",
+     "tone": "pos"
+    },
+    {
+     "text": "springy feel on small edges",
+     "tone": "pos"
+    },
+    {
+     "text": "the heel may not fit others",
+     "tone": "neg"
+    },
+    {
+     "text": "expects fewer resoles",
+     "tone": "neg"
+    }
+   ]
+  }
  }
 }
