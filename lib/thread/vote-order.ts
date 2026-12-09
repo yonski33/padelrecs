@@ -71,6 +71,8 @@ export const LIST_ORDER: Record<string, Record<string, ListOrder>> = {
     "best-action-cameras"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),
   sleep: Object.fromEntries(["best-mattresses", "best-mattress-toppers", "best-pillows", "best-sheets-and-bedding", "best-weighted-blankets",
     "best-sleep-accessories", "best-bed-cooling-systems"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),
+  // FragranceRecs (2026-12-10, the redesign port, as SleepRecs): each For list by most loved. The trait lists keep their tag-based order.
+  fragrance: Object.fromEntries(["best-mens-fragrances", "best-womens-fragrances", "best-unisex-fragrances"].map(slug => [slug, { order: "loved", years: "current" } as ListOrder])),
   // RunningRecs (2026-12-03, the v3 port, as CoffeeRecs): each category list by most loved, current shoes (not an older
   // numbered version, lib/running-lines.ts), each row tagged "Loved by N runners". For long runs keeps its tag-based order.
   running: Object.fromEntries(["best-running-shoes", "best-running-racing-shoes", "best-max-cushion-running-shoes", "best-tempo-running-shoes", "best-daily-trainers",

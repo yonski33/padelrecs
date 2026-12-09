@@ -43,6 +43,8 @@ SITE_FONTS.monitor = SITE_FONTS.padel;
 SITE_FONTS.camera = SITE_FONTS.padel;
 /** SleepRecs on the same look (2026-12-09, the redesign port). */
 SITE_FONTS.sleep = SITE_FONTS.padel;
+/** FragranceRecs on the same look (2026-12-10, the redesign port). */
+SITE_FONTS.fragrance = SITE_FONTS.padel;
 /** LaptopRecs on PickleballRecs' look (owner 2026-11-24: pickleball is the default copy for every site). */
 SITE_FONTS.laptop = SITE_FONTS.padel;
 /** The v4 look (lib/thread/sites.ts V4_SITES): Schibsted Grotesk everywhere. */

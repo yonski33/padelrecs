@@ -82,6 +82,11 @@ const SITES: Record<string, Words> = {
     reviews: "sleeper reviews", Reviews: "Sleeper reviews", traitsTitle: "How does it sleep for you?", fitTitle: "Is it right for me?", opinions: "sleeper opinions",
     lovers: "Sleepers", triedIt: "Slept on it?", played: "slept on", item: "product", items: "products", usedIt: "Own one?", community: "The sleep community",
     tagline: "Real opinions, votes, and comments on popular mattresses, pillows and sleep gear." },
+  // FragranceRecs on the v3 pages (2026-12-10): "wearers" (lib/niche/fragrance.ts people), fragrances as the items, "Worn it?".
+  fragrance: { person: "wearer", people: "wearers", People: "Wearers", Person: "Wearer", score: "wearer score", Score: "Wearer score",
+    reviews: "wearer reviews", Reviews: "Wearer reviews", traitsTitle: "How does it wear for you?", fitTitle: "Is it right for me?", opinions: "wearer opinions",
+    lovers: "Wearers", triedIt: "Worn it?", played: "wore", item: "fragrance", items: "fragrances", usedIt: "Worn it?", community: "The fragrance community",
+    tagline: "Real opinions, votes, and comments on popular perfumes and colognes." },
   // RunningRecs on the v3 pages (2026-12-03): "runners" (lib/niche/running.ts people), "Run in it?".
   running: { person: "runner", people: "runners", People: "Runners", Person: "Runner", score: "runner score", Score: "Runner score",
     reviews: "runner reviews", Reviews: "Runner reviews", traitsTitle: "How does it run for you?", fitTitle: "Is it right for me?", opinions: "runner opinions",

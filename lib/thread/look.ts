@@ -118,8 +118,8 @@ const RUNNING_GUIDES: Record<GuideKey, string> = { racket: "/guide", beginner: "
 const KEYBOARD_GUIDES: Record<GuideKey, string> = { racket: "/guide", beginner: "/guide", shape: "/guide", side: "/guide", elbow: "/guide" };
 /** MonitorRecs (2026-12-03): no guide page either (no niche.guide). */
 /** CameraRecs (2026-12-04): the same. */
-const THREAD_GUIDES_OFF = new Set(["coffee", "running", "keyboard", "monitor", "camera", "sleep"]);
-export const guidePathsFor = (nicheId: string): Record<GuideKey, string> => nicheId === "coffee" ? COFFEE_GUIDES : nicheId === "running" ? RUNNING_GUIDES : nicheId === "keyboard" || nicheId === "monitor" || nicheId === "camera" || nicheId === "sleep" ? KEYBOARD_GUIDES : nicheId === "laptop" ? LAPTOP_GUIDES : nicheId === "pickleball" ? PICKLEBALL_GUIDES : nicheId === "skin" ? SKIN_GUIDES
+const THREAD_GUIDES_OFF = new Set(["coffee", "running", "keyboard", "monitor", "camera", "sleep", "fragrance"]);
+export const guidePathsFor = (nicheId: string): Record<GuideKey, string> => nicheId === "coffee" ? COFFEE_GUIDES : nicheId === "running" ? RUNNING_GUIDES : nicheId === "keyboard" || nicheId === "monitor" || nicheId === "camera" || nicheId === "sleep" || nicheId === "fragrance" ? KEYBOARD_GUIDES : nicheId === "laptop" ? LAPTOP_GUIDES : nicheId === "pickleball" ? PICKLEBALL_GUIDES : nicheId === "skin" ? SKIN_GUIDES
   : nicheId === "discgolf" ? DISCGOLF_GUIDES : nicheId === "audio" ? AUDIO_GUIDES : nicheId === "simracing" ? SIMRACING_GUIDES : nicheId === "tennis" ? TENNIS_GUIDES : PADEL_GUIDES;
 /** The running site's guide addresses. */
 export const GUIDE_PATHS = guidePathsFor(niche.id);
@@ -130,7 +130,7 @@ export const guidesOn = (nicheId = niche.id) => !THREAD_GUIDES_OFF.has(nicheId) 
 export const guideKeyOf = (path: string, nicheId = niche.id): GuideKey | null => THREAD_GUIDES_OFF.has(nicheId) ? null : GUIDE_KEYS.find(k => guidePathsFor(nicheId)[k] === path) ?? null;
 
 /** The sites whose add-review page is the design-v2 form, which has a Thread page (StackRecs keeps its own full form). */
-export const ADD_REVIEW_SITES = new Set(["padel", "pickleball", "skin", "discgolf", "simracing", "tennis", "laptop", "coffee", "running", "keyboard", "monitor", "camera", "sleep"]);
+export const ADD_REVIEW_SITES = new Set(["padel", "pickleball", "skin", "discgolf", "simracing", "tennis", "laptop", "coffee", "running", "keyboard", "monitor", "camera", "sleep", "fragrance"]);
 /** The Thread page an address shows with ?look=thread, or null when the Thread look has no page for it (compare and
  *  add-review keep their live page). `catalog` is the niche's catalogue path ("/rackets" on padel, "/paddles" on pickleball). */
 export function threadPath(pathname: string, catalog = catalogPath, nicheId = niche.id): string | null {
@@ -189,8 +189,9 @@ export function threadPath(pathname: string, catalog = catalogPath, nicheId = ni
   if (brand) return `/thread/brands/${brand[1]}`;
   // DiscGolfRecs: each type page (/putters) is a catalogue of its own; its discs stay under /discs.
   // RunningRecs the same (/daily-trainers, /trail): its shoes stay under /shoes (2026-12-03). MonitorRecs too on v4
-  // (/gaming-monitors; monitors stay under /monitors, 2026-12-09).
-  if ((nicheId === "discgolf" || nicheId === "running" || (nicheId === "monitor" && v4Site(nicheId))) && nicheId === niche.id && (niche.typePages ?? []).some(t => t.slug === p.slice(1))) return `/thread/types${p}`;
+  // (/gaming-monitors; monitors stay under /monitors, 2026-12-09). FragranceRecs the same (/mens-fragrances; fragrances stay
+  // under /fragrances, 2026-12-10).
+  if ((nicheId === "discgolf" || nicheId === "running" || (nicheId === "monitor" && v4Site(nicheId)) || nicheId === "fragrance") && nicheId === niche.id && (niche.typePages ?? []).some(t => t.slug === p.slice(1))) return `/thread/types${p}`;
   // SkinRecs, AudioRecs, SimRacingRecs and LaptopRecs: products live under their type page (/moisturizers/<slug>,
   // /headphones/<slug>, /wheelbases/<slug>, /gaming-laptops/<slug>), and each type page is a catalogue of its own.
   // CoffeeRecs too (/espresso-machines/<slug>, /grinders/<slug>, 2026-11-28).

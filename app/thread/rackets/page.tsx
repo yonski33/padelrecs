@@ -46,6 +46,8 @@ const MN_RANK_LINKS = ["best-monitors", "best-gaming-monitors", "best-oled-monit
 /** CameraRecs: overall, then one list per category and full-frame. */
 const CA_RANK_LINKS = ["best-cameras", "best-mirrorless-cameras", "best-full-frame-cameras", "best-compact-cameras", "best-vlogging-cameras", "best-action-cameras"];
 /** SleepRecs: overall, then one list per main category. */
+/** FragranceRecs: overall, then one list per For group, then longevity and compliments. */
+const FR_RANK_LINKS = ["best-fragrances", "best-mens-fragrances", "best-womens-fragrances", "best-unisex-fragrances", "longest-lasting-fragrances", "best-compliment-getter-fragrances"];
 const SL_RANK_LINKS = ["best-sleep-gear", "best-mattresses", "best-pillows", "best-mattress-toppers", "best-sheets-and-bedding", "best-bed-cooling-systems"];
 /** KeyboardRecs: one list per keyboard category, then switches. */
 const KB_RANK_LINKS = ["best-keyboards", "best-rapid-trigger-keyboards", "best-mechanical-keyboards", "best-low-profile-keyboards", "best-keyboard-kits", "best-keyboard-switches"];
@@ -69,8 +71,8 @@ export default async function ThreadCatalog() {
     const d = await padelListData(), shops = await v4Shops(d.rows);
     return <Shell active="rackets" search={false}>{ld}<V4Catalog rows={d.rows} pills={d.pills} added={d.added} curated={d.curated} shops={shops}/></Shell>;
   }
-  const { brands, pills, added, curated, wire, skin, laptop, coffee, running, keyboard, monitor, camera, sleep, rows: listRows } = await padelListData();
-  const lists = await threadRankings(), rankings = (niche.id === "audio" ? lists.map(l => l.slug).slice(0, 6) : niche.id === "simracing" ? SR_RANK_LINKS : niche.id === "tennis" ? TN_RANK_LINKS : niche.id === "pickleball" ? PB_RANK_LINKS : niche.id === "discgolf" ? DG_RANK_LINKS : niche.id === "skin" ? skinRankLinks(lists) : niche.id === "laptop" ? LT_RANK_LINKS : niche.id === "running" ? RN_RANK_LINKS : niche.id === "monitor" ? MN_RANK_LINKS : niche.id === "camera" ? CA_RANK_LINKS : niche.id === "sleep" ? SL_RANK_LINKS : RANK_LINKS).flatMap(s => { const l = lists.find(x => x.slug === s); return l ? [{ label: l.label, href: l.href }] : []; });
+  const { brands, pills, added, curated, wire, skin, laptop, coffee, running, keyboard, monitor, camera, sleep, fragrance, rows: listRows } = await padelListData();
+  const lists = await threadRankings(), rankings = (niche.id === "audio" ? lists.map(l => l.slug).slice(0, 6) : niche.id === "simracing" ? SR_RANK_LINKS : niche.id === "tennis" ? TN_RANK_LINKS : niche.id === "pickleball" ? PB_RANK_LINKS : niche.id === "discgolf" ? DG_RANK_LINKS : niche.id === "skin" ? skinRankLinks(lists) : niche.id === "laptop" ? LT_RANK_LINKS : niche.id === "running" ? RN_RANK_LINKS : niche.id === "monitor" ? MN_RANK_LINKS : niche.id === "camera" ? CA_RANK_LINKS : niche.id === "sleep" ? SL_RANK_LINKS : niche.id === "fragrance" ? FR_RANK_LINKS : RANK_LINKS).flatMap(s => { const l = lists.find(x => x.slug === s); return l ? [{ label: l.label, href: l.href }] : []; });
   // Latest reviews: the 3 newest approved player reviews with a typed name and a line to show.
   const byId = new Map(rows.map(r => [r.id, r]));
   const latest: SideReview[] = (ctx?.data.reviews ?? []).filter(x => typedName(x.alias) && x.reviewText?.trim().length >= 30 && byId.has(x.racketId))
@@ -97,6 +99,8 @@ export default async function ThreadCatalog() {
     // CameraRecs: Category and Sensor filters and its own quick match (live/camera-match.tsx).
     : niche.id === "camera" ? { rows: listRows, ...(camera ? { camera } : {}), title: "All cameras", crumb: "Cameras" }
     // SleepRecs: the Category filter and its own quick match (live/sleep-match.tsx).
-    : niche.id === "sleep" ? { rows: listRows, ...(sleep ? { sleep } : {}), title: "All sleep products", crumb: "Products" } : { rows };
+    : niche.id === "sleep" ? { rows: listRows, ...(sleep ? { sleep } : {}), title: "All sleep products", crumb: "Products" }
+    // FragranceRecs: the For filter and its own quick match (live/fragrance-match.tsx).
+    : niche.id === "fragrance" ? { rows: listRows, ...(fragrance ? { fragrance } : {}), title: "All fragrances", crumb: "Fragrances" } : { rows };
   return <Shell active="rackets">{ld}<PadelCatalog brands={brands} pills={pills} added={added} curated={curated} rankings={rankings} latest={latest} {...audio}/></Shell>;
 }
