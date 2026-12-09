@@ -20,7 +20,7 @@ test("old /forum addresses map to /discussions", () => {
   assert.equal(forumMove("/forum/members/sarah-k", "pickleball"), "/discussions/members/sarah-k");
   assert.equal(forumMove("/forums", "pickleball"), null);
   assert.equal(forumMove("/forum", "padel"), "/discussions");
-  assert.equal(forumMove("/forum", "laptop"), null);
+  assert.equal(forumMove("/forum", "golf"), null);
 });
 
 test("PadelRecs has Discussions but keeps the v13 racket page", async () => {
