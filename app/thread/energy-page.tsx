@@ -95,7 +95,7 @@ export function EnergyPage(p: {
     {(p.headline || p.also) && <section className="en-short" aria-label="The short version">
       <span className="en-short-t">THE SHORT VERSION</span>
       {p.headline && <p>{p.headline}</p>}
-      {p.also && <span className="en-also">{`Also worth knowing: ${p.also[0]!.toLowerCase()}${p.also.slice(1)}`}</span>}
+      {p.also && <span className="en-also"><b>Also worth knowing:</b>{` ${p.also[0]!.toLowerCase()}${p.also.slice(1)}`}</span>}
     </section>}
 
     {p.rows.length > 0 && <section className="en-how">
@@ -110,7 +110,7 @@ export function EnergyPage(p: {
             <span className="en-gr-c"><span className={`en-gr ${r.grade.k}`}>{r.grade.word}</span>
               <span className="en-gr-n">{`${r.split.pos + r.split.mix + r.split.neg} reviews`}</span>
               {/* Players only where they disagree with the reviewers (owner 2026-11-29); the bar itself is in the + panel. */}
-              {r.apart && r.lean && <span className={`en-pl-pill ${r.lean.side}`}>{`Players: ${r.lean.text.toLowerCase()}`}</span>}</span>
+              {r.apart && r.lean && <span className={`en-pl-pill ${r.lean.side}`}>{r.lean.side === "mix" ? "Players are split" : `Players: ${r.lean.text.toLowerCase()}`}</span>}</span>
             <span className="en-say">{r.line}</span>
             <span className="en-pm" aria-hidden="true"/>
           </summary>

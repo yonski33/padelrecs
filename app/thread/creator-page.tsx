@@ -570,7 +570,7 @@ export async function CreatorProductBody({ slug }: { slug: string }) {
         neg: p.reviews.filter(x => x.stance === "neg").length }, g = reviewerGrade(split);
       if (!g) return [];
       const others = points.filter(x => x.key !== p.key).map(x => POINT_WORDS[x.key]).filter((x): x is RegExp => !!x);
-      const line = p.sentence ? markAll(p.sentence, p.mark ? [p.mark] : [])
+      const line = p.sentence ? markAll(p.sentence, p.mark ? [p.mark] : autoMark(p.sentence, p.reviews.filter(x => x.stance === g.side || g.side === "mix").map(x => x.evidence), p.label))
         : pickLine(p.line, p.reviews.filter(x => g.side === "mix" || x.stance === g.side).map(x => x.evidence), others);
       const pv = POINT_VOTES[p.key], vg = pv ? vgs.find(v => v.key === pv.key) : undefined;
       const lean = pv && vg && pointVotes[p.key] ? playersLean(pointVotes[p.key]!, vg.options, pv.good) : null;
@@ -892,6 +892,22 @@ function markAll(t: string, phrases: string[]): ReactNode[] {
 /** The Reddit line's word (paddle page v13): from the posts' own takes, the same rule as the Reddit card's headline, never a number. */
 const toneOf = (pos: number, neg: number, all: number) => pos * 2 > all ? { k: "pos", word: "Mostly positive" } as const
   : neg * 2 > all ? { k: "neg", word: "Mostly negative" } as const : { k: "mix", word: "Mixed" } as const;
+/** A marker for a row sentence written without one (energy page, owner 2026-11-29: "use highlights on How it plays"): the
+ *  longest run of 2 to 6 words that the sentence shares with one of the reviews' own evidence phrases, never only short
+ *  filler words. Copied from the sentence, so the mark always matches it; none found, no mark. */
+const FILLER = new Set(["the", "a", "an", "and", "or", "of", "to", "in", "on", "with", "for", "is", "it", "its", "that", "but", "at", "as", "by", "be", "are", "this", "very", "more", "some", "few", "than", "into", "from", "when", "over", "just", "also", "still", "even", "much", "well", "only",
+  "about", "after", "while", "have", "been", "they", "expected", "settle", "finish", "points", "makes", "gets", "feels", "little"]);
+function autoMark(sentence: string, evidence: string[], label = ""): string[] {
+  // A run made only of the point's own name ("sweet spot", "drops and resets") says nothing: it needs a describing word.
+  const own = new Set([...label.toLowerCase().split(/[^a-z]+/), "sweet", "spot", "spin", "power", "resets", "reset", "dinks", "drops", "comfort", "arm"]);
+  const low = sentence.toLowerCase(); let best = "";
+  for (const ev of evidence) { const w = ev.toLowerCase().replace(/[^a-z0-9' -]+/g, " ").split(/\s+/).filter(Boolean);
+    for (let n = Math.min(6, w.length); n >= 2 && n * 6 > best.length; n--) for (let k = 0; k + n <= w.length; k++) {
+      const run = w.slice(k, k + n); if (run.filter(x => !FILLER.has(x) && !own.has(x) && x.length >= 4).length < 1 || FILLER.has(run[0]!) || FILLER.has(run[n - 1]!)) continue;
+      const t = run.join(" "), at = low.search(new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`));
+      if (at >= 0 && t.length > best.length) best = sentence.slice(at, at + t.length); } }
+  return best ? [best] : [];
+}
 /** A name without its leading brand ("Six Zero Coral Pro 16mm" → "Coral Pro 16mm"), for the energy page's brand line. */
 const stripBrand = (name: string, brand: string | null | undefined) => brand && name.toLowerCase().startsWith(`${brand.toLowerCase()} `) ? name.slice(brand.length + 1) : name;
 /** Text compared as words only (case, punctuation and quote marks ignored). */
