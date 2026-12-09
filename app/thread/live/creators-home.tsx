@@ -74,7 +74,8 @@ const PADEL_HOME: HomeSite = { title: "Every padel racket review, summed up", on
     <path d="M24 49 L28 54 L20 74"/><path d="M57 7 l3 -5 M63 15 l6 -3 M65 25 l6 1"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><ellipse cx="17" cy="11" rx="9" ry="9.5"/><path d="M14 20l-1 2-7 6"/><g fill="currentColor" stroke="none"><circle cx="14" cy="8" r="1.2"/><circle cx="19" cy="8" r="1.2"/><circle cx="14" cy="13" r="1.2"/><circle cx="19" cy="13" r="1.2"/></g></svg> };
 /** LaptopRecs: an open laptop in the same line style; Category in place of Shape, no Feel. */
-const LAPTOP_HOME: HomeSite = { title: "Every laptop review, summed up", one: "laptop", many: "laptops", groups: [["shape", "Category", LAPTOP_CATEGORIES]],
+/** LaptopRecs (2026-12-09, onto the monitor/keyboard community home): no "Praised for" pills, community hero words. */
+const LAPTOP_HOME: HomeSite = { community: true, title: "Find your laptop", line: "Real opinions, votes, and comments on popular gaming, work and everyday laptops.", one: "laptop", many: "laptops", groups: [["shape", "Category", LAPTOP_CATEGORIES]],
   art: <svg className="tch-art" width="84" height="70" viewBox="0 0 84 70" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect x="14" y="8" width="56" height="38" rx="4" fill="#fff"/><path d="M21 16h20M21 23h30M21 30h14"/><path d="M4 52h76l-5 8H9z" fill="#fff"/><path d="M36 56h12"/>
     <path d="M74 4 l3 -4 M78 12 l5 -2"/></svg>,
