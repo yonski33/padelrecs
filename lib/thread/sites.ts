@@ -224,5 +224,6 @@ export const creatorPlainSite = (nicheId: string) => CREATOR_PLAIN_SITES.include
 // SimRacingRecs (owner 2026-12-05, "Start SimRacing"): creator pages (0039-0041 on simracingrecs), the creators home and v4.
 // TennisRecs (owner 2026-12-05, "lets do tennis"): creator pages (0039-0041 on tennisrecs), the creators home and v4, clay accent.
 // CameraRecs (2026-12-09, PM brief "move camera onto v4"): the non-sport home (By category tiles), its blue accent (.th-ca).
-export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio", "discgolf", "simracing", "tennis", "camera"];
+// KeyboardRecs (PM 2026-12-09, owner: every converted site on the PickleballRecs v4 look): the non-sport home with type tiles.
+export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio", "discgolf", "simracing", "tennis", "keyboard", "camera"];
 export const v4Site = (id: string) => V4_SITES.includes(id);

@@ -28319,5 +28319,1572 @@
     }
    ]
   }
+ },
+ "keyboard": {
+  "lists": {
+   "clubic-gaming-meilleur-clavier-gamer-2026-comparatif-et-guide-d-achat": {
+    "url": "https://www.clubic.com/materiel-informatique/clavier-gamer-informatique/article-837708-1-comparatif-guide-achat-meilleur-clavier-gamer.html",
+    "outlet": "Clubic",
+    "title": "Meilleur clavier gamer 2026 (comparatif et guide d'achat)",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-12-08",
+    "checked": "2026-12-09"
+   },
+   "engadget-ergo-the-best-ergonomic-keyboards-for-2026": {
+    "url": "https://www.engadget.com/best-ergonomic-keyboard-130047982.html",
+    "outlet": "Engadget",
+    "title": "The best ergonomic keyboards for 2026",
+    "platform": "blog",
+    "topic": "ergo",
+    "date": "2026-02-26",
+    "checked": "2026-12-09"
+   },
+   "engadget-typing-the-best-keyboards-for-2026": {
+    "url": "https://www.engadget.com/computing/accessories/best-keyboard-120000018.html",
+    "outlet": "Engadget",
+    "title": "The best keyboards for 2026",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2026-03-03",
+    "checked": "2026-12-09"
+   },
+   "futura-ergo-meilleur-clavier-ergonomique-comparatif": {
+    "url": "https://www.futura-sciences.com/tech/comparatifs/meilleur-clavier-ergonomique-comparatif/",
+    "outlet": "Futura Sciences",
+    "title": "Meilleur clavier ergonomique : comparatif",
+    "platform": "blog",
+    "topic": "ergo",
+    "date": "2025-12-12",
+    "checked": "2026-12-09"
+   },
+   "gamesradar-compact-best-compact-gaming-keyboards": {
+    "url": "https://www.gamesradar.com/hardware/gaming-keyboards/running-out-of-desk-space-these-are-the-best-compact-gaming-keyboards-of-2025-so-far",
+    "outlet": "GamesRadar+",
+    "title": "Running out of desk space? These are the best compact gaming keyboards of 2025 so far",
+    "platform": "blog",
+    "topic": "compact",
+    "date": "2025-07-15",
+    "checked": "2026-12-09"
+   },
+   "gamesradar-gaming-best-gaming-keyboard-2026": {
+    "url": "https://www.gamesradar.com/best-gaming-keyboard",
+    "outlet": "GamesRadar+",
+    "title": "Best gaming keyboard 2026: Asus strikes again with another Azoth entry",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-10-09",
+    "checked": "2026-12-09"
+   },
+   "gamesradar-gaming-the-best-wireless-gaming-keyboard-in-2026": {
+    "url": "https://www.gamesradar.com/uk/best-wireless-gaming-keyboard/",
+    "outlet": "GamesRadar+",
+    "title": "The best wireless gaming keyboard in 2026",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-10-09",
+    "checked": "2026-12-09"
+   },
+   "gamesradar-rapid-best-hall-effect-keyboard-2026": {
+    "url": "https://www.gamesradar.com/hardware/gaming-keyboards/best-hall-effect-keyboard/",
+    "outlet": "GamesRadar+",
+    "title": "Best Hall effect keyboard 2026: a new 60% deck takes the compact lead",
+    "platform": "blog",
+    "topic": "rapid",
+    "date": "2026-08-18",
+    "checked": "2026-12-09"
+   },
+   "hwbusters-gaming-best-gaming-and-productivity-keyboards-top-picks": {
+    "url": "https://hwbusters.com/best_picks/best-gaming-productivity-keyboards-top-picks/",
+    "outlet": "HWBusters",
+    "title": "Best Gaming and Productivity Keyboards: Top Picks",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-10-05",
+    "checked": "2026-12-09"
+   },
+   "pc-gamer-gaming-best-gaming-keyboards-in-2026-we-ve-tested-the-latest-hall-e": {
+    "url": "https://www.pcgamer.com/best-gaming-keyboards",
+    "outlet": "PC Gamer",
+    "title": "Best gaming keyboards in 2026: we've tested the latest Hall effect, mechanical, TKL, 60% and more",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-11-17",
+    "checked": "2026-12-09"
+   },
+   "pc-gamer-gaming-best-wireless-gaming-keyboard-in-2026-my-top-picks-for-cable": {
+    "url": "https://www.pcgamer.com/lists/best-wireless-gaming-keyboard/",
+    "outlet": "PC Gamer",
+    "title": "Best wireless gaming keyboard in 2026: my top picks for cable-free typing delights",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-12-07",
+    "checked": "2026-12-09"
+   },
+   "pc-gamer-rapid-best-hall-effect-keyboards-in-2026-the-fastest-most-customiz": {
+    "url": "https://www.pcgamer.com/au/hardware/gaming-keyboards/best-hall-effect-keyboards/",
+    "outlet": "PC Gamer",
+    "title": "Best Hall effect keyboards in 2026: the fastest, most customizable keyboards for competitive gaming",
+    "platform": "blog",
+    "topic": "rapid",
+    "date": "2026-01-16",
+    "checked": "2026-12-09"
+   },
+   "pcgamer-typing-best-mechanical-keyboards-in-2026": {
+    "url": "https://www.pcgamer.com/best-mechanical-keyboard/",
+    "outlet": "PC Gamer",
+    "title": "Best mechanical keyboards in 2026: The clacky boards I'd buy in a heartbeat",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2026-01-16",
+    "checked": "2026-12-09"
+   },
+   "pcgamesn-gaming-best-gaming-keyboard-2026-full-size-tkl-mini-and-wireless-op": {
+    "url": "https://www.pcgamesn.com/best-gaming-keyboard",
+    "outlet": "PCGamesN",
+    "title": "Best gaming keyboard 2026: full-size, TKL, mini, and wireless options",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-02-04",
+    "checked": "2026-12-09"
+   },
+   "pcguide-typing-best-quiet-keyboards": {
+    "url": "https://www.pcguide.com/reviews/best-quiet-keyboards/",
+    "outlet": "PCGuide",
+    "title": "best quiet keyboards",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2025-04-30",
+    "checked": "2026-12-09"
+   },
+   "pcwelt-gaming-gaming-tastatur-im-test-vergleich-mechanisch-und-rgb": {
+    "url": "https://www.pcwelt.de/article/1159288/test-gaming-tastatur-vergleich-mechanisch-rgb.html",
+    "outlet": "PCWelt",
+    "title": "Gaming-Tastatur im Test: Vergleich mechanisch und RGB",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-05-22",
+    "checked": "2026-12-09"
+   },
+   "prosettings-rapid-best-analog-keyboards-for-competitive-gaming-in-2026": {
+    "url": "https://prosettings.net/guides/best-analog-keyboard",
+    "outlet": "ProSettings",
+    "title": "Best Analog Keyboards for Competitive Gaming in 2026",
+    "platform": "blog",
+    "topic": "rapid",
+    "date": "2026-02-18",
+    "checked": "2026-12-09"
+   },
+   "prosettings-rapid-best-keyboard-for-valorant": {
+    "url": "https://prosettings.net/guides/valorant-keyboard/",
+    "outlet": "ProSettings",
+    "title": "Best Keyboard for VALORANT",
+    "platform": "blog",
+    "topic": "rapid",
+    "date": "2026-12-07",
+    "checked": "2026-12-09"
+   },
+   "reviewed-typing-best-mechanical-keyboards": {
+    "url": "https://www.reviewed.com/home-theater/best-right-now/best-mechanical-keyboards",
+    "outlet": "Reviewed",
+    "title": "best mechanical keyboards",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2025-10-08",
+    "checked": "2026-12-09"
+   },
+   "rtings-compact-best-60-percent-keyboards": {
+    "url": "https://rtings.com/keyboard/reviews/best/60-percent",
+    "outlet": "RTINGS",
+    "title": "The 4 Best 60% Keyboards of 2026",
+    "platform": "blog",
+    "topic": "compact",
+    "date": "2026-10-01",
+    "checked": "2026-12-09"
+   },
+   "rtings-compact-best-low-profile-keyboards": {
+    "url": "https://rtings.com/keyboard/reviews/best/low-profile",
+    "outlet": "RTINGS",
+    "title": "The 5 Best Low-Profile Keyboards of 2026",
+    "platform": "blog",
+    "topic": "compact",
+    "date": "2026-10-10",
+    "checked": "2026-12-09"
+   },
+   "rtings-compact-the-5-best-tkl-keyboards-of-2026": {
+    "url": "https://www.rtings.com/keyboard/reviews/best/tkl",
+    "outlet": "RTINGS",
+    "title": "The 5 Best TKL Keyboards of 2026",
+    "platform": "blog",
+    "topic": "compact",
+    "date": "2026-10-20",
+    "checked": "2026-12-09"
+   },
+   "rtings-custom-the-6-best-75-keyboards-of-2026": {
+    "url": "https://www.rtings.com/keyboard/reviews/best/75-percent",
+    "outlet": "RTINGS",
+    "title": "The 6 Best 75% Keyboards of 2026",
+    "platform": "blog",
+    "topic": "custom",
+    "date": "2026-11-24",
+    "checked": "2026-12-09"
+   },
+   "rtings-ergo-best-ergonomic-keyboards": {
+    "url": "https://www.rtings.com/keyboard/reviews/best/ergonomic",
+    "outlet": "RTINGS",
+    "title": "The 6 Best Ergonomic Keyboards of 2026",
+    "platform": "blog",
+    "topic": "ergo",
+    "date": "2026-11-23",
+    "checked": "2026-12-09"
+   },
+   "rtings-gaming-the-4-best-budget-gaming-keyboards-of-2026": {
+    "url": "https://www.rtings.com/keyboard/reviews/best/gaming-keyboards-under-100",
+    "outlet": "RTINGS",
+    "title": "The 4 Best Budget Gaming Keyboards of 2026",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-10-21",
+    "checked": "2026-12-09"
+   },
+   "rtings-gaming-the-5-best-rgb-keyboards-of-2026": {
+    "url": "https://www.rtings.com/keyboard/reviews/best/rgb",
+    "outlet": "RTINGS",
+    "title": "The 5 Best RGB Keyboards of 2026",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-08-12",
+    "checked": "2026-12-09"
+   },
+   "rtings-gaming-the-6-best-gaming-keyboards-of-2026": {
+    "url": "https://www.rtings.com/keyboard/reviews/best/by-usage/gaming",
+    "outlet": "RTINGS",
+    "title": "The 6 Best Gaming Keyboards of 2026",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-10-20",
+    "checked": "2026-12-09"
+   },
+   "rtings-typing-the-5-best-keyboards-for-programming-of-2026": {
+    "url": "https://www.rtings.com/keyboard/reviews/best/programming",
+    "outlet": "RTINGS",
+    "title": "The 5 Best Keyboards For Programming of 2026",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2026-12-09",
+    "checked": "2026-12-09"
+   },
+   "rtings-typing-the-5-best-keyboards-for-typing-of-2026": {
+    "url": "https://www.rtings.com/keyboard/reviews/best/by-usage/writers",
+    "outlet": "RTINGS",
+    "title": "The 5 Best Keyboards For Typing of 2026",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2026-12-09",
+    "checked": "2026-12-09"
+   },
+   "rtings-typing-the-5-best-keyboards-of-2026": {
+    "url": "https://www.rtings.com/keyboard/reviews/best/keyboard",
+    "outlet": "RTINGS",
+    "title": "The 5 Best Keyboards of 2026",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2026-11-04",
+    "checked": "2026-12-09"
+   },
+   "rtings-typing-the-5-best-mechanical-keyboards-of-2026": {
+    "url": "https://rtings.com/keyboard/reviews/best/mechanical",
+    "outlet": "RTINGS",
+    "title": "The 5 Best Mechanical Keyboards of 2026",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2026-11-25",
+    "checked": "2026-12-09"
+   },
+   "rtings-typing-the-5-best-office-keyboards-of-2026": {
+    "url": "https://www.rtings.com/keyboard/reviews/best/work",
+    "outlet": "RTINGS",
+    "title": "The 5 Best Office Keyboards of 2026",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2026-10-09",
+    "checked": "2026-12-09"
+   },
+   "rtings-typing-the-6-best-keyboards-for-mac-of-2026": {
+    "url": "https://www.rtings.com/keyboard/reviews/best/mac",
+    "outlet": "RTINGS",
+    "title": "The 6 Best Keyboards For Mac of 2026",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2026-10-28",
+    "checked": "2026-12-09"
+   },
+   "rtings-typing-the-6-best-quiet-keyboards-of-2026": {
+    "url": "https://www.rtings.com/keyboard/reviews/best/quiet",
+    "outlet": "RTINGS",
+    "title": "The 6 Best Quiet Keyboards of 2026",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2026-10-26",
+    "checked": "2026-12-09"
+   },
+   "tech4gamers-rapid-best-magnetic-gaming-keyboards-in-2026": {
+    "url": "https://tech4gamers.com/best-magnetic-gaming-keyboards/",
+    "outlet": "Tech4Gamers",
+    "title": "Best Magnetic Gaming Keyboards In 2026",
+    "platform": "blog",
+    "topic": "rapid",
+    "date": "2026-01-02",
+    "checked": "2026-12-09"
+   },
+   "techradar-gaming-b-sta-gamingtangentbord-i-2026-topp-10-modeller-som-r-b-st-i": {
+    "url": "https://global.techradar.com/sv-se/best/test-basta-gamingtangentbord",
+    "outlet": "TechRadar",
+    "title": "Bästa gamingtangentbord i 2026: Topp 10 modeller som är bäst i test",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-11-05",
+    "checked": "2026-12-09"
+   },
+   "techradar-gaming-the-best-gaming-keyboard-in-2026-our-top-tested-picks-for-me": {
+    "url": "https://www.techradar.com/best/beste-gaming-tastatur",
+    "outlet": "TechRadar",
+    "title": "The best gaming keyboard in 2026: our top tested picks for mechanical, optical, wireless, and more",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-09-25",
+    "checked": "2026-12-09"
+   },
+   "techradar-typing-best-keyboard-in-2026": {
+    "url": "https://www.techradar.com/news/best-mechanical-keyboards",
+    "outlet": "TechRadar",
+    "title": "The best keyboard in 2026: our top picks for typing and gaming",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2026-09-24",
+    "checked": "2026-12-09"
+   },
+   "tom-s-guide-gaming-we-tested-the-8-best-gaming-keyboards-of-2026-to-say-goodbye": {
+    "url": "https://www.tomsguide.com/best-picks/best-gaming-keyboard",
+    "outlet": "Tom's Guide",
+    "title": "We tested the 8 best gaming keyboards of 2026 to say goodbye to input lag",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-11-02",
+    "checked": "2026-12-09"
+   },
+   "tom-s-hardware-gaming-best-gaming-keyboards-2026-we-ve-tested-full-size-tkl-mini-a": {
+    "url": "https://www.tomshardware.com/peripherals/gaming-keyboards/best-gaming-keyboards",
+    "outlet": "Tom's Hardware",
+    "title": "Best Gaming Keyboards 2026: We've Tested Full-size, TKL, Mini, and more",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-11-24",
+    "checked": "2026-12-09"
+   },
+   "tomsguide-compact-best-wireless-keyboard": {
+    "url": "https://www.tomsguide.com/best-picks/best-wireless-keyboard",
+    "outlet": "Tom's Guide",
+    "title": "The best wireless keyboard in 2026: Tested by experts",
+    "platform": "blog",
+    "topic": "compact",
+    "date": "2026-08-27",
+    "checked": "2026-12-09"
+   },
+   "tomsguide-typing-best-keyboard-in-2026": {
+    "url": "https://www.tomsguide.com/best-picks/best-keyboard",
+    "outlet": "Tom's Guide",
+    "title": "Best keyboard in 2026: Built for writers, gamers and hybrid work",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2026-12-01",
+    "checked": "2026-12-09"
+   },
+   "tomshardware-compact-best-wireless-keyboards-2026": {
+    "url": "https://www.tomshardware.com/best-picks/best-wireless-keyboards",
+    "outlet": "Tom's Hardware",
+    "title": "Best Wireless Keyboards 2026: Our Tested Picks for Gaming, Typing, and Traveling",
+    "platform": "blog",
+    "topic": "compact",
+    "date": "2026-11-24",
+    "checked": "2026-12-09"
+   },
+   "windows-central-gaming-best-gaming-keyboards-2026-the-top-magnetic-wireless-and-com": {
+    "url": "https://www.windowscentral.com/best-gaming-keyboards",
+    "outlet": "Windows Central",
+    "title": "Best gaming keyboards 2026: The top magnetic, wireless, and compact keyboards for gamers",
+    "platform": "blog",
+    "topic": "gaming",
+    "date": "2026-08-19",
+    "checked": "2026-12-09"
+   },
+   "windowscentral-typing-best-keyboards-in-2026": {
+    "url": "https://www.windowscentral.com/best-keyboards",
+    "outlet": "Windows Central",
+    "title": "Best keyboards in 2026: Ergonomic typing, mechanical gaming, and more to fit your budget",
+    "platform": "blog",
+    "topic": "typing",
+    "date": "2026-02-04",
+    "checked": "2026-12-09"
+   },
+   "youtube-consumertechreview-top-5-best-low-profile-mechanical-keyboards": {
+    "url": "https://www.youtube.com/watch?v=pejGVuJ3crQ",
+    "outlet": "Consumer Tech Review",
+    "title": "Top 5 Best Low Profile Mechanical Keyboards",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2026-03-23",
+    "checked": "2026-12-09"
+   },
+   "youtube-diamondlobbyreviews-the-best-gaming-keyboard-you-can-buy-in-2025": {
+    "url": "https://www.youtube.com/watch?v=klATW4SDnLQ",
+    "outlet": "DiamondLobby Reviews",
+    "title": "The BEST Gaming Keyboard You Can Buy in 2025",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2025-12-05",
+    "checked": "2026-12-09"
+   },
+   "youtube-ign-the-best-gaming-keyboards-2025-budget-to-best": {
+    "url": "https://www.youtube.com/watch?v=ee2bOnBX2Yc",
+    "outlet": "IGN",
+    "title": "The Best Gaming Keyboards (2025) - Budget to Best",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2025-07-13",
+    "checked": "2026-12-09"
+   },
+   "youtube-koifishu-ranking-every-rapid-trigger-keyboard-for-osu-2026": {
+    "url": "https://www.youtube.com/watch?v=sB1fFB6BpiI",
+    "outlet": "KoiFishu",
+    "title": "Ranking Every Rapid Trigger Keyboard for osu! 2026",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2026-08-04",
+    "checked": "2026-12-09"
+   },
+   "youtube-kriz-brutally-ranking-the-most-popular-gaming-keyboards-on-a-tier": {
+    "url": "https://www.youtube.com/watch?v=TqneOSFXvjw",
+    "outlet": "KriZ",
+    "title": "BRUTALLY Ranking the MOST Popular Gaming Keyboards on a Tier List!",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2025-10-05",
+    "checked": "2026-12-09"
+   },
+   "youtube-lewistoh-my-top-5-keyboards-of-2025": {
+    "url": "https://www.youtube.com/watch?v=WZMVA2LlxMc",
+    "outlet": "Lewis Toh",
+    "title": "My Top 5 Keyboards of 2025!",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2025-12-30",
+    "checked": "2026-12-09"
+   },
+   "youtube-migss-best-magnetic-tmr-keyboards-of-2026-so-far-tier-list": {
+    "url": "https://www.youtube.com/watch?v=HYA5o9-3Yfk",
+    "outlet": "Migss",
+    "title": "BEST Magnetic/TMR Keyboards of 2026 so far?! (Tier List)",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2026-05-09",
+    "checked": "2026-12-09"
+   },
+   "youtube-migss-the-best-magnetic-keyboard-for-every-gamer": {
+    "url": "https://www.youtube.com/watch?v=kzgCFhHGaBw",
+    "outlet": "Migss",
+    "title": "The BEST magnetic keyboard for EVERY GAMER",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2025-09-08",
+    "checked": "2026-12-09"
+   },
+   "youtube-randomfrankp-my-top-5-gaming-keyboards-of-2025": {
+    "url": "https://www.youtube.com/watch?v=SmyV7pOeXfg",
+    "outlet": "randomfrankp",
+    "title": "My Top 5 Gaming Keyboards of 2025!",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2025-12-07",
+    "checked": "2026-12-09"
+   },
+   "youtube-switchandclick-the-best-creamy-keyboard-at-every-price-point": {
+    "url": "https://www.youtube.com/watch?v=0YubW1MdwZY",
+    "outlet": "Switch and Click",
+    "title": "The Best Creamy Keyboard at Every Price Point.",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2026-06-05",
+    "checked": "2026-12-09"
+   },
+   "youtube-switchandclick-the-best-full-sized-keyboards": {
+    "url": "https://www.youtube.com/watch?v=_vPkeqVYicw",
+    "outlet": "Switch and Click",
+    "title": "The Best Full-Sized Keyboards!",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2025-03-22",
+    "checked": "2026-12-09"
+   },
+   "youtube-switchandclick-the-best-keyboard-at-every-price-don-t-waste-your-money": {
+    "url": "https://www.youtube.com/watch?v=8ta4dSQ-P9c",
+    "outlet": "Switch and Click",
+    "title": "The Best Keyboard at Every Price (Don’t Waste your Money)",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2025-06-11",
+    "checked": "2026-12-09"
+   },
+   "youtube-switchandclick-the-best-keyboards-of-2025": {
+    "url": "https://www.youtube.com/watch?v=hgu3zwvKVFw",
+    "outlet": "Switch and Click",
+    "title": "The Best Keyboards of 2025",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2025-10-08",
+    "checked": "2026-12-09"
+   },
+   "youtube-switchandclick-the-best-silent-keyboards-to-buy-in-2025-they-re-actually-go": {
+    "url": "https://www.youtube.com/watch?v=lnpyVnuh8tE",
+    "outlet": "Switch and Click",
+    "title": "The Best Silent Keyboards to Buy in 2025 (they're actually GOOD now)",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2025-09-03",
+    "checked": "2026-12-09"
+   },
+   "youtube-tomsguide-best-wireless-keyboards-of-2026-gaming-mechanical-budget": {
+    "url": "https://www.youtube.com/watch?v=ll5C05xFmaM",
+    "outlet": "Tom's Guide",
+    "title": "Best Wireless Keyboards of 2026 (Gaming, Mechanical & Budget)",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2026-09-07",
+    "checked": "2026-12-09"
+   },
+   "youtube-tomsguide-the-best-gaming-keyboards-for-2026-hall-effect-wireless-full": {
+    "url": "https://www.youtube.com/watch?v=njtcgcqZWXk",
+    "outlet": "Tom's Guide",
+    "title": "The Best Gaming Keyboards for 2026: Hall Effect, Wireless, Full Size, and More!",
+    "platform": "youtube",
+    "topic": null,
+    "date": "2025-12-11",
+    "checked": "2026-12-09"
+   }
+  },
+  "picks": {
+   "logitech-g515-lightspeed-tkl": [
+    {
+     "list": "youtube-tomsguide-the-best-gaming-keyboards-for-2026-hall-effect-wireless-full",
+     "position": 3,
+     "label": null,
+     "reason": "Low profile switches with a laptop like feel, a compact TKL layout and a quiet, office friendly typing sound."
+    },
+    {
+     "list": "clubic-gaming-meilleur-clavier-gamer-2026-comparatif-et-guide-d-achat",
+     "position": 4,
+     "label": "Sans fil, compact et à touches basses",
+     "reason": "Tenkeyless low-profile board that saves desk space and offers three connection modes."
+    },
+    {
+     "list": "tom-s-guide-gaming-we-tested-the-8-best-gaming-keyboards-of-2026-to-say-goodbye",
+     "position": 5,
+     "label": "Best TKL",
+     "reason": "Slim low-profile TKL with almost silent keys, an excellent companion app and a light build, suited to gaming and productivity."
+    }
+   ],
+   "corsair-vanguard-pro-96": [
+    {
+     "list": "gamesradar-gaming-best-gaming-keyboard-2026",
+     "position": 1,
+     "label": "Best overall",
+     "reason": "Comfortable Hall effect switches in a compact 96% layout with macro keys, a wrist rest and fast, adjustable performance."
+    },
+    {
+     "list": "gamesradar-rapid-best-hall-effect-keyboard-2026",
+     "position": 2,
+     "label": "Best for most",
+     "reason": "Smooth under the fingertips in a compact 96% form with room to swing a mouse, close to the top pick."
+    },
+    {
+     "list": "prosettings-rapid-best-analog-keyboards-for-competitive-gaming-in-2026",
+     "position": 3,
+     "label": "Staff's Choice",
+     "reason": "Adds an LCD screen, numpad and side keys without giving up gaming performance."
+    },
+    {
+     "list": "clubic-gaming-meilleur-clavier-gamer-2026-comparatif-et-guide-d-achat",
+     "position": 5,
+     "label": "Haut de gamme magnétique, avec pavé numérique",
+     "reason": "Fits a numpad into a compact 96% layout with magnetic switches and a full feature set."
+    },
+    {
+     "list": "youtube-randomfrankp-my-top-5-gaming-keyboards-of-2025",
+     "position": 7,
+     "label": "Honorable mention",
+     "reason": "Compact full size layout with a screen, dial, five low profile macro keys and smooth lubed switches, held back by unfinished software."
+    }
+   ],
+   "razer-huntsman-v3-pro-tenkeyless-8khz": [
+    {
+     "list": "clubic-gaming-meilleur-clavier-gamer-2026-comparatif-et-guide-d-achat",
+     "position": 6,
+     "label": "Pour la compétition",
+     "reason": "Fine-grained actuation settings and a high polling rate aimed at competitive shooter players."
+    },
+    {
+     "list": "youtube-randomfrankp-my-top-5-gaming-keyboards-of-2025",
+     "position": 6,
+     "label": "Honorable mention",
+     "reason": "Onboard dial controls for actuation and rapid trigger, plus improved lubing and foam make it feel much better than the earlier model."
+    }
+   ],
+   "logitech-g512-x-75": [
+    {
+     "list": "clubic-gaming-meilleur-clavier-gamer-2026-comparatif-et-guide-d-achat",
+     "position": 9,
+     "label": "L'hybride mécanique et analogique",
+     "reason": "A simple way to try analog switches on a mechanical board, though wired only."
+    }
+   ],
+   "asus-rog-azoth-96-he": [
+    {
+     "list": "gamesradar-rapid-best-hall-effect-keyboard-2026",
+     "position": 1,
+     "label": "Best overall",
+     "reason": "Top for typing feel, features and overall quality, with wireless connection, sturdy battery life and a versatile display."
+    },
+    {
+     "list": "gamesradar-gaming-best-gaming-keyboard-2026",
+     "position": 3,
+     "label": "Best Hall effect",
+     "reason": "Smooth, snappy magnetic switches, a useful OLED for on-board actuation changes and wireless connection, in a no-compromise Hall effect board."
+    },
+    {
+     "list": "gamesradar-gaming-the-best-wireless-gaming-keyboard-in-2026",
+     "position": 3,
+     "label": "Best Hall effect",
+     "reason": "The wireless option for Hall effect switches, though it gives up some battery life against the original Azoth."
+    },
+    {
+     "list": "clubic-gaming-meilleur-clavier-gamer-2026-comparatif-et-guide-d-achat",
+     "position": 10,
+     "label": null,
+     "reason": "Very responsive magnetic switches and a numpad with wireless connectivity in an aluminium case."
+    }
+   ],
+   "razer-blackwidow-v4-low-profile-hyperspeed": [
+    {
+     "list": "clubic-gaming-meilleur-clavier-gamer-2026-comparatif-et-guide-d-achat",
+     "position": 12,
+     "label": "L'ultra-fin sans fil",
+     "reason": "Full-size layout in a very slim wireless body with PBT keys, though fairly loud."
+    }
+   ],
+   "asus-rog-falcata": [
+    {
+     "list": "windows-central-gaming-best-gaming-keyboards-2026-the-top-magnetic-wireless-and-com",
+     "position": 3,
+     "label": "Best split",
+     "reason": "An unusual wireless split design with excellent performance and a wonderful typing experience, though divisive in shape."
+    },
+    {
+     "list": "youtube-tomsguide-the-best-gaming-keyboards-for-2026-hall-effect-wireless-full",
+     "position": 6,
+     "label": null,
+     "reason": "Wireless split 75 percent board with adjustable feet, a multi function wheel and 8000 Hz polling, and a layout that reduces strain."
+    },
+    {
+     "list": "clubic-gaming-meilleur-clavier-gamer-2026-comparatif-et-guide-d-achat",
+     "position": 13,
+     "label": "Le clavier séparé en deux",
+     "reason": "Two magnetic halves allow a more natural posture, but it takes time to adjust."
+    }
+   ],
+   "logitech-ergo-k860": [
+    {
+     "list": "engadget-ergo-the-best-ergonomic-keyboards-for-2026",
+     "position": 1,
+     "label": "Best wireless ergonomic keyboard",
+     "reason": "Familiar full-size layout with tenting and optional negative tilt, so there is little learning curve and quick Bluetooth pairing."
+    },
+    {
+     "list": "rtings-ergo-best-ergonomic-keyboards",
+     "position": 2,
+     "label": "Best Mid-Range Ergonomic Keyboard",
+     "reason": "A more common ergonomic design with a wave-like shape, a plush wrist rest and quiet switches that need moderate force."
+    },
+    {
+     "list": "engadget-typing-the-best-keyboards-for-2026",
+     "position": 3,
+     "label": "Best wireless ergonomic keyboard",
+     "reason": "Picked as the best wireless ergonomic option, with no learning curve unlike more aggressively ergonomic boards."
+    },
+    {
+     "list": "futura-ergo-meilleur-clavier-ergonomique-comparatif",
+     "position": 3,
+     "label": "très bien",
+     "reason": "Rated very good for comfort that eases wrist fatigue, with testing in a daily office setting."
+    },
+    {
+     "list": "hwbusters-gaming-best-gaming-and-productivity-keyboards-top-picks",
+     "position": 7,
+     "label": "Best Ergonomic",
+     "reason": "Curved split layout with a built-in wrist rest and negative tilt feet, though it needs an adjustment period."
+    }
+   ],
+   "zsa-voyager": [
+    {
+     "list": "engadget-typing-the-best-keyboards-for-2026",
+     "position": 4,
+     "label": "Best split ergonomic keyboard",
+     "reason": "Fully split board with programmable thumb clusters that cut hand travel, though it takes weeks to relearn typing."
+    },
+    {
+     "list": "engadget-ergo-the-best-ergonomic-keyboards-for-2026",
+     "position": 5,
+     "label": "Best split ergonomic keyboard with thumb clusters",
+     "reason": "Thumb clusters and layers cut finger movement, and the compact layout keeps hands at home position, though learning is steep."
+    }
+   ],
+   "logitech-mx-keys-s": [
+    {
+     "list": "engadget-typing-the-best-keyboards-for-2026",
+     "position": 1,
+     "label": "Best keyboard for most people",
+     "reason": "Low-profile full-size board with comfortable dished keys, wide device compatibility and flexible customization software."
+    },
+    {
+     "list": "pcguide-typing-best-quiet-keyboards",
+     "position": 1,
+     "label": "Best quiet keyboard overall",
+     "reason": "Full-size scissor switch board with great build quality, low typing noise and a comfortable angle, though a bit heavy."
+    },
+    {
+     "list": "rtings-typing-the-5-best-office-keyboards-of-2026",
+     "position": 1,
+     "label": "Best Office Keyboard",
+     "reason": "Premium-feeling but familiar laptop-style typing in a very thin body with excellent build, wireless via receiver or Bluetooth."
+    },
+    {
+     "list": "windowscentral-typing-best-keyboards-in-2026",
+     "position": 1,
+     "label": "Best for Windows",
+     "reason": "Comfortable, responsive typing with customizable function keys, long battery life and easy switching between three devices."
+    },
+    {
+     "list": "rtings-compact-best-low-profile-keyboards",
+     "position": 2,
+     "label": null,
+     "reason": "Quiet laptop-style scissor typing with a snappy tactile response, dished keycaps and clear shine-through legends, but no wired use."
+    },
+    {
+     "list": "rtings-typing-the-6-best-keyboards-for-mac-of-2026",
+     "position": 2,
+     "label": "Best Mid-Range Keyboard For Mac",
+     "reason": "Premium office keyboard fully compatible with macOS software features like Flow, with a comfortable low profile and indented keycaps."
+    },
+    {
+     "list": "rtings-typing-the-6-best-quiet-keyboards-of-2026",
+     "position": 2,
+     "label": "Best Mid-Range Quiet Keyboard",
+     "reason": "Quiet scissor typing for open offices and shared homes, with a flat profile that spares the wrists from straining upward."
+    },
+    {
+     "list": "rtings-typing-the-5-best-keyboards-for-typing-of-2026",
+     "position": 3,
+     "label": "Best Mid-Range Keyboard For Typing",
+     "reason": "Scissor switches give a laptop-like typing feel, and white backlighting adjusts to room light and keeps the legends readable."
+    },
+    {
+     "list": "hwbusters-gaming-best-gaming-and-productivity-keyboards-top-picks",
+     "position": 4,
+     "label": "Best Productivity",
+     "reason": "Quiet, comfortable low-profile scissor typing with automated smart actions, though battery life is short with the backlight on."
+    },
+    {
+     "list": "rtings-typing-the-5-best-keyboards-of-2026",
+     "position": 4,
+     "label": "Best Office Keyboard",
+     "reason": "Slim laptop-like scissor typing with indented keycaps, great build and very quiet switches suited to shared workspaces, with multi-device pairing."
+    },
+    {
+     "list": "rtings-typing-the-5-best-keyboards-for-programming-of-2026",
+     "position": 5,
+     "label": "Best Non-Mechanical Keyboard For Programming",
+     "reason": "Quieter laptop-like scissor typing with dished keycaps, low-profile and comfortable, though hardware and software customization are limited."
+    },
+    {
+     "list": "youtube-switchandclick-the-best-silent-keyboards-to-buy-in-2025-they-re-actually-go",
+     "position": 5,
+     "label": null,
+     "reason": "Very quiet scissor switches in a proper full size layout with great battery life and backlit keys, though not mechanical."
+    },
+    {
+     "list": "tomsguide-typing-best-keyboard-in-2026",
+     "position": 8,
+     "label": "The best keyboard for Mac",
+     "reason": "Slim scissor board with concave keycaps and dual-labeled keys for macOS and Windows, with smooth, quiet typing and long battery life."
+    }
+   ],
+   "wooting-80he": [
+    {
+     "list": "pc-gamer-gaming-best-gaming-keyboards-in-2026-we-ve-tested-the-latest-hall-e",
+     "position": 1,
+     "label": "Best overall",
+     "reason": "Powerful Hall effect switches with easy profile switching and software that suits both new and experienced gamers."
+    },
+    {
+     "list": "pc-gamer-rapid-best-hall-effect-keyboards-in-2026-the-fastest-most-customiz",
+     "position": 1,
+     "label": "Best Hall effect keyboard",
+     "reason": "Powerful Hall effect switches and by far the easiest software to use, with simple profile switching between games."
+    },
+    {
+     "list": "prosettings-rapid-best-analog-keyboards-for-competitive-gaming-in-2026",
+     "position": 1,
+     "label": "Staff's Choice",
+     "reason": "Rated the best overall package for switch feel, customization and software among analog boards."
+    },
+    {
+     "list": "rtings-compact-the-5-best-tkl-keyboards-of-2026",
+     "position": 1,
+     "label": "Best TKL Keyboard",
+     "reason": "Magnetic switches and web-based software that sets each key's actuation point, especially suited to high-level competitive play."
+    },
+    {
+     "list": "rtings-gaming-the-6-best-gaming-keyboards-of-2026",
+     "position": 1,
+     "label": "Best Gaming Keyboard",
+     "reason": "Very low, consistent latency with magnetic switches, per-key actuation and Rapid Trigger, plus well-regarded software and long product support."
+    },
+    {
+     "list": "tech4gamers-rapid-best-magnetic-gaming-keyboards-in-2026",
+     "position": 1,
+     "label": "Best Overall",
+     "reason": "Fast switches, polished software and upgraded switches earn it the top overall spot among magnetic boards."
+    },
+    {
+     "list": "hwbusters-gaming-best-gaming-and-productivity-keyboards-top-picks",
+     "position": 2,
+     "label": "Best Esports / FPS",
+     "reason": "Fully adjustable actuation and rapid trigger on Hall effect switches with web software, though the plastic case flexes."
+    },
+    {
+     "list": "prosettings-rapid-best-keyboard-for-valorant",
+     "position": 5,
+     "label": "Staff's Choice",
+     "reason": "Per-key magnetic actuation, rapid trigger and polished web software in a TKL layout, judged unbeaten as a complete package."
+    },
+    {
+     "list": "rtings-typing-the-5-best-keyboards-of-2026",
+     "position": 5,
+     "label": "Best Gaming Keyboard",
+     "reason": "Magnetic Hall effect switches let each key's actuation distance be adjusted, backed by intuitive software and a web or local app."
+    },
+    {
+     "list": "rtings-typing-the-5-best-mechanical-keyboards-of-2026",
+     "position": 5,
+     "label": "Best Mechanical Keyboard For Gaming",
+     "reason": "Magnetic switches with per-key tuning, polling up to 8000Hz, very low latency and software many consider the best available."
+    },
+    {
+     "list": "engadget-typing-the-best-keyboards-for-2026",
+     "position": 7,
+     "label": "Best gaming keyboard",
+     "reason": "Hall effect switches with per-key actuation and rapid trigger, plus easy software and a pleasant typing feel, but wired only."
+    },
+    {
+     "list": "pcgamer-typing-best-mechanical-keyboards-in-2026",
+     "position": 7,
+     "label": "Best rapid trigger mechanical keyboard",
+     "reason": "The easiest analog keyboard to set up thanks to its software, with profiles that swap quickly using a dedicated Mode key."
+    },
+    {
+     "list": "youtube-koifishu-ranking-every-rapid-trigger-keyboard-for-osu-2026",
+     "position": 9,
+     "label": "A tier",
+     "reason": "Excellent software and feedback with Tickens, but the plastic case feels flimsy and should be metal."
+    }
+   ],
+   "steelseries-apex-pro-tkl-wireless-gen-3": [
+    {
+     "list": "engadget-typing-the-best-keyboards-for-2026",
+     "position": 8,
+     "label": "Best wireless gaming keyboard",
+     "reason": "Adjustable actuation and rapid trigger in a wireless tenkeyless board with PBT keycaps, though its software is less refined."
+    }
+   ],
+   "razer-huntsman-v3-pro-mini": [
+    {
+     "list": "gamesradar-compact-best-compact-gaming-keyboards",
+     "position": 1,
+     "label": null,
+     "reason": "Analog switches with wide adjustable actuation and a thumbstick mode, keeping arrow keys in a 60% layout with good keycaps."
+    }
+   ],
+   "steelseries-apex-pro-tkl-gen-3": [
+    {
+     "list": "hwbusters-gaming-best-gaming-and-productivity-keyboards-top-picks",
+     "position": 1,
+     "label": "Best Overall Gaming",
+     "reason": "Hall effect switches with per-key actuation, rapid trigger and an on-board OLED, though the companion software can feel buggy."
+    },
+    {
+     "list": "gamesradar-compact-best-compact-gaming-keyboards",
+     "position": 2,
+     "label": null,
+     "reason": "Hall effect switches with precise dual-step actuation, avoiding accidental presses, offered in a range of compact sizes."
+    }
+   ],
+   "logitech-g-pro-x-tkl-rapid": [
+    {
+     "list": "gamesradar-compact-best-compact-gaming-keyboards",
+     "position": 3,
+     "label": null,
+     "reason": "A magnetic TKL that keeps media controls within reach for a slightly larger compact footprint."
+    }
+   ],
+   "corsair-clipper-pro-mini-60": [
+    {
+     "list": "hwbusters-gaming-best-gaming-and-productivity-keyboards-top-picks",
+     "position": 3,
+     "label": "Best Compact Esports (60%)",
+     "reason": "Compact 60% Hall effect board with adjustable actuation and a very short rapid trigger reset, but wired only."
+    },
+    {
+     "list": "gamesradar-rapid-best-hall-effect-keyboard-2026",
+     "position": 4,
+     "label": "Best compact",
+     "reason": "Slick Hall effect features and a nicer typing feel in a space-saving magnetic board."
+    },
+    {
+     "list": "gamesradar-gaming-best-gaming-keyboard-2026",
+     "position": 6,
+     "label": "Best 60%",
+     "reason": "Hall effect keys that feel good under the hands, with extra actuation features."
+    }
+   ],
+   "steelseries-apex-pro-mini-wireless": [
+    {
+     "list": "windows-central-gaming-best-gaming-keyboards-2026-the-top-magnetic-wireless-and-com",
+     "position": 2,
+     "label": "Best compact",
+     "reason": "Fast wireless connection with adjustable actuation on every key and per-key RGB, though the dual bindings are tricky to learn."
+    },
+    {
+     "list": "gamesradar-gaming-the-best-wireless-gaming-keyboard-in-2026",
+     "position": 4,
+     "label": "Best 60%",
+     "reason": "Compact wireless board with adjustable switches for extra customization and plenty of extra functions."
+    },
+    {
+     "list": "tom-s-hardware-gaming-best-gaming-keyboards-2026-we-ve-tested-full-size-tkl-mini-a",
+     "position": 4,
+     "label": "Best Mini Gaming Keyboard",
+     "reason": "A sturdy, highly customizable 60% board with adjustable switches, though the dual actuation has a learning curve and the software has bugs."
+    }
+   ],
+   "asus-rog-strix-morph-96-wireless": [
+    {
+     "list": "gamesradar-gaming-the-best-wireless-gaming-keyboard-in-2026",
+     "position": 6,
+     "label": "Best 96%",
+     "reason": "Pillowed typing feel and a sturdy cable-free connection in a functional but compact 96% design."
+    }
+   ],
+   "keychron-v6-max": [
+    {
+     "list": "techradar-typing-best-keyboard-in-2026",
+     "position": 1,
+     "label": "The best keyboard overall",
+     "reason": "Comfortable, pre-lubed hot-swappable full-size board with good build, screw-in stabilizers, sound dampening and a volume knob."
+    },
+    {
+     "list": "youtube-switchandclick-the-best-full-sized-keyboards",
+     "position": 1,
+     "label": "Best all-around option",
+     "reason": "Proper full size with gasket mount, two dongles and device toggles, though stabilizers rattle and the case is plastic."
+    },
+    {
+     "list": "gamesradar-gaming-the-best-wireless-gaming-keyboard-in-2026",
+     "position": 7,
+     "label": "Best full-sized",
+     "reason": "Three connection modes, hot-swappable switches and a springy typing feel that works for both office use and games."
+    },
+    {
+     "list": "youtube-switchandclick-the-best-keyboard-at-every-price-don-t-waste-your-money",
+     "position": 11,
+     "label": null,
+     "reason": "True full size option with gasket mount and two dongles, handy for typing on tablets, phones and computers."
+    }
+   ],
+   "endgame-gear-kb65he": [
+    {
+     "list": "gamesradar-rapid-best-hall-effect-keyboard-2026",
+     "position": 3,
+     "label": null,
+     "reason": "Adjustable actuation points in a Hall effect board that skips some of the dual-step features found on other models."
+    }
+   ],
+   "wooting-60he-v2": [
+    {
+     "list": "rtings-compact-best-60-percent-keyboards",
+     "position": 1,
+     "label": "Best 60% Keyboard",
+     "reason": "Exceptionally low latency, magnetic switches with per-key actuation and reset, advanced software settings and strong long-term support."
+    },
+    {
+     "list": "youtube-diamondlobbyreviews-the-best-gaming-keyboard-you-can-buy-in-2025",
+     "position": 2,
+     "label": null,
+     "reason": "Carried by utility and ease of use, called the most consumer friendly product in gaming, with a four year warranty."
+    },
+    {
+     "list": "pc-gamer-gaming-best-gaming-keyboards-in-2026-we-ve-tested-the-latest-hall-e",
+     "position": 3,
+     "label": "Best 60%",
+     "reason": "Compact, responsive and highly programmable, with Tikken switches that give a typing feel close to top mechanical boards."
+    },
+    {
+     "list": "prosettings-rapid-best-keyboard-for-valorant",
+     "position": 4,
+     "label": "Staff's Choice",
+     "reason": "Described as the most complete 60% gaming package, with strong performance, build quality and improved sound."
+    },
+    {
+     "list": "youtube-koifishu-ranking-every-rapid-trigger-keyboard-for-osu-2026",
+     "position": 10,
+     "label": "S tier",
+     "reason": "Metal case, Tickens switches and modern features solve the 80HE problems, though the 60 percent layout has no arrow keys."
+    },
+    {
+     "list": "youtube-migss-best-magnetic-tmr-keyboards-of-2026-so-far-tier-list",
+     "position": 11,
+     "label": "A tier",
+     "reason": "Premium experience with good customer support, great web software and build quality, though the 60 percent layout has no arrow keys."
+    }
+   ],
+   "razer-reclusa-x-mini-65": [
+    {
+     "list": "pc-gamer-gaming-best-gaming-keyboards-in-2026-we-ve-tested-the-latest-hall-e",
+     "position": 6,
+     "label": null,
+     "reason": "Excellent build and crisp keycaps with a very pleasant tactile typing feel, though it has no Hall effect features."
+    }
+   ],
+   "keychron-k2-he": [
+    {
+     "list": "tom-s-guide-gaming-we-tested-the-8-best-gaming-keyboards-of-2026-to-say-goodbye",
+     "position": 1,
+     "label": "Best overall",
+     "reason": "Magnetic switches with Rapid Trigger, Snap Tap and multiple actuation points, equally capable for competitive gaming and everyday work."
+    },
+    {
+     "list": "tech4gamers-rapid-best-magnetic-gaming-keyboards-in-2026",
+     "position": 2,
+     "label": null,
+     "reason": "Balances enthusiast features with a mainstream approach, with wireless connectivity and a durable build."
+    },
+    {
+     "list": "pc-gamer-rapid-best-hall-effect-keyboards-in-2026-the-fastest-most-customiz",
+     "position": 3,
+     "label": "Best wireless Hall effect keyboard",
+     "reason": "Wireless operation with stable, pre-lubricated Gateron double rail switches, good build quality and excellent battery life."
+    },
+    {
+     "list": "pc-gamer-gaming-best-wireless-gaming-keyboard-in-2026-my-top-picks-for-cable",
+     "position": 4,
+     "label": "Best Hall effect",
+     "reason": "Responsive Hall effect switches give rapid trigger input that suits competitive play in a wireless body."
+    },
+    {
+     "list": "tomsguide-typing-best-keyboard-in-2026",
+     "position": 5,
+     "label": "The best gaming keyboard",
+     "reason": "Top-notch magnetic switches that make it a keyboard that is a dream to game on."
+    },
+    {
+     "list": "pcgamer-typing-best-mechanical-keyboards-in-2026",
+     "position": 8,
+     "label": "Best wireless rapid trigger mechanical keyboard",
+     "reason": "Wireless Hall effect switches with adjustable actuation points that suit serious competitive players, though few switches are compatible."
+    }
+   ],
+   "keychron-q3-max": [
+    {
+     "list": "pcgamer-typing-best-mechanical-keyboards-in-2026",
+     "position": 4,
+     "label": "Best tenkeyless mechanical keyboard",
+     "reason": "Pre-lubed Gateron Jupiter switches and layered foam give a typing feel rivalled only by the best custom boards."
+    },
+    {
+     "list": "pc-gamer-gaming-best-wireless-gaming-keyboard-in-2026-my-top-picks-for-cable",
+     "position": 6,
+     "label": "Best tenkeyless",
+     "reason": "Lubed Gateron Jupiter switches in a sturdy aluminum case with sound dampening and solid battery life over Bluetooth and 2.4 GHz."
+    }
+   ],
+   "nuphy-air60-he": [
+    {
+     "list": "pc-gamer-rapid-best-hall-effect-keyboards-in-2026-the-fastest-most-customiz",
+     "position": 4,
+     "label": "Best low profile Hall effect keyboard",
+     "reason": "Low-profile 60% board with brisk Hall effect switches, 0.1 mm actuation and deep software customization, but wired only."
+    },
+    {
+     "list": "youtube-koifishu-ranking-every-rapid-trigger-keyboard-for-osu-2026",
+     "position": 5,
+     "label": null,
+     "reason": "Very thin low profile board with magnetic jade switches that feels very nice and is quiet, aimed at a niche audience."
+    },
+    {
+     "list": "tom-s-guide-gaming-we-tested-the-8-best-gaming-keyboards-of-2026-to-say-goodbye",
+     "position": 7,
+     "label": "Best low profile",
+     "reason": "An elite low-profile gaming board whose magnetic switches are the point, though it is wired only."
+    },
+    {
+     "list": "pcgamer-typing-best-mechanical-keyboards-in-2026",
+     "position": 10,
+     "label": "Best low profile mechanical keyboard",
+     "reason": "Low-profile 60% board with rapid trigger, adjustable actuation, 0.1 mm actuation and 8,000 Hz polling, wired only."
+    }
+   ],
+   "keychron-q5-he": [
+    {
+     "list": "pc-gamer-rapid-best-hall-effect-keyboards-in-2026-the-fastest-most-customiz",
+     "position": 6,
+     "label": "Best Hall effect keyboard with a numpad",
+     "reason": "A sturdy 96% board with snappy Hall effect switches and full adjustability, usable for both work and gaming, though not the fastest."
+    }
+   ],
+   "corsair-k65-plus-wireless": [
+    {
+     "list": "youtube-tomsguide-the-best-gaming-keyboards-for-2026-hall-effect-wireless-full",
+     "position": 4,
+     "label": null,
+     "reason": "Smooth, quiet linear switches with sound dampening, hot swap, a metal dial and a design that does not scream gamer."
+    },
+    {
+     "list": "pcgamesn-gaming-best-gaming-keyboard-2026-full-size-tkl-mini-and-wireless-op",
+     "position": 5,
+     "label": "Best wireless",
+     "reason": "Compact 75% wireless board with a media dial and long battery life, but no analog switch support."
+    }
+   ],
+   "lofree-flow100": [
+    {
+     "list": "pcgamesn-gaming-best-gaming-keyboard-2026-full-size-tkl-mini-and-wireless-op",
+     "position": 8,
+     "label": "Best compact/low-profile",
+     "reason": "Slim compact board with solid build, though the cramped layout can lead to missed keys."
+    }
+   ],
+   "razer-blackwidow-v4-75": [
+    {
+     "list": "pcgamesn-gaming-best-gaming-keyboard-2026-full-size-tkl-mini-and-wireless-op",
+     "position": 9,
+     "label": "Best 75% layout",
+     "reason": "Premium feeling, modifiable 75% board with swappable switches, but wired only and no analog options."
+    }
+   ],
+   "corsair-k100-air-wireless": [
+    {
+     "list": "techradar-gaming-b-sta-gamingtangentbord-i-2026-topp-10-modeller-som-r-b-st-i",
+     "position": 3,
+     "label": null,
+     "reason": "Feature-rich wireless board with 8,000 Hz polling and a satisfying typing feel."
+    },
+    {
+     "list": "techradar-gaming-the-best-gaming-keyboard-in-2026-our-top-tested-picks-for-me",
+     "position": 3,
+     "label": null,
+     "reason": "Low-profile wireless board with 8,000Hz polling, media keys, dedicated macro buttons and a very satisfying typing feel, though not the quietest."
+    },
+    {
+     "list": "pcgamesn-gaming-best-gaming-keyboard-2026-full-size-tkl-mini-and-wireless-op",
+     "position": 12,
+     "label": "Best low profile wireless",
+     "reason": "Very slim wireless mechanical board with plenty of media keys, though the keys can feel flimsy."
+    }
+   ],
+   "razer-blackwidow-v4-pro": [
+    {
+     "list": "pcwelt-gaming-gaming-tastatur-im-test-vergleich-mechanisch-und-rgb",
+     "position": 1,
+     "label": "Testsieger",
+     "reason": "Many features and high build quality make it stand out, though keycaps are ABS and wireless was dropped."
+    },
+    {
+     "list": "tom-s-hardware-gaming-best-gaming-keyboards-2026-we-ve-tested-full-size-tkl-mini-a",
+     "position": 2,
+     "label": "Best Full-Size Gaming Keyboard",
+     "reason": "Fully loaded full-size board with eight macro keys, a command dial, 8,000 Hz polling and a plush lit wrist rest."
+    },
+    {
+     "list": "windowscentral-typing-best-keyboards-in-2026",
+     "position": 3,
+     "label": "Best gaming",
+     "reason": "Loaded with buttons, knobs and dials to customize, covering everything a gamer could need."
+    },
+    {
+     "list": "youtube-tomsguide-the-best-gaming-keyboards-for-2026-hall-effect-wireless-full",
+     "position": 8,
+     "label": null,
+     "reason": "Full size board with macro and media keys, a command dial, plush wrist rest and flashy lighting, though loud."
+    }
+   ],
+   "asus-rog-falchion-ace-hfx": [
+    {
+     "list": "pcwelt-gaming-gaming-tastatur-im-test-vergleich-mechanisch-und-rgb",
+     "position": 5,
+     "label": "Herausragendes Tempo",
+     "reason": "Adjustable magnetic switches with rapid trigger suit competitive players, though the touch strip and 65% layout have trade-offs."
+    },
+    {
+     "list": "youtube-kriz-brutally-ranking-the-most-popular-gaming-keyboards-on-a-tier",
+     "position": 8,
+     "label": "A tier",
+     "reason": "Fast performance with buttery switches, and actuation point and most settings adjustable from the touch bar and knob."
+    }
+   ],
+   "corsair-k70-pro-tkl": [
+    {
+     "list": "tech4gamers-rapid-best-magnetic-gaming-keyboards-in-2026",
+     "position": 3,
+     "label": "Best Warranty & Support",
+     "reason": "Lowest latency in testing with 8000Hz polling and a magnetic wrist rest, backed by extensive company support, though it lacks wireless."
+    },
+    {
+     "list": "prosettings-rapid-best-analog-keyboards-for-competitive-gaming-in-2026",
+     "position": 5,
+     "label": "Staff's Choice",
+     "reason": "Good build quality, switches and sound with rapid trigger, but only the main key cluster is Hall effect."
+    }
+   ],
+   "logitech-mx-mechanical": [
+    {
+     "list": "reviewed-typing-best-mechanical-keyboards",
+     "position": 4,
+     "label": null,
+     "reason": "Decent battery life, easy switching between connected devices, backlighting and customization software, but no wrist pad."
+    }
+   ],
+   "nuphy-air75-v3": [
+    {
+     "list": "rtings-compact-best-low-profile-keyboards",
+     "position": 1,
+     "label": "Best Low-Profile Keyboard",
+     "reason": "Gasket-mount low-profile board with a soft, springy feel, very little deck flex, easy portability and Bluetooth pairing for several devices."
+    },
+    {
+     "list": "rtings-typing-the-6-best-quiet-keyboards-of-2026",
+     "position": 1,
+     "label": "Best Quiet Mechanical Keyboard",
+     "reason": "With Gateron Blush Nano silent switches it measured very quiet, suiting a shared office, though the flat tile-like keycaps take adjusting to."
+    },
+    {
+     "list": "youtube-consumertechreview-top-5-best-low-profile-mechanical-keyboards",
+     "position": 1,
+     "label": "Best low profile keyboard",
+     "reason": "Balances weight and premium materials, with smooth switches, a satisfying volume knob and a silent linear switch option for offices."
+    },
+    {
+     "list": "youtube-switchandclick-the-best-keyboards-of-2025",
+     "position": 3,
+     "label": "Favorite low profile keyboard",
+     "reason": "Wireless, browser software, great sound and feel, a customizable knob and a silent switch option make it the favorite low profile board."
+    },
+    {
+     "list": "rtings-custom-the-6-best-75-keyboards-of-2026",
+     "position": 6,
+     "label": "Best Low-Profile 75% Keyboard",
+     "reason": "Low-profile design that eases wrist angle over long sessions, with a quick low-effort key feel and wireless multi-device use."
+    },
+    {
+     "list": "youtube-switchandclick-the-best-silent-keyboards-to-buy-in-2025-they-re-actually-go",
+     "position": 6,
+     "label": "Favorite low profile silent keyboard",
+     "reason": "Bouncy and silent with a Blush Nano silent switch option, customizable knob, browser software and an aluminum top case."
+    }
+   ],
+   "nuphy-gem80": [
+    {
+     "list": "rtings-compact-the-5-best-tkl-keyboards-of-2026",
+     "position": 5,
+     "label": "Best TKL Keyboard For Enthusiasts",
+     "reason": "Enthusiast TKL with the widest hardware customizability and several gasket-mount options to adjust how soft typing feels."
+    }
+   ],
+   "lemokey-p1-he": [
+    {
+     "list": "rtings-custom-the-6-best-75-keyboards-of-2026",
+     "position": 1,
+     "label": "Best 75% Keyboard",
+     "reason": "Solid aluminum case with a premium feel and magnetic switches with adjustable actuation, suited to browsing, work and casual or competitive gaming."
+    },
+    {
+     "list": "tomsguide-compact-best-wireless-keyboard",
+     "position": 3,
+     "label": "The best wireless gaming keyboard",
+     "reason": "Hall effect magnetic switches with per-key and quad actuation, Rapid Trigger and web-based software, built in a sturdy all-metal chassis."
+    },
+    {
+     "list": "tomsguide-typing-best-keyboard-in-2026",
+     "position": 3,
+     "label": "The best magnetic keyboard",
+     "reason": "Picked as the best magnetic keyboard for both typing and gaming, with typing feel called very good."
+    },
+    {
+     "list": "youtube-tomsguide-best-wireless-keyboards-of-2026-gaming-mechanical-budget",
+     "position": 6,
+     "label": "Favorite wireless gaming keyboard",
+     "reason": "Hall effect 75 percent board with excellent build quality, quad actuation and rapid trigger that convert people to magnetic switches."
+    },
+    {
+     "list": "youtube-koifishu-ranking-every-rapid-trigger-keyboard-for-osu-2026",
+     "position": 7,
+     "label": null,
+     "reason": "Older generation Hall effect board with a heavy metal case, deep sound and strong web software, but no 8K polling."
+    }
+   ],
+   "moergo-glove80": [
+    {
+     "list": "rtings-ergo-best-ergonomic-keyboards",
+     "position": 1,
+     "label": "Best Ergonomic Keyboard",
+     "reason": "Fully split wireless board with thumb clusters, concave key wells, a detachable wrist rest and deep layout customization, though harder to learn."
+    }
+   ],
+   "keychron-v5-max": [
+    {
+     "list": "rtings-gaming-the-4-best-budget-gaming-keyboards-of-2026",
+     "position": 3,
+     "label": null,
+     "reason": "Wireless mechanical keyboard with excellent latency over receiver or wired, a soft gasket-mount typing feel and a hot-swappable board."
+    }
+   ],
+   "corsair-k100-rgb": [
+    {
+     "list": "rtings-gaming-the-5-best-rgb-keyboards-of-2026",
+     "position": 1,
+     "label": "Best RGB Keyboard",
+     "reason": "For lighting fans, with 44 RGB zones including side strips, dedicated media keys and a column of programmable macro keys."
+    }
+   ],
+   "nuphy-halo96-v2": [
+    {
+     "list": "rtings-gaming-the-5-best-rgb-keyboards-of-2026",
+     "position": 2,
+     "label": "Best Upper Mid-Range RGB Keyboard",
+     "reason": "Wireless model with an outstanding RGB implementation whose zones wrap around the board and shine out from the translucent bottom case."
+    }
+   ],
+   "nuphy-kick75": [
+    {
+     "list": "rtings-gaming-the-5-best-rgb-keyboards-of-2026",
+     "position": 3,
+     "label": "Best Mid-Range RGB Keyboard",
+     "reason": "Transparent top portion diffuses the lighting, with a soft gasket mount and pre-lubed switches and stabilizers for a good typing feel."
+    },
+    {
+     "list": "youtube-switchandclick-the-best-keyboard-at-every-price-don-t-waste-your-money",
+     "position": 6,
+     "label": null,
+     "reason": "Nice low profile board, though pieces fall off easily and the typing experience does not quite match the Lofree."
+    }
+   ],
+   "nuphy-air75-he": [
+    {
+     "list": "youtube-kriz-brutally-ranking-the-most-popular-gaming-keyboards-on-a-tier",
+     "position": 3,
+     "label": "B tier",
+     "reason": "Unique low profile look with transparent keycaps that does everything fine but does not stand out much."
+    },
+    {
+     "list": "rtings-typing-the-6-best-quiet-keyboards-of-2026",
+     "position": 5,
+     "label": "Best Quiet Gaming Keyboard",
+     "reason": "The gaming-oriented variant of the Air75 V3, offering quiet typing with adjustable magnetic switches in a low-profile body."
+    },
+    {
+     "list": "youtube-migss-the-best-magnetic-keyboard-for-every-gamer",
+     "position": 25,
+     "label": "Low profile",
+     "reason": "Low profile magnetic board with software described as crazy good, one of the best low profile options on the market."
+    }
+   ],
+   "wooting-60he": [
+    {
+     "list": "tech4gamers-rapid-best-magnetic-gaming-keyboards-in-2026",
+     "position": 5,
+     "label": "Best Compact",
+     "reason": "Small, light 60% body pairing fast switches with extensive accessories, though it is wired only."
+    }
+   ],
+   "steelseries-apex-pro-tkl-2023": [
+    {
+     "list": "techradar-gaming-b-sta-gamingtangentbord-i-2026-topp-10-modeller-som-r-b-st-i",
+     "position": 5,
+     "label": "Bästa anpassningsbara",
+     "reason": "Highly customizable with fast adjustable switches, though the software is somewhat buggy."
+    },
+    {
+     "list": "techradar-gaming-the-best-gaming-keyboard-in-2026-our-top-tested-picks-for-me",
+     "position": 5,
+     "label": "Best gaming keyboard for customizations",
+     "reason": "Possibly the most feature-rich and customizable TKL on the market, with fast OmniPoint 2.0 switches, though the software is slightly buggy."
+    }
+   ],
+   "razer-huntsman-v3-pro": [
+    {
+     "list": "techradar-typing-best-keyboard-in-2026",
+     "position": 3,
+     "label": "The best gaming keyboard",
+     "reason": "Lightning quick 8000Hz polling, analog optical switches, Snap Tap and Rapid Trigger, plus a vertical volume knob in a full-size layout."
+    }
+   ],
+   "steelseries-apex-pro-mini-gen-3": [
+    {
+     "list": "techradar-typing-best-keyboard-in-2026",
+     "position": 5,
+     "label": "The best mini keyboard",
+     "reason": "A 60% board with magnetic Hall effect switches, adjustable actuation and solid customization software, though wired only."
+    }
+   ],
+   "keychron-q1-he": [
+    {
+     "list": "tom-s-hardware-gaming-best-gaming-keyboards-2026-we-ve-tested-full-size-tkl-mini-a",
+     "position": 7,
+     "label": "Best Magnetic Switch Gaming Keyboard",
+     "reason": "Solid full-metal 75% build with Hall effect switches and 2.4GHz wireless, though switch options are limited."
+    },
+    {
+     "list": "tomshardware-compact-best-wireless-keyboards-2026",
+     "position": 8,
+     "label": "Best Magnetic Switch Wireless Keyboard",
+     "reason": "Solid full-metal build with Hall effect switches and 2.4GHz wireless, though switch options are limited."
+    }
+   ],
+   "logitech-g915-x-lightspeed-tkl": [
+    {
+     "list": "tomshardware-compact-best-wireless-keyboards-2026",
+     "position": 4,
+     "label": "Best Low-Profile Wireless Gaming Keyboard",
+     "reason": "Slim low-profile wireless TKL with a sturdy aluminum top plate, roomy layout, attractive backlighting and excellent battery life."
+    }
+   ],
+   "razer-huntsman-v3-tenkeyless-8khz": [
+    {
+     "list": "windows-central-gaming-best-gaming-keyboards-2026-the-top-magnetic-wireless-and-com",
+     "position": 1,
+     "label": "Best overall",
+     "reason": "Excellent typing and gameplay feel with 8,000Hz polling, very low and consistent latency, Snap Tap and onboard configuration."
+    }
+   ],
+   "keychron-q1-pro": [
+    {
+     "list": "windowscentral-typing-best-keyboards-in-2026",
+     "position": 2,
+     "label": "Best mechanical",
+     "reason": "Premium, well-built gasket-mounted board with vibrant RGB, high customizability and very good Bluetooth performance."
+    }
+   ],
+   "lofree-flow-lite84": [
+    {
+     "list": "youtube-consumertechreview-top-5-best-low-profile-mechanical-keyboards",
+     "position": 4,
+     "label": null,
+     "reason": "Soft scratch resistant plastic survives a bag, and gasket mounting plus good stabilizers make it the best travel pick here."
+    }
+   ],
+   "pulsar-pcmk-3-he-60": [
+    {
+     "list": "youtube-diamondlobbyreviews-the-best-gaming-keyboard-you-can-buy-in-2025",
+     "position": 3,
+     "label": null,
+     "reason": "One of the most complete boards on the list, good out of the box with no need to mod it."
+    }
+   ],
+   "steelseries-apex-pro-gen-3": [
+    {
+     "list": "youtube-ign-the-best-gaming-keyboards-2025-budget-to-best",
+     "position": 5,
+     "label": null,
+     "reason": "Magnetic switches with adjustable actuation, an onboard OLED panel for quick changes and wireless options make it the top recommendation."
+    }
+   ],
+   "drunkdeer-a75-ultra": [
+    {
+     "list": "youtube-koifishu-ranking-every-rapid-trigger-keyboard-for-osu-2026",
+     "position": 6,
+     "label": "A tier",
+     "reason": "Full travel switches with longer springs and a bouncing case, the favorite of its brand, though loud and a little heavier feeling."
+    }
+   ],
+   "keychron-q1-he-8k": [
+    {
+     "list": "youtube-koifishu-ranking-every-rapid-trigger-keyboard-for-osu-2026",
+     "position": 12,
+     "label": "B tier",
+     "reason": "Premium feeling build with a loud clacky sound and very good software, though too stiff and tiring for fast tapping."
+    }
+   ],
+   "neo65-core-plus": [
+    {
+     "list": "youtube-lewistoh-my-top-5-keyboards-of-2025",
+     "position": 4,
+     "label": "Favorite of 2025",
+     "reason": "Uni case with curves and a copper bottom, plus an acoustic chamber and plenty of foam and plates for different sound profiles."
+    }
+   ],
+   "qwertykeys-qk65-mk3": [
+    {
+     "list": "youtube-switchandclick-the-best-creamy-keyboard-at-every-price-point",
+     "position": 14,
+     "label": null,
+     "reason": "Sounds very good and has an exterior mode switch plus a side screen with a bongo cat, but no dongle holder."
+    }
+   ],
+   "lofree-flow-lite100": [
+    {
+     "list": "youtube-switchandclick-the-best-full-sized-keyboards",
+     "position": 2,
+     "label": null,
+     "reason": "Plastic low profile with a creamy typing sound and a volume scroll wheel, but no browser software and a small zero key."
+    }
+   ],
+   "aula-f75": [
+    {
+     "list": "youtube-switchandclick-the-best-keyboard-at-every-price-don-t-waste-your-money",
+     "position": 3,
+     "label": null,
+     "reason": "Popularized the creamy sound, with a knob, bouncy gasket mount and full wireless in a plastic body."
+    },
+    {
+     "list": "youtube-switchandclick-the-best-keyboards-of-2025",
+     "position": 6,
+     "label": null,
+     "reason": "Sounds and feels close to the Rainy75, with tri mode wireless and a knob, though the software is bad."
+    }
+   ],
+   "qwertykeys-qk101": [
+    {
+     "list": "youtube-switchandclick-the-best-keyboards-of-2025",
+     "position": 13,
+     "label": null,
+     "reason": "Suggested for the DIY route, as one of the best entry level kits for building a custom keyboard."
+    }
+   ],
+   "keychron-k10-he": [
+    {
+     "list": "youtube-switchandclick-the-best-keyboards-of-2025",
+     "position": 16,
+     "label": null,
+     "reason": "Hall effect switches with adjustable actuation, wooden accents and stable dual rail switches in a proper full size layout."
+    }
+   ]
+  }
  }
 }
