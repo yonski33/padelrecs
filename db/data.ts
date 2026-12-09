@@ -43,7 +43,7 @@ export function forgetCatalog() { forgetKept(); bumpEditStamp(); }
 const PHOTO_TO_LIST = new Set(["pickleball"]);
 /** Sites that keep thin products off lists and search (lib/thread/padel-ready.ts): padel 2026-11-26 (#718), pickleball 2026-11-26
  *  (owner: "paddles we cant find enough reviews for will be out of the catalog"). */
-export const THIN_HIDE = new Set(["padel", "pickleball", "discgolf", "skin", "coffee", "running", "monitor", "camera", "sleep", "fragrance"]);
+export const THIN_HIDE = new Set(["padel", "pickleball", "discgolf", "skin", "coffee", "running", "monitor", "camera", "sleep", "fragrance", "climbing"]);
 /** DiscGolfRecs and SkinRecs (owner 2026-11-27, "Yes, hide from lists"): only products with nothing at all come off lists,
  *  so their bar is 1 review (creator, player, or a non-Reddit web review shown as a card) or 3 votes; the 30-day new-product
  *  exemption is the same. Reddit posts sit in the Reddit box, not as cards, so they don't count here. */
@@ -61,7 +61,9 @@ const THIN_READY: Record<string, typeof PADEL_READY> = { discgolf: { reviews: 1,
   // SleepRecs (2026-12-09, the redesign port): the same rule.
   sleep: { reviews: 1, votes: 3, newDays: 30 },
   // FragranceRecs (2026-12-10, the redesign port): the same rule.
-  fragrance: { reviews: 1, votes: 3, newDays: 30 } };
+  fragrance: { reviews: 1, votes: 3, newDays: 30 },
+  // ClimbingRecs (2026-12-09, the redesign port): the same rule.
+  climbing: { reviews: 1, votes: 3, newDays: 30 } };
 export const catalog = cache(async function catalog(connection?:ReturnType<typeof getDb>) {
  return connection ? loadCatalog(connection) : kept_.get();
 });

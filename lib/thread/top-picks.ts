@@ -134,6 +134,15 @@ const MONITOR_CATS: PickCat[] = [
   { key: "build", title: "Best build", trait: "build", choice: "solid", href: "/rankings/best-monitors" },
   { key: "value", title: "Best value", trait: "value", choice: "worth_it", href: "/rankings/best-budget-monitors" },
 ];
+/** ClimbingRecs' lists ("How climbers vote them"), linking to its rankings. */
+const CLIMBING_CATS: PickCat[] = [
+  { key: "performance", title: "Best performance", trait: "performance", choice: "great", href: "/rankings/best-climbing-shoes" },
+  { key: "comfort", title: "Most comfortable", trait: "comfort", choice: "comfy", href: "/rankings/best-comfortable-climbing-shoes" },
+  { key: "boulder", title: "Best for bouldering", trait: "best_for", choice: "boulder", href: "/rankings/best-crash-pads" },
+  { key: "sport", title: "Best for sport", trait: "best_for", choice: "sport", href: "/rankings/best-belay-devices" },
+  { key: "durability", title: "Most durable", trait: "durability", choice: "lasts", href: "/rankings/best-climbing-harnesses" },
+  { key: "value", title: "Best value", trait: "value", choice: "worth_it", href: "/rankings/best-budget-climbing-gear" },
+];
 /** CameraRecs' lists ("How photographers vote them"), linking to its rankings. */
 const CAMERA_CATS: PickCat[] = [
   { key: "image", title: "Best image quality", trait: "image", choice: "great", href: "/rankings/best-full-frame-cameras" },
@@ -179,7 +188,7 @@ const RUNNING_CATS: PickCat[] = [
   { key: "lasts", title: "Longest lasting", trait: "durability", choice: "lasts", href: "/rankings/best-daily-trainers" },
   { key: "value", title: "Best value", trait: "value", choice: "worth_it", href: "/rankings/best-running-shoes" },
 ];
-export const pickCatsFor = (nicheId: string) => nicheId === "running" ? RUNNING_CATS : nicheId === "keyboard" ? KEYBOARD_CATS : nicheId === "monitor" ? MONITOR_CATS : nicheId === "camera" ? CAMERA_CATS : nicheId === "sleep" ? SLEEP_CATS : nicheId === "fragrance" ? FRAGRANCE_CATS : nicheId === "coffee" ? COFFEE_CATS : nicheId === "laptop" ? LAPTOP_CATS : nicheId === "pickleball" ? PICKLEBALL_CATS : nicheId === "skin" ? SKIN_CATS
+export const pickCatsFor = (nicheId: string) => nicheId === "running" ? RUNNING_CATS : nicheId === "keyboard" ? KEYBOARD_CATS : nicheId === "monitor" ? MONITOR_CATS : nicheId === "camera" ? CAMERA_CATS : nicheId === "sleep" ? SLEEP_CATS : nicheId === "fragrance" ? FRAGRANCE_CATS : nicheId === "climbing" ? CLIMBING_CATS : nicheId === "coffee" ? COFFEE_CATS : nicheId === "laptop" ? LAPTOP_CATS : nicheId === "pickleball" ? PICKLEBALL_CATS : nicheId === "skin" ? SKIN_CATS
   : nicheId === "discgolf" ? DISCGOLF_CATS : nicheId === "audio" ? AUDIO_CATS : nicheId === "simracing" ? SIMRACING_CATS : nicheId === "tennis" ? TENNIS_CATS : PADEL_CATS;
 /** The running site's lists. */
 export const PICK_CATS = pickCatsFor(niche.id);

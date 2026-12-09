@@ -43469,5 +43469,952 @@
     }
    ]
   }
+ },
+ "climbing": {
+  "black-diamond-atc-pilot": {
+   "posts": 26,
+   "threads": 15,
+   "at": "2026-10-18",
+   "headline": "Climbers find it easy to learn and smooth to lower; some slippage is the drawback.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Feels like an ATC",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Smooth feeding and lowering",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Some slippage reported",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most climbers coming from a plain ATC say the Pilot is easy to learn, with the same muscle memory and little learning curve. Many use it for gym and sport belaying and like the lowering, and some prefer it to a GRIGRI for feeding slack.",
+    "Complaints are about holding power and build. Some climbers felt slippage, one noting a fair degree of slippage even on a 10 mm rope, and another switched back to a GRIGRI because heavy partners would slowly slide down while hanging. One climber found the plastic body hollow and cheap, though another saw barely any wear after four days."
+   ],
+   "highlights": [
+    {
+     "text": "little learning curve",
+     "url": "https://www.reddit.com/r/climbergirls/comments/1cu46fm/belay_devices_pilot_vs_smart_vs_jul/l4gqkv5/"
+    },
+    {
+     "text": "slowly slide down while hanging",
+     "url": "https://www.reddit.com/r/climbergirls/comments/qnprek/mammut_smart_20_or_black_diamond_atc_pilot/hjikj9u/"
+    },
+    {
+     "text": "fair degree of slippage",
+     "url": "https://www.reddit.com/r/climbergirls/comments/1lt6ure/anybody_using_beal_birdie_for_lead_climbing_whats/n2j58qx/"
+    }
+   ]
+  },
+  "black-diamond-momentum": {
+   "posts": 26,
+   "threads": 21,
+   "at": "2026-10-28",
+   "headline": "Comfortable cheap starter shoe, but it wears out and the heel runs loose",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Comfortable first shoe",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Cheap and fine for beginners",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Rubber and build wear out",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Loose or slipping heel",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Limited for harder climbing",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many climbers who mention the Momentum call it a comfortable, affordable first shoe that serves well for beginners and indoor bouldering, though a few found it a poor first shoe. Some say it is perfectly fine for a beginner who does not want to spend a fortune, and a few keep it as a cheap beater or daily gym shoe.",
+    "Durability is the main complaint: some report holes or worn rubber within four to six months, and a first pair fell apart when the glue holding the rubber to the fabric failed. Heel fit comes up too, with a few finding the heel loose and someone saying a first pair had a heel that fit like a sack. A few call it a poor choice once climbing gets harder, though some are happy with it up to around V5, and a climber noted the new version runs much bigger than the old one."
+   ],
+   "highlights": [
+    {
+     "text": "perfectly fine for a beginner",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1tblhql/black_diamond_equipment/olhtxs2/"
+    },
+    {
+     "text": "the glue holding the rubber to the fabric failed",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1wzcwd0/ocun_ozone_hv_heal_rubbing_isssues/"
+    },
+    {
+     "text": "a heel that fit like a sack",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1esy8nw/looking_for_a_shoe_that_fits_my_heel/"
+    }
+   ]
+  },
+  "edelrid-giga-jul": {
+   "posts": 29,
+   "threads": 20,
+   "at": "2026-10-08",
+   "headline": "Climbers like it as one do-it-all device, but thick ropes and some setups cause trouble.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Does everything in one device",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Works well on half ropes",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Rough with thick ropes",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Locking depends on rope and carabiner",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Mode switch is fiddly",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most climbers like it as one device that does almost everything: assisted braking, a regular tube mode, guide mode and two-strand rappels. Several call it versatile, one the best all-rounder, and some use it as their main device for multipitch and trad, including on half ropes with two followers.",
+    "The complaints are about ropes and friction. Some find it hard to feed or take in slack on thick ropes and gym ropes, and guide mode has more friction than an ATC for some. A few say it does not lock reliably with some rope and carabiner combinations, thin ropes in particular, and someone returned it for that reason. The mode slider is fiddly to check, rappels can feel jerky or twist the ropes, and some wish it were lighter."
+   ],
+   "highlights": [
+    {
+     "text": "best all-rounder",
+     "url": "https://www.reddit.com/r/tradclimbing/comments/1naswjs/what_would_be_the_perfect_belay_device_for_you/ncwgzim/"
+    },
+    {
+     "text": "does almost everything",
+     "url": "https://www.reddit.com/r/tradclimbing/comments/1smvomp/im_considering_buying_either_the_edelrid_giga_jul/ogjr4ev/"
+    },
+    {
+     "text": "it were lighter",
+     "url": "https://www.reddit.com/r/climbing/comments/181woda/precautionary_call_for_safety_check_of_the/kaglb0d/"
+    }
+   ]
+  },
+  "edelrid-mega-jul": {
+   "posts": 32,
+   "threads": 25,
+   "at": "2026-07-29",
+   "headline": "Climbers like it for lead belaying and low weight; rappelling and guide mode are the common complaints.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great for lead belaying",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Light and versatile",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Rappelling is jerky",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Guide mode is hard work",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Fussy about rope",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most climbers who use the Mega Jul like it for lead belaying and single-pitch sport. A common line is that it does almost everything, is very light and locks on falls, and one says it gives more control than an ATC when lowering a much heavier partner. A climber sums it up as light and does everything, with a few quirks.",
+    "Rappelling is the most common complaint, often called jerky or tiring, and guide mode draws the same. A climber calls it one of the worst for guide-mode belaying because of the extra friction, and long locked rappels need shoulders of steel. Some find it very sensitive to the rope and carabiner, and a few report wear: a keeper loop pulling out, and sheath fraying on a gym rope after a few lowers, while another saw almost no wear after five years."
+   ],
+   "highlights": [
+    {
+     "text": "one of the worst for guide-mode belaying",
+     "url": "https://www.reddit.com/r/climbing/comments/7kl2f6/atc_pilot_or_atcxp/drfmi3e/"
+    },
+    {
+     "text": "shoulders of steel",
+     "url": "https://www.reddit.com/r/climbing/comments/7kl2f6/atc_pilot_or_atcxp/drfmi3e/"
+    },
+    {
+     "text": "very sensitive to the rope and carabiner",
+     "url": "https://www.reddit.com/r/climbing/comments/5q39o1/grigri_welcome_to_the_petzl_family/dcwa2vp/"
+    },
+    {
+     "text": "light and does everything",
+     "url": "https://www.reddit.com/r/climbergirls/comments/1i8kuux/best_belay_device_for_multipitch_climbing/m8vjmum/"
+    }
+   ]
+  },
+  "edelrid-ohmega": {
+   "posts": 28,
+   "threads": 13,
+   "at": "2026-10-21",
+   "headline": "Soft catches and smooth rope feeding with heavy partners; rare cam and sling complaints",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Soft catches with a heavy partner",
+     "n": 7
+    },
+    {
+     "tone": "pos",
+     "text": "Smooth rope handling, no short roping",
+     "n": 7
+    },
+    {
+     "tone": "pos",
+     "text": "Better than the Edelrid Ohm",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Harder catches or stuck slack at times",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Sling build quality",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most climbers who mention the Ohmega are happy with it for belaying a much heavier partner: soft catches, no short roping and easier rope handling than the Edelrid Ohm. Some say it let them keep climbing with a much heavier partner, from a lead belayer late in pregnancy to a child catching a parent on the lowest setting, and someone calls it a game changer.",
+    "Complaints are rarer. A few describe falls just above the first bolt where it didn't cam as expected, slack sticking above the device, or a lighter belayer finding it held so much when lowering that they struggled. A climber found catches somewhat harder than on the Edelrid Ohm. Build quality draws a couple of remarks: label abrasion on the sling after a few days of use, and loose threads on a new unit that was returned."
+   ],
+   "highlights": [
+    {
+     "text": "didn't cam as expected",
+     "url": "https://www.reddit.com/r/climbergirls/comments/1toji6u/ohmega_fails/"
+    },
+    {
+     "text": "held so much when lowering",
+     "url": "https://www.reddit.com/r/climbing/comments/1m8tnlz/edelrid_ohmega_is_available_for_purchase_from/n8mmy59/"
+    },
+    {
+     "text": "game changer",
+     "url": "https://www.reddit.com/r/climbergirls/comments/1vqgw7t/lead_belaying_a_heavier_climber_as_a_petite/p45orbe/"
+    }
+   ]
+  },
+  "edelrid-pinch": {
+   "posts": 13,
+   "threads": 6,
+   "at": "2026-10-16",
+   "headline": "Climbers like the Pinch's feel and direct clip, with some doubts over thick ropes and practicality.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Direct belay loop attachment",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Smooth feeding and lowering",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Grabbier on thicker ropes",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Not clearly better than a GRIGRI",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most climbers like the Pinch, and the part they mention most is clipping it straight to the belay loop, which keeps it close at the hips and stops it flopping about. Several find it smooth to feed and lower, somewhere between a GRIGRI and a NEOX, and someone calls it the best assisted braking device they have used.",
+    "A few say it is grabbier on fatter ropes and best under 10 mm, and someone finds it does not feed smoother than a GRIGRI above 9.5 mm. Some see it as roughly equal to a GRIGRI, or a cool innovation but not terribly practical in real life, and a short belayer found the handle jabbed them when lowering."
+   ],
+   "highlights": [
+    {
+     "text": "close at the hips",
+     "url": "https://www.reddit.com/r/climbergirls/comments/1uh9053/edelrid_pinch_and_breasts/ou861zv/"
+    },
+    {
+     "text": "best under 10 mm",
+     "url": "https://www.reddit.com/r/climbergirls/comments/1va0zzd/how_to_feedgive_rope_and_belay_faster_with_a/p0kf67j/"
+    },
+    {
+     "text": "cool innovation but not terribly practical",
+     "url": "https://www.reddit.com/r/climbing/comments/1hr94c9/long_detailed_and_entertaining_discussion_of_the/m4x1muu/"
+    }
+   ]
+  },
+  "la-sportiva-finale": {
+   "posts": 22,
+   "threads": 18,
+   "at": "2026-10-09",
+   "headline": "Climbers find it comfortable and durable for beginners; sizing pain and outgrowing it are the drawbacks.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Comfortable for long sessions",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Durable, resoles well",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Painful when sized down",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Outgrown at harder grades",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most climbers call the Finale a comfortable first or all-day shoe. Some say they could keep their Finales on for hours, and one with wide feet found it broke in after a few sessions. Some use it for slab and gym sessions.",
+    "Durability gets good marks: some say the Finale is ridiculously more durable than the La Sportiva Tarantulace, and some resoled theirs after years of hard use, though a climber wore the soles too thin. Sizing down hurts for some, and reports on stretch differ. Some outgrow it, saying it is great up to V4/5 before they want something for harder or steeper climbing."
+   ],
+   "highlights": [
+    {
+     "text": "keep their Finales on for hours",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1rnl8pv/new_climbing_shoes_question/o97r0jp/"
+    },
+    {
+     "text": "ridiculously more durable",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1tyekbn/are_my_shoes_supposed_to_do_this/oq2ssfk/"
+    },
+    {
+     "text": "great up to V4/5",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1u4a37g/shoe_recommendations/orc2sy3/"
+    }
+   ]
+  },
+  "la-sportiva-katana-lace": {
+   "posts": 22,
+   "threads": 19,
+   "at": "2026-10-26",
+   "headline": "Narrow-heel favourite and versatile for multipitch, but stiff and painful to break in",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Fits narrow heels",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Versatile all-rounder",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Good for long multipitch",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Painful break-in for some",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Stretch and sizing vary",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most climbers who mention the Katana Lace like it, often as a versatile all-rounder and a long multipitch shoe, and the heel suits narrow feet well; for some it is the only thing that fits their narrow heel. A few call them versatile, even very good all-rounders, and some say it is stiff but still smears, with others finding it perfect for long granite multis one size below approach shoes.",
+    "The break-in can be harsh: a few say the first sessions hurt, with a climber taping their big toes, and a climber dislikes the stiffness for toe hooking. Sizing is mixed, with shoes stretching or fitting differently from older pairs. The P3 rand shredded a climber's heels, and an older pair ripped around the ankle sides. A climber switched to it after Achilles pain from the La Sportiva TC Pro."
+   ],
+   "highlights": [
+    {
+     "text": "only thing that fits their narrow heel",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1xf5zct/shoe_recommendations_for_a_narrow_heel/19rn22a6wjkch/"
+    },
+    {
+     "text": "very good all-rounders",
+     "url": "https://www.reddit.com/r/climbing/comments/1m8zxzg/weekly_question_thread_aka_friday_new_climber/n6798ni/"
+    },
+    {
+     "text": "perfect for long granite multis",
+     "url": "https://www.reddit.com/r/climbing/comments/1m8zxzg/weekly_question_thread_aka_friday_new_climber/n61fhno/"
+    }
+   ]
+  },
+  "la-sportiva-mandala": {
+   "posts": 30,
+   "threads": 27,
+   "at": "2026-11-09",
+   "headline": "Climbers love the heel fit, stiffness and durability, but some find it hard on the toes.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Snug, secure heel",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Stiff and supportive",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Lasts a long time",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Toe or Achilles pain for some",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most climbers like it, and the heel gets the most mention: the best fit for narrowness and depth of heel they have found, snug without much downsizing, and good for wide feet with a shallow heel. Several call it stiffer and more supportive than other shoes they own, including the La Sportiva Skwama, and say it sinks well into small chips on real rock.",
+    "Several say it lasts much longer than their other shoes and has not softened, and someone who hated it at first now says they last forever. Others report problems: toes that hurt, Achilles inflammation after months of wear, a heel cup that slips on heel hooks in sweaty sessions, and an upper that stiffens on long sessions. Some downsize by one and a half to three sizes, and someone found it poor for the sport climbing they do."
+   ],
+   "highlights": [
+    {
+     "text": "narrowness and depth of heel",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1utk7lw/shoe_recommendation_for_really_narrow_heel/ox89npg/"
+    },
+    {
+     "text": "sinks well into small chips",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1x61yg6/why_is_it_that_so_many_highend_soft_shoes_are/pgtnt0c/"
+    },
+    {
+     "text": "they last forever",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1sw5lgx/futura_toe_issues/oid61pw/"
+    },
+    {
+     "text": "Achilles inflammation",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1toami1/issues_with_swkamas_vegan_heel/oo2a2eu/"
+    }
+   ]
+  },
+  "la-sportiva-ondra-comp": {
+   "posts": 24,
+   "threads": 19,
+   "at": "2026-10-25",
+   "headline": "Climbers love the heel fit and comfort; the rubber wears out fast.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Best heel fit for small heels",
+     "n": 6
+    },
+    {
+     "tone": "pos",
+     "text": "A favourite shoe",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Rubber wears quickly",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Dye stains and build quality",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most climbers rate the heel as the best part, with many saying it fits shallow or small heels better than the Scarpa Drago or the La Sportiva Skwama. Several call it their favourite or all-time favourite, and one found it super easy to climb in out of the box.",
+    "Durability is the common complaint. Some say the tread wears down pathetically fast, with a few wearing through the front in months, and a couple mention dye staining their feet or weak build. Sizing is reported as roughly half a size to several sizes down."
+   ],
+   "highlights": [
+    {
+     "text": "wears down pathetically fast",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1uftl00/unparallel_shoes_similar_to_ondra_comps/otvqsr6/"
+    },
+    {
+     "text": "easy to climb in out of the box",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1u3btyu/climbing_shoe_recommendations_for_very_shallow/or4r5n6/"
+    },
+    {
+     "text": "all-time favourite",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1tnrqt1/whats_a_good_upgrade_from_la_sportiva_tarantulaces/oo0ggfy/"
+    }
+   ]
+  },
+  "la-sportiva-otaki": {
+   "posts": 18,
+   "threads": 18,
+   "at": "2026-04-23",
+   "headline": "Comfortable stiff shoe that edges well, though toe hooks are weak",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Stands on tiny footholds",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Comfortable, fits wide feet",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Good all-rounder",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Weak toe hooks",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Hurts at first or runs tight",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most climbers who mention the Otaki like the fit, including some with very wide feet, and call it comfortable and precise. Several rely on the stiffness to stand on pretty much any tiny foothold, and some use it as a daily or trad shoe, with one saying it has worked really well for a very wide midfoot and narrow heel.",
+    "Hooking is the common complaint, with toe hooks described as not great and heel hooks too by one. Sizing hurts when downsized hard: some report pain at first, one needed about four months before wearing them for two hours, and another found a first pair stretched too much. A strap loop ripped on one pair and was repaired free by La Sportiva."
+   ],
+   "highlights": [
+    {
+     "text": "pretty much any tiny foothold",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1str4hw/why_do_we_constantly_want_to_try_new_shoes_when/ohvjegu/"
+    },
+    {
+     "text": "worked really well for a very wide midfoot",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1lhty1x/climbing_shoe_recommendations_wide_feet_small_heel/mz8eyea/"
+    }
+   ]
+  },
+  "la-sportiva-skwama": {
+   "posts": 34,
+   "threads": 28,
+   "at": "2026-10-16",
+   "headline": "Climbers love the wide fit and versatility, but heels tear and break-in hurts.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Favourite all-rounder",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Wide, comfortable toe box",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Heel seams tear",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Heel baggy or digs in",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Painful break-in",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most climbers like it, and many call it their favourite shoe or the best all-rounder they have used, indoors and out. Climbers with wide or flat feet mention the toe box most, and some say these are the most comfortable shoes they've worn. Someone who has owned several pairs would pick the Skwama for life over the Scarpa Instinct VSR.",
+    "The common problems are the heel and the break-in. Many describe a painful first few sessions, and the heel splits opinion: it fits well for some, but is baggy or digs into the Achilles for others. Several say Skwamas tore at the heel after modest mileage or after a resole, while others resole it several times and report rubber that lasted a year and a half. Climbers downsize by about two sizes and expect the leather to stretch, though someone who went down two and a half sizes found it horrible."
+   ],
+   "highlights": [
+    {
+     "text": "best all-rounder",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1udn9cn/scarpa_for_bouldering_and_sport_climbing/otdf0b8/"
+    },
+    {
+     "text": "most comfortable shoes they've worn",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1vx16rl/la_sportiva_skwama_return/p5lysoc/"
+    },
+    {
+     "text": "pick the Skwama for life",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1x5oggh/in_between_3_new_shoes/pgomt1h/"
+    },
+    {
+     "text": "tore at the heel",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1s6zk0i/ripped_the_back_of_lasportiva_solutions/od6e8km/"
+    }
+   ]
+  },
+  "la-sportiva-tarantulace": {
+   "posts": 27,
+   "threads": 25,
+   "at": "2026-10-14",
+   "headline": "Climbers find it comfortable and a good first pair; the toes wear out and it limits harder climbing.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Comfortable first pair",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Toes wear through",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Too neutral for harder climbs",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Works for hard sends too",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most climbers call the Tarantulace comfortable and a solid first pair, and some say it is extremely comfy and wearable all day. A few have sent hard routes in them.",
+    "Durability is mixed. Some got about two years out of a pair, while others wore through the toe or got holes, and a climber says several pairs self-destructed. Some say the leather loosens with time. Some find it a bit too neutral for harder climbing, and one says it edges worse than the La Sportiva TC Pro."
+   ],
+   "highlights": [
+    {
+     "text": "extremely comfy",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1iddu9f/best_all_around_climbing_shoes/m9yj4er/"
+    },
+    {
+     "text": "self-destructed",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1tyekbn/are_my_shoes_supposed_to_do_this/oq2ssfk/"
+    },
+    {
+     "text": "a bit too neutral",
+     "url": "https://www.reddit.com/r/climbing/comments/92wze4/shoes_vs_technique/"
+    }
+   ]
+  },
+  "la-sportiva-tc-pro": {
+   "posts": 36,
+   "threads": 21,
+   "at": "2026-10-13",
+   "headline": "Strong crack and trad shoe that lasts, but heels, ankles and arches can suffer",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great for cracks and trad",
+     "n": 6
+    },
+    {
+     "tone": "pos",
+     "text": "Comfortable all day once broken in",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Durable and resoles well",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Achilles and ankle rubbing",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Arch and foot pain on long routes",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Most climbers who mention the TC Pro rate it for cracks and trad, with some calling it the best crack shoe they've worn and others the correct answer for trad. Many say it is comfortable on long alpine days once broken in, and some say the stiffness helps edging.",
+    "Durability gets good marks, with pairs resoled several times over years, though a pair wore through at the toe the first time in a crack. Fit is the main complaint: the Achilles, ankles and heels take a beating for some, who call them absolute hell on their heels, arch pain shows up on long routes, and wide or flat feet do worse. Break-in takes about 50 pitches by some accounts, and a newer pair is described as much softer and cushier than a 2018 pair."
+   ],
+   "highlights": [
+    {
+     "text": "the best crack shoe they've worn",
+     "url": "https://www.reddit.com/r/tradclimbing/comments/18gs59i/looking_for_new_trad_shoes/kd2igag/"
+    },
+    {
+     "text": "comfortable on long alpine days once broken in",
+     "url": "https://www.reddit.com/r/tradclimbing/comments/18gs59i/looking_for_new_trad_shoes/kd2hyg0/"
+    },
+    {
+     "text": "absolute hell on their heels",
+     "url": "https://www.reddit.com/r/tradclimbing/comments/1j80iky/what_shoes_are_you_using_for_multipitch_climbs/mh25ilr/"
+    },
+    {
+     "text": "softer and cushier",
+     "url": "https://www.reddit.com/r/tradclimbing/comments/1lgcfhq/new_version_of_tc_pros_much_softercomfier_than/"
+    }
+   ]
+  },
+  "petzl-grigri-plus": {
+   "posts": 20,
+   "threads": 11,
+   "at": "2026-04-08",
+   "headline": "Climbers like it for beginners, but the anti-panic handle annoys when lowering.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Good for teaching beginners",
+     "n": 2
+    },
+    {
+     "tone": "pos",
+     "text": "Smooth slack feeding",
+     "n": 2
+    },
+    {
+     "tone": "pos",
+     "text": "Stainless wear plates",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Anti-panic annoying when lowering",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Awkward mode button and small lip",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Climbers who like it call it excellent for beginners, and someone who bought it to teach a sibling says the anti-panic saved them from a possible accident. Some find paying out slack smooth once learned, and some like the top rope and lead modes and the stainless wear plates.",
+    "The anti-panic handle draws most complaints: it is super annoying when lowering, especially with lighter climbers or thicker ropes, and it takes months to get used to. A few say it locked up in the gym or was tricky to lead belay with, and the mode button is hard to press and the lip is small for fast slack."
+   ],
+   "highlights": [
+    {
+     "text": "excellent for beginners",
+     "url": "https://www.reddit.com/r/climbing/comments/6veqn7/is_the_grigri_worth_the_extra_money/dm0s3oy/"
+    },
+    {
+     "text": "the anti-panic saved them from a possible accident",
+     "url": "https://www.reddit.com/r/climbing/comments/6veqn7/is_the_grigri_worth_the_extra_money/dlzzw2m/"
+    },
+    {
+     "text": "super annoying",
+     "url": "https://www.reddit.com/r/climbergirls/comments/1sehaib/abd_recommendation_for_a_beginner/oeqo6jy/"
+    }
+   ]
+  },
+  "petzl-neox": {
+   "posts": 27,
+   "threads": 11,
+   "at": "2026-10-21",
+   "headline": "Climbers love the smooth slack feeding; the clicking wheel and occasional lockups are the complaints.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Very smooth slack feeding",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Feels like a tube device",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Clicking wheel",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Can lock when feeding slack",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Weaker for multipitch and access",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most climbers rate the NEOX for smooth slack feeding and lead belaying, often saying it feels like a tube device and that it feeds out slack like butter. Several prefer it to the Petzl GRIGRI, especially on thick ropes. One says it feeds slack even better than an ATC.",
+    "The wheel makes an annoying clicking sound when top-rope belaying, and some climbers find the device can lock when slack is fed fast or on a thick rope. It is also seen as weaker for multipitch and rope access."
+   ],
+   "highlights": [
+    {
+     "text": "feeds out slack like butter",
+     "url": "https://www.reddit.com/r/climbergirls/comments/1xafkm4/neox_vs_grigri/phtdah6/"
+    },
+    {
+     "text": "annoying clicking sound",
+     "url": "https://www.reddit.com/r/climbergirls/comments/1sehaib/abd_recommendation_for_a_beginner/oesoz2b/"
+    },
+    {
+     "text": "feeds slack even better than an ATC",
+     "url": "https://www.reddit.com/r/climbing/comments/1d7l3va/reviews_of_the_petzl_neox_are_coming_in/laujuzq/"
+    }
+   ]
+  },
+  "scarpa-drago": {
+   "posts": 38,
+   "threads": 32,
+   "at": "2026-10-17",
+   "headline": "Soft, sensitive and great at smearing, but it wears out fast and lacks support",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Soft, sensitive, smears well",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Molds to the foot",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Wears out fast",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Narrow or painful for some feet",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Little support on tiny edges",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most climbers who mention the Drago love how soft and sensitive it is, and many call it a top smearing shoe; one says it smears like glue. Some say it molds around the foot after a short break-in, and a few picked it as a first gym shoe, with one saying it now fits like a sock.",
+    "Durability is the common complaint: pairs are reported lasting from about three months to nine, and heavier or harder climbing wears them faster, with one saying they are for a good time, not a long time. Fit divides opinion, with some finding it too narrow or painful, others fitting wide feet after downsizing, and thin feet finding too much volume. Soft means little support, so some want a stiffer shoe for micro footholds, and one found it wore out faster than the La Sportiva Skwama."
+   ],
+   "highlights": [
+    {
+     "text": "smears like glue",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1wajqma/la_sportiva_solution_comp_or_scarpa_drago/p8jfhj4/"
+    },
+    {
+     "text": "fits like a sock",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1upw0a6/la_sportiva_solution_or_drago_as_a_first_shoe/ow42hwu/"
+    },
+    {
+     "text": "for a good time, not a long time",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1vjy7nf/it_finally_happened/p2z1icw/"
+    }
+   ]
+  },
+  "scarpa-instinct-vs": {
+   "posts": 34,
+   "threads": 34,
+   "at": "2026-10-26",
+   "headline": "Climbers like it for edging and everyday use, but the heel is baggy and break-in hurts.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great for edging",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Works as an everyday shoe",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Baggy heel",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Painful break-in",
+     "n": 5
+    }
+   ],
+   "paras": [
+    "Most climbers like it, and they like it for edging and stiffness: someone calls it way stiffer than softer shoes and great for edging, and others trust it on tiny edges. Several use it as an everyday gym shoe or as an all-rounder, saying it works well enough for everything, and some call it their favourite.",
+    "The heel is the main complaint, and several say it is loose or baggy, and the heel is super baggy even for someone who settled on it; after a year someone could see it deform on lateral heel hooks. A brutal break-in is common, especially on the toe knuckle, though many say it is great once broken in and some report years of use. Someone who climbs a lot of volume finds it wears out quickly, and some wide-footed climbers still get bruised or sore toes."
+   ],
+   "highlights": [
+    {
+     "text": "great for edging",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1orw2jn/more_supportive_shoes_than_dragos/nnt0j9o/"
+    },
+    {
+     "text": "works well enough for everything",
+     "url": "https://www.reddit.com/r/climbing/comments/1usoj03/weekly_question_thread_aka_friday_new_climber/oxjmy84/"
+    },
+    {
+     "text": "brutal break-in",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1sjsrqh/help_me_decide_my_next_shoe/ofu5w6a/"
+    },
+    {
+     "text": "heel is super baggy",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1ttb9fx/i_had_my_cinderella_moment/op1igvg/"
+    }
+   ]
+  },
+  "tenaya-indalo": {
+   "posts": 29,
+   "threads": 26,
+   "at": "2026-07-22",
+   "headline": "Climbers find it comfortable and precise; heel room and rubber grip are the common complaints.",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Comfortable for a performance shoe",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Fits narrow heels",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Dead space in the heel",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Rubber less sticky",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Painful when downsized",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most climbers call the Indalo comfortable for a performance shoe, and one says insanely comfortable. Some say it suits narrow or low-volume feet, some like its toe hooking, and one calls it an edging machine.",
+    "Opinions on the heel split: some say it fits narrow heels perfectly, while others find too much heel room and air pockets. A couple find the rubber less sticky or slippery on indoor volumes. Downsizing hurts for some, and a wide-footed climber found it fit badly."
+   ],
+   "highlights": [
+    {
+     "text": "insanely comfortable",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1n3jbm9/do_we_have_any_more_info_on_the_tenaya_arumas/nbfiqmj/"
+    },
+    {
+     "text": "too much heel room",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1swppfh/skwama_alternative/oihl8n5/"
+    },
+    {
+     "text": "an edging machine",
+     "url": "https://www.reddit.com/r/climbingshoes/comments/1rge06e/remora_pro_lv_or_tenaya_indalo/oafjp64/"
+    }
+   ]
+  }
  }
 }

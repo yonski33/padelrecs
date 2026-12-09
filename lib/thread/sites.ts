@@ -5,13 +5,13 @@
 /** THE go-live flags, per site (owner 2026-11-19): true = Thread is the default look on the normal addresses and
  *  ?look=classic shows the current live pages; false = the live pages are the default and ?look=thread previews Thread.
  *  Roll a site back by setting it to false. */
-export const THREAD_DEFAULTS: Record<string, boolean> = { padel: true, pickleball: true, stackrecs: true, skin: true, discgolf: true, audio: true, simracing: true, tennis: true, laptop: true, coffee: true, running: true, keyboard: true, monitor: true, camera: true, sleep: true, fragrance: true };
+export const THREAD_DEFAULTS: Record<string, boolean> = { padel: true, pickleball: true, stackrecs: true, skin: true, discgolf: true, audio: true, simracing: true, tennis: true, laptop: true, coffee: true, running: true, keyboard: true, monitor: true, camera: true, sleep: true, fragrance: true, climbing: true };
 export const threadDefaultFor = (nicheId: string) => THREAD_DEFAULTS[nicheId] ?? false;
 /** PadelRecs (the pilot), PickleballRecs (owner 2026-11-19: next after padel), StackRecs (Build + Grow pilot, owner
  *  2026-11-19), which is built on the Thread pages from the start, SkinRecs and DiscGolfRecs (owner 2026-11-20), AudioRecs
  *  (owner design handoff 2026-11-21). */
 export const threadSite = (nicheId: string) => nicheId === "padel" || nicheId === "pickleball" || nicheId === "stackrecs" || nicheId === "skin"
-  || nicheId === "discgolf" || nicheId === "audio" || nicheId === "simracing" || nicheId === "tennis" || nicheId === "laptop" || nicheId === "coffee" || nicheId === "running" || nicheId === "keyboard" || nicheId === "monitor" || nicheId === "camera" || nicheId === "sleep" || nicheId === "fragrance";
+  || nicheId === "discgolf" || nicheId === "audio" || nicheId === "simracing" || nicheId === "tennis" || nicheId === "laptop" || nicheId === "coffee" || nicheId === "running" || nicheId === "keyboard" || nicheId === "monitor" || nicheId === "camera" || nicheId === "sleep" || nicheId === "fragrance" || nicheId === "climbing";
 /** Thread addresses that moved (a 301 from the old one, next.config.ts redirects): the sore-arms ranking is named for tennis
  *  elbow (owner 2026-11-19). */
 /** The tennis elbow ranking's slug: the ranking, the elbow guide's picks and links, and the home's Top picks all read it. */
@@ -44,7 +44,8 @@ export const SHORT_LIST_HOME: Record<string, Record<string, string>> = {
 // SleepRecs (owner 2026-12-09, the redesign port): the same; needs 0028 + 0030 on sleeprecs first.
 // FragranceRecs (2026-12-10, the redesign port): the same; needs 0028 + 0030 on fragrancerecs first.
 // LaptopRecs (2026-12-09, onto the monitor/keyboard setup): the same; needs 0028 + 0030 on laptoprecs first.
-export const ACCOUNT_SITES = ["padel", "pickleball", "skin", "discgolf", "running", "keyboard", "monitor", "coffee", "camera", "laptop", "sleep", "fragrance"];
+// ClimbingRecs (2026-12-09, the redesign port): the same; needs 0028 + 0030 on climbingrecs first.
+export const ACCOUNT_SITES = ["padel", "pickleball", "skin", "discgolf", "running", "keyboard", "monitor", "coffee", "camera", "laptop", "sleep", "fragrance", "climbing"];
 /** Member stories (owner 2026-11-20): a PadelRecs pilot, ended 2026-12-05 when padel got Discussions (the forum shows the same
  *  stories rows; /stories redirects there, lib/thread/look.ts forumMove). No site has the stories pages now. */
 export const storiesSite = (_nicheId: string) => false;
@@ -71,11 +72,12 @@ export const accountSite = (nicheId: string) => ACCOUNT_SITES.includes(nicheId);
 // CameraRecs (owner 2026-12-04): the same; needs 0025, 0031-0033, 0035, 0038, 0042-0046 on camerarecs.
 // SleepRecs (owner 2026-12-09): the same; needs 0021-0046 on sleeprecs (it tracks 0000-0020 only).
 // FragranceRecs (2026-12-10): the same; needs 0021-0046 on fragrancerecs (it tracks 0000-0020 only).
+// ClimbingRecs (2026-12-09, the redesign port): the same; needs 0021-0046 on climbingrecs.
 // CoffeeRecs (owner 2026-12-04): Discussions as on MonitorRecs; see the migration list in the PR.
 // PadelRecs (owner 2026-12-05): Discussions as on PickleballRecs; needs 0042-0046 on padelrecs (0025, 0031-0038 already there).
 // The forum shares the stories table, so the member-stories pages move to /discussions (storiesSite off, look.ts redirect).
 // LaptopRecs (2026-12-09): Discussions as on MonitorRecs; needs 0029-0046 on laptoprecs (it stops at 0028).
-export const FORUM_SITES = ["padel", "pickleball", "skin", "discgolf", "audio", "running", "keyboard", "simracing", "tennis", "monitor", "coffee", "camera", "laptop", "sleep", "fragrance"];
+export const FORUM_SITES = ["padel", "pickleball", "skin", "discgolf", "audio", "running", "keyboard", "simracing", "tennis", "monitor", "coffee", "camera", "laptop", "sleep", "fragrance", "climbing"];
 export const forumSite = (nicheId: string) => FORUM_SITES.includes(nicheId);
 /** Forum sites whose product pages use the community page (app/thread/community-paddle-body.tsx). PickleballRecs went back
  *  to the PadelRecs-style v13 page on 2026-12-04 (owner), SkinRecs, DiscGolfRecs and AudioRecs the same day, RunningRecs once its creator reviews landed (#886), CoffeeRecs on 2026-12-05 once its creator cards (#900) and page text (#903) landed, KeyboardRecs once its creator cards and page text landed (2026-12-08), all keeping their discussion: re-add it here to bring the community page back. */
@@ -84,7 +86,7 @@ export const forumSite = (nicheId: string) => FORUM_SITES.includes(nicheId);
 // SleepRecs (2026-12-09, the redesign port): the v13 page from the start (5+ cards), the thin template under that, discussion kept.
 // CameraRecs (2026-12-09): the v13 page once its creator cards and page text (tldrs.json, reviewer-wrapups.json) are in.
 // LaptopRecs (2026-12-09): the same, with its creator cards and page text in; Discussions and COMMUNITY_PAGE_OFF go together.
-export const COMMUNITY_PAGE_OFF = ["padel", "pickleball", "skin", "discgolf", "audio", "running", "coffee", "simracing", "tennis", "monitor", "keyboard", "laptop", "camera", "sleep", "fragrance"];
+export const COMMUNITY_PAGE_OFF = ["padel", "pickleball", "skin", "discgolf", "audio", "running", "coffee", "simracing", "tennis", "monitor", "keyboard", "laptop", "camera", "sleep", "fragrance", "climbing"];
 export const communityPageOn = (nicheId: string) => forumSite(nicheId) && !COMMUNITY_PAGE_OFF.includes(nicheId);
 /** Each Thread site's quick match, as its home shows it: "engine" = level · style · arm (app/thread/live/lists.tsx MatchBox,
  *  with the site's own styles and arm words), "skin" = skin type · goal · sensitive (live/skin-match.tsx). A site not listed
@@ -95,17 +97,18 @@ export const communityPageOn = (nicheId: string) => forumSite(nicheId) && !COMMU
 /** "camera" = what you shoot · sensor size · swap lenses (lib/camera-match.ts, app/thread/live/camera-match.tsx). */
 /** "sleep" = sleep position · what you want · shared bed (lib/sleep-match.ts, app/thread/live/sleep-match.tsx). */
 /** "fragrance" = what you wear it for · season · lasts all day (lib/fragrance-match.ts, app/thread/live/fragrance-match.tsx). */
+/** "climbing" = what you climb · level · comfort first (lib/climbing-match.ts, app/thread/live/climbing-match.tsx). */
 /** "keyboard" = what you use it for · size · wireless (lib/keyboard-match.ts, app/thread/live/keyboard-match.tsx). */
 /** "running" = run type · surface · feel, plus Stable (lib/running-match.ts, app/thread/live/running-match.tsx). */
-export const QUICK_MATCH: Record<string, "engine" | "skin" | "laptop" | "coffee" | "running" | "keyboard" | "monitor" | "camera" | "sleep" | "fragrance"> = { padel: "engine", pickleball: "engine", discgolf: "engine", skin: "skin", tennis: "engine", laptop: "laptop",
-  coffee: "coffee", running: "running", keyboard: "keyboard", monitor: "monitor", camera: "camera", sleep: "sleep", fragrance: "fragrance" };
+export const QUICK_MATCH: Record<string, "engine" | "skin" | "laptop" | "coffee" | "running" | "keyboard" | "monitor" | "camera" | "sleep" | "fragrance" | "climbing"> = { padel: "engine", pickleball: "engine", discgolf: "engine", skin: "skin", tennis: "engine", laptop: "laptop",
+  coffee: "coffee", running: "running", keyboard: "keyboard", monitor: "monitor", camera: "camera", sleep: "sleep", fragrance: "fragrance", climbing: "climbing" };
 export const quickMatchFor = (nicheId: string) => QUICK_MATCH[nicheId] ?? null;
 /** The PadelRecs v3 pages (home, catalogue, product page, compare, rankings; owner 2026-11-21) and the sites rolled onto them
  *  (V3-ROLLOUT-BRIEF: AudioRecs first). No score anywhere on these. */
 // LaptopRecs (owner 2026-11-24: "change laptop ... to the new design", PickleballRecs as the default copy).
 // CoffeeRecs (owner 2026-11-28: coffee is the next fully built site, the same path as pickleball, skin and disc golf).
 // RunningRecs (owner 2026-12-03: the sites that never had a redesign move onto the PickleballRecs template).
-export const V3_SITES = ["padel", "audio", "simracing", "tennis", "pickleball", "discgolf", "skin", "laptop", "coffee", "running", "keyboard", "monitor", "camera", "sleep", "fragrance"];
+export const V3_SITES = ["padel", "audio", "simracing", "tennis", "pickleball", "discgolf", "skin", "laptop", "coffee", "running", "keyboard", "monitor", "camera", "sleep", "fragrance", "climbing"];
 export const v3Site = (nicheId: string) => V3_SITES.includes(nicheId);
 
 /** The v3 home's two community sections, per site (owner 2026-11-22). "Just in" only where model years are real (padel,
@@ -133,6 +136,7 @@ const QUESTION_WORDS: Record<string, { one: string; many: string; page: string }
   camera: { one: "camera", many: "cameras", page: "camera" },
   sleep: { one: "product", many: "sleep products", page: "product" },
   fragrance: { one: "fragrance", many: "fragrances", page: "fragrance" },
+  climbing: { one: "product", many: "climbing gear", page: "product" },
   running: { one: "shoe", many: "running shoes", page: "shoe" },
 };
 export const questionWords = (nicheId: string) => QUESTION_WORDS[nicheId] ?? QUESTION_WORDS.padel!;
@@ -140,7 +144,7 @@ export const questionWords = (nicheId: string) => QUESTION_WORDS[nicheId] ?? QUE
 /** The sites whose schema has comments.post_type (drizzle/0035): they save a post's Question or Tip and show it as its flair
  *  (owner OK 2026-11-22). Add a site here once 0035 has run on its schema; until then it keeps the words rule (sim racing,
  *  skin and audio for now). */
-const POST_TYPE_SITES = ["padel", "pickleball", "tennis", "discgolf", "skin", "keyboard", "monitor", "coffee", "camera", "laptop", "sleep", "fragrance"];
+const POST_TYPE_SITES = ["padel", "pickleball", "tennis", "discgolf", "skin", "keyboard", "monitor", "coffee", "camera", "laptop", "sleep", "fragrance", "climbing"];
 export const postTypeSite = (nicheId: string) => POST_TYPE_SITES.includes(nicheId);
 
 /** "From around the web" v2 on the racket page (owner mock 2026-11-22, app/thread/live/web-v2.tsx): source tabs, video
@@ -173,14 +177,14 @@ export const creatorPageFor = (nicheId: string, slug: string) => CREATOR_PAGE_SI
 // CoffeeRecs (2026-11-28): on from the port; a product shows the creator page once its cards are in coffeerecs.creator_reviews.
 // AudioRecs (2026-11-28, wave 1): a product shows the creator page once it has 3+ cards in audiorecs.creator_reviews; every
 // other product keeps today's v3 page (no thin template and no creators home until the wave is in).
-export const CREATOR_PAGE: Record<string, boolean> = { pickleball: true, skin: true, padel: true, laptop: true, discgolf: true, coffee: true, audio: true, running: true, keyboard: true, monitor: true, camera: true , simracing: true, tennis: true, sleep: true, fragrance: true };
+export const CREATOR_PAGE: Record<string, boolean> = { pickleball: true, skin: true, padel: true, laptop: true, discgolf: true, coffee: true, audio: true, running: true, keyboard: true, monitor: true, camera: true , simracing: true, tennis: true, sleep: true, fragrance: true, climbing: true };
 export const creatorPageOn = (nicheId: string) => CREATOR_PAGE[nicheId] ?? false;
 /** The creators home at "/" (app/thread/creators-home-body.tsx), apart from the product page switch: SkinRecs (owner "Yes,
  *  Skin next" 2026-11-23) moves its product pages first and keeps its own home for now. PadelRecs (owner 2026-11-24: "we can
  *  use pickleball from now on as the default copy for the sites"): false brings back padel's v3 home. */
 // SkinRecs (2026-11-26, PM brief: the whole site onto the PickleballRecs template, its own soft look): false brings back its v3 home.
 // RunningRecs (2026-12-03): the community home, as PickleballRecs and SkinRecs.
-export const CREATOR_HOME: Record<string, boolean> = { pickleball: true, padel: true, laptop: true, skin: true, coffee: true, running: true, keyboard: true, monitor: true, camera: true, audio: true, discgolf: true , simracing: true, tennis: true, sleep: true, fragrance: true };
+export const CREATOR_HOME: Record<string, boolean> = { pickleball: true, padel: true, laptop: true, skin: true, coffee: true, running: true, keyboard: true, monitor: true, camera: true, audio: true, discgolf: true , simracing: true, tennis: true, sleep: true, fragrance: true, climbing: true };
 export const creatorHomeOn = (nicheId: string) => creatorPageOn(nicheId) && (CREATOR_HOME[nicheId] ?? false);
 export const CREATOR_MIN_REVIEWS = 3;
 /** Creator (reviewer) pages at /creators and /creators/<slug> (owner 2026-11-27, PickleballRecs pilot): one per creator with
@@ -196,7 +200,7 @@ export const consensusBlocksOn = (nicheId: string) => CONSENSUS_BLOCKS[nicheId] 
 /** Paddle page v13 (owner handoff 2026-11-28, "yes lets do it on pickaball"): one "What everyone says" card (the short
  *  version, what they agree on, often compared to, at a glance), then "One by one" and "Community". Only products with
  *  PADDLE_V13_MIN or more reviews; thinner ones keep the current layout. false brings the current layout back everywhere. */
-export const PADDLE_V13: Record<string, boolean> = { pickleball: true, padel: true, skin: true, audio: true, discgolf: true, running: true, coffee: true , simracing: true, tennis: true, monitor: true, keyboard: true, laptop: true, camera: true, sleep: true, fragrance: true };
+export const PADDLE_V13: Record<string, boolean> = { pickleball: true, padel: true, skin: true, audio: true, discgolf: true, running: true, coffee: true , simracing: true, tennis: true, monitor: true, keyboard: true, laptop: true, camera: true, sleep: true, fragrance: true, climbing: true };
 export const PADDLE_V13_MIN = 5;
 export const paddleV13On = (nicheId: string, reviews: number) => (PADDLE_V13[nicheId] ?? false) && reviews >= PADDLE_V13_MIN;
 /** The "energy" paddle page pilot (owner 2026-11-29, app/thread/energy-page.tsx): these slugs get the bolder layout, the
@@ -220,7 +224,7 @@ export const energyOn = (nicheId: string, slug: string) => (ENERGY_ALL[nicheId] 
 // DiscGolfRecs and SkinRecs (owner 2026-11-27): every live product on the new design too.
 // CoffeeRecs (2026-11-28, the same as disc golf and skin): every live product on the new design.
 // RunningRecs (2026-12-03): every live shoe on the new design; no creator cards yet, so every page is thin until they come.
-export const THIN_CREATOR_PAGE: Record<string, boolean> = { pickleball: true, padel: true, discgolf: true, skin: true, coffee: true, running: true, keyboard: true, monitor: true, camera: true , simracing: true, tennis: true, laptop: true, sleep: true, fragrance: true };
+export const THIN_CREATOR_PAGE: Record<string, boolean> = { pickleball: true, padel: true, discgolf: true, skin: true, coffee: true, running: true, keyboard: true, monitor: true, camera: true , simracing: true, tennis: true, laptop: true, sleep: true, fragrance: true, climbing: true };
 export const thinCreatorPageOn = (nicheId: string) => creatorPageOn(nicheId) && (THIN_CREATOR_PAGE[nicheId] ?? false);
 /** Creator pages on a site that is not a Thread site (LaptopRecs, 2026-11-24): proxy.ts serves its product addresses for the
  *  products in db/creators/<site>-pages.json from app/thread/creator-product/[slug], which shows the creator page when the
@@ -253,5 +257,6 @@ export const creatorPlainSite = (nicheId: string) => CREATOR_PLAIN_SITES.include
 // CameraRecs (2026-12-09, PM brief "move camera onto v4"): the non-sport home (By category tiles), its blue accent (.th-ca).
 // KeyboardRecs (PM 2026-12-09, owner: every converted site on the PickleballRecs v4 look): the non-sport home with type tiles.
 // MonitorRecs (PM for the owner, 2026-12-09): the non-sport home with type tiles, its violet accent.
-export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio", "discgolf", "simracing", "tennis", "keyboard", "laptop", "camera", "monitor", "sleep", "fragrance"];
+// ClimbingRecs (2026-12-09, the redesign port): straight onto v4 with the sport home, petrol ink and rope-orange accent.
+export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio", "discgolf", "simracing", "tennis", "keyboard", "laptop", "camera", "monitor", "sleep", "fragrance", "climbing"];
 export const v4Site = (id: string) => V4_SITES.includes(id);

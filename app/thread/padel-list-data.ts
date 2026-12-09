@@ -119,6 +119,19 @@ async function cameraWires(ctx: NonNullable<Awaited<ReturnType<typeof threadRows
   }
   return ctx.data.listed.filter(r => ids.has(r.id)).map(r => cameraWire({ id: r.id, category: r.shape, balance: r.balance, core: r.core, opinions: ops.get(r.id) ?? [] }));
 }
+/** ClimbingRecs (2026-12-09, the redesign port): CameraRecs' rules, with its Type as `feel` (climbingRows) and its inputs
+ *  (lib/climbing-wire.ts) from tags and the catalogue's Type column. */
+const CL = niche.id === "climbing";
+async function climbingWires(ctx: NonNullable<Awaited<ReturnType<typeof threadRows>>["ctx"]>, ids: Set<string>) {
+  const { climbingWire } = await import("../../lib/climbing-wire");
+  const ops = new Map<string, { tags: string[]; sentiment: "positive" | "mixed" | "negative" | null }[]>();
+  for (const x of [...ctx.data.reviews, ...ctx.data.external] as { racketId: string; tags?: string[] | null; sentiment?: string | null; rating?: number }[]) {
+    const sentiment = x.sentiment === "positive" || x.sentiment === "mixed" || x.sentiment === "negative" ? x.sentiment
+      : x.rating != null ? (x.rating >= 4 ? "positive" : x.rating === 3 ? "mixed" : "negative") : null;
+    const list = ops.get(x.racketId) ?? []; list.push({ tags: x.tags ?? [], sentiment }); ops.set(x.racketId, list);
+  }
+  return ctx.data.listed.filter(r => ids.has(r.id)).map(r => climbingWire({ id: r.id, category: r.shape, balance: r.balance, opinions: ops.get(r.id) ?? [] }));
+}
 async function monitorWires(ctx: NonNullable<Awaited<ReturnType<typeof threadRows>>["ctx"]>, ids: Set<string>) {
   const { monitorWire } = await import("../../lib/monitor-wire");
   const ops = new Map<string, { tags: string[]; sentiment: "positive" | "mixed" | "negative" | null }[]>();
@@ -169,10 +182,10 @@ export const padelListData = cache(async () => {
   // LaptopRecs lists unreviewed current models too, so its join dates come from every visible laptop.
   const listed = new Map(((LT ? ctx?.data.rackets : ctx?.data.listed) ?? []).map(x => [x.id, x]));
   const added = Object.fromEntries(rows.map(r => [r.id, listed.get(r.id)?.createdAt ?? ""]));
-  const bySlug = new Map(rows.map(r => [r.slug, r.id])), curated = AUDIO || SR || TN || DG || SKIN || LT || CF || RN || KB || MN || CA || SL || FR ? [] : curatedOrder().flatMap(s => bySlug.get(s) ?? []);
+  const bySlug = new Map(rows.map(r => [r.slug, r.id])), curated = AUDIO || SR || TN || DG || SKIN || LT || CF || RN || KB || MN || CA || SL || FR || CL ? [] : curatedOrder().flatMap(s => bySlug.get(s) ?? []);
   // The home's pool (lib/thread/home-order.ts): this season's models with 10+ opinions, one per model.
   // AudioRecs has no model years (niche.productYears false), so its home lists every pair with reviews.
-  const season = AUDIO || DG || SKIN || LT || CF || RN || KB || MN || CA || SL || FR ? undefined : seasonIds(rows.flatMap(r => { const p = listed.get(r.id); return p ? [{ id: r.id, family: modelFamily(p), year: r.year, opinions: r.pos + r.mix + r.neg }] : []; }),
+  const season = AUDIO || DG || SKIN || LT || CF || RN || KB || MN || CA || SL || FR || CL ? undefined : seasonIds(rows.flatMap(r => { const p = listed.get(r.id); return p ? [{ id: r.id, family: modelFamily(p), year: r.year, opinions: r.pos + r.mix + r.neg }] : []; }),
     new Date().getUTCFullYear());
   const au = AUDIO && ctx ? audioOf(ctx) : null;
   const wire = au ? rows.flatMap(r => au.wire.get(r.id) ?? []) : undefined;
@@ -186,5 +199,6 @@ export const padelListData = cache(async () => {
   const camera = CA ? ctx ? await cameraWires(ctx, ids) : [] : undefined;
   const sleep = SL ? ctx ? await sleepWires(ctx, ids) : [] : undefined;
   const fragrance = FR ? ctx ? await fragranceWires(ctx, ids) : [] : undefined;
-  return { rows, brands, pills, added, curated, season, ...(wire ? { wire } : {}), ...(skin ? { skin } : {}), ...(laptop ? { laptop } : {}), ...(coffee ? { coffee } : {}), ...(running ? { running } : {}), ...(keyboard ? { keyboard } : {}), ...(monitor ? { monitor } : {}), ...(camera ? { camera } : {}), ...(sleep ? { sleep } : {}), ...(fragrance ? { fragrance } : {}) };
+  const climbing = CL ? ctx ? await climbingWires(ctx, ids) : [] : undefined;
+  return { rows, brands, pills, added, curated, season, ...(wire ? { wire } : {}), ...(skin ? { skin } : {}), ...(laptop ? { laptop } : {}), ...(coffee ? { coffee } : {}), ...(running ? { running } : {}), ...(keyboard ? { keyboard } : {}), ...(monitor ? { monitor } : {}), ...(camera ? { camera } : {}), ...(sleep ? { sleep } : {}), ...(fragrance ? { fragrance } : {}), ...(climbing ? { climbing } : {}) };
 });

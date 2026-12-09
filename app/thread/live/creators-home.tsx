@@ -37,6 +37,8 @@ import { useSleepListMatch } from "./sleep-match";
 import type { SleepWire } from "../../../lib/sleep-match";
 import { useFragranceListMatch } from "./fragrance-match";
 import type { FragranceWire } from "../../../lib/fragrance-match";
+import { useClimbingListMatch } from "./climbing-match";
+import type { ClimbingWire } from "../../../lib/climbing-match";
 import { useRunningListMatch } from "./running-match";
 import type { RunningWire } from "../../../lib/running-match";
 import type { SkinWire } from "../../skin/rank";
@@ -176,7 +178,15 @@ const FRAGRANCE_HOME: HomeSite = { community: true, title: "Find your fragrance"
     <rect x="24" y="22" width="36" height="32" rx="7" fill="#fff"/><path d="M36 22v-6h12v6"/><rect x="33" y="5" width="18" height="11" rx="2" fill="#fff"/>
     <path d="M32 34h20M70 8 l3 -4 M74 16 l4 -2"/></svg>,
   rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="7" y="12" width="16" height="14" rx="3"/><path d="M12 12V9h6v3"/><rect x="10.5" y="3.5" width="9" height="5.5" rx="1"/></svg> };
-const HOME_SITES: Record<string, HomeSite> = { pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, audio: AUDIO_HOME, discgolf: DISCGOLF_HOME, simracing: SIMRACING_HOME, tennis: TENNIS_HOME, running: RUNNING_HOME, keyboard: KEYBOARD_HOME, monitor: MONITOR_HOME, camera: CAMERA_HOME, sleep: SLEEP_HOME, fragrance: FRAGRANCE_HOME };
+/** ClimbingRecs (2026-12-09, the redesign port, onto the creators home with v4): a carabiner in the same line style;
+ *  Category and Type (shoe closure, rope rating, belay device type) in place of Shape and Feel. */
+const CLIMBING_HOME: HomeSite = { community: true, title: "Find your climbing gear", line: "Real opinions, votes, and comments on popular climbing shoes, harnesses, belay devices and crash pads.", one: "product", many: "products",
+  groups: [["shape", "Category", ["Climbing shoe", "Harness", "Belay device", "Rope", "Chalk bag", "Crash pad"]],
+    ["feel", "Type", ["Velcro / strap", "Lace", "Slipper", "Single", "Half or twin", "Assisted braking", "Tube & figure 8"]]],
+  art: <svg className="tch-art" width="70" height="80" viewBox="0 0 70 80" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M22 10c8-6 22-4 26 6l8 36c2 12-6 22-18 22s-20-8-20-20L14 22c-1-5 3-9 8-12Z" fill="#fff"/><path d="M18 24l14-6M34 18v10"/><path d="M58 6 l4 -4 M63 15 l6 -2"/></svg>,
+  rowIcon: <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 4c4-2 9-1 10 3l3 13c1 5-2 8-7 8s-8-3-8-7L6 9c0-2 2-4 4-5Z"/><path d="M8 10l6-3"/></svg> };
+const HOME_SITES: Record<string, HomeSite> = { climbing: CLIMBING_HOME, pickleball: PICKLEBALL_HOME, padel: PADEL_HOME, laptop: LAPTOP_HOME, skin: SKIN_HOME, coffee: COFFEE_HOME, audio: AUDIO_HOME, discgolf: DISCGOLF_HOME, simracing: SIMRACING_HOME, tennis: TENNIS_HOME, running: RUNNING_HOME, keyboard: KEYBOARD_HOME, monitor: MONITOR_HOME, camera: CAMERA_HOME, sleep: SLEEP_HOME, fragrance: FRAGRANCE_HOME };
 const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 
 /** One row's extra data from the server: its praise pill, where it links, its lowest price (lib/thread/creator-home.ts). The
@@ -184,7 +194,7 @@ const HS = HOME_SITES[niche.id] ?? PICKLEBALL_HOME;
 import type { RowExtra as HomeExtra } from "../../../lib/thread/creator-home";
 export type { HomeExtra };
 
-export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, after, side, before, said = 0, laptop, skin, coffee, audio, running, keyboard, monitor, camera, sleep, fragrance }: {
+export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, after, side, before, said = 0, laptop, skin, coffee, audio, running, keyboard, monitor, camera, sleep, fragrance, climbing }: {
   rows: ThreadRow[]; extra: Record<string, HomeExtra>; curated: string[]; added: Record<string, string>;
   /** "247 reviews summarised". */ total: string; brands: string[]; after: ReactNode; side: ReactNode;
   /** v4 (owner mock "PickleballRecs Home v4", 2026-12-05): Top picks between the quick match and the list. */ before?: ReactNode;
@@ -199,8 +209,9 @@ export function CreatorsHomeTop({ rows, extra, curated, added, total, brands, af
   /** CameraRecs: its quick match inputs (live/camera-match.tsx, I shoot · Sensor · Swap lenses). */ camera?: CameraWire[];
   /** SleepRecs: its quick match inputs (live/sleep-match.tsx, I sleep on my · I want · Shared bed). */ sleep?: SleepWire[];
   /** FragranceRecs: its quick match inputs (live/fragrance-match.tsx, I wear it for · Season · Lasts all day). */ fragrance?: FragranceWire[];
+  /** ClimbingRecs: its quick match inputs (live/climbing-match.tsx, I climb · Level · Comfort first). */ climbing?: ClimbingWire[];
 }) {
-  const laptopMatch = useLaptopListMatch(laptop), skinMatch = useSkinListMatch(skin), coffeeMatch = useCoffeeListMatch(coffee), audioMatch = useAudioListMatch(audio), runningMatch = useRunningListMatch(running), keyboardMatch = useKeyboardListMatch(keyboard), monitorMatch = useMonitorListMatch(monitor), cameraMatch = useCameraListMatch(camera), sleepMatch = useSleepListMatch(sleep), fragranceMatch = useFragranceListMatch(fragrance), match = laptopMatch ?? skinMatch ?? coffeeMatch ?? audioMatch ?? runningMatch ?? keyboardMatch ?? monitorMatch ?? cameraMatch ?? sleepMatch ?? fragranceMatch;
+  const laptopMatch = useLaptopListMatch(laptop), skinMatch = useSkinListMatch(skin), coffeeMatch = useCoffeeListMatch(coffee), audioMatch = useAudioListMatch(audio), runningMatch = useRunningListMatch(running), keyboardMatch = useKeyboardListMatch(keyboard), monitorMatch = useMonitorListMatch(monitor), cameraMatch = useCameraListMatch(camera), sleepMatch = useSleepListMatch(sleep), fragranceMatch = useFragranceListMatch(fragrance), climbingMatch = useClimbingListMatch(climbing), match = laptopMatch ?? skinMatch ?? coffeeMatch ?? audioMatch ?? runningMatch ?? keyboardMatch ?? monitorMatch ?? cameraMatch ?? sleepMatch ?? fragranceMatch ?? climbingMatch;
   const l = useRacketList({ rows, curated, added, home: true, match }), { list, pcts, mine, picks, setPicks, f, toggle, chips, clearAll, pool, pass, test } = l;
   // A site's own match has no arm box (the padel-style picks are not shown there).
   const arm = !match && picks.arm;
