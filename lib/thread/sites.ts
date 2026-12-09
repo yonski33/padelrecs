@@ -75,8 +75,9 @@ export const forumSite = (nicheId: string) => FORUM_SITES.includes(nicheId);
 // PadelRecs (2026-12-05): Discussions on (#917) but racket pages stay on the v13 page, as PickleballRecs.
 // MonitorRecs (owner OK 2026-12-08): the v13 page once its creator cards land, discussion kept.
 // SleepRecs (2026-12-09, the redesign port): the v13 page from the start (5+ cards), the thin template under that, discussion kept.
+// CameraRecs (2026-12-09): the v13 page once its creator cards and page text (tldrs.json, reviewer-wrapups.json) are in.
 // LaptopRecs (2026-12-09): the same, with its creator cards and page text in; Discussions and COMMUNITY_PAGE_OFF go together.
-export const COMMUNITY_PAGE_OFF = ["padel", "pickleball", "skin", "discgolf", "audio", "running", "coffee", "simracing", "tennis", "monitor", "keyboard", "laptop", "sleep"];
+export const COMMUNITY_PAGE_OFF = ["padel", "pickleball", "skin", "discgolf", "audio", "running", "coffee", "simracing", "tennis", "monitor", "keyboard", "laptop", "camera", "sleep"];
 export const communityPageOn = (nicheId: string) => forumSite(nicheId) && !COMMUNITY_PAGE_OFF.includes(nicheId);
 /** Each Thread site's quick match, as its home shows it: "engine" = level · style · arm (app/thread/live/lists.tsx MatchBox,
  *  with the site's own styles and arm words), "skin" = skin type · goal · sensitive (live/skin-match.tsx). A site not listed
@@ -186,7 +187,7 @@ export const consensusBlocksOn = (nicheId: string) => CONSENSUS_BLOCKS[nicheId] 
 /** Paddle page v13 (owner handoff 2026-11-28, "yes lets do it on pickaball"): one "What everyone says" card (the short
  *  version, what they agree on, often compared to, at a glance), then "One by one" and "Community". Only products with
  *  PADDLE_V13_MIN or more reviews; thinner ones keep the current layout. false brings the current layout back everywhere. */
-export const PADDLE_V13: Record<string, boolean> = { pickleball: true, padel: true, skin: true, audio: true, discgolf: true, running: true, coffee: true , simracing: true, tennis: true, monitor: true, keyboard: true, laptop: true, sleep: true };
+export const PADDLE_V13: Record<string, boolean> = { pickleball: true, padel: true, skin: true, audio: true, discgolf: true, running: true, coffee: true , simracing: true, tennis: true, monitor: true, keyboard: true, laptop: true, camera: true, sleep: true };
 export const PADDLE_V13_MIN = 5;
 export const paddleV13On = (nicheId: string, reviews: number) => (PADDLE_V13[nicheId] ?? false) && reviews >= PADDLE_V13_MIN;
 /** The "energy" paddle page pilot (owner 2026-11-29, app/thread/energy-page.tsx): these slugs get the bolder layout, the
@@ -239,6 +240,7 @@ export const creatorPlainSite = (nicheId: string) => CREATOR_PLAIN_SITES.include
 // SimRacingRecs (owner 2026-12-05, "Start SimRacing"): creator pages (0039-0041 on simracingrecs), the creators home and v4.
 // TennisRecs (owner 2026-12-05, "lets do tennis"): creator pages (0039-0041 on tennisrecs), the creators home and v4, clay accent.
 // SleepRecs (2026-12-09, the redesign port): the non-sport v4 home (tiles per category), as CoffeeRecs, night-blue ink, lavender accent.
+// CameraRecs (2026-12-09, PM brief "move camera onto v4"): the non-sport home (By category tiles), its blue accent (.th-ca).
 // KeyboardRecs (PM 2026-12-09, owner: every converted site on the PickleballRecs v4 look): the non-sport home with type tiles.
-export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio", "discgolf", "simracing", "tennis", "keyboard", "laptop", "sleep"];
+export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio", "discgolf", "simracing", "tennis", "keyboard", "laptop", "camera", "sleep"];
 export const v4Site = (id: string) => V4_SITES.includes(id);

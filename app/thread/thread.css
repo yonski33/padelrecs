@@ -2618,6 +2618,10 @@ body:has(.th) .th.th-lt .lvp { --ink: #1e293b; --navy: #1e293b; --yel: oklch(0.6
 .th.th-ca .cv.cv .hero h1 { color: #18181b; } .th.th-ca .cv .hero { border-color: #18181b; }
 body:has(.th) .th.th-ca .lvp { --ink: #18181b; --navy: #18181b; --yel: oklch(0.6 0.2 262); }
 .th.th-ca .rk5-explore .strip.lime { background: oklch(0.92 0.06 262); }
+/* CameraRecs on v4 (2026-12-09): the product pages (thin and v13) take the cobalt blue too, not the yellow fallback of
+   --brand-acc and --acc (creators.css). */
+.th.th-ca { --brand-acc: oklch(0.6 0.2 262); --brand-soft: oklch(0.97 0.025 262); }
+.th.th-ca .thc { --acc: oklch(0.6 0.2 262); }
 /* AudioRecs (2026-12-05, the template port): CameraRecs' setup (.th-ca above) with AudioRecs' own near-black ink and the cyan
    accent of its old look (.th-audio above, now unused). Scoped to .th-au (app/thread/shell.tsx). */
 .th.th-pk.th-au { --ink: #14161b; --ink2: #4a4d57; --body: #2a2d35; --muted: #6a6d76; --site-ink: #14161b;
