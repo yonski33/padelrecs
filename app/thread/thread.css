@@ -2432,6 +2432,18 @@ body:has(.th) .th a.th-wv-chip:hover { border-color: var(--chip); }
 .th.th-cf .cv.cv .hero h1 { color: #2b1a12; } .th.th-cf .cv .hero { border-color: #2b1a12; }
 body:has(.th) .th.th-cf .lvp { --ink: #2b1a12; --navy: #2b1a12; --yel: oklch(0.74 0.13 62); }
 
+/* SleepRecs (2026-12-09, the redesign port): CoffeeRecs' setup (.th-cf above) in sleep's own colours from its niche theme
+   (lib/niche/sleep.ts): night-blue ink and the lavender pillow of its bed mark, a little deeper so dark text on it still reads.
+   Scoped to .th-sl (app/thread/shell.tsx). */
+.th.th-pk.th-sl { --ink: #1f2847; --ink2: #3a4363; --body: #2a3150; --muted: #6b7083; --site-ink: #1f2847;
+  --lime: oklch(0.74 0.11 298); --lime-box: oklch(0.97 0.02 298); --lime-bar: oklch(0.78 0.1 298); --lime-chip: oklch(0.92 0.05 298);
+  --blog: oklch(0.93 0.04 298); --sticker: oklch(0.74 0.11 298); --hover: #2e3a63; }
+.th.th-sl .tch { --ink: #1f2847; --acc: oklch(0.74 0.11 298); }
+.th.th-sl .cv { --ink: #1f2847; --navy: #1f2847; --navy2: #2e3a63; --hlb: oklch(0.74 0.11 298); --hlb2: oklch(0.68 0.12 296); --hvb: oklch(0.95 0.03 298); }
+.th.th-sl .cv.cv .hero h1 { color: #1f2847; } .th.th-sl .cv .hero { border-color: #1f2847; }
+body:has(.th) .th.th-sl .lvp { --ink: #1f2847; --navy: #1f2847; --yel: oklch(0.74 0.11 298); }
+.th.th-sl .rk5-explore .strip.lime { background: oklch(0.92 0.05 298); }
+
 /* Site accents (owner 2026-11-28: padel and disc golf were showing pickleball's yellow on buttons, badges and chips). Each
    site's own accent, from its logo dot (--lime): PadelRecs lime, DiscGolfRecs peach. --brand-acc is the fill for buttons,
    badges and the first chip (a little deeper than the dot, so dark text keeps its contrast), --brand-soft the pale tint,

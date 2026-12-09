@@ -40733,5 +40733,941 @@
     }
    ]
   }
+ },
+ "sleep": {
+  "avocado-green": {
+   "posts": 19,
+   "threads": 14,
+   "at": "2026-10-21",
+   "headline": "Many love how it holds up, but sagging and firmness complaints are common",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Holding up for years",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Sagging within months or years",
+     "n": 6
+    },
+    {
+     "tone": "neg",
+     "text": "Too firm, like a rock",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Smell that lingers",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Many people love their Avocado Green and say it has held up for years. One person says it is still solid as the day they bought it five years ago, and others are happy after two to seven years.",
+    "Complaints are just as common. Many people report sagging or body impressions, some within a year, and one person links it to back pain. A few people say it is too firm, like sleeping on a rock, and some find the smell lingers, with one person saying it smelled like a horse barn for months."
+   ],
+   "highlights": [
+    {
+     "text": "still solid",
+     "url": "https://www.reddit.com/r/Mattress/comments/1vik4zg/avocado_green_medium_vs_firm_with_a_topper/p2j8hlj/"
+    },
+    {
+     "text": "sleeping on a rock",
+     "url": "https://www.reddit.com/r/Mattress/comments/193bqw2/avocado_mattress_review_1_month_in/mbglxvg/"
+    },
+    {
+     "text": "smelled like a horse barn",
+     "url": "https://www.reddit.com/r/Mattress/comments/r41g1x/avocado_green_mattress_smell/i9sf0mq/"
+    }
+   ]
+  },
+  "bear-elite-hybrid": {
+   "posts": 13,
+   "threads": 10,
+   "at": "2026-09-08",
+   "headline": "Many people love the comfort, but some find it too firm or warm",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Comfortable and supportive",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Too firm for some",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Sleeps warm",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many people say they love the mattress. They describe it as comfortable and supportive, and one person says it is much better than the older bed it replaced.",
+    "The main complaints are firmness, especially for side sleepers, and heat. Some people say it is way too firm, and a few say it sleeps very warm, one person overheating all night. One person reports body impressions after rotating it, and another says they went through many toppers trying to make it work."
+   ],
+   "highlights": [
+    {
+     "text": "love the mattress",
+     "url": "https://www.reddit.com/r/Mattress/comments/vui80w/beginning_my_trial_with_the_bear_hybrid_elite_in/ons9koq/"
+    },
+    {
+     "text": "way too firm",
+     "url": "https://www.reddit.com/r/Mattress/comments/1qw2nmw/best_costco_mattress_for_side_sleepers/"
+    },
+    {
+     "text": "overheating all night",
+     "url": "https://www.reddit.com/r/Mattress/comments/1r4cnzy/please_help_a_sleep_freak/"
+    }
+   ]
+  },
+  "bedjet-3": {
+   "posts": 21,
+   "threads": 18,
+   "at": "2026-11-07",
+   "headline": "People like BedJet for heat and sweat control but say it cannot truly cool",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great for warming",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Keeps night sweats away",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Does not cool the body",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Holds up for years",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many people say the BedJet works well for what it does: it warms the bed quickly, and with the cloud sheet it keeps sweat at bay. One person says it stopped the night sweats due to hot flashes very well. A couple run it at a low fan speed, and a couple say it beats a plain fan.",
+    "Complaints are about cooling. Some people say it cannot cool the part of your body that's on the mattress, that it did not work in a warm room, or that air hitting them directly or lifting the covers was uncomfortable. A couple of people returned it. Among those who kept it, a couple report no problems after five or six years."
+   ],
+   "highlights": [
+    {
+     "text": "stopped the night sweats due to hot flashes very well",
+     "url": "https://www.reddit.com/r/sleep/comments/1rxsbj2/bedjet_chilipad_or_8_sleep_for_sweating_issues/ob9b49p/"
+    },
+    {
+     "text": "cannot cool the part of your body that's on the mattress",
+     "url": "https://www.reddit.com/r/EightSleep/comments/1une7yb/considering_8s_vs_alternative/ovkycql/"
+    }
+   ]
+  },
+  "chilipad-dock-pro": {
+   "posts": 25,
+   "threads": 17,
+   "at": "2026-09-25",
+   "headline": "Cooling is strongly liked, but leaks and failed units come up often",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Cools very well",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Years of trouble free use",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Leaks and failed units",
+     "n": 7
+    },
+    {
+     "tone": "neg",
+     "text": "Frequent water refills",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many people who use the Dock Pro say it cools very well. Some people say they love it, and a couple of people say it has run for years with no problems. One person says the cooling is unparalleled.",
+    "The biggest complaint is leaking. Many people report units or pads that leaked, some within months, and a few describe slow or unhelpful replies from the company. Some people mention broken boards or pumps, frequent water refills and noise, with one person calling the original a jet airplane, and one person says a unit started leaking just 3 months later. A couple of people feel the tubing through the pad."
+   ],
+   "highlights": [
+    {
+     "text": "cooling is unparalleled",
+     "url": "https://www.reddit.com/r/sleep/comments/y32rd9/i_got_a_dock_pro_by_sleepme_chilipad_chilisleep/jxraldd/"
+    },
+    {
+     "text": "a jet airplane",
+     "url": "https://www.reddit.com/r/EightSleep/comments/1tv88a7/anyone_actually_tested_chilipad_20_against_their/opgieea/"
+    },
+    {
+     "text": "started leaking just 3 months later",
+     "url": "https://www.reddit.com/r/sleep/comments/1cl0ds2/warnings_our_experience_with_dock_pro_chilipad/"
+    }
+   ]
+  },
+  "coop-eden-adjustable-pillow": {
+   "posts": 13,
+   "threads": 9,
+   "at": "2026-11-09",
+   "headline": "Many people love it, though some find it too soft",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "People love it",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Softer than the Coop Original",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Too soft for some",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many people who own it are very happy with it, and one person says it is worth the extra cost over the Coop Original Adjustable Pillow. A few people say the Eden is a bit softer than the original.",
+    "The main complaint is that softness cuts both ways: a couple of people found it too soft, and one went back to the original. A few people say it has lasted for years, though one says it was amazing only up until recently. One person says the Eden smells bad and feels like plastic, and one person had terrible neck pain and returned it."
+   ],
+   "highlights": [
+    {
+     "text": "very happy with",
+     "url": "https://www.reddit.com/r/Pillows/comments/1xr0em3/i_dont_feel_happy_with_the_coop_pillow_why_is_it/19sd4mqm009ep/"
+    },
+    {
+     "text": "a bit softer",
+     "url": "https://www.reddit.com/r/Mattress/comments/w59lmn/coop_eden_pillow_vs_original_is_the_eden_worth/ihegurd/"
+    },
+    {
+     "text": "Eden smells bad",
+     "url": "https://www.reddit.com/r/Mattress/comments/w59lmn/coop_eden_pillow_vs_original_is_the_eden_worth/jevnmxa/"
+    }
+   ]
+  },
+  "dreamcloud-premier-hybrid": {
+   "posts": 19,
+   "threads": 15,
+   "at": "2026-09-14",
+   "headline": "People are split on DreamCloud Premier: some adore it, others report sagging and soreness",
+   "tags": [
+    {
+     "tone": "neg",
+     "text": "Sagging within a few years",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Too firm, waking up sore",
+     "n": 2
+    },
+    {
+     "tone": "pos",
+     "text": "Happy after years",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Bounce and cradling top",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Some people are happy: a few have owned it for three or four years and still like it, one calls it the best bed they have owned, and a couple like the bounce and the cradling top for side sleepers. One person at 225 pounds says it shows no signs of sagging.",
+    "More people report problems. Some people describe sagging, with one saying it started sagging considerably in the middle after only two years, and a couple say it sank where they sleep within about a year. A few people found it too firm, some woke up sore or in pain, and a couple say it was too soft. A couple of people said the firmness disappeared quickly or the bed dips in the middle when a couple sleeps on it."
+   ],
+   "highlights": [
+    {
+     "text": "still like it",
+     "url": "https://www.reddit.com/r/Mattress/comments/y70ppy/thoughts_on_dreamcloud_beds/m4q99u1/"
+    },
+    {
+     "text": "sagging considerably in the middle",
+     "url": "https://www.reddit.com/r/Mattress/comments/1bhxq29/dreamcloud_premiere_hybrid/kvgpdn8/"
+    }
+   ]
+  },
+  "eight-sleep-pod-5": {
+   "posts": 32,
+   "threads": 18,
+   "at": "2026-10-03",
+   "headline": "Most love the cooling and cover, but app bugs and leaking hubs come up",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Cools well, softer cover",
+     "n": 5
+    },
+    {
+     "tone": "pos",
+     "text": "Zero issues for months",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "App and Wi-Fi problems",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Leaking hubs",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Slow customer service",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Most people who own the Pod 5 like it, and a few describe it as life changing or transformative. Many people say it cools well, with a softer, smoother cover than the Eight Sleep Pod 3 that barely changes the feel of the mattress, and a few people report months of use with zero issues.",
+    "Complaints centre on software and hardware. Some people describe app bugs, Wi-Fi disconnects or sensors that stopped tracking, a few people report hubs that leaked, and a few say customer service was slow. One person says the software is just terrible, one person says Autopilot never stopped ruining their sleep, and a couple of people say the cooling could not reach the lowest setting."
+   ],
+   "highlights": [
+    {
+     "text": "life changing",
+     "url": "https://www.reddit.com/r/EightSleep/comments/1smawqx/pod_5_users_do_you_recommend_or_not/oge4d2a/"
+    },
+    {
+     "text": "zero issues",
+     "url": "https://www.reddit.com/r/EightSleep/comments/1pfin0t/anyone_here_actually_happy_with_their_eight_sleep/nsm63hi/"
+    },
+    {
+     "text": "the software is just terrible",
+     "url": "https://www.reddit.com/r/EightSleep/comments/1mjf4b4/i_dont_recommend_pod5/"
+    }
+   ]
+  },
+  "helix-midnight-luxe": {
+   "posts": 16,
+   "threads": 14,
+   "at": "2026-10-14",
+   "headline": "Many people like it, but some find it too firm or sagging",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Supportive and comfortable",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Holds up for years",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Too firm for some",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Sags or softens over time",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many people are happy with it. One person calls it the most comfortable mattress they have owned, and a few say it still feels good after two years or more.",
+    "Opinion splits on firmness. Some people say it is way too firm, especially side sleepers, who report hip and shoulder pain. Some report that it lost support or started to sag in the center within a year or two, and a couple of people say it sleeps hot."
+   ],
+   "highlights": [
+    {
+     "text": "most comfortable mattress",
+     "url": "https://www.reddit.com/r/Mattress/comments/1u0meod/helix_vs_sealy/oqn5njv/"
+    },
+    {
+     "text": "way too firm",
+     "url": "https://www.reddit.com/r/Mattress/comments/1ujb9ke/succumbed_to_hype_helix_midnight_luxe_big_mistake/p1rw5vs/"
+    },
+    {
+     "text": "sag in the center",
+     "url": "https://www.reddit.com/r/Mattress/comments/re3dk4/review_tempur_cloud_to_helix_midnight_luxe/j04c2ba/"
+    }
+   ]
+  },
+  "helix-midnight": {
+   "posts": 13,
+   "threads": 10,
+   "at": "2026-06-20",
+   "headline": "Some people love Helix Midnight, but a few report sagging within a few years",
+   "tags": [
+    {
+     "tone": "neg",
+     "text": "Sagging within a few years",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Hip pain",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Too firm for some",
+     "n": 2
+    },
+    {
+     "tone": "pos",
+     "text": "Comfortable and good quality",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Lingering chemical smell",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "A couple of people like it: one says they had zero complaints about comfort, another says \"medium hybrid is my favorite\" and prefers it over another, much pricier mattress.",
+    "Most of the rest are complaints. A few people report sagging, with one replacing it after three years even at 135 pounds and another saying it already feels like the middle is caving in. A couple of people had hip pain, a couple found it too firm, with one calling it a true medium firm that feels more like a traditional hybrid than foam, and a couple say the chemical smell lingered."
+   ],
+   "highlights": [
+    {
+     "text": "medium hybrid is my favorite",
+     "url": "https://www.reddit.com/r/Mattress/comments/1k01bwr/tell_me_about_a_mattress_you_have_that_you_love/mncp9y1/"
+    },
+    {
+     "text": "the middle is caving in",
+     "url": "https://www.reddit.com/r/Mattress/comments/1bfl50g/helix_mattress_experience/nlw33ww/"
+    }
+   ]
+  },
+  "loftie-clock": {
+   "posts": 23,
+   "threads": 4,
+   "at": "2026-10-08",
+   "headline": "Some like the sounds and phone-free nights, but glitches and failures are common",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Good sounds, phone-free nights",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Fine for a year or more",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Connectivity and glitches",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Sounds and alarms failing",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Poor customer service",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Some people like the Loftie for its sound selection and gentle wake-up sounds, and a few say it has worked fine for a year or more. One person says it has worked very well for breaking a habit of using the phone in bed.",
+    "Many people describe glitches: connectivity drops, resets, and alarms or sounds that stopped working, sometimes within a couple of months, and some say setup was a nightmare. A few people criticize customer service or a subscription billing surprise, and one person says white noise started sounding like a dying robot."
+   ],
+   "highlights": [
+    {
+     "text": "sound selection",
+     "url": "https://www.reddit.com/r/digitalminimalism/comments/1s9bc6v/does_anyone_have_positive_experience_with_loftie/penx7tl/"
+    },
+    {
+     "text": "worked very well",
+     "url": "https://www.reddit.com/r/productivity/comments/kxx0aq/alternatives_to_loftie_alarm_clock/k0k9f83/"
+    },
+    {
+     "text": "dying robot",
+     "url": "https://www.reddit.com/r/productivity/comments/kxx0aq/alternatives_to_loftie_alarm_clock/k4fi8f6/"
+    }
+   ]
+  },
+  "manta-pro-sleep-mask": {
+   "posts": 15,
+   "threads": 11,
+   "at": "2026-09-29",
+   "headline": "Many people love it on their side, but fit, pressure and durability split opinion",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Great for side sleeping",
+     "n": 2
+    },
+    {
+     "tone": "pos",
+     "text": "Many love it",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Cups press on the face",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Slips or falls off",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Does not last long",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many people love it, and some side sleepers say it works well on their side. One person calls it the greatest sleeping aid device they have used, one has used it every night and nap for almost two and a half years, and one says the cups soften and get more comfortable after weeks of use.",
+    "Complaints are about fit and wear. A few people say the pads dig into your face or leave pressure marks, a couple of people say it will not stay on, one saying it constantly shifts and falls off, and a couple found the separate cups fiddly to adjust. A couple of people say it barely lasted six months or was expensive for how long it held up."
+   ],
+   "highlights": [
+    {
+     "text": "greatest sleeping aid device",
+     "url": "https://www.reddit.com/r/Millennials/comments/1qkauob/any_other_millennials_out_there_financially/o16xp5b/"
+    },
+    {
+     "text": "dig into your face",
+     "url": "https://www.reddit.com/r/sleep/comments/1ikabvx/manta_sleep_mask_reviews/myq93ox/"
+    },
+    {
+     "text": "constantly shifts and falls off",
+     "url": "https://www.reddit.com/r/sleep/comments/w318sq/manta_sleep_mask_pro_vs_other_masks_for_side/k30mern/"
+    }
+   ]
+  },
+  "plank-firm-luxe": {
+   "posts": 17,
+   "threads": 14,
+   "at": "2026-09-07",
+   "headline": "Most people who keep Plank Firm Luxe like it, but firmness splits opinion",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Love the flip design",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Holds up over years",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Too firm for some",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Not firm enough for others",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Sinkage over time for some",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many people are happy with it. One person uses the extra firm side and loves it, one says they were on that side by mistake and now love the flipped side, and one says they and their partner are mainly side sleepers and love it. One says it has been solid for three years after a replacement, another has slept on it for about four years and still finds it firm, and one says there are no signs of wear (no indents, etc.) after using both sides.",
+    "Firmness is the main complaint, and it goes both ways: a couple of people found it way too firm, while a couple said it was not firm enough. One person who loves the support still gets hip and shoulder pressure points, and another found it a good firmness as a stomach sleeper but still felt the trough. A couple of people report sinkage, one on the less firm side after about two years and one around the hips."
+   ],
+   "highlights": [
+    {
+     "text": "no signs of wear",
+     "url": "https://www.reddit.com/r/Mattress/comments/1advn2c/purchased_brooklyn_bedding_plank_luxe/m9vk13f/"
+    },
+    {
+     "text": "way too firm",
+     "url": "https://www.reddit.com/r/Mattress/comments/1jcml5s/latex_topper_sleeps_hot_alternative/"
+    }
+   ]
+  },
+  "purple-harmony-pillow": {
+   "posts": 23,
+   "threads": 20,
+   "at": "2026-10-17",
+   "headline": "Some call it their best pillow, but loft and feel do not suit everyone",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Best pillow they have owned",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Stays cool",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Too squishy, not enough support",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Too firm, puffy or bouncy",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Neck pain at home",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Some people call the Purple Harmony Pillow their best pillow ever, and one person says it will last years. A few people say it stays cool all night, and a couple of people say it eased their neck pain.",
+    "Fit is the main problem. Some people find it too firm, puffy or bouncy, while others find it too squishy with too little support, and a few people report neck pain. One person says their pair went flat after about a year, and one person says they still sweat on it."
+   ],
+   "highlights": [
+    {
+     "text": "stays cool all night",
+     "url": "https://www.reddit.com/r/Pillows/comments/1kjpmmf/neck_is_killing_me_pillow_for_side_and_back/mrvntcx/"
+    },
+    {
+     "text": "too squishy",
+     "url": "https://www.reddit.com/r/Mattress/comments/1ha0z5r/need_pillow_recommendation_for_side_sleeper/"
+    },
+    {
+     "text": "too firm",
+     "url": "https://www.reddit.com/r/Pillows/comments/1x80xaq/please_help_me_find_this_latex_pillow/"
+    }
+   ]
+  },
+  "purple-mattress": {
+   "posts": 17,
+   "threads": 12,
+   "at": "2026-07-31",
+   "headline": "Many people loved it for years, but some report sagging after several years",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Loved for years",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Sagging after several years",
+     "n": 6
+    },
+    {
+     "tone": "pos",
+     "text": "Warranty claims honored",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Too firm for side sleeping",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many people say they have used the original Purple for years and still love it. A couple of people call it the most comfortable bed or the best mattress they have ever had, and one person says it slept cooler instantly with no adjustment period.",
+    "The biggest complaint is sagging. Some people report it started to develop sagging after about five to eight years, with back or neck pain following. Some people say Purple honored the warranty and replaced the bed. A couple of side sleepers want something softer, and one person sold theirs because it was far too firm for side sleeping."
+   ],
+   "highlights": [
+    {
+     "text": "most comfortable bed",
+     "url": "https://www.reddit.com/r/BuyItForLife/comments/1ag5k47/our_purple_mattress_is_done/od2ycf3/"
+    },
+    {
+     "text": "develop sagging",
+     "url": "https://www.reddit.com/r/Mattress/comments/1awr9b4/upgrade_to_purple_plus_or_buy_different_mattress/"
+    },
+    {
+     "text": "far too firm for side sleeping",
+     "url": "https://www.reddit.com/r/Mattress/comments/18f1vbh/anyone_else_having_this_issue_with_purple_mattress/kcv618i/"
+    }
+   ]
+  },
+  "purple-restoreplus": {
+   "posts": 15,
+   "threads": 14,
+   "at": "2026-10-06",
+   "headline": "Many people love Purple RestorePlus, but a few report aches and pain",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Love it",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Can feel firm",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Pain and soreness",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many people like it. One person who weighs 215 pounds reports \"No sagging\" after two years, and a few others say they love it. Views on firmness differ: one person calls it a very firm bed, another says it is medium-firm if you are under 150 pounds, and one on the Firm says it feels soft but supportive.",
+    "A few people report aches: lower back, shoulder and hip pain, or ribs hurting because the shoulders could not sink in. One person on the Soft says their whole body hurt after almost a month. On durability, one person says it was awesome for months but is now failing faster than the original, and one is not super happy with it after 60 days."
+   ],
+   "highlights": [
+    {
+     "text": "No sagging",
+     "url": "https://www.reddit.com/r/Mattress/comments/1ap8to4/is_purple_really_a_good_brand/n7tlaz3/"
+    },
+    {
+     "text": "failing faster than the original",
+     "url": "https://www.reddit.com/r/Mattress/comments/vwoyuh/purple_mattress_sagging_avoid/m80zsne/"
+    }
+   ]
+  },
+  "purple-restorepremier": {
+   "posts": 13,
+   "threads": 12,
+   "at": "2026-09-24",
+   "headline": "Many love it, but some report pain, sinking and firmness surprises",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Love it, holding up",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Back pain and discomfort",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Sinks or loses support",
+     "n": 2
+    },
+    {
+     "tone": "neg",
+     "text": "Firmness hard to predict",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many people who own the Purple RestorePremier love it, and one person says it has held up well three years in. One person says it is hands down the best mattress they have bought.",
+    "Complaints are mostly about comfort. A few people report back pain, sinking or support problems, with one person saying it completely sinks in the middle after two months, and a couple of people say the firmness feels different from the showroom or between versions."
+   ],
+   "highlights": [
+    {
+     "text": "hands down the best mattress",
+     "url": "https://www.reddit.com/r/Mattress/comments/12o9msr/new_purple_restore_line/joj4k16/"
+    },
+    {
+     "text": "completely sinks in the middle",
+     "url": "https://www.reddit.com/r/Mattress/comments/14wabr9/anyone_tried_the_new_purple_restore_line_reviews/k2k1w0b/"
+    }
+   ]
+  },
+  "saatva-classic": {
+   "posts": 16,
+   "threads": 13,
+   "at": "2026-10-05",
+   "headline": "Many people love it for years, but some report sagging, firmness or bounce",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Loved for years",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Sagging within a few years",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Too firm for side sleepers",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Bounce and motion transfer",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Many people say they are happy with it, and a couple of people say they absolutely love it. Some people report four years or more of use, and one person says it was still not sagging after 10 years.",
+    "The complaints are sagging, firmness and bounce. Some people report it started sagging within a few years, and one person says it was replaced under warranty. A few side sleepers say it is too hard, one calling the Luxury Firm hard as a rock, and a couple of people say they feel a partner's movement on the bouncy coils."
+   ],
+   "highlights": [
+    {
+     "text": "absolutely love it",
+     "url": "https://www.reddit.com/r/Mattress/comments/1wqsh5e/saatva_hopes_crushed/pcm2hc4/"
+    },
+    {
+     "text": "started sagging",
+     "url": "https://www.reddit.com/r/Mattress/comments/1gwii4o/saatva_classic_115_luxury_firm_review/mitpsxj/"
+    },
+    {
+     "text": "hard as a rock",
+     "url": "https://www.reddit.com/r/Mattress/comments/1tnbqta/saatva_classic_luxury_firm/"
+    }
+   ]
+  },
+  "saatva-loom-leaf": {
+   "posts": 18,
+   "threads": 12,
+   "at": "2026-03-07",
+   "headline": "Many people love Loom & Leaf and say it lasts, but some report sagging",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Still like new after years",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Loved for many years",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Sagging and back pain",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Many people are happy, and many have owned it for years. People report \"feels brand new\" after six years and nothing wrong after nine or ten, and a few say it is the only mattress for them, the best they have owned, or that they bought it again. One person on the Firm says it has no sag after two years, though they add it would probably be too firm if you only side sleep.",
+    "The complaints are about durability and back pain. One person writes \"Sagging now, after 10 yrs\", a couple report sag after about two years or less, and a couple of people describe back pain after a year or so or breakdown near the heaviest parts of the body. Several of these posts are about the Firm and Relaxed Firm versions."
+   ],
+   "highlights": [
+    {
+     "text": "feels brand new",
+     "url": "https://www.reddit.com/r/Mattress/comments/w89rsy/love_our_saatva_loom_leaf/n0grxi9/"
+    },
+    {
+     "text": "Sagging now, after 10 yrs",
+     "url": "https://www.reddit.com/r/Mattress/comments/uh6czr/saatva_deletes_negative_reviews_real_loom_leaf/o95wwz2/"
+    }
+   ]
+  },
+  "soundcore-sleep-a30": {
+   "posts": 5,
+   "threads": 5,
+   "at": "2026-11-11",
+   "headline": "Most are happy and sleep better, with small doubts on battery and comfort",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Happy with them",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Battery and long term comfort",
+     "n": 2
+    }
+   ],
+   "paras": [
+    "Most people are happy with the Sleep A30. One person moved up from the Soundcore Sleep A20 and has been happy ever since, another has had improved sleep with the A30, and one person finds the pretty good noise cancellation useful for snoring partners and likes the comfort for side sleeping.",
+    "Complaints are small. One person finds battery life worse than on their Soundcore Sleep A20 but still OK, and one person who used both finds the A30 superior in every way to the Ozlo Sleepbuds except long term comfort. Early signal from a small number of posts."
+   ],
+   "highlights": [
+    {
+     "text": "improved sleep with the A30",
+     "url": "https://www.reddit.com/r/sleepheadphones/comments/1x9m8of/switched_from_somnipods_to_the_soundcore_sleep/phmslmq/"
+    },
+    {
+     "text": "pretty good noise cancellation",
+     "url": "https://www.reddit.com/r/BuyItForLife/comments/1swr8fa/best_noise_canceling_sleep_earbuds_for_travel/oij10vh/"
+    },
+    {
+     "text": "superior in every way",
+     "url": "https://www.reddit.com/r/sleep/comments/1sfohpo/soundcore_a30_vs_ozlo_sleepbuds_detailed_review/of0cenf/"
+    }
+   ]
+  },
+  "tempur-probreeze": {
+   "posts": 17,
+   "threads": 14,
+   "at": "2026-04-23",
+   "headline": "Many people are happy with it, but some find it too firm or warm",
+   "tags": [
+    {
+     "tone": "pos",
+     "text": "Happy with the medium hybrid",
+     "n": 4
+    },
+    {
+     "tone": "pos",
+     "text": "Stays cool for some",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Too firm, back or shoulder pain",
+     "n": 5
+    },
+    {
+     "tone": "neg",
+     "text": "Still sleeps hot",
+     "n": 4
+    }
+   ],
+   "paras": [
+    "Many people are happy with it, especially the medium hybrid, and some say they love it, with one person calling it the best bed they have owned. A few people say the cooling works for them.",
+    "The common complaint is firmness. Some people find the medium very firm and report back or shoulder pain, and one person says it was as hard as a rock. A few people say it still gets hot, so cooling is mixed. A couple of people say it softened over time."
+   ],
+   "highlights": [
+    {
+     "text": "love it",
+     "url": "https://www.reddit.com/r/Mattress/comments/181qlkf/sleep_number_i8_vs_tempurpedic_probreeze_medium/kae34a9/"
+    },
+    {
+     "text": "as hard as a rock",
+     "url": "https://www.reddit.com/r/Mattress/comments/1ceify9/tempurpedic_miserably_hot/"
+    },
+    {
+     "text": "still gets hot",
+     "url": "https://www.reddit.com/r/Mattress/comments/17ya5aa/will_a_chilipad_or_any_other_active_cooling_layer/k9sah8a/"
+    }
+   ]
+  },
+  "winkbed": {
+   "posts": 20,
+   "threads": 17,
+   "at": "2026-09-10",
+   "headline": "People are split on WinkBed: many love it, many report sagging and back pain",
+   "tags": [
+    {
+     "tone": "neg",
+     "text": "Sagging after one to five years",
+     "n": 4
+    },
+    {
+     "tone": "neg",
+     "text": "Back and hip pain",
+     "n": 3
+    },
+    {
+     "tone": "pos",
+     "text": "Holds up well for some",
+     "n": 3
+    },
+    {
+     "tone": "neg",
+     "text": "Firmness is a gamble",
+     "n": 3
+    }
+   ],
+   "paras": [
+    "Many people like it. One says \"I still love it\" after three and a half years, another says their Luxury Firm is just like new after three, and one says their soft version has held up so well. A few like the Luxury Firm or Firm and one lightweight side sleeper loves the softest version.",
+    "Many others report problems over time. One person on the Luxury Firm says it started dipping within one year and now both people wake with severe back pain, and some describe sagging, a hump or hip pain after one to five years. Firmness is the other split: a few found the Luxury Firm or the firmer versions very firm or like hard foam, and a couple of people said the warranty did not help."
+   ],
+   "highlights": [
+    {
+     "text": "I still love it",
+     "url": "https://www.reddit.com/r/Mattress/comments/1rigskw/avoid_wink_bed/oejwdlt/"
+    },
+    {
+     "text": "started dipping within one year",
+     "url": "https://www.reddit.com/r/Mattress/comments/1vf8wdv/cant_decide_on_a_latex_hybrid_too_many_options/"
+    }
+   ]
+  }
  }
 }

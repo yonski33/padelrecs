@@ -33799,5 +33799,668 @@
     }
    ]
   }
+ },
+ "sleep": {
+  "avocado-green": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Most reviews describe a cool, breathable build with good support and strong edges, plus a bouncy latex feel that suits back sleepers."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviews find it too firm or short on pressure relief for side sleepers, and motion transfer is not the best, especially for light sleeping couples."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It fits back and stomach sleepers who want a firm, cool latex bed. Side sleepers and anyone wanting a memory foam feel may prefer something softer."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Avocado Green for its cool, breathable latex and cotton build, solid support and edges, and a firm feel that works well for back sleepers. Opinions split on side sleeping: Mattress Nerd finds the pillow top version gives strong pressure relief and alignment, while Sleep Examiner and Mattress Clarity find the firm version short on pressure relief at the shoulders. Motion transfer is a recurring weak spot for light sleeping couples."
+   ],
+   "highlights": [
+    {
+     "text": "cool, breathable latex and cotton build",
+     "tone": "pos"
+    },
+    {
+     "text": "solid support and edges",
+     "tone": "pos"
+    },
+    {
+     "text": "short on pressure relief at the shoulders",
+     "tone": "neg"
+    },
+    {
+     "text": "recurring weak spot",
+     "tone": "neg"
+    }
+   ]
+  },
+  "bear-elite-hybrid": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the cool-feeling cover and the supportive feel for back and stomach sleeping. Several call it comfortable and easy to move on, and like the choice of firmness levels."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Side sleepers who want a soft bed may feel too much pressure at the shoulders. Some reviewers also say it is not the deep memory foam hug some buyers expect."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Back, stomach and combination sleepers who want support without sinking in, and heavier side sleepers. Lighter side sleepers are better off trying the soft version or another bed."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Bear Elite Hybrid for back and combination sleepers who want a supportive bed with a cover that feels cool. Side sleepers get mixed results: Moriah Robinson and NapLab found pressure relief at the shoulders and hips excellent, while Sleep Advisor saw a lot of shoulder pressure for lighter and average weight people. Firmness options matter, since the soft version suits lighter side sleepers and the firm one suits heavier people."
+   ],
+   "highlights": [
+    {
+     "text": "cover that feels cool",
+     "tone": "pos"
+    },
+    {
+     "text": "supportive bed",
+     "tone": "pos"
+    },
+    {
+     "text": "a lot of shoulder pressure",
+     "tone": "neg"
+    }
+   ]
+  },
+  "bedjet-3": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers say moving air carries sweat away and keeps the bed from building heat, and that the heat setting works well. The remote and app are easy to use, and a low fan speed is quiet."
+    },
+    {
+     "label": "Watch out for",
+     "text": "It has no cooling unit, so it only brings air down to room temperature. Two reviewers found it loud or the lifted covers uncomfortable, and two had cold feet with the air at the foot of the bed."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits hot sleepers in cooler rooms, and couples who disagree on temperature if they accept a one-sided setup. It suits people in a hot, humid bedroom less."
+    }
+   ],
+   "paras": [
+    "Reviewers who sleep hot in a cool or average room tend to like it, and Casey Roman says it ended their hot sleeping once the settings were right. Mixed takes come from the lack of a cooling unit and the airflow: Floch Fitness found the cooling modest in a warm room and disliked the floating covers, and BT found it loud, with cold feet. Several reviewers add the cloud sheet and a low fan speed to get the best result."
+   ],
+   "highlights": [
+    {
+     "text": "ended their hot sleeping",
+     "tone": "pos"
+    },
+    {
+     "text": "no cooling unit",
+     "tone": "neg"
+    }
+   ]
+  },
+  "chilipad-dock-pro": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers say it cools fast and powerfully, lets each side of the bed be set separately, can also warm the bed, and caused few problems over months of use."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers mention regular water refills, monthly or six monthly cleaning and drains, and a pad that bunches or feels slightly rough. Reviewers differ on whether the steady fan noise is a problem."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits hot sleepers and couples who want separate temperatures and will keep up with distilled water and cleaning. People who dislike feeling a textured pad under the sheet may find it a poor fit."
+    }
+   ],
+   "paras": [
+    "Reviewers who ran the Dock Pro for months to a year, including No Sleepless Nights and Tate's Take on Tech, report strong cooling, easy control of each side and no leaks. Disagreements come mostly from maintenance and feel: No Sleepless Nights calls maintenance a key criticism along with steady fan noise, while AM2PM hears only quiet white noise. Today I Work On finds the app buggy at times, and AM2PM and Today I Work On both say the pad bunches unless tucked tight."
+   ],
+   "highlights": [
+    {
+     "text": "cools fast and powerfully",
+     "tone": "pos"
+    },
+    {
+     "text": "regular water refills",
+     "tone": "neg"
+    },
+    {
+     "text": "bunches or feels slightly rough",
+     "tone": "neg"
+    }
+   ]
+  },
+  "coop-eden-adjustable-pillow": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the adjustable fill, the bouncy medium feel that is supportive but soft enough to sink into, and the machine washable cover. Several say it is softer than the Coop Original Adjustable Pillow."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers notice a chemical or foam smell out of the box, which can take a while to fade. Cooling is mixed, with some reviewers finding it warm."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Side and back sleepers who want to set the height by removing fill. Stomach sleepers and hot sleepers may do better elsewhere."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Coop Eden Adjustable Pillow because the fill can be removed until the height is right, which suits side and back sleepers best. Stomach sleepers have to remove much of the fill, and Sleepopolis suggests a lower loft pillow for them. Cooling is where reviewers split: Sleepopolis finds it really good for cooling, Tuck Sleep calls it a little bit warm, and Mattress Nerd says hot sleepers should look elsewhere. Several compare it to the Coop Original Adjustable Pillow and find the Eden softer."
+   ],
+   "highlights": [
+    {
+     "text": "fill can be removed until the height is right",
+     "tone": "pos"
+    },
+    {
+     "text": "softer than the Coop Original Adjustable Pillow",
+     "tone": "pos"
+    },
+    {
+     "text": "a chemical or foam smell out of the box",
+     "tone": "neg"
+    }
+   ]
+  },
+  "dreamcloud-premier-hybrid": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the pillow top comfort with coil bounce, the strong edges, and pressure relief at the shoulders and hips. Several report little motion transfer and say the airflow suits hot sleepers."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers call it too soft for stomach sleepers, and two say heavier sleepers may sink too far. Two reviewers add that it needs time to off-gas after unboxing."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits back sleepers and light to average weight side sleepers who want a cushioned hybrid with bounce. It suits stomach sleepers, heavier people and anyone wanting a true memory foam feel less."
+    }
+   ],
+   "paras": [
+    "Reviewers like it most for back sleepers and for side sleepers of light to average weight, and several like the strong edges and the little motion transfer. Mixed takes come from firmness: most put it around 6 out of 10, but sleepare found the middle softer than the medium firm on the maker's website, and 2ndLife@HalfPrice calls it closer to a 5. Mattress Nerd warns that sleepers over 250 pounds may press far in, and Sleepopolis compares it with the DreamCloud Luxe Hybrid, which they call softer."
+   ],
+   "highlights": [
+    {
+     "text": "strong edges",
+     "tone": "pos"
+    },
+    {
+     "text": "too soft for stomach sleepers",
+     "tone": "neg"
+    }
+   ]
+  },
+  "eight-sleep-pod-5": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers say it cools and warms each side separately, adds physical buttons that vibrate to confirm a change, and wakes people with a gentle vibration alarm."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers dislike the paid membership that many features need, and the system is expensive. Reviewers also find the speaker in the base muffled."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits hot sleepers, cold sleepers and couples with different temperature needs who have the budget. People already happy with an earlier pod, or comfortable with air conditioning, may not need it."
+    }
+   ],
+   "paras": [
+    "Reviewers who moved up from the Eight Sleep Pod 3 or Eight Sleep Pod 4 like the buttons that vibrate to confirm a change, the softer cover and the fast, even cooling. The Quantified Scientist rates the sleep stage tracking among the best they have tested, but No Sleepless Nights could not confirm stages and heart rate against other devices. Kevin Jubbal, M.D. and The Quantified Scientist both tell people already happy with an earlier pod not to upgrade."
+   ],
+   "highlights": [
+    {
+     "text": "fast, even cooling",
+     "tone": "pos"
+    },
+    {
+     "text": "buttons that vibrate to confirm a change",
+     "tone": "pos"
+    },
+    {
+     "text": "paid membership",
+     "tone": "neg"
+    }
+   ]
+  },
+  "helix-midnight-luxe": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the soft top over a supportive base, with no feeling of sinking through. Several also like the strong edges, and the sleep quiz that helps narrow the choice."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Two reviewers felt a little uncomfortable or achy for the first night or first few days before the bed settled and they slept well."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Side and back sleepers who want a plush top with firm support underneath, including couples who want little motion transfer."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Helix Midnight Luxe as a plush-topped hybrid that cushions the shoulders and hips while the coils underneath keep the body supported, and every review is positive. Ty Tries and AM2PM both point to good motion isolation and strong edges. Eric Hernandez and Full Transparency both felt a little uncomfortable in the first nights before it settled, and Ty Tries says it is a poor fit for stomach sleepers, firm back sleepers and people under 130 or over 230 pounds."
+   ],
+   "highlights": [
+    {
+     "text": "cushions the shoulders and hips",
+     "tone": "pos"
+    },
+    {
+     "text": "good motion isolation",
+     "tone": "pos"
+    },
+    {
+     "text": "uncomfortable in the first nights",
+     "tone": "neg"
+    }
+   ]
+  },
+  "helix-midnight": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the bouncy, supportive hybrid feel, the reinforced edges and the low motion transfer, which they say suits couples. Several call it a balanced, safe choice for back and side sleepers."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Two reviewers report a strong smell lasting days after unboxing. Several say heavier sleepers, over about 230 pounds, will want more support, and that strict stomach sleepers may find it too soft."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits light to average weight back, side and combination sleepers who want a medium-firm hybrid without slow memory foam sinkage. Heavier sleepers may want other models, and hot sleepers the optional cooling cover."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a well-rounded hybrid for back, side and combination sleepers, and several point to the strong edges and low motion transfer for couples. Opinions split on pressure relief and cooling: NapLab calls pressure relief good but far from amazing and cooling excellent for a base model, while Sleepline finds its denser foam traps a little heat. Several reviewers add that the optional cooling cover is worth considering for hot sleepers, and heavier sleepers and strict stomach sleepers are pointed elsewhere, while two reviewers report a strong new-mattress smell lasting days."
+   ],
+   "highlights": [
+    {
+     "text": "strong edges",
+     "tone": "pos"
+    },
+    {
+     "text": "strong new-mattress smell",
+     "tone": "neg"
+    }
+   ]
+  },
+  "loftie-clock": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the clean design, the dimmable light, the range of sleep sounds and stories, and the idea of keeping the phone out of the bedroom."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Setup needs Wi-Fi and the app, the clock can lose the time or stop without power, and two reviewers find the menu clumsy to use."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits people who want a calm bedside clock for home and are happy to use the app. Anyone who travels, wants a hand set clock or already sleeps fine with a phone alarm may not see the point."
+    }
+   ],
+   "paras": [
+    "Reviewers who like the Loftie, such as WellStar Reviews and Jim O Brien Tech techbuzzireland, value the dimmable light, the app's sounds and stories, and having the phone out of the bedroom. Tate's Take on Tech and Reviews by Mayra are more mixed: the first dislikes the Wi-Fi setup and the time being forgotten after power cuts, the second does not want a clock that stops without power and notes a phone gives the same sounds. Eats Health Dogma for Breakfast found the nature sounds worse than an old Brookstone sound machine."
+   ],
+   "highlights": [
+    {
+     "text": "dimmable light",
+     "tone": "pos"
+    },
+    {
+     "text": "keeping the phone out of the bedroom",
+     "tone": "pos"
+    },
+    {
+     "text": "lose the time or stop without power",
+     "tone": "neg"
+    }
+   ]
+  },
+  "manta-pro-sleep-mask": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the removable eye cups that sit away from the eyes, the soft gel-like padding and the way it blocks light at home and in hotels. Several say it is comfortable for side sleepers."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Price is the main complaint. Others report the Velcro is noisy or lets it slip, and the cups take some effort to position."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Side sleepers and travelers who want darkness without pressure on the eyes. Anyone who wants a simple slip-on mask or is price sensitive may prefer something else."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Manta PRO Sleep Mask for the cups made for side sleepers, which leave space around the eyes instead of pressing on the lids and keep eye makeup and lashes untouched. Most say it blocks nearly all light, though The Review Rewind estimates closer to 85 percent. The Tech Authority and Curtis Alexander name price as the downside, and MISC•aLAIR•é•Omm… found it a downgrade from the original Manta Sleep Mask because it falls off and still lets light in."
+   ],
+   "highlights": [
+    {
+     "text": "leave space around the eyes",
+     "tone": "pos"
+    },
+    {
+     "text": "blocks nearly all light",
+     "tone": "pos"
+    },
+    {
+     "text": "price as the downside",
+     "tone": "neg"
+    }
+   ]
+  },
+  "plank-firm-luxe": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the firm, responsive support for back and stomach sleeping, the strong edges and the flippable design with two firmness levels. Several also say it handles motion well for a firm bed."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Most reviewers say it is too firm for side sleepers, with pressure at the shoulders and hips, and the extra firm side is firmer still. A few say it is heavy to flip and unbox."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits back and stomach sleepers, and some combination sleepers, who want a very firm bed with little sinkage. It suits strict side sleepers and anyone wanting a memory foam sink far less."
+    }
+   ],
+   "paras": [
+    "Reviewers like it most for back and stomach sleeping, and several rate the edge support highly. Mixed takes come from side sleeping: most say both sides are too firm for strict side sleepers, while Sleepopolis says the firm side can work for side sleepers and Sleep Advisor says average and heavier side sleepers can manage it. Comparisons with the foam Plank Firm vary: Sleepopolis finds a very similar feel, while Sleepline finds both sides of this one real mattresses and the other's extra firm side gimmicky."
+   ],
+   "highlights": [
+    {
+     "text": "edge support highly",
+     "tone": "pos"
+    },
+    {
+     "text": "too firm for strict side sleepers",
+     "tone": "neg"
+    }
+   ]
+  },
+  "purple-harmony-pillow": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers say it stays cool, bounces back instead of sinking like memory foam, and gives good pressure relief, with support that works well for side sleepers in particular."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Loft matters: two reviewers found their pillow too high. Two say it suits stomach sleepers poorly, and two note that it is heavy."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It fits side sleepers, and some back sleepers, who like a springy latex pillow that stays cool. Stomach sleepers, and anyone wanting a soft memory foam feel, may prefer something else."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Purple Harmony Pillow for its cool, springy feel and pressure relief, with Andru Edwards calling it a favorite pillow ever. Loft is where opinions split: Tuck Sleep found the tall version too high on a softer mattress, J&LReviewz found the medium too high and was happier with the low, and The Pillow Snob rates neck support only 5 out of 10 for back and stomach sleeping. Side sleepers are the group most reviewers recommend it to."
+   ],
+   "highlights": [
+    {
+     "text": "cool, springy feel",
+     "tone": "pos"
+    },
+    {
+     "text": "two reviewers found their pillow too high",
+     "tone": "neg"
+    }
+   ]
+  },
+  "purple-mattress": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the airflow of the gel grid, which keeps the bed from trapping heat, along with its bouncy feel and good motion isolation. Several say it is comfortable in most sleeping positions."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find the edges soft or weak, and lighter side sleepers may find it too firm. The mattress is also heavy and floppy to move, so setup takes help."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Back sleepers, combination sleepers, hot sleepers and heavier side sleepers who want a bouncy bed. Fans of slow memory foam and lighter side sleepers are likely to prefer another bed."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Purple Mattress for its gel grid, which stays cool, snaps back quickly and works for back sleepers, combination sleepers and average to heavier side sleepers. Mattress Clarity and Mattress Nerd both say lighter side sleepers will feel too much pressure at the shoulders and hips. Ty Tries, New York Post and Mattress Nerd all find the edges soft or weak, and several warn it is heavy and floppy to move. CNET Home calls the feel divisive, so the trial period matters."
+   ],
+   "highlights": [
+    {
+     "text": "gel grid, which stays cool",
+     "tone": "pos"
+    },
+    {
+     "text": "lighter side sleepers will feel too much pressure",
+     "tone": "neg"
+    },
+    {
+     "text": "edges soft or weak",
+     "tone": "neg"
+    }
+   ]
+  },
+  "purple-restoreplus": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the responsive, bouncy grid feel, the pressure relief for side and back sleepers, and the cool, breathable surface. Two say it keeps good support even on the Soft version."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Edge support is weaker on the Soft version, and some reviewers measured noticeable motion transfer. Stomach sleepers may sink too much at the hips, especially on the Soft, and the mattress is very heavy to move."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits back and side sleepers who want a responsive, cool hybrid, with the Firm for back and stomach sleepers. It suits people wanting a memory foam hug or strong edges on the Soft less."
+    }
+   ],
+   "paras": [
+    "Reviewers like the unusual grid feel, which is responsive and cool rather than a slow memory foam hug, and rate it well for back and side sleeping. Firmness depends on the version: Mattress Nerd and Sleepopolis tested the Soft and found it soft and bouncy, with weaker edge support, while eachnight and NapLab tested the Firm and found minimal sinkage and strong edges. Mattress Clarity adds that the feel depends on body weight, with heavier sleepers finding it softer and lighter ones firmer."
+   ],
+   "highlights": [
+    {
+     "text": "responsive and cool",
+     "tone": "pos"
+    },
+    {
+     "text": "weaker edge support",
+     "tone": "neg"
+    }
+   ]
+  },
+  "purple-restorepremier": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the pressure relief and cradling feel of the gel grid, the temperature neutral sleep that does not trap heat, and strong edge support that keeps sleepers from rolling off."
+    },
+    {
+     "label": "Watch out for",
+     "text": "The grid feel is too different for some reviewers, and the firm and soft versions feel quite different. Motion isolation is only solid, and one reviewer measured high transfer."
+    },
+    {
+     "label": "Who it suits",
+     "text": "The soft version suits side sleepers who want plush pressure relief. Anyone wanting a very firm bed, or a regular mattress feel instead of the grid, may prefer something else."
+    }
+   ],
+   "paras": [
+    "The Slumber Yard and CNET Home like the soft version for its pressure relief, cradling grid and strong edges, and both call it temperature neutral rather than actively cooling. Opinions on firmness differ by version: NapLab rates the firm medium firm and the soft around 4 out of 10, while Dr Wiggo found a version between soft and firm too firm for deep sinking as a side sleeper and too easy to roll over on. NapLab also measured high motion transfer and a strong smell that took 26 days to fade, and sees no reason to choose it over the Purple RestorePlus."
+   ],
+   "highlights": [
+    {
+     "text": "pressure relief and cradling feel",
+     "tone": "pos"
+    },
+    {
+     "text": "too different for some reviewers",
+     "tone": "neg"
+    }
+   ]
+  },
+  "saatva-classic": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the supportive pillow top feel, the strong edges that hold up when sitting, and the way it supports the back. Several also say it sleeps cool and breathes well."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find the bouncy double coil build transfers a partner's movement. Side sleepers may feel pressure at the shoulders on the Luxury Firm and are pointed to the Plush Soft."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Back, stomach and combination sleepers of average weight who want a traditional innerspring feel. Strict side sleepers should look at the Plush Soft, and couples sensitive to movement may want another bed."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Saatva Classic Luxury Firm for its pillow top, supportive feel and edges that hold up when sitting, and most tests rank it highly for back and combination sleepers. Motion transfer is the common complaint: National Council on Aging and Mattress Clarity both find the two coil layers bouncy, so a partner's movement is likely to be felt. Side sleepers are pointed to the Plush Soft by Mattress Clarity and Sleep Advisor, while CNET Home had one tester find the Luxury Firm too firm and the bed is not staying."
+   ],
+   "highlights": [
+    {
+     "text": "edges that hold up when sitting",
+     "tone": "pos"
+    },
+    {
+     "text": "supportive feel",
+     "tone": "pos"
+    },
+    {
+     "text": "find the two coil layers bouncy",
+     "tone": "neg"
+    }
+   ]
+  },
+  "saatva-loom-leaf": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the supportive, balanced foam feel, the quilted cover and the easy delivery setup. Two say it moves easily for memory foam and handles partners well, and a couple say it sleeps cool enough."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Pressure relief at the hips and shoulders is only decent, so side sleepers who want a plush feel may look elsewhere, and motion isolation scores vary between reviewers."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits back, stomach and combination sleepers, and side sleepers on the Relaxed Firm who do not need plush. It suits side sleepers wanting maximum pressure relief or a plush feel less."
+    }
+   ],
+   "paras": [
+    "Reviewers like it as a comfortable, balanced all-foam bed, with a quilted cover that makes the surface less flat than most memory foam. Mixed takes come from pressure relief and motion: CNET Home calls the Relaxed Firm not plush and The Mattress Advisor found red spots at the hips and shoulders and scored motion transfer only 5 out of 10, while two other reviewers found little motion transfer. Type 5 Reviews loved theirs for about seven years, though the top bunched around year six and one side sagged a little."
+   ],
+   "highlights": [
+    {
+     "text": "balanced all-foam bed",
+     "tone": "pos"
+    },
+    {
+     "text": "not plush",
+     "tone": "neg"
+    }
+   ]
+  },
+  "soundcore-sleep-a30": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers find them very comfortable for side sleeping, with a flush fit and many tip sizes, and like the snore masking and the white noise or sleep sounds stored on the buds for use without a phone."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find the case awkward to put the buds back into, and the touch controls fiddly. Noise cancelling blocks some noise but not all, and battery can fall short of a full night with it on."
+    },
+    {
+     "label": "Who it suits",
+     "text": "They suit side sleepers who want noise masking for snoring or city noise and can live with a busy app, but not anyone expecting full silence."
+    }
+   ],
+   "paras": [
+    "Reviewers like the Soundcore Sleep A30 above all for comfort, sitting flush enough for side sleepers, with snore masking and the app's sound mixer as extras. Noise cancelling is where views differ: SoundGuys and Picky Audio find it clearly useful against low frequency noise, CalebRated says it lacks the empty silence of AirPods Pro, and My Tech Gear says it blocks only some sound. Battery is another split, with SoundGuys getting about seven and a half hours with noise cancelling on and Picky Audio having about 20 percent left in the morning."
+   ],
+   "highlights": [
+    {
+     "text": "very comfortable for side sleeping",
+     "tone": "pos"
+    },
+    {
+     "text": "snore masking",
+     "tone": "pos"
+    },
+    {
+     "text": "touch controls fiddly",
+     "tone": "neg"
+    }
+   ]
+  },
+  "tempur-probreeze": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the pressure relief, the low motion transfer and the cooling, with a cover that feels cool to the touch. Several say it sleeps cooler than older memory foam beds."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Several reviewers find the dense memory foam slow to respond, which can make changing position harder. Only a medium firmness is offered, so soft or firm shoppers need another model."
+    },
+    {
+     "label": "Who it suits",
+     "text": "Side sleepers and couples who want a body hugging contour without much partner movement. People who want a bouncy, quick-response feel or a soft or firm option may prefer another bed."
+    }
+   ],
+   "paras": [
+    "Reviewers like the TEMPUR-ProBreeze for its pressure relief, low motion transfer and a cover that feels cool to the touch, and the medium suits side sleepers, back sleepers and couples. The slow, classic memory foam response is the trade-off: The Slumber Yard, CNET Home and NapLab all note it is slow to respond, so it can feel stuck for some sleepers. It only comes as a medium, so CNET Home points people wanting soft or firm to the TEMPUR-LuxeBreeze or a TEMPUR-ProAdapt model, and the medium hybrid adds a little more bounce."
+   ],
+   "highlights": [
+    {
+     "text": "pressure relief",
+     "tone": "pos"
+    },
+    {
+     "text": "low motion transfer",
+     "tone": "pos"
+    },
+    {
+     "text": "slow to respond",
+     "tone": "neg"
+    }
+   ]
+  },
+  "winkbed": {
+   "blocks": [
+    {
+     "label": "Why reviewers like it",
+     "text": "Reviewers like the supportive hybrid feel, strong stable edges and bounce that makes it easy to move around. Two say it sleeps cooler than old foam beds and that the pillow top adds cushion."
+    },
+    {
+     "label": "Watch out for",
+     "text": "Side sleepers may feel pressure at the shoulders and hips on the Luxury Firm, and motion isolation is not as dead as dense memory foam. Some reviewers add that it is heavy to move."
+    },
+    {
+     "label": "Who it suits",
+     "text": "It suits back, stomach and combination sleepers who want a supportive, bouncy feel. People who want a slow, deep memory foam sink, and side sleepers prone to shoulder pressure, may want something else."
+    }
+   ],
+   "paras": [
+    "Reviewers who tested the Luxury Firm like it for back, stomach and combination sleeping, and several single out the edge support. Opinions split on side sleeping: Mattress Millionaires names shoulder compression as the main worry, Mattress Clarity suggests the Softer version for people who mostly sleep on their side, and Sleep Is The Foundation reports a restless side sleeper with no more numb arms. CNET Home rates temperature as only neutral, while three other reviewers say it sleeps cool or cooler than old foam beds."
+   ],
+   "highlights": [
+    {
+     "text": "edge support",
+     "tone": "pos"
+    },
+    {
+     "text": "shoulder compression",
+     "tone": "neg"
+    }
+   ]
+  }
  }
 }
