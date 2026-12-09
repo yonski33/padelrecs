@@ -33,6 +33,8 @@ export const CREATOR_VOTE_KEYS: Record<string, string[]> = {
   camera: ["best_for", "image", "af", "handling", "video", "value"],
   // SleepRecs (2026-12-09): its six (lib/thread/traits.ts SLEEP_TRAIT_GROUPS).
   sleep: ["best_for", "comfort", "firmness", "temperature", "durability", "value"],
+  // FragranceRecs (2026-12-10): its six (lib/thread/traits.ts FRAGRANCE_TRAIT_GROUPS).
+  fragrance: ["best_for", "longevity", "projection", "season", "compliments", "value"],
   // RunningRecs (2026-12-03): six of its eight (lib/thread/traits.ts RUNNING_TRAIT_GROUPS); width and value stay off the box.
   running: ["best_for", "cushion", "bounce", "stability", "sizing", "durability"],
 };

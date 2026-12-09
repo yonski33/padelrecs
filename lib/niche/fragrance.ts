@@ -76,7 +76,7 @@ export const fragrance: Niche = {
     scoreOn: ogBottle("#e9c46a", "#f5f0fd", "#2e1065"),
     scoreOff: ogBottle("#6d45ad", "#6d45ad", "#6d45ad"),
   },
-  ratingWords: { "5": "5 — love it", "4": "4 — really like it", "3": "3 — it’s fine", "2": "2 — not for me", "1": "1 — regret buying it" },
+  ratingWords: { "5": "5: love it", "4": "4: really like it", "3": "3: it’s fine", "2": "2: not for me", "1": "1: regret buying it" },
   // Fixed rating columns, relabelled for fragrance: power = projection, control = longevity, comfort = the scent itself,
   // maneuverability = versatility (seasons, occasions), forgiveness = value.
   categories: [
@@ -176,7 +176,7 @@ export const fragrance: Niche = {
     layoutDescription: "Real experiences with perfumes and colognes from people who wear them, plus opinions from YouTube, retailers and forums with the source linked.",
     titleTemplate: "%s | FragranceRecs",
     catalog: { title: "All Fragrances – Wearer Reviews and Ratings", description: "Every perfume and cologne on FragranceRecs with community ratings. Filter by brand and who it’s for, then read what wearers say about each one." },
-    brands: { title: "Fragrance Brands", description: "Browse perfumes and colognes by brand — Dior, Chanel, Yves Saint Laurent, Creed, Parfums de Marly, Lattafa, Armaf and more — and read real reviews of each one." },
+    brands: { title: "Fragrance Brands", description: "Browse perfumes and colognes by brand (Dior, Chanel, Yves Saint Laurent, Creed, Parfums de Marly, Lattafa, Armaf and more) and read real reviews of each one." },
     brand: brand => ({ title: `${brand} Fragrances – Wearer Reviews`, description: `Real reviews of ${brand} perfumes and colognes: scent, longevity, projection and value for every ${brand} fragrance on FragranceRecs.` }),
     product: name => ({ title: `${name} Reviews | FragranceRecs`, description: `Read real experiences with ${name}. Ratings for scent, longevity, projection and value, plus opinions from around the web.` }),
     productNotFound: "Fragrance not found | FragranceRecs",

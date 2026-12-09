@@ -24,7 +24,7 @@ const PAGE = 20;
  *  pill filters, each post its own card (type pill, tagged paddle card, replies pill, "···" menu), side boxes as cards. */
 const V4 = v4Site(niche.id);
 // The v4 head's verb: the sport sites play, RunningRecs runs, the gear and skin sites use (2026-12-05, "who actually play" read wrong on AudioRecs).
-const DOES = niche.id === "running" ? "run" : ["skin", "coffee", "audio", "laptop", "keyboard", "monitor", "camera", "sleep"].includes(niche.id) ? "use them" : "play";
+const DOES = niche.id === "running" ? "run" : ["skin", "coffee", "audio", "laptop", "keyboard", "monitor", "camera", "sleep"].includes(niche.id) ? "use them" : niche.id === "fragrance" ? "wear them" : "play";
 
 export function CommunityHub({ posts, paddles, side }: { posts: HubPost[]; paddles: HubPaddle[]; side: HubSide }) {
   const [fl, setFl] = useState<ForumKind | "">(""), [q, setQ] = useState(""), [shownN, setShownN] = useState(PAGE), toast = useToast();

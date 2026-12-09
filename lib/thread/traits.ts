@@ -110,6 +110,17 @@ export const SLEEP_TRAIT_GROUPS: TraitGroup[] = [
   { key: "durability", title: "Holds up", options: [["lasts", "Holds up"], ["some_wear", "Some wear"], ["wore_out", "Wore out"]] },
   { key: "value", title: "Value", options: [["worth_it", "Worth it"], ["ok", "OK"], ["overpriced", "Overpriced"]] },
 ];
+/** FragranceRecs' six ("How does it wear for you?", proposed 2026-12-10 with the redesign port, owner to confirm): what it
+ *  suits, then the parts wearers review it on (lib/niche/fragrance.ts ratings and tags: longevity, projection, the season,
+ *  compliments, value). Its own schema (needs drizzle/0024 there). */
+export const FRAGRANCE_TRAIT_GROUPS: TraitGroup[] = [
+  { key: "best_for", title: "Best for", options: [["daily", "Every day"], ["office", "Work"], ["date", "Date night"]] },
+  { key: "longevity", title: "Lasts", options: [["long", "All day"], ["moderate", "A few hours"], ["short", "Fades fast"]] },
+  { key: "projection", title: "Projection", options: [["strong", "Strong"], ["moderate", "Moderate"], ["close", "Close to skin"]] },
+  { key: "season", title: "Season", options: [["warm", "Warm weather"], ["any", "All year"], ["cold", "Cold weather"]] },
+  { key: "compliments", title: "Compliments", options: [["lots", "Lots"], ["some", "Some"], ["none", "None"]] },
+  { key: "value", title: "Value", options: [["worth_it", "Worth it"], ["ok", "OK"], ["overpriced", "Overpriced"]] },
+];
 export const LAPTOP_TRAIT_GROUPS: TraitGroup[] = [
   { key: "best_for", title: "Best for", options: [["gaming", "Gaming"], ["work", "Work and school"], ["creative", "Creative work"]] },
   { key: "performance", title: "Performance", options: [["fast", "Fast"], ["fine", "Fine"], ["slow", "Slow"]] },
@@ -268,6 +279,7 @@ export function traitGroupsFor(nicheId: string): TraitGroup[] {
   if (nicheId === "monitor") return MONITOR_TRAIT_GROUPS;
   if (nicheId === "camera") return CAMERA_TRAIT_GROUPS;
   if (nicheId === "sleep") return SLEEP_TRAIT_GROUPS;
+  if (nicheId === "fragrance") return FRAGRANCE_TRAIT_GROUPS;
   if (nicheId === "running") return RUNNING_TRAIT_GROUPS;
   return PADEL_TRAIT_GROUPS;
 }
@@ -355,12 +367,18 @@ const SLEEP_BOARDS: VoteBoard[] = [
   { title: "Best for back sleepers", trait: "best_for", choice: "back" }, { title: "Sleeps coolest", trait: "temperature", choice: "cool" },
   { title: "Holds up best", trait: "durability", choice: "lasts" }, { title: "Best value", trait: "value", choice: "worth_it" },
 ];
+/** FragranceRecs' ("How wearers vote them"). */
+const FRAGRANCE_BOARDS: VoteBoard[] = [
+  { title: "Longest lasting", trait: "longevity", choice: "long" }, { title: "Strongest projection", trait: "projection", choice: "strong" },
+  { title: "Best for every day", trait: "best_for", choice: "daily" }, { title: "Best for date night", trait: "best_for", choice: "date" },
+  { title: "Most compliments", trait: "compliments", choice: "lots" }, { title: "Best value", trait: "value", choice: "worth_it" },
+];
 /** RunningRecs' ("How runners vote them"). */
 const RUNNING_BOARDS: VoteBoard[] = [
   { title: "Most cushioned", trait: "cushion", choice: "plush" }, { title: "Most bounce", trait: "bounce", choice: "lots" },
   { title: "Most stable", trait: "stability", choice: "very" }, { title: "True to size", trait: "sizing", choice: "true" },
   { title: "Longest lasting", trait: "durability", choice: "lasts" }, { title: "Best value", trait: "value", choice: "worth_it" },
 ];
-export const voteBoardsFor = (nicheId: string) => nicheId === "running" ? RUNNING_BOARDS : nicheId === "keyboard" ? KEYBOARD_BOARDS : nicheId === "monitor" ? MONITOR_BOARDS : nicheId === "camera" ? CAMERA_BOARDS : nicheId === "sleep" ? SLEEP_BOARDS : nicheId === "coffee" ? COFFEE_BOARDS : nicheId === "laptop" ? LAPTOP_BOARDS : nicheId === "pickleball" ? PICKLEBALL_BOARDS : nicheId === "skin" ? SKIN_BOARDS
+export const voteBoardsFor = (nicheId: string) => nicheId === "running" ? RUNNING_BOARDS : nicheId === "keyboard" ? KEYBOARD_BOARDS : nicheId === "monitor" ? MONITOR_BOARDS : nicheId === "camera" ? CAMERA_BOARDS : nicheId === "sleep" ? SLEEP_BOARDS : nicheId === "fragrance" ? FRAGRANCE_BOARDS : nicheId === "coffee" ? COFFEE_BOARDS : nicheId === "laptop" ? LAPTOP_BOARDS : nicheId === "pickleball" ? PICKLEBALL_BOARDS : nicheId === "skin" ? SKIN_BOARDS
   : nicheId === "discgolf" ? DISCGOLF_BOARDS : nicheId === "audio" ? AUDIO_BOARDS : nicheId === "simracing" ? SIMRACING_BOARDS : nicheId === "tennis" ? TENNIS_BOARDS : PADEL_BOARDS;
 export const VOTE_BOARDS = voteBoardsFor(niche.id);
