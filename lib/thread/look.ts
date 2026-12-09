@@ -5,7 +5,7 @@
 // PickleballRecs (plans/PICKLEBALL-THREAD-PLAN.md) runs the same pages, previewed with ?look=thread until its flag is on.
 import { niche, catalogPath } from "../niche";
 
-import { threadDefaultFor, ELBOW_SLUG, forumSite, storiesSite, v3Site, questionsSite, creatorPlainSite, reviewerPagesOn } from "./sites";
+import { threadDefaultFor, ELBOW_SLUG, forumSite, storiesSite, v3Site, questionsSite, creatorPlainSite, reviewerPagesOn, v4Site } from "./sites";
 export { THREAD_DEFAULTS, threadDefaultFor, threadSite, THREAD_MOVED, ELBOW_SLUG } from "./sites";
 /** The running site's flag. */
 export const THREAD_DEFAULT = threadDefaultFor(niche.id);
@@ -188,8 +188,9 @@ export function threadPath(pathname: string, catalog = catalogPath, nicheId = ni
   const brand = /^\/brands\/([a-z0-9-]+)$/.exec(p);
   if (brand) return `/thread/brands/${brand[1]}`;
   // DiscGolfRecs: each type page (/putters) is a catalogue of its own; its discs stay under /discs.
-  // RunningRecs the same (/daily-trainers, /trail): its shoes stay under /shoes (2026-12-03).
-  if ((nicheId === "discgolf" || nicheId === "running") && nicheId === niche.id && (niche.typePages ?? []).some(t => t.slug === p.slice(1))) return `/thread/types${p}`;
+  // RunningRecs the same (/daily-trainers, /trail): its shoes stay under /shoes (2026-12-03). MonitorRecs too on v4
+  // (/gaming-monitors; monitors stay under /monitors, 2026-12-09).
+  if ((nicheId === "discgolf" || nicheId === "running" || (nicheId === "monitor" && v4Site(nicheId))) && nicheId === niche.id && (niche.typePages ?? []).some(t => t.slug === p.slice(1))) return `/thread/types${p}`;
   // SkinRecs, AudioRecs, SimRacingRecs and LaptopRecs: products live under their type page (/moisturizers/<slug>,
   // /headphones/<slug>, /wheelbases/<slug>, /gaming-laptops/<slug>), and each type page is a catalogue of its own.
   // CoffeeRecs too (/espresso-machines/<slug>, /grinders/<slug>, 2026-11-28).

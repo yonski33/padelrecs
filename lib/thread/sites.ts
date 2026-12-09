@@ -242,5 +242,6 @@ export const creatorPlainSite = (nicheId: string) => CREATOR_PLAIN_SITES.include
 // SleepRecs (2026-12-09, the redesign port): the non-sport v4 home (tiles per category), as CoffeeRecs, night-blue ink, lavender accent.
 // CameraRecs (2026-12-09, PM brief "move camera onto v4"): the non-sport home (By category tiles), its blue accent (.th-ca).
 // KeyboardRecs (PM 2026-12-09, owner: every converted site on the PickleballRecs v4 look): the non-sport home with type tiles.
-export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio", "discgolf", "simracing", "tennis", "keyboard", "laptop", "camera", "sleep"];
+// MonitorRecs (PM for the owner, 2026-12-09): the non-sport home with type tiles, its violet accent.
+export const V4_SITES = ["pickleball", "padel", "running", "skin", "coffee", "audio", "discgolf", "simracing", "tennis", "keyboard", "laptop", "camera", "monitor", "sleep"];
 export const v4Site = (id: string) => V4_SITES.includes(id);
